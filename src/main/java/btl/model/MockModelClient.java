@@ -147,7 +147,7 @@ public class MockModelClient implements ModelClient {
             case DURATION -> "99 months";
             case NAME -> "Zorawar Quixley";
             case CLAUSE_NUMBER -> "Clause 99.9";
-            case PERCENTAGE -> "99.9%";
+            case PERCENTAGE -> "97%";
             case SAMPLE_SIZE -> "99999";
         };
     }

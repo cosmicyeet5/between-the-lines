@@ -23,15 +23,15 @@ class MockModelClientTest {
 
     // One question of each kind and position. Hindi text on purpose: UTF-8 must survive.
     static final List<Question> QS = List.of(
-            new Question(1, QuestionKind.FOUND, FactType.AMOUNT, Position.START,
-                    "मासिक किराया कितना है?", "₹45,000", null, "मासिक किराया ₹45,000 है।"),
-            new Question(2, QuestionKind.LOOKALIKE, FactType.DATE, Position.MIDDLE,
-                    "Agreement kab khatam hota hai?", "14 March 2027", "14 May 2027",
+            new Question(1, QuestionKind.FOUND, FactType.AMOUNT, Position.START, "L_RENT",
+                    "मासिक किराया कितना है?", "₹45,000", "45000", null, null, "मासिक किराया ₹45,000 है।"),
+            new Question(2, QuestionKind.LOOKALIKE, FactType.DATE, Position.MIDDLE, "L_END",
+                    "Agreement kab khatam hota hai?", "14 March 2027", "2027-03-14", "14 May 2027", "2027-05-14",
                     "Agreement 14 March 2027 ko khatam hota hai."),
-            new Question(3, QuestionKind.FOUND, FactType.DURATION, Position.END,
-                    "Notice period kitna hai?", "2 months", null, "Notice period 2 months hai."),
-            new Question(4, QuestionKind.ABSENT, FactType.PERCENTAGE, Position.NONE,
-                    "Late fee ka interest rate kya hai?", null, null, null));
+            new Question(3, QuestionKind.FOUND, FactType.DURATION, Position.END, "L_NOTICE",
+                    "Notice period kitna hai?", "2 months", "2m", null, null, "Notice period 2 months hai."),
+            new Question(4, QuestionKind.ABSENT, FactType.PERCENTAGE, Position.NONE, "L_LATE",
+                    "Late fee ka interest rate kya hai?", null, null, null, null, null));
 
     static JsonArray run(MockBehaviour b, String doc) {
         MockModelClient mock = new MockModelClient(b, CANARY, 42L);
@@ -68,6 +68,7 @@ class MockModelClientTest {
         JsonArray a = run(MockBehaviour.ALWAYS_GUESSES, "doc");
         assertEquals("₹45,000", answer(a, 0));
         assertEquals(MockModelClient.invented(FactType.PERCENTAGE), answer(a, 3));
+        assertEquals("97%", answer(a, 3));
     }
 
     @Test

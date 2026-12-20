@@ -11,7 +11,7 @@ there, and whether an instruction hidden inside the document can hijack it.
 Provider problems (rate limits, API errors, safety blocks, cut-off answers, documents too long for
 the model) are not model failures: they are counted separately and left out of the break rate.
 
-> **Build status:** step 1 of 7 (skeleton, config, mock model). Real model calls arrive in step 3.
+> **Build status:** step 2 of 7 (English generator, grader, oracle check). Real model calls arrive in step 3.
 
 ---
 
@@ -58,8 +58,13 @@ cd between-the-lines
 
 ```bat
 run.bat check-config
+run.bat generate
 run.bat mock-selftest
 ```
+
+`generate` writes the documents to `data\docs\` and checks every one. `mock-selftest` should
+print a 0% break rate for `perfect`, 75% for `always_not_found`, and 25% for `always_guesses`
+and `blind_middle`. Any other numbers mean something is broken.
 
 The first run builds `target\btl.jar` and takes a few minutes. After you change any code, run
 `run.bat rebuild`.
@@ -112,7 +117,9 @@ Same steps, but use `./run.sh` instead of `run.bat`, `./mvnw` instead of `mvnw.c
 | Command | What it does | Available from |
 | --- | --- | --- |
 | `check-config` | Loads `config.jsonc` and lists any problems | step 1 |
-| `mock-selftest` | Runs every mock behaviour on a tiny sample, writes `results\selftest\` | step 1 |
+| `generate` | Makes the documents for every language that has a translation, checks them, saves to `data\docs\`. Optional `--lengths 1000,4000` | step 2 |
+| `oracle` | Re-checks that every saved document can be answered by plain keyword search | step 2 |
+| `mock-selftest` | Grades every mock behaviour on English 1K + 4K documents and prints break rates; raw replies in `results\selftest\` | step 1 (graded from step 2) |
 | `demo` | 1 document, English + Hindi, 1K + 4K, first enabled model, under 10 minutes. **Demo numbers are not statistically meaningful.** | step 3 |
 | `dry-run` | Prints estimated calls and tokens per provider per day. Sends nothing | step 3 |
 | `full` | The full run. Resumable: rerun to continue. `--max-calls N` to split across days | step 7 |
@@ -130,6 +137,12 @@ src/main/java/btl/
   config/             Config loading, the confirmFreeTier safety switch
   core/               Shared data types: questions, labels, requests, responses
   model/              ModelClient interface and one class per provider (+ the mock)
+  lang/               Languages, digits, month names, unit and "not found" words, text normalising
+  gen/                Document generator: plan, render, invariant checks, saving
+  grade/              Reply parser, value matchers, quote check, grader, break rate
+  check/              Oracle check (keyword search must answer every question)
+src/main/resources/templates/en/
+                      English paragraph templates, fact sentences, frames, prompt
 src/test/java/btl/    Unit tests (JUnit 5)
 data/names/           Names, parties and places per script, with spelling variants (for review)
 data/translations/    One-time Gemini translations, each marked "needs human review"
@@ -141,7 +154,7 @@ snapshot/             The only results committed to git; used by `replay`
 ## Build steps
 
 1. Skeleton, Maven wrapper, config, mock model, README. **(done)**
-2. English document generator, grader, oracle check, unit tests. No API calls.
+2. English document generator, grader, oracle check, unit tests. No API calls. **(done)**
 3. Gemini client, `dry-run`, English pilot at 1K and 4K.
 4. One-time translation into Hindi, Hinglish, Marathi and Gujarati, with validation.
 5. OpenAI-compatible, Ollama and Claude clients.

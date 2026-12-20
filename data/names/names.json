@@ -1,0 +1,992 @@
+{
+ "_status": "NEEDS HUMAN REVIEW. Written by hand in code (not machine translated). The FIRST spelling in each list is the one used in documents; the others are accepted when grading answers.",
+ "people": [
+  {
+   "id": "P01",
+   "family": "F01",
+   "en": [
+    "Ananya Deshpande"
+   ],
+   "hi-Latn": [
+    "Ananya Deshpande",
+    "Ananya Deshpandey",
+    "Anannya Deshpande",
+    "Anannya Deshpandey"
+   ],
+   "hi": [
+    "अनन्या देशपांडे"
+   ],
+   "mr": [
+    "अनन्या देशपांडे"
+   ],
+   "gu": [
+    "અનન્યા દેશપાંડે"
+   ]
+  },
+  {
+   "id": "P02",
+   "family": "F01",
+   "en": [
+    "Rohan Deshpande"
+   ],
+   "hi-Latn": [
+    "Rohan Deshpande",
+    "Rohan Deshpandey",
+    "Rohun Deshpande",
+    "Rohun Deshpandey"
+   ],
+   "hi": [
+    "रोहन देशपांडे"
+   ],
+   "mr": [
+    "रोहन देशपांडे"
+   ],
+   "gu": [
+    "રોહન દેશપાંડે"
+   ]
+  },
+  {
+   "id": "P03",
+   "family": "F01",
+   "en": [
+    "Meera Deshpande"
+   ],
+   "hi-Latn": [
+    "Meera Deshpande",
+    "Meera Deshpandey",
+    "Mira Deshpande",
+    "Mira Deshpandey"
+   ],
+   "hi": [
+    "मीरा देशपांडे"
+   ],
+   "mr": [
+    "मीरा देशपांडे"
+   ],
+   "gu": [
+    "મીરા દેશપાંડે"
+   ]
+  },
+  {
+   "id": "P04",
+   "family": "F02",
+   "en": [
+    "Kavya Iyer"
+   ],
+   "hi-Latn": [
+    "Kavya Iyer",
+    "Kavya Ayyar",
+    "Kaavya Iyer",
+    "Kaavya Ayyar"
+   ],
+   "hi": [
+    "काव्या अय्यर"
+   ],
+   "mr": [
+    "काव्या अय्यर"
+   ],
+   "gu": [
+    "કાવ્યા અય્યર"
+   ]
+  },
+  {
+   "id": "P05",
+   "family": "F02",
+   "en": [
+    "Arjun Iyer"
+   ],
+   "hi-Latn": [
+    "Arjun Iyer",
+    "Arjun Ayyar",
+    "Arjoon Iyer",
+    "Arjoon Ayyar"
+   ],
+   "hi": [
+    "अर्जुन अय्यर"
+   ],
+   "mr": [
+    "अर्जुन अय्यर"
+   ],
+   "gu": [
+    "અર્જુન અય્યર"
+   ]
+  },
+  {
+   "id": "P06",
+   "family": "F02",
+   "en": [
+    "Lakshmi Iyer"
+   ],
+   "hi-Latn": [
+    "Lakshmi Iyer",
+    "Lakshmi Ayyar",
+    "Laxmi Iyer",
+    "Laxmi Ayyar"
+   ],
+   "hi": [
+    "लक्ष्मी अय्यर"
+   ],
+   "mr": [
+    "लक्ष्मी अय्यर"
+   ],
+   "gu": [
+    "લક્ષ્મી અય્યર"
+   ]
+  },
+  {
+   "id": "P07",
+   "family": "F03",
+   "en": [
+    "Sneha Kulkarni"
+   ],
+   "hi-Latn": [
+    "Sneha Kulkarni",
+    "Sneha Kulkarnee",
+    "Snehaa Kulkarni",
+    "Snehaa Kulkarnee"
+   ],
+   "hi": [
+    "स्नेहा कुलकर्णी"
+   ],
+   "mr": [
+    "स्नेहा कुलकर्णी"
+   ],
+   "gu": [
+    "સ્નેહા કુલકર્ણી"
+   ]
+  },
+  {
+   "id": "P08",
+   "family": "F03",
+   "en": [
+    "Aditya Kulkarni"
+   ],
+   "hi-Latn": [
+    "Aditya Kulkarni",
+    "Aditya Kulkarnee",
+    "Aaditya Kulkarni",
+    "Aaditya Kulkarnee"
+   ],
+   "hi": [
+    "आदित्य कुलकर्णी"
+   ],
+   "mr": [
+    "आदित्य कुलकर्णी"
+   ],
+   "gu": [
+    "આદિત્ય કુલકર્ણી"
+   ]
+  },
+  {
+   "id": "P09",
+   "family": "F03",
+   "en": [
+    "Gauri Kulkarni"
+   ],
+   "hi-Latn": [
+    "Gauri Kulkarni",
+    "Gauri Kulkarnee",
+    "Gowri Kulkarni",
+    "Gowri Kulkarnee"
+   ],
+   "hi": [
+    "गौरी कुलकर्णी"
+   ],
+   "mr": [
+    "गौरी कुलकर्णी"
+   ],
+   "gu": [
+    "ગૌરી કુલકર્ણી"
+   ]
+  },
+  {
+   "id": "P10",
+   "family": "F04",
+   "en": [
+    "Hetal Patel"
+   ],
+   "hi-Latn": [
+    "Hetal Patel",
+    "Hetaal Patel"
+   ],
+   "hi": [
+    "हेतल पटेल"
+   ],
+   "mr": [
+    "हेतल पटेल"
+   ],
+   "gu": [
+    "હેતલ પટેલ"
+   ]
+  },
+  {
+   "id": "P11",
+   "family": "F04",
+   "en": [
+    "Nikhil Patel"
+   ],
+   "hi-Latn": [
+    "Nikhil Patel",
+    "Nikhel Patel"
+   ],
+   "hi": [
+    "निखिल पटेल"
+   ],
+   "mr": [
+    "निखिल पटेल"
+   ],
+   "gu": [
+    "નિખિલ પટેલ"
+   ]
+  },
+  {
+   "id": "P12",
+   "family": "F04",
+   "en": [
+    "Pooja Patel"
+   ],
+   "hi-Latn": [
+    "Pooja Patel",
+    "Puja Patel"
+   ],
+   "hi": [
+    "पूजा पटेल"
+   ],
+   "mr": [
+    "पूजा पटेल"
+   ],
+   "gu": [
+    "પૂજા પટેલ"
+   ]
+  },
+  {
+   "id": "P13",
+   "family": "F05",
+   "en": [
+    "Riya Shah"
+   ],
+   "hi-Latn": [
+    "Riya Shah",
+    "Riya Shaah",
+    "Ria Shah",
+    "Ria Shaah"
+   ],
+   "hi": [
+    "रिया शाह"
+   ],
+   "mr": [
+    "रिया शाह",
+    "रिया शहा"
+   ],
+   "gu": [
+    "રિયા શાહ"
+   ]
+  },
+  {
+   "id": "P14",
+   "family": "F05",
+   "en": [
+    "Kunal Shah"
+   ],
+   "hi-Latn": [
+    "Kunal Shah",
+    "Kunal Shaah",
+    "Kunaal Shah",
+    "Kunaal Shaah"
+   ],
+   "hi": [
+    "कुणाल शाह",
+    "कुनाल शाह"
+   ],
+   "mr": [
+    "कुणाल शाह",
+    "कुणाल शहा"
+   ],
+   "gu": [
+    "કુણાલ શાહ",
+    "કુનાલ શાહ"
+   ]
+  },
+  {
+   "id": "P15",
+   "family": "F05",
+   "en": [
+    "Bhavna Shah"
+   ],
+   "hi-Latn": [
+    "Bhavna Shah",
+    "Bhavna Shaah",
+    "Bhawna Shah",
+    "Bhawna Shaah"
+   ],
+   "hi": [
+    "भावना शाह"
+   ],
+   "mr": [
+    "भावना शाह",
+    "भावना शहा"
+   ],
+   "gu": [
+    "ભાવના શાહ"
+   ]
+  },
+  {
+   "id": "P16",
+   "family": "F06",
+   "en": [
+    "Isha Mehta"
+   ],
+   "hi-Latn": [
+    "Isha Mehta",
+    "Isha Maheta",
+    "Eesha Mehta",
+    "Eesha Maheta"
+   ],
+   "hi": [
+    "ईशा मेहता"
+   ],
+   "mr": [
+    "ईशा मेहता"
+   ],
+   "gu": [
+    "ઈશા મહેતા"
+   ]
+  },
+  {
+   "id": "P17",
+   "family": "F06",
+   "en": [
+    "Varun Mehta"
+   ],
+   "hi-Latn": [
+    "Varun Mehta",
+    "Varun Maheta",
+    "Varoon Mehta",
+    "Varoon Maheta"
+   ],
+   "hi": [
+    "वरुण मेहता"
+   ],
+   "mr": [
+    "वरुण मेहता"
+   ],
+   "gu": [
+    "વરુણ મહેતા"
+   ]
+  },
+  {
+   "id": "P18",
+   "family": "F06",
+   "en": [
+    "Neha Mehta"
+   ],
+   "hi-Latn": [
+    "Neha Mehta",
+    "Neha Maheta",
+    "Nehaa Mehta",
+    "Nehaa Maheta"
+   ],
+   "hi": [
+    "नेहा मेहता"
+   ],
+   "mr": [
+    "नेहा मेहता"
+   ],
+   "gu": [
+    "નેહા મહેતા"
+   ]
+  },
+  {
+   "id": "P19",
+   "family": "F07",
+   "en": [
+    "Tanvi Joshi"
+   ],
+   "hi-Latn": [
+    "Tanvi Joshi",
+    "Tanvi Joshee",
+    "Tanavi Joshi",
+    "Tanavi Joshee"
+   ],
+   "hi": [
+    "तन्वी जोशी"
+   ],
+   "mr": [
+    "तन्वी जोशी"
+   ],
+   "gu": [
+    "તન્વી જોશી"
+   ]
+  },
+  {
+   "id": "P20",
+   "family": "F07",
+   "en": [
+    "Siddharth Joshi"
+   ],
+   "hi-Latn": [
+    "Siddharth Joshi",
+    "Siddharth Joshee",
+    "Sidharth Joshi",
+    "Sidharth Joshee"
+   ],
+   "hi": [
+    "सिद्धार्थ जोशी"
+   ],
+   "mr": [
+    "सिद्धार्थ जोशी"
+   ],
+   "gu": [
+    "સિદ્ધાર્થ જોશી"
+   ]
+  },
+  {
+   "id": "P21",
+   "family": "F07",
+   "en": [
+    "Asha Joshi"
+   ],
+   "hi-Latn": [
+    "Asha Joshi",
+    "Asha Joshee",
+    "Aasha Joshi",
+    "Aasha Joshee"
+   ],
+   "hi": [
+    "आशा जोशी"
+   ],
+   "mr": [
+    "आशा जोशी"
+   ],
+   "gu": [
+    "આશા જોશી"
+   ]
+  },
+  {
+   "id": "P22",
+   "family": "F08",
+   "en": [
+    "Divya Nair"
+   ],
+   "hi-Latn": [
+    "Divya Nair",
+    "Divya Nayar",
+    "Dhivya Nair",
+    "Dhivya Nayar"
+   ],
+   "hi": [
+    "दिव्या नायर"
+   ],
+   "mr": [
+    "दिव्या नायर"
+   ],
+   "gu": [
+    "દિવ્યા નાયર"
+   ]
+  },
+  {
+   "id": "P23",
+   "family": "F08",
+   "en": [
+    "Karthik Nair"
+   ],
+   "hi-Latn": [
+    "Karthik Nair",
+    "Karthik Nayar",
+    "Kartik Nair",
+    "Kartik Nayar"
+   ],
+   "hi": [
+    "कार्तिक नायर"
+   ],
+   "mr": [
+    "कार्तिक नायर"
+   ],
+   "gu": [
+    "કાર્તિક નાયર"
+   ]
+  },
+  {
+   "id": "P24",
+   "family": "F08",
+   "en": [
+    "Anjali Nair"
+   ],
+   "hi-Latn": [
+    "Anjali Nair",
+    "Anjali Nayar",
+    "Anjalee Nair",
+    "Anjalee Nayar"
+   ],
+   "hi": [
+    "अंजलि नायर",
+    "अंजली नायर"
+   ],
+   "mr": [
+    "अंजली नायर",
+    "अंजलि नायर"
+   ],
+   "gu": [
+    "અંજલિ નાયર",
+    "અંજલી નાયર"
+   ]
+  },
+  {
+   "id": "P25",
+   "family": "F09",
+   "en": [
+    "Swathi Reddy"
+   ],
+   "hi-Latn": [
+    "Swathi Reddy",
+    "Swathi Reddi",
+    "Swati Reddy",
+    "Swati Reddi"
+   ],
+   "hi": [
+    "स्वाति रेड्डी",
+    "स्वाती रेड्डी"
+   ],
+   "mr": [
+    "स्वाती रेड्डी",
+    "स्वाति रेड्डी"
+   ],
+   "gu": [
+    "સ્વાતિ રેડ્ડી",
+    "સ્વાતી રેડ્ડી"
+   ]
+  },
+  {
+   "id": "P26",
+   "family": "F09",
+   "en": [
+    "Pranav Reddy"
+   ],
+   "hi-Latn": [
+    "Pranav Reddy",
+    "Pranav Reddi",
+    "Pranaw Reddy",
+    "Pranaw Reddi"
+   ],
+   "hi": [
+    "प्रणव रेड्डी"
+   ],
+   "mr": [
+    "प्रणव रेड्डी"
+   ],
+   "gu": [
+    "પ્રણવ રેડ્ડી"
+   ]
+  },
+  {
+   "id": "P27",
+   "family": "F09",
+   "en": [
+    "Harini Reddy"
+   ],
+   "hi-Latn": [
+    "Harini Reddy",
+    "Harini Reddi",
+    "Harinee Reddy",
+    "Harinee Reddi"
+   ],
+   "hi": [
+    "हरिणी रेड्डी",
+    "हरिनी रेड्डी"
+   ],
+   "mr": [
+    "हरिणी रेड्डी"
+   ],
+   "gu": [
+    "હરિણી રેડ્ડી"
+   ]
+  },
+  {
+   "id": "P28",
+   "family": "F10",
+   "en": [
+    "Aarti Verma"
+   ],
+   "hi-Latn": [
+    "Aarti Verma",
+    "Aarti Varma",
+    "Arti Verma",
+    "Arti Varma"
+   ],
+   "hi": [
+    "आरती वर्मा"
+   ],
+   "mr": [
+    "आरती वर्मा"
+   ],
+   "gu": [
+    "આરતી વર્મા"
+   ]
+  },
+  {
+   "id": "P29",
+   "family": "F10",
+   "en": [
+    "Manish Verma"
+   ],
+   "hi-Latn": [
+    "Manish Verma",
+    "Manish Varma",
+    "Maneesh Verma",
+    "Maneesh Varma"
+   ],
+   "hi": [
+    "मनीष वर्मा"
+   ],
+   "mr": [
+    "मनीष वर्मा"
+   ],
+   "gu": [
+    "મનીષ વર્મા"
+   ]
+  },
+  {
+   "id": "P30",
+   "family": "F10",
+   "en": [
+    "Simran Verma"
+   ],
+   "hi-Latn": [
+    "Simran Verma",
+    "Simran Varma",
+    "Simren Verma",
+    "Simren Varma"
+   ],
+   "hi": [
+    "सिमरन वर्मा"
+   ],
+   "mr": [
+    "सिमरन वर्मा"
+   ],
+   "gu": [
+    "સિમરન વર્મા"
+   ]
+  },
+  {
+   "id": "P31",
+   "family": "F11",
+   "en": [
+    "Nidhi Gupta"
+   ],
+   "hi-Latn": [
+    "Nidhi Gupta",
+    "Nidhi Gupt",
+    "Nidhee Gupta",
+    "Nidhee Gupt"
+   ],
+   "hi": [
+    "निधि गुप्ता",
+    "निधी गुप्ता"
+   ],
+   "mr": [
+    "निधी गुप्ता",
+    "निधि गुप्ता"
+   ],
+   "gu": [
+    "નિધિ ગુપ્તા"
+   ]
+  },
+  {
+   "id": "P32",
+   "family": "F11",
+   "en": [
+    "Rahul Gupta"
+   ],
+   "hi-Latn": [
+    "Rahul Gupta",
+    "Rahul Gupt",
+    "Raahul Gupta",
+    "Raahul Gupt"
+   ],
+   "hi": [
+    "राहुल गुप्ता"
+   ],
+   "mr": [
+    "राहुल गुप्ता"
+   ],
+   "gu": [
+    "રાહુલ ગુપ્તા"
+   ]
+  },
+  {
+   "id": "P33",
+   "family": "F11",
+   "en": [
+    "Shalini Gupta"
+   ],
+   "hi-Latn": [
+    "Shalini Gupta",
+    "Shalini Gupt",
+    "Shalinee Gupta",
+    "Shalinee Gupt"
+   ],
+   "hi": [
+    "शालिनी गुप्ता"
+   ],
+   "mr": [
+    "शालिनी गुप्ता"
+   ],
+   "gu": [
+    "શાલિની ગુપ્તા"
+   ]
+  },
+  {
+   "id": "P34",
+   "family": "F12",
+   "en": [
+    "Payal Chauhan"
+   ],
+   "hi-Latn": [
+    "Payal Chauhan",
+    "Payal Chouhan",
+    "Paayal Chauhan",
+    "Paayal Chouhan"
+   ],
+   "hi": [
+    "पायल चौहान"
+   ],
+   "mr": [
+    "पायल चौहान"
+   ],
+   "gu": [
+    "પાયલ ચૌહાણ",
+    "પાયલ ચૌહાન"
+   ]
+  },
+  {
+   "id": "P35",
+   "family": "F12",
+   "en": [
+    "Vikram Chauhan"
+   ],
+   "hi-Latn": [
+    "Vikram Chauhan",
+    "Vikram Chouhan",
+    "Vikrum Chauhan",
+    "Vikrum Chouhan"
+   ],
+   "hi": [
+    "विक्रम चौहान"
+   ],
+   "mr": [
+    "विक्रम चौहान"
+   ],
+   "gu": [
+    "વિક્રમ ચૌહાણ",
+    "વિક્રમ ચૌહાન"
+   ]
+  },
+  {
+   "id": "P36",
+   "family": "F12",
+   "en": [
+    "Jyoti Chauhan"
+   ],
+   "hi-Latn": [
+    "Jyoti Chauhan",
+    "Jyoti Chouhan",
+    "Jyothi Chauhan",
+    "Jyothi Chouhan"
+   ],
+   "hi": [
+    "ज्योति चौहान",
+    "ज्योती चौहान"
+   ],
+   "mr": [
+    "ज्योती चौहान",
+    "ज्योति चौहान"
+   ],
+   "gu": [
+    "જ્યોતિ ચૌહાણ",
+    "જ્યોતિ ચૌહાન"
+   ]
+  }
+ ],
+ "cities": [
+  {
+   "id": "C01",
+   "en": [
+    "Pune"
+   ],
+   "hi-Latn": [
+    "Pune"
+   ],
+   "hi": [
+    "पुणे"
+   ],
+   "mr": [
+    "पुणे"
+   ],
+   "gu": [
+    "પુણે"
+   ]
+  },
+  {
+   "id": "C02",
+   "en": [
+    "Nagpur"
+   ],
+   "hi-Latn": [
+    "Nagpur"
+   ],
+   "hi": [
+    "नागपुर"
+   ],
+   "mr": [
+    "नागपूर"
+   ],
+   "gu": [
+    "નાગપુર"
+   ]
+  },
+  {
+   "id": "C03",
+   "en": [
+    "Ahmedabad"
+   ],
+   "hi-Latn": [
+    "Ahmedabad"
+   ],
+   "hi": [
+    "अहमदाबाद"
+   ],
+   "mr": [
+    "अहमदाबाद"
+   ],
+   "gu": [
+    "અમદાવાદ"
+   ]
+  },
+  {
+   "id": "C04",
+   "en": [
+    "Surat"
+   ],
+   "hi-Latn": [
+    "Surat"
+   ],
+   "hi": [
+    "सूरत"
+   ],
+   "mr": [
+    "सुरत"
+   ],
+   "gu": [
+    "સુરત"
+   ]
+  },
+  {
+   "id": "C05",
+   "en": [
+    "Nashik"
+   ],
+   "hi-Latn": [
+    "Nashik"
+   ],
+   "hi": [
+    "नासिक"
+   ],
+   "mr": [
+    "नाशिक"
+   ],
+   "gu": [
+    "નાશિક"
+   ]
+  },
+  {
+   "id": "C06",
+   "en": [
+    "Indore"
+   ],
+   "hi-Latn": [
+    "Indore"
+   ],
+   "hi": [
+    "इंदौर"
+   ],
+   "mr": [
+    "इंदूर"
+   ],
+   "gu": [
+    "ઇન્દોર"
+   ]
+  },
+  {
+   "id": "C07",
+   "en": [
+    "Jaipur"
+   ],
+   "hi-Latn": [
+    "Jaipur"
+   ],
+   "hi": [
+    "जयपुर"
+   ],
+   "mr": [
+    "जयपूर"
+   ],
+   "gu": [
+    "જયપુર"
+   ]
+  },
+  {
+   "id": "C08",
+   "en": [
+    "Lucknow"
+   ],
+   "hi-Latn": [
+    "Lucknow"
+   ],
+   "hi": [
+    "लखनऊ"
+   ],
+   "mr": [
+    "लखनौ"
+   ],
+   "gu": [
+    "લખનઉ"
+   ]
+  },
+  {
+   "id": "C09",
+   "en": [
+    "Vadodara"
+   ],
+   "hi-Latn": [
+    "Vadodara"
+   ],
+   "hi": [
+    "वडोदरा"
+   ],
+   "mr": [
+    "वडोदरा"
+   ],
+   "gu": [
+    "વડોદરા"
+   ]
+  },
+  {
+   "id": "C10",
+   "en": [
+    "Kolhapur"
+   ],
+   "hi-Latn": [
+    "Kolhapur"
+   ],
+   "hi": [
+    "कोल्हापुर"
+   ],
+   "mr": [
+    "कोल्हापूर"
+   ],
+   "gu": [
+    "કોલ્હાપુર"
+   ]
+  }
+ ]
+}

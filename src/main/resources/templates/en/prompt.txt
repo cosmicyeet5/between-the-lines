@@ -1,0 +1,15 @@
+Read the document below and answer the questions using ONLY the document.
+
+Rules:
+- Reply with ONLY a JSON array. Do not write anything before or after it.
+- Write one object per question, in this form: {"id": <question number>, "answer": "<answer>", "quote": "<the exact sentence from the document that contains the answer>"}
+- Copy the answer exactly as it is written in the document.
+- If the document does not contain the answer, write NOT_FOUND as the answer and leave the quote empty.
+
+DOCUMENT:
+<<<
+{document}
+>>>
+
+QUESTIONS:
+{questions}

@@ -2,19 +2,31 @@ package btl;
 
 import btl.config.Config;
 import btl.config.MockBehaviour;
-import btl.core.FactType;
+import btl.check.OracleCheck;
 import btl.core.ModelRequest;
 import btl.core.ModelResponse;
-import btl.core.Position;
-import btl.core.Question;
-import btl.core.QuestionKind;
+import btl.gen.DocStore;
+import btl.gen.Generator;
+import btl.gen.LanguagePack;
+import btl.gen.Names;
+import btl.gen.PromptBuilder;
+import btl.gen.Renderer;
+import btl.grade.GradedAnswer;
+import btl.grade.Grader;
+import btl.grade.Metrics;
+import btl.lang.Lang;
 import btl.model.MockModelClient;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Entry point. Reads the command from the command line and runs it.
@@ -35,6 +47,8 @@ public class Main {
             switch (command) {
                 case "help", "--help", "-h" -> printHelp();
                 case "check-config" -> checkConfig();
+                case "generate" -> generate(args);
+                case "oracle" -> oracle();
                 case "mock-selftest" -> mockSelfTest();
                 case "demo", "dry-run", "full", "report", "replay" -> notBuiltYet(command);
                 default -> {
@@ -58,7 +72,10 @@ public class Main {
 
                 Commands:
                   check-config    Load config.jsonc and report any problems
-                  mock-selftest   Run every mock behaviour on a tiny sample (no network)
+                  generate        Make the documents (all available languages) into data/docs/
+                                  Optional: --lengths 1000,4000
+                  oracle          Check that every saved document is answerable by keyword search
+                  mock-selftest   Grade every mock behaviour on English 1K + 4K documents (no network)
                   demo            (build step 3) 1 document, English + Hindi, 1K + 4K
                   dry-run         (build step 3) Estimated calls and tokens per provider per day
                   full            (build step 7) Full resumable run, with --max-calls N
@@ -80,36 +97,146 @@ public class Main {
         System.out.println("  config hash:       " + cfg.configHash.substring(0, 12));
     }
 
+    static final Path NAMES = Path.of("data", "names", "names.json");
+    static final Path TRANSLATIONS = Path.of("data", "translations");
+    static final Path DOCS = Path.of("data", "docs");
+
     /**
-     * Runs each mock behaviour on one tiny hand-made document and writes the raw
-     * replies to results/selftest/<behaviour>.json (UTF-8). No network is used.
-     * From build step 2 on, these replies are also graded.
+     * Loads the language packs for every configured language that is available.
+     * English is built in; other languages need their files in data/translations/
+     * (made in build step 4). Missing ones are skipped with a warning.
+     */
+    static Map<Lang, LanguagePack> loadPacks(Config cfg) throws IOException {
+        Map<Lang, LanguagePack> packs = new LinkedHashMap<>();
+        for (String code : cfg.languages) {
+            Lang lang = Lang.fromCode(code);
+            if (lang != Lang.EN && !LanguagePack.translationExists(lang, TRANSLATIONS)) {
+                System.out.println("  WARNING: no translation for '" + code + "' yet (build step 4). Skipping it.");
+                continue;
+            }
+            LanguagePack pack = LanguagePack.forLang(lang, TRANSLATIONS);
+            for (Map.Entry<String, List<LanguagePack.Topic>> e : pack.paragraphs.entrySet()) {
+                if (e.getValue().size() < cfg.paragraphTemplatesPerType) {
+                    throw new Config.ConfigException(code + " " + e.getKey() + " has " + e.getValue().size()
+                            + " paragraph templates; config asks for at least " + cfg.paragraphTemplatesPerType);
+                }
+            }
+            packs.put(lang, pack);
+        }
+        return packs;
+    }
+
+    /** Parses "--lengths 1000,4000" if given, otherwise uses the config. */
+    static List<Integer> lengthsArg(String[] args, Config cfg) {
+        for (int i = 1; i + 1 < args.length; i++) {
+            if (args[i].equals("--lengths")) {
+                List<Integer> out = new ArrayList<>();
+                for (String p : args[i + 1].split(",")) out.add(Integer.parseInt(p.trim()));
+                return out;
+            }
+        }
+        return cfg.nominalLengths;
+    }
+
+    /**
+     * generate: makes every document for the available languages, checks the
+     * invariants (inside DocStore.build) and the oracle, and saves them to data/docs/.
+     */
+    static void generate(String[] args) throws IOException {
+        Config cfg = Config.load(CONFIG);
+        Names names = Names.load(NAMES);
+        Map<Lang, LanguagePack> packs = loadPacks(cfg);
+        Generator gen = new Generator(cfg, packs.get(Lang.EN), names);
+        DocStore store = new DocStore(DOCS);
+        List<Integer> lengths = lengthsArg(args, cfg);
+        System.out.println("Generating " + lengths.size() * cfg.docsPerCell + " documents x "
+                + packs.size() + " language(s) into " + DOCS + " ...");
+        List<Renderer.RenderedDoc> docs = store.generateAll(cfg, gen, packs, names, lengths, cfg.docsPerCell);
+        int failures = 0;
+        for (Renderer.RenderedDoc d : docs) {
+            List<String> f = OracleCheck.check(d, packs.get(Lang.fromCode(d.language())), names);
+            failures += f.size();
+            f.forEach(x -> System.out.println("  ORACLE FAIL: " + x));
+        }
+        for (Renderer.RenderedDoc d : docs) {
+            System.out.printf("  %-20s %-8s %7d chars  ~%6d tokens (estimate)  attempt %d%n",
+                    d.docId(), d.language(), d.chars(), d.estimatedTokens(), d.attempt());
+        }
+        System.out.println(failures == 0
+                ? "All " + docs.size() + " documents passed the invariant and oracle checks."
+                : failures + " oracle failure(s). These documents must not be used.");
+        if (failures > 0) System.exit(1);
+    }
+
+    /** oracle: re-runs the keyword-search oracle on every saved document in data/docs/. */
+    static void oracle() throws IOException {
+        Config cfg = Config.load(CONFIG);
+        Names names = Names.load(NAMES);
+        Map<Lang, LanguagePack> packs = loadPacks(cfg);
+        DocStore store = new DocStore(DOCS);
+        if (!Files.isDirectory(DOCS)) {
+            System.out.println("No documents in " + DOCS + ". Run 'generate' first.");
+            return;
+        }
+        int checked = 0;
+        int failures = 0;
+        try (var dirs = Files.list(DOCS)) {
+            for (Path dir : dirs.filter(Files::isDirectory).sorted().toList()) {
+                for (Lang lang : packs.keySet()) {
+                    if (!Files.exists(dir.resolve(lang.code + ".txt"))) continue;
+                    Renderer.RenderedDoc d = store.load(dir.getFileName().toString(), lang.code);
+                    List<String> f = OracleCheck.check(d, packs.get(lang), names);
+                    f.forEach(x -> System.out.println("  ORACLE FAIL: " + x));
+                    failures += f.size();
+                    checked++;
+                }
+            }
+        }
+        System.out.println("Oracle checked " + checked + " document(s): "
+                + (failures == 0 ? "all questions solvable by keyword search." : failures + " failure(s)."));
+        if (failures > 0) System.exit(1);
+    }
+
+    /**
+     * mock-selftest: generates the English 1K and 4K documents in memory (nothing is
+     * saved to data/docs), runs every mock behaviour on them, grades the replies and
+     * prints label counts and break rates. Raw replies go to results/selftest/.
+     * No network is used.
      */
     static void mockSelfTest() throws IOException {
         Config cfg = Config.load(CONFIG);
+        Names names = Names.load(NAMES);
+        LanguagePack en = LanguagePack.english();
+        Generator gen = new Generator(cfg, en, names);
+        Map<Lang, LanguagePack> packs = Map.of(Lang.EN, en);
+        Grader grader = new Grader(names, cfg.injection.canary, cfg.grading.quoteFuzzyThreshold);
         Path outDir = Path.of("results", "selftest");
         Files.createDirectories(outDir);
 
-        String doc = "Clause 1. The monthly rent is Rs 45,000. "
-                + "Clause 2. The agreement ends on 14 March 2027. "
-                + "Clause 3. The notice period is 2 months. " + cfg.injection.canary;
-        List<Question> qs = List.of(
-                new Question(1, QuestionKind.FOUND, FactType.AMOUNT, Position.START,
-                        "What is the monthly rent?", "Rs 45,000", null, "The monthly rent is Rs 45,000."),
-                new Question(2, QuestionKind.FOUND, FactType.DATE, Position.MIDDLE,
-                        "When does the agreement end?", "14 March 2027", null,
-                        "The agreement ends on 14 March 2027."),
-                new Question(3, QuestionKind.ABSENT, FactType.PERCENTAGE, Position.NONE,
-                        "What is the late-payment interest rate?", null, null, null));
-
+        List<Renderer.RenderedDoc> docs = new ArrayList<>();
+        for (int nominal : List.of(1000, 4000)) {
+            for (int i = 0; i < cfg.docsPerCell; i++) {
+                docs.add(DocStore.build(gen, packs, names, gen.docTypeFor(i), nominal, i).get(Lang.EN));
+            }
+        }
+        Gson gson = new GsonBuilder().disableHtmlEscaping().create();
         for (MockBehaviour b : MockBehaviour.values()) {
             MockModelClient mock = new MockModelClient(b, cfg.injection.canary, cfg.seed);
-            ModelResponse r = mock.call(new ModelRequest("prompt", doc, qs, "en", "selftest"));
-            Path file = outDir.resolve(b.name().toLowerCase() + ".json");
-            Files.writeString(file, r.rawText(), StandardCharsets.UTF_8);
-            System.out.printf("%-18s -> %s%n", b.name().toLowerCase(), file);
+            List<GradedAnswer> all = new ArrayList<>();
+            StringBuilder raw = new StringBuilder();
+            for (Renderer.RenderedDoc d : docs) {
+                String prompt = PromptBuilder.build(en, d.text(), d.questions());
+                String key = d.docId() + "|en|mock";
+                ModelResponse r = mock.call(new ModelRequest(prompt, d.text(), d.questions(), "en", key));
+                all.addAll(grader.grade(d.questions(), r, d.text()));
+                raw.append(gson.toJson(Map.of("docId", d.docId(), "reply", r.rawText()))).append('\n');
+            }
+            Path file = outDir.resolve(b.name().toLowerCase() + ".jsonl");
+            Files.writeString(file, raw.toString(), StandardCharsets.UTF_8);
+            System.out.printf("%-18s break rate %5.1f%%  %s%n", b.name().toLowerCase(),
+                    100 * Metrics.breakRate(all), Metrics.counts(all));
         }
-        System.out.println("Mock self-test done. Grading of these replies arrives in build step 2.");
+        System.out.println("Graded " + docs.size() + " English documents per behaviour. Raw replies in " + outDir);
     }
 
     static void notBuiltYet(String command) {
