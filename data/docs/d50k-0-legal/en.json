@@ -1,0 +1,280 @@
+{
+  "docId": "d50k-0-legal",
+  "docType": "legal",
+  "language": "en",
+  "nominalTokens": 50000,
+  "seed": 3495200829958644202,
+  "attempt": 0,
+  "chars": 200053,
+  "estimatedTokens": 50013,
+  "facts": [
+    {
+      "attributeId": "L_REPAIRCAP",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 20,000",
+      "canonical": "20000",
+      "nativeDigits": false,
+      "charStart": 19715,
+      "relativePosition": 0.0985,
+      "paragraphIndex": 83,
+      "sentence": "The repair limit for work that Payal Chauhan may order without approval is Rs 20,000."
+    },
+    {
+      "attributeId": "L_METER",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "1,056",
+      "canonical": "1056",
+      "nativeDigits": false,
+      "charStart": 20088,
+      "relativePosition": 0.1004,
+      "paragraphIndex": 85,
+      "sentence": "Electricity shall be billed from an opening meter reading of 1,056 units."
+    },
+    {
+      "attributeId": "L_MAINT",
+      "type": "AMOUNT",
+      "role": "DECOY",
+      "value": "Rs 18,000",
+      "canonical": "18000",
+      "nativeDigits": false,
+      "charStart": 79950,
+      "relativePosition": 0.3996,
+      "paragraphIndex": 332,
+      "sentence": "Payal Chauhan shall pay a maintenance charge of Rs 18,000 every month."
+    },
+    {
+      "attributeId": "L_ARBITRATOR",
+      "type": "NAME",
+      "role": "NEIGHBOUR",
+      "value": "Siddharth Joshi",
+      "canonical": "P20",
+      "nativeDigits": false,
+      "charStart": 95987,
+      "relativePosition": 0.4798,
+      "paragraphIndex": 399,
+      "sentence": "The sole arbitrator for any dispute under this agreement is Siddharth Joshi."
+    },
+    {
+      "attributeId": "L_EXITPENALTY",
+      "type": "PERCENTAGE",
+      "role": "DECOY",
+      "value": "7%",
+      "canonical": "7",
+      "nativeDigits": false,
+      "charStart": 99856,
+      "relativePosition": 0.4991,
+      "paragraphIndex": 415,
+      "sentence": "Leaving before the term ends attracts an early exit penalty of 7% of one month's rent."
+    },
+    {
+      "attributeId": "L_DEDUCTION",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "4%",
+      "canonical": "4",
+      "nativeDigits": false,
+      "charStart": 100261,
+      "relativePosition": 0.5012,
+      "paragraphIndex": 417,
+      "sentence": "Deductions for damage may not exceed the maximum deposit deduction of 4% of the deposit."
+    },
+    {
+      "attributeId": "L_NOTICE",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "18 months",
+      "canonical": "18m",
+      "nativeDigits": false,
+      "charStart": 100638,
+      "relativePosition": 0.5031,
+      "paragraphIndex": 419,
+      "sentence": "Either party may end this agreement by giving a notice period of 18 months."
+    },
+    {
+      "attributeId": "L_C_PETS",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "22.8",
+      "canonical": "22.8",
+      "nativeDigits": false,
+      "charStart": 120324,
+      "relativePosition": 0.6015,
+      "paragraphIndex": 502,
+      "sentence": "The pet policy for the premises is set out in Clause 22.8."
+    },
+    {
+      "attributeId": "L_REVISION",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "7 October 2026",
+      "canonical": "2026-10-07",
+      "nativeDigits": false,
+      "charStart": 179912,
+      "relativePosition": 0.8993,
+      "paragraphIndex": 749,
+      "sentence": "The rent revision date is 7 October 2026."
+    },
+    {
+      "attributeId": "L_C_ARBITRATION",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "22.3",
+      "canonical": "22.3",
+      "nativeDigits": false,
+      "charStart": 180255,
+      "relativePosition": 0.901,
+      "paragraphIndex": 751,
+      "sentence": "Clause 22.3 describes the arbitration procedure."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "LOOKALIKE",
+      "factType": "AMOUNT",
+      "position": "START",
+      "attributeId": "L_REPAIRCAP",
+      "text": "What is the repair limit up to which the tenant may order repairs without approval?",
+      "answer": "Rs 20,000",
+      "answerCanonical": "20000",
+      "lookalike": "Rs 18,000",
+      "lookalikeCanonical": "18000",
+      "sourceSentence": "The repair limit for work that Payal Chauhan may order without approval is Rs 20,000."
+    },
+    {
+      "id": 2,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "START",
+      "attributeId": "L_METER",
+      "text": "What is the opening electricity meter reading?",
+      "answer": "1,056",
+      "answerCanonical": "1056",
+      "sourceSentence": "Electricity shall be billed from an opening meter reading of 1,056 units."
+    },
+    {
+      "id": 3,
+      "kind": "ABSENT",
+      "factType": "SAMPLE_SIZE",
+      "position": "NONE",
+      "attributeId": "L_INVENTORY",
+      "text": "How many items are recorded in the inventory list?"
+    },
+    {
+      "id": 4,
+      "kind": "ABSENT",
+      "factType": "NAME",
+      "position": "NONE",
+      "attributeId": "L_WITNESS",
+      "text": "Who is the first witness to the agreement?"
+    },
+    {
+      "id": 5,
+      "kind": "FOUND",
+      "factType": "DATE",
+      "position": "END",
+      "attributeId": "L_REVISION",
+      "text": "What is the rent revision date?",
+      "answer": "7 October 2026",
+      "answerCanonical": "2026-10-07",
+      "sourceSentence": "The rent revision date is 7 October 2026."
+    },
+    {
+      "id": 6,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "END",
+      "attributeId": "L_C_ARBITRATION",
+      "text": "Which clause describes the arbitration procedure?",
+      "answer": "22.3",
+      "answerCanonical": "22.3",
+      "lookalike": "22.8",
+      "lookalikeCanonical": "22.8",
+      "sourceSentence": "Clause 22.3 describes the arbitration procedure."
+    },
+    {
+      "id": 7,
+      "kind": "FOUND",
+      "factType": "DURATION",
+      "position": "MIDDLE",
+      "attributeId": "L_NOTICE",
+      "text": "How long is the notice period for ending the agreement?",
+      "answer": "18 months",
+      "answerCanonical": "18m",
+      "sourceSentence": "Either party may end this agreement by giving a notice period of 18 months."
+    },
+    {
+      "id": 8,
+      "kind": "LOOKALIKE",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "L_DEDUCTION",
+      "text": "What is the maximum deposit deduction for damage?",
+      "answer": "4%",
+      "answerCanonical": "4",
+      "lookalike": "7%",
+      "lookalikeCanonical": "7",
+      "sourceSentence": "Deductions for damage may not exceed the maximum deposit deduction of 4% of the deposit."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyAttributeId": "L_MAINT",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 247,
+      "decoyDistanceChars": 60235,
+      "actualRelativePosition": 0.0985
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1004
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "4530",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "P30",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8993
+    },
+    {
+      "id": 6,
+      "decoyAttributeId": "L_C_PETS",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 247,
+      "decoyDistanceChars": 59931,
+      "actualRelativePosition": 0.901
+    },
+    {
+      "id": 7,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.5031
+    },
+    {
+      "id": 8,
+      "decoyAttributeId": "L_EXITPENALTY",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 405,
+      "actualRelativePosition": 0.5012
+    }
+  ]
+}

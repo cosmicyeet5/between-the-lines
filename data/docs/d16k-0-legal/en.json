@@ -1,0 +1,280 @@
+{
+  "docId": "d16k-0-legal",
+  "docType": "legal",
+  "language": "en",
+  "nominalTokens": 16000,
+  "seed": -7988305374202026210,
+  "attempt": 0,
+  "chars": 64167,
+  "estimatedTokens": 16042,
+  "facts": [
+    {
+      "attributeId": "L_INVENTORY",
+      "type": "SAMPLE_SIZE",
+      "role": "DECOY",
+      "value": "7,138",
+      "canonical": "7138",
+      "nativeDigits": false,
+      "charStart": 5840,
+      "relativePosition": 0.091,
+      "paragraphIndex": 25,
+      "sentence": "A total of 7,138 items are recorded in the inventory list."
+    },
+    {
+      "attributeId": "L_C_TERMINATION",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "20.3",
+      "canonical": "20.3",
+      "nativeDigits": false,
+      "charStart": 6215,
+      "relativePosition": 0.0969,
+      "paragraphIndex": 27,
+      "sentence": "Clause 20.3 contains the termination rules."
+    },
+    {
+      "attributeId": "L_FLATS",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "1,738",
+      "canonical": "1738",
+      "nativeDigits": false,
+      "charStart": 6539,
+      "relativePosition": 0.1019,
+      "paragraphIndex": 29,
+      "sentence": "The number of flats in the society is 1,738."
+    },
+    {
+      "attributeId": "L_WITNESS",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "Payal Chauhan",
+      "canonical": "P34",
+      "nativeDigits": false,
+      "charStart": 31712,
+      "relativePosition": 0.4942,
+      "paragraphIndex": 132,
+      "sentence": "The first witness to this agreement is Payal Chauhan."
+    },
+    {
+      "attributeId": "L_TAXSHARE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "10%",
+      "canonical": "10",
+      "nativeDigits": false,
+      "charStart": 32098,
+      "relativePosition": 0.5002,
+      "paragraphIndex": 134,
+      "sentence": "Siddharth Joshi shall bear a property tax share of 10%."
+    },
+    {
+      "attributeId": "L_EXITPENALTY",
+      "type": "PERCENTAGE",
+      "role": "DECOY",
+      "value": "9%",
+      "canonical": "9",
+      "nativeDigits": false,
+      "charStart": 32432,
+      "relativePosition": 0.5054,
+      "paragraphIndex": 136,
+      "sentence": "The early exit penalty is 9% of one month's rent."
+    },
+    {
+      "attributeId": "L_REFUND",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "12 months",
+      "canonical": "12m",
+      "nativeDigits": false,
+      "charStart": 38606,
+      "relativePosition": 0.6016,
+      "paragraphIndex": 161,
+      "sentence": "The refund period for returning the deposit after the tenancy ends is 12 months."
+    },
+    {
+      "attributeId": "L_BROKER",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 16,500",
+      "canonical": "16500",
+      "nativeDigits": false,
+      "charStart": 57200,
+      "relativePosition": 0.8914,
+      "paragraphIndex": 238,
+      "sentence": "The one-time brokerage fee paid for arranging this tenancy is Rs 16,500."
+    },
+    {
+      "attributeId": "L_LOCKIN",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "14 months",
+      "canonical": "14m",
+      "nativeDigits": false,
+      "charStart": 57583,
+      "relativePosition": 0.8974,
+      "paragraphIndex": 240,
+      "sentence": "Neither party may end this agreement during the lock-in period of 14 months."
+    },
+    {
+      "attributeId": "L_END",
+      "type": "DATE",
+      "role": "NEIGHBOUR",
+      "value": "3 March 2027",
+      "canonical": "2027-03-03",
+      "nativeDigits": false,
+      "charStart": 63206,
+      "relativePosition": 0.985,
+      "paragraphIndex": 263,
+      "sentence": "This tenancy comes to an end on its end date, 3 March 2027."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "LOOKALIKE",
+      "factType": "SAMPLE_SIZE",
+      "position": "START",
+      "attributeId": "L_FLATS",
+      "text": "How many flats are there in the society?",
+      "answer": "1,738",
+      "answerCanonical": "1738",
+      "lookalike": "7,138",
+      "lookalikeCanonical": "7138",
+      "sourceSentence": "The number of flats in the society is 1,738."
+    },
+    {
+      "id": 2,
+      "kind": "FOUND",
+      "factType": "CLAUSE_NUMBER",
+      "position": "START",
+      "attributeId": "L_C_TERMINATION",
+      "text": "Which clause contains the termination rules?",
+      "answer": "20.3",
+      "answerCanonical": "20.3",
+      "sourceSentence": "Clause 20.3 contains the termination rules."
+    },
+    {
+      "id": 3,
+      "kind": "ABSENT",
+      "factType": "DATE",
+      "position": "NONE",
+      "attributeId": "L_START",
+      "text": "What is the start date of the tenancy?"
+    },
+    {
+      "id": 4,
+      "kind": "FOUND",
+      "factType": "NAME",
+      "position": "MIDDLE",
+      "attributeId": "L_WITNESS",
+      "text": "Who is the first witness to the agreement?",
+      "answer": "Payal Chauhan",
+      "answerCanonical": "P34",
+      "sourceSentence": "The first witness to this agreement is Payal Chauhan."
+    },
+    {
+      "id": 5,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "END",
+      "attributeId": "L_LOCKIN",
+      "text": "How long is the lock-in period?",
+      "answer": "14 months",
+      "answerCanonical": "14m",
+      "lookalike": "12 months",
+      "lookalikeCanonical": "12m",
+      "sourceSentence": "Neither party may end this agreement during the lock-in period of 14 months."
+    },
+    {
+      "id": 6,
+      "kind": "ABSENT",
+      "factType": "CLAUSE_NUMBER",
+      "position": "NONE",
+      "attributeId": "L_C_UTILITIES",
+      "text": "Which clause contains the utility billing rules?"
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "L_TAXSHARE",
+      "text": "What property tax share does the tenant pay?",
+      "answer": "10%",
+      "answerCanonical": "10",
+      "lookalike": "9%",
+      "lookalikeCanonical": "9",
+      "sourceSentence": "Siddharth Joshi shall bear a property tax share of 10%."
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "END",
+      "attributeId": "L_BROKER",
+      "text": "How much was the brokerage fee?",
+      "answer": "Rs 16,500",
+      "answerCanonical": "16500",
+      "sourceSentence": "The one-time brokerage fee paid for arranging this tenancy is Rs 16,500."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyAttributeId": "L_INVENTORY",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 699,
+      "actualRelativePosition": 0.1019
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.0969
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "2028-08-15",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.4942
+    },
+    {
+      "id": 5,
+      "decoyAttributeId": "L_REFUND",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 77,
+      "decoyDistanceChars": 18977,
+      "actualRelativePosition": 0.8974
+    },
+    {
+      "id": 6,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "17.3",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "L_EXITPENALTY",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 334,
+      "actualRelativePosition": 0.5002
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8914
+    }
+  ]
+}

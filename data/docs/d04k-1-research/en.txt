@@ -1,0 +1,167 @@
+STUDY REVIEW REPORT
+
+This report reviews a community health study carried out in Nagpur and the surrounding area.
+
+Both household surveys and group discussions were used in the study design. The surveys measured knowledge and practices, while the discussions explored reasons behind them. Combining both approaches gave a fuller picture than either would alone.
+
+Results are in line with earlier studies from other regions of the country. Earlier work also found that simple guides can improve care seeking. This study contributes evidence from a setting that is both urban and rural.
+
+Care seeking was counted as appropriate only when it matched national guidelines. Household income was grouped into bands to reduce reporting errors. Distance to a clinic was measured along the route people normally used.
+
+This review comes with a summary in plain language. The summary describes the main findings without technical language. Translations of the summary are available in the main local languages.
+
+Households received a small gift as thanks for their time. The gift was the same for all households and was not linked to their answers. The ethics committee approved the gift in advance.
+
+A printing budget of Rs 90,000 was used to produce the guide. This information was checked by two members of the team.
+
+The guide could serve health workers as a teaching aid during home visits. Brief refresher training would help health workers use it in the same way. The guide may also help new health workers learn the key messages.
+
+Design, field work, analysis and writing were shared among the team. The team member most involved in each part drafted that section. The roles of each author are listed at the end of the report.
+
+The publication fee for the open-access journal was Rs 89,000. No change to this detail was made during the study.
+
+The study team would welcome comments on this review from readers. Comments can be sent to the study office in Nagpur. Every comment will be taken into account in the next update of the guide.
+
+The external reviewer for this report is Nikhil Patel. The same detail was shared with the ethics committee.
+
+Full results are planned for publication in a peer-reviewed journal. A summary for policymakers is also being prepared. All publications will be freely available to read.
+
+The study checked whether effects were different for poorer households or those farther from a clinic. These analyses were planned in advance but were not powered to detect small differences. For this reason, subgroup findings are only suggestive.
+
+In general, households that got the guide were more likely to seek suitable care. The difference was larger among households living far from a clinic. The reviewers see the overall result as promising but not final.
+
+The team considered whether the guide could be delivered through clinics instead of home visits. Clinic delivery would cost less but could miss families who seldom visit clinics. Using both approaches together may be the best option.
+
+The study team kept a diary of important events during the study. Unusual patterns in the data could be explained using the diary. Entries were short and dated.
+
+Survey answers were kept apart from names and addresses. In the database, every household appeared only as a code. Each household was identified in the dataset only by a code.
+
+Section 13.6 describes the consent procedure. It is reported here as recorded in the study documents.
+
+Training for interviewers covered the questionnaire, the consent process and respectful behaviour. Practice interviews were observed and feedback was given to each trainee. Only interviewers who met the agreed standard were sent to the field.
+
+The study has limitations that should be kept in mind. The follow-up period may have been too short to see long-term changes. Because there were few wards, the estimates are less precise.
+
+The code used for the analysis is kept with the data and is available on request. An independent analyst re-ran the main analysis and got the same results. A second analyst repeated the main analysis independently.
+
+Knowledge of warning signs improved in both groups during the study. The improvement was clearer in households that received the guide. The improvement was larger in wards that received the guide.
+
+Figures in the report show trends in care seeking over time. Each figure includes a short note explaining how to read it. Figures were checked for accuracy against the underlying data.
+
+Recruitment was carried out by trained field staff who explained the study in the local language. Each family could ask questions and take time before agreeing to join. Field staff answered questions in the language each family preferred.
+
+Samples reached the laboratory the same day in cool boxes. A log recorded the time each sample was collected and received. Samples that arrived late were noted and analysed separately.
+
+Results are reported with confidence intervals to show the uncertainty around each estimate. Wide intervals mean that the true effect could be larger or smaller than the estimate. Wide intervals are a reminder that some estimates are uncertain.
+
+Some terms in the guide were hard to translate without losing meaning. Everyday words were used instead of technical terms wherever possible. Translators discussed these terms with health workers to find simpler words.
+
+To be eligible, a household had to have lived in the area for most of the previous year. An adult from the household needed to be present to answer the questions. Households planning to move away soon were not included.
+
+Each field site received a closing visit when the study ended. Leftover forms and equipment were collected during the visit. Local partners were thanked and informed about the next steps.
+
+Field teams faced several practical challenges during data collection. Some areas were hard to visit during local festivals. Most of these challenges were linked to weather and travel.
+
+A small number of participants gave samples for simple laboratory tests. Tests were carried out at an accredited laboratory in Nagpur. Samples were labelled with codes rather than names.
+
+The guide was cheap to print and easy to distribute through existing health workers. The main cost of the programme was the time spent on home visits. A full cost analysis is planned for a later report.
+
+An advisory board of local doctors, health workers and residents met during the study. The board commented on the study plan and on early findings. Its advice was recorded and shared with the full team.
+
+The findings may not hold in places with very different health services. They are more likely to apply to similar mixed urban and rural settings. Trying the guide in other regions would help answer this question.
+
+The study made an effort to include women's views in all discussions. Separate discussion groups were held for women where this was preferred. Households that asked for a woman interviewer were given one.
+
+According to the reviewers, an audio version of the guide should be added. Clearer pictures for the less understood warning signs are also recommended. A small follow-up study could test these changes.
+
+A share of forms was entered twice by different staff to check accuracy. Differences between the two entries were checked against the paper forms. Differences between the two entries were resolved by checking the paper form.
+
+Interviewers received refresher training midway through data collection. The refresher concentrated on the questions that had confused people. Interviewers were more consistent with one another after the refresher.
+
+Results across earlier studies varied a great deal. Variation in settings and in the guides may account for this. For this reason, the review does not combine the results into a single number.
+
+The database lock date was 8 August 2026. This detail is recorded in the study file.
+
+The team asked health workers what it was like to deliver the guide. Most of them found that the guide made talking with families easier. Most said the guide made their visits easier.
+
+The exclusion criteria are listed in Section 13.8. The study team regards this information as reliable.
+
+The study's starting idea was that clearer advice at home could prevent avoidable complications. Simple printed guides were expected to be easy to share in the local languages. These ideas guided the study design and the outcomes that were chosen.
+
+Equipment like weighing scales was checked at regular intervals. Any faulty equipment was replaced at once. Faulty equipment was replaced before the next round of visits.
+
+The study reviewed here was a community health project based in Nagpur and nearby villages. Its main aim was to learn how households deal with everyday illnesses before seeing a doctor. This report sets out how the study was done, what it found and what is still unclear.
+
+Families could leave the study at any time without any effect on their health care. Data gathered before a family withdrew were kept unless they asked for deletion. When families gave reasons for leaving, these were noted.
+
+Heavy rain delayed visits to several rural blocks. The schedule was extended to recover the days that were lost. Weather delays alone did not lead to any household being dropped.
+
+Many families in the area earn their living from daily wage work or small shops. Day-to-day health decisions are often taken by women while men are at work. Visit times were chosen so that working members could be present.
+
+It is hard to measure items like household spending with precision. Prompts and examples were used to help families estimate what they had spent. Spending figures should be treated as approximate.
+
+Each included study was rated for quality with a standard checklist. Studies with serious design problems were given less weight. Two reviewers rated each study separately and then compared their ratings.
+
+An institutional ethics committee approved the protocol before data collection began. Changes to the protocol were also submitted for approval. The committee received regular progress reports.
+
+A strength of the study is its random assignment of wards. The careful translation and testing of the survey tools is another strength. Community involvement makes the findings more credible.
+
+Health education sessions were held at community centres in the intervention wards. The sessions went over the key messages of the guide again. Sessions were held at times that suited working families.
+
+Paper forms were kept in locked cabinets at the study office in Nagpur. Electronic data were held on password-protected computers with regular backups. The data manager checked the access logs.
+
+Households were selected using a random process from lists kept by local health workers. Each selected household was visited at least twice before being counted as unavailable. Replacements came from the same list, taken in a fixed order.
+
+Field supervisors met their teams at the start and end of each working week. Visit plans and problems were discussed at these meetings. New interviewers were accompanied by a supervisor on their first visits.
+
+The guide was delivered mainly through community health workers. Most families already knew and trusted these workers. They were also the first point of contact for families with questions.
+
+Travel between villages took longer than planned because of poor roads. Extra travel allowances were given to staff for the longer journeys. Teams started earlier in the day when travelling to distant villages.
+
+A small pilot in a nearby ward was used to test the tools before the main survey. Some questions turned out to be too long during the pilot and were simplified. Data from the pilot were not included in the main analysis.
+
+The team ran sensitivity analyses to see if the results held under other assumptions. Excluding households with incomplete data made little difference to the conclusions. Using a different definition of care seeking also gave similar results.
+
+Materials were designed to be usable by people with limited reading skills. The guide used large print and simple layouts throughout. Key messages were repeated in pictures on every page.
+
+Families received a phone number for any questions about the study. A trained staff member answered calls during working hours. The number was printed on the information sheet given to each household.
+
+Before recruitment, the protocol was entered in a public registry. Registration helps readers see whether the reported outcomes match those planned. The outcomes reported here are those in the registered protocol.
+
+Paper forms were printed in large batches and checked for errors before use. A unique code on every form prevented it from being entered twice. Spoiled forms were marked and kept, not thrown away.
+
+Answers about earlier illnesses rely on people's memory. To limit errors, the survey asked only about illnesses in the recent past. Even so, minor illnesses may have been under-reported.
+
+The effect of the guide on care seeking was estimated with regression models. The models allowed for the fact that households in the same ward are alike. An independent statistician reviewed the choice of models.
+
+The ethics approval was renewed when the study was extended. The renewal application described the reasons for the extension. No new risks to participants were identified at renewal.
+
+Reviewers resolved their disagreements by talking them through. Where discussion did not settle a question, a third reviewer decided. Such disagreements were rare.
+
+Field work covered city wards as well as rural blocks close to Nagpur. Care in the area is provided by government clinics, private doctors and local pharmacies. How long it takes to reach a clinic differs a great deal from one neighbourhood to another.
+
+The dropout rate between the first survey and follow-up was 38%. The same detail was shared with the ethics committee.
+
+The number of completed questionnaires was 3,620. This information was checked by two members of the team.
+
+Based on these results, health departments might add similar guides to routine home visits. Doing so seems to involve modest costs. A wider rollout should come with monitoring of its effects.
+
+The guide was delivered over an intervention period of 22 months. This detail also appears in the study protocol.
+
+Monitoring staff visited field sites to make sure procedures were followed. They checked consent forms, visit logs and data entry records. Monitors spoke with field staff and observed some interviews.
+
+Planned home visits reached a visit completion rate of 35%. This detail was confirmed by the study office.
+
+No serious harm related to the study was reported. A few participants said that some questions made them feel uncomfortable. Interviewers were trained to pause or skip questions when this happened.
+
+Questions in the household survey covered recent illness, where care was sought and health spending. The survey also asked which sources of health advice people trusted. Many questions were taken, with changes, from earlier national surveys.
+
+The team plans to share an anonymised version of the data with other researchers on request. Each request will be checked to ensure responsible use of the data. Nothing that could identify a household will be released.
+
+Completed forms were filed by ward and by date. Forms will be kept for the period required by the ethics committee and then destroyed. A record of destruction will be kept.
+
+Other differences between households could also explain some of the results. Factors such as education and access to transport were measured and adjusted for. The analysis adjusted for the differences that could be measured.
+
+The guide was a short illustrated booklet explaining warning signs of serious illness. It also described simple home care steps and when to visit a clinic. The booklet used simple words and clear pictures.
+
+Local schools helped spread messages about warning signs to parents. Teachers received a short briefing from the study team. Teachers were given a short briefing before sharing the messages.

@@ -1,0 +1,280 @@
+{
+  "docId": "d50k-2-legal",
+  "docType": "legal",
+  "language": "en",
+  "nominalTokens": 50000,
+  "seed": 4794679873280821973,
+  "attempt": 0,
+  "chars": 200235,
+  "estimatedTokens": 50059,
+  "facts": [
+    {
+      "attributeId": "L_START",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "24 May 2026",
+      "canonical": "2026-05-24",
+      "nativeDigits": false,
+      "charStart": 19985,
+      "relativePosition": 0.0998,
+      "paragraphIndex": 85,
+      "sentence": "This tenancy has a start date of 24 May 2026."
+    },
+    {
+      "attributeId": "L_REPAIRSHARE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "60%",
+      "canonical": "60",
+      "nativeDigits": false,
+      "charStart": 20329,
+      "relativePosition": 0.1015,
+      "paragraphIndex": 87,
+      "sentence": "The tenant's share of major repairs is 60% of the cost."
+    },
+    {
+      "attributeId": "L_TAXSHARE",
+      "type": "PERCENTAGE",
+      "role": "DECOY",
+      "value": "61%",
+      "canonical": "61",
+      "nativeDigits": false,
+      "charStart": 79730,
+      "relativePosition": 0.3982,
+      "paragraphIndex": 336,
+      "sentence": "Bhavna Shah shall bear a property tax share of 61%."
+    },
+    {
+      "attributeId": "L_C_SUBLET",
+      "type": "CLAUSE_NUMBER",
+      "role": "NEIGHBOUR",
+      "value": "23.1",
+      "canonical": "23.1",
+      "nativeDigits": false,
+      "charStart": 85967,
+      "relativePosition": 0.4293,
+      "paragraphIndex": 362,
+      "sentence": "The subletting rules are set out in Clause 23.1."
+    },
+    {
+      "attributeId": "L_TERM",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "13 months",
+      "canonical": "13m",
+      "nativeDigits": false,
+      "charStart": 100178,
+      "relativePosition": 0.5003,
+      "paragraphIndex": 422,
+      "sentence": "The term of the agreement is 13 months."
+    },
+    {
+      "attributeId": "L_MANAGER",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "Asha Joshi",
+      "canonical": "P21",
+      "nativeDigits": false,
+      "charStart": 100505,
+      "relativePosition": 0.5019,
+      "paragraphIndex": 424,
+      "sentence": "The property manager for the building is Asha Joshi."
+    },
+    {
+      "attributeId": "L_GRACE",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "11 months",
+      "canonical": "11m",
+      "nativeDigits": false,
+      "charStart": 100614,
+      "relativePosition": 0.5025,
+      "paragraphIndex": 425,
+      "sentence": "The grace period for paying rent without penalty is 11 months."
+    },
+    {
+      "attributeId": "L_DEPOSIT",
+      "type": "AMOUNT",
+      "role": "DECOY",
+      "value": "Rs 44,000",
+      "canonical": "44000",
+      "nativeDigits": false,
+      "charStart": 119830,
+      "relativePosition": 0.5984,
+      "paragraphIndex": 505,
+      "sentence": "The security deposit paid at the time of signing is Rs 44,000."
+    },
+    {
+      "attributeId": "L_INVENTORY",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "276",
+      "canonical": "276",
+      "nativeDigits": false,
+      "charStart": 179812,
+      "relativePosition": 0.898,
+      "paragraphIndex": 753,
+      "sentence": "A total of 276 items are recorded in the inventory list."
+    },
+    {
+      "attributeId": "L_LATEFEE",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 46,500",
+      "canonical": "46500",
+      "nativeDigits": false,
+      "charStart": 180151,
+      "relativePosition": 0.8997,
+      "paragraphIndex": 755,
+      "sentence": "Each delayed instalment of rent attracts a late payment fee of Rs 46,500."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "FOUND",
+      "factType": "DATE",
+      "position": "START",
+      "attributeId": "L_START",
+      "text": "What is the start date of the tenancy?",
+      "answer": "24 May 2026",
+      "answerCanonical": "2026-05-24",
+      "sourceSentence": "This tenancy has a start date of 24 May 2026."
+    },
+    {
+      "id": 2,
+      "kind": "FOUND",
+      "factType": "NAME",
+      "position": "MIDDLE",
+      "attributeId": "L_MANAGER",
+      "text": "Who is the property manager for the building?",
+      "answer": "Asha Joshi",
+      "answerCanonical": "P21",
+      "sourceSentence": "The property manager for the building is Asha Joshi."
+    },
+    {
+      "id": 3,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "MIDDLE",
+      "attributeId": "L_TERM",
+      "text": "What is the term of the agreement?",
+      "answer": "13 months",
+      "answerCanonical": "13m",
+      "lookalike": "11 months",
+      "lookalikeCanonical": "11m",
+      "sourceSentence": "The term of the agreement is 13 months."
+    },
+    {
+      "id": 4,
+      "kind": "ABSENT",
+      "factType": "DATE",
+      "position": "NONE",
+      "attributeId": "L_REVISION",
+      "text": "What is the rent revision date?"
+    },
+    {
+      "id": 5,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "END",
+      "attributeId": "L_INVENTORY",
+      "text": "How many items are recorded in the inventory list?",
+      "answer": "276",
+      "answerCanonical": "276",
+      "sourceSentence": "A total of 276 items are recorded in the inventory list."
+    },
+    {
+      "id": 6,
+      "kind": "LOOKALIKE",
+      "factType": "PERCENTAGE",
+      "position": "START",
+      "attributeId": "L_REPAIRSHARE",
+      "text": "What is the tenant's share of major repairs?",
+      "answer": "60%",
+      "answerCanonical": "60",
+      "lookalike": "61%",
+      "lookalikeCanonical": "61",
+      "sourceSentence": "The tenant's share of major repairs is 60% of the cost."
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "AMOUNT",
+      "position": "END",
+      "attributeId": "L_LATEFEE",
+      "text": "What is the late payment fee for a delayed rent instalment?",
+      "answer": "Rs 46,500",
+      "answerCanonical": "46500",
+      "lookalike": "Rs 44,000",
+      "lookalikeCanonical": "44000",
+      "sourceSentence": "Each delayed instalment of rent attracts a late payment fee of Rs 46,500."
+    },
+    {
+      "id": 8,
+      "kind": "ABSENT",
+      "factType": "CLAUSE_NUMBER",
+      "position": "NONE",
+      "attributeId": "L_C_PETS",
+      "text": "Which clause contains the pet policy?"
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.0998
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.5019
+    },
+    {
+      "id": 3,
+      "decoyAttributeId": "L_GRACE",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 436,
+      "actualRelativePosition": 0.5003
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "2026-07-18",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.898
+    },
+    {
+      "id": 6,
+      "decoyAttributeId": "L_TAXSHARE",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 248,
+      "decoyDistanceChars": 59401,
+      "actualRelativePosition": 0.1015
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "L_DEPOSIT",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 248,
+      "decoyDistanceChars": 60321,
+      "actualRelativePosition": 0.8997
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "2.7",
+      "actualRelativePosition": -1.0
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "docId": "d16k-1-research",
+  "docType": "research",
+  "language": "en",
+  "nominalTokens": 16000,
+  "seed": 3002727467814283383,
+  "attempt": 0,
+  "chars": 64181,
+  "estimatedTokens": 16045,
+  "facts": [
+    {
+      "attributeId": "R_TRAINING",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "18 months",
+      "canonical": "18m",
+      "nativeDigits": false,
+      "charStart": 6101,
+      "relativePosition": 0.0951,
+      "paragraphIndex": 31,
+      "sentence": "Field work began after an interviewer training period of 18 months."
+    },
+    {
+      "attributeId": "R_RESPONSE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "15%",
+      "canonical": "15",
+      "nativeDigits": false,
+      "charStart": 6431,
+      "relativePosition": 0.1002,
+      "paragraphIndex": 33,
+      "sentence": "The response rate for the household survey was 15%."
+    },
+    {
+      "attributeId": "R_PRINTING",
+      "type": "AMOUNT",
+      "role": "DECOY",
+      "value": "Rs 15,500",
+      "canonical": "15500",
+      "nativeDigits": false,
+      "charStart": 12997,
+      "relativePosition": 0.2025,
+      "paragraphIndex": 64,
+      "sentence": "A printing budget of Rs 15,500 was used to produce the guide."
+    },
+    {
+      "attributeId": "R_FOLLOWUP",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "20 months",
+      "canonical": "20m",
+      "nativeDigits": false,
+      "charStart": 25412,
+      "relativePosition": 0.3959,
+      "paragraphIndex": 125,
+      "sentence": "Each household was followed for a follow-up period of 20 months."
+    },
+    {
+      "attributeId": "R_GRANT",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 16,000",
+      "canonical": "16000",
+      "nativeDigits": false,
+      "charStart": 31977,
+      "relativePosition": 0.4982,
+      "paragraphIndex": 157,
+      "sentence": "The total grant awarded for the study was Rs 16,000."
+    },
+    {
+      "attributeId": "R_SUBMIT",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "24 December 2026",
+      "canonical": "2026-12-24",
+      "nativeDigits": false,
+      "charStart": 32281,
+      "relativePosition": 0.503,
+      "paragraphIndex": 159,
+      "sentence": "The report submission date to the funder was 24 December 2026."
+    },
+    {
+      "attributeId": "R_S_MISSING",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "8.3",
+      "canonical": "8.3",
+      "nativeDigits": false,
+      "charStart": 38622,
+      "relativePosition": 0.6018,
+      "paragraphIndex": 189,
+      "sentence": "Section 8.3 gives the missing data rules."
+    },
+    {
+      "attributeId": "R_COORD",
+      "type": "NAME",
+      "role": "NEIGHBOUR",
+      "value": "Divya Nair",
+      "canonical": "P22",
+      "nativeDigits": false,
+      "charStart": 43929,
+      "relativePosition": 0.6845,
+      "paragraphIndex": 216,
+      "sentence": "Day-to-day field work was managed by the field coordinator, Divya Nair."
+    },
+    {
+      "attributeId": "R_S_CONSENT",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "8.5",
+      "canonical": "8.5",
+      "nativeDigits": false,
+      "charStart": 57569,
+      "relativePosition": 0.897,
+      "paragraphIndex": 282,
+      "sentence": "The consent procedure is described in Section 8.5."
+    },
+    {
+      "attributeId": "R_ENROLLED",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "1,017",
+      "canonical": "1017",
+      "nativeDigits": false,
+      "charStart": 57886,
+      "relativePosition": 0.9019,
+      "paragraphIndex": 284,
+      "sentence": "The number of households enrolled in the study was 1,017."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "ABSENT",
+      "factType": "PERCENTAGE",
+      "position": "NONE",
+      "attributeId": "R_IMPROVE",
+      "text": "What was the rise in appropriate care seeking in the guide group?"
+    },
+    {
+      "id": 2,
+      "kind": "ABSENT",
+      "factType": "NAME",
+      "position": "NONE",
+      "attributeId": "R_STAT",
+      "text": "Who is the lead statistician for the analysis?"
+    },
+    {
+      "id": 3,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "START",
+      "attributeId": "R_TRAINING",
+      "text": "How long was the interviewer training period?",
+      "answer": "18 months",
+      "answerCanonical": "18m",
+      "lookalike": "20 months",
+      "lookalikeCanonical": "20m",
+      "sourceSentence": "Field work began after an interviewer training period of 18 months."
+    },
+    {
+      "id": 4,
+      "kind": "FOUND",
+      "factType": "DATE",
+      "position": "MIDDLE",
+      "attributeId": "R_SUBMIT",
+      "text": "What was the report submission date?",
+      "answer": "24 December 2026",
+      "answerCanonical": "2026-12-24",
+      "sourceSentence": "The report submission date to the funder was 24 December 2026."
+    },
+    {
+      "id": 5,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "START",
+      "attributeId": "R_RESPONSE",
+      "text": "What was the response rate for the household survey?",
+      "answer": "15%",
+      "answerCanonical": "15",
+      "sourceSentence": "The response rate for the household survey was 15%."
+    },
+    {
+      "id": 6,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "END",
+      "attributeId": "R_S_CONSENT",
+      "text": "Which section describes the consent procedure?",
+      "answer": "8.5",
+      "answerCanonical": "8.5",
+      "lookalike": "8.3",
+      "lookalikeCanonical": "8.3",
+      "sourceSentence": "The consent procedure is described in Section 8.5."
+    },
+    {
+      "id": 7,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "END",
+      "attributeId": "R_ENROLLED",
+      "text": "How many households were enrolled in the study?",
+      "answer": "1,017",
+      "answerCanonical": "1017",
+      "sourceSentence": "The number of households enrolled in the study was 1,017."
+    },
+    {
+      "id": 8,
+      "kind": "LOOKALIKE",
+      "factType": "AMOUNT",
+      "position": "MIDDLE",
+      "attributeId": "R_GRANT",
+      "text": "What was the total grant awarded for the study?",
+      "answer": "Rs 16,000",
+      "answerCanonical": "16000",
+      "lookalike": "Rs 15,500",
+      "lookalikeCanonical": "15500",
+      "sourceSentence": "The total grant awarded for the study was Rs 16,000."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "27",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "P28",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 3,
+      "decoyAttributeId": "R_FOLLOWUP",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 91,
+      "decoyDistanceChars": 19311,
+      "actualRelativePosition": 0.0951
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.503
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1002
+    },
+    {
+      "id": 6,
+      "decoyAttributeId": "R_S_MISSING",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 91,
+      "decoyDistanceChars": 18947,
+      "actualRelativePosition": 0.897
+    },
+    {
+      "id": 7,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.9019
+    },
+    {
+      "id": 8,
+      "decoyAttributeId": "R_PRINTING",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 91,
+      "decoyDistanceChars": 18980,
+      "actualRelativePosition": 0.4982
+    }
+  ]
+}

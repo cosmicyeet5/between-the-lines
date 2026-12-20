@@ -1,0 +1,280 @@
+{
+  "docId": "d01k-1-research",
+  "docType": "research",
+  "language": "en",
+  "nominalTokens": 1000,
+  "seed": -8667071327871337634,
+  "attempt": 0,
+  "chars": 4059,
+  "estimatedTokens": 1015,
+  "facts": [
+    {
+      "attributeId": "R_RETENTION",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "49 days",
+      "canonical": "49d",
+      "nativeDigits": false,
+      "charStart": 315,
+      "relativePosition": 0.0776,
+      "paragraphIndex": 3,
+      "sentence": "Records will be kept for a data retention period of 49 days."
+    },
+    {
+      "attributeId": "R_S_EXCLUSION",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "18.3",
+      "canonical": "18.3",
+      "nativeDigits": false,
+      "charStart": 632,
+      "relativePosition": 0.1557,
+      "paragraphIndex": 5,
+      "sentence": "Section 18.3 lists the exclusion criteria."
+    },
+    {
+      "attributeId": "R_LAB",
+      "type": "AMOUNT",
+      "role": "NEIGHBOUR",
+      "value": "Rs 64,000",
+      "canonical": "64000",
+      "nativeDigits": false,
+      "charStart": 725,
+      "relativePosition": 0.1786,
+      "paragraphIndex": 6,
+      "sentence": "The laboratory budget for sample testing was Rs 64,000."
+    },
+    {
+      "attributeId": "R_INTERVENTION",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "47 days",
+      "canonical": "47d",
+      "nativeDigits": false,
+      "charStart": 1047,
+      "relativePosition": 0.2579,
+      "paragraphIndex": 8,
+      "sentence": "The guide was delivered over an intervention period of 47 days."
+    },
+    {
+      "attributeId": "R_FOLLOWUPDATE",
+      "type": "DATE",
+      "role": "DECOY",
+      "value": "18 December 2028",
+      "canonical": "2028-12-18",
+      "nativeDigits": false,
+      "charStart": 1165,
+      "relativePosition": 0.287,
+      "paragraphIndex": 9,
+      "sentence": "The final follow-up date for all households was 18 December 2028."
+    },
+    {
+      "attributeId": "R_REVIEWER",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "Aarti Verma",
+      "canonical": "P28",
+      "nativeDigits": false,
+      "charStart": 1917,
+      "relativePosition": 0.4723,
+      "paragraphIndex": 13,
+      "sentence": "This report was checked by the external reviewer, Aarti Verma."
+    },
+    {
+      "attributeId": "R_LOCK",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "20 December 2028",
+      "canonical": "2028-12-20",
+      "nativeDigits": false,
+      "charStart": 2236,
+      "relativePosition": 0.5509,
+      "paragraphIndex": 15,
+      "sentence": "No changes were allowed after the database lock date of 20 December 2028."
+    },
+    {
+      "attributeId": "R_CONTROL",
+      "type": "SAMPLE_SIZE",
+      "role": "DECOY",
+      "value": "2,613",
+      "canonical": "2613",
+      "nativeDigits": false,
+      "charStart": 2580,
+      "relativePosition": 0.6356,
+      "paragraphIndex": 17,
+      "sentence": "A total of 2,613 households formed the comparison group."
+    },
+    {
+      "attributeId": "R_SCREENED",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "2,163",
+      "canonical": "2163",
+      "nativeDigits": false,
+      "charStart": 3556,
+      "relativePosition": 0.8761,
+      "paragraphIndex": 22,
+      "sentence": "The number of records screened during the literature search was 2,163."
+    },
+    {
+      "attributeId": "R_WOMEN",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "15%",
+      "canonical": "15",
+      "nativeDigits": false,
+      "charStart": 3949,
+      "relativePosition": 0.9729,
+      "paragraphIndex": 24,
+      "sentence": "The share of women respondents in the survey was 15%."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "ABSENT",
+      "factType": "AMOUNT",
+      "position": "NONE",
+      "attributeId": "R_PRINTING",
+      "text": "What was the printing budget for the guide?"
+    },
+    {
+      "id": 2,
+      "kind": "LOOKALIKE",
+      "factType": "DATE",
+      "position": "MIDDLE",
+      "attributeId": "R_LOCK",
+      "text": "What was the database lock date?",
+      "answer": "20 December 2028",
+      "answerCanonical": "2028-12-20",
+      "lookalike": "18 December 2028",
+      "lookalikeCanonical": "2028-12-18",
+      "sourceSentence": "No changes were allowed after the database lock date of 20 December 2028."
+    },
+    {
+      "id": 3,
+      "kind": "FOUND",
+      "factType": "NAME",
+      "position": "MIDDLE",
+      "attributeId": "R_REVIEWER",
+      "text": "Who is the external reviewer for the report?",
+      "answer": "Aarti Verma",
+      "answerCanonical": "P28",
+      "sourceSentence": "This report was checked by the external reviewer, Aarti Verma."
+    },
+    {
+      "id": 4,
+      "kind": "FOUND",
+      "factType": "CLAUSE_NUMBER",
+      "position": "START",
+      "attributeId": "R_S_EXCLUSION",
+      "text": "Which section lists the exclusion criteria?",
+      "answer": "18.3",
+      "answerCanonical": "18.3",
+      "sourceSentence": "Section 18.3 lists the exclusion criteria."
+    },
+    {
+      "id": 5,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "END",
+      "attributeId": "R_WOMEN",
+      "text": "What was the share of women respondents in the survey?",
+      "answer": "15%",
+      "answerCanonical": "15",
+      "sourceSentence": "The share of women respondents in the survey was 15%."
+    },
+    {
+      "id": 6,
+      "kind": "ABSENT",
+      "factType": "CLAUSE_NUMBER",
+      "position": "NONE",
+      "attributeId": "R_S_MISSING",
+      "text": "Which section gives the missing data rules?"
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "SAMPLE_SIZE",
+      "position": "END",
+      "attributeId": "R_SCREENED",
+      "text": "How many records were screened during the literature search?",
+      "answer": "2,163",
+      "answerCanonical": "2163",
+      "lookalike": "2,613",
+      "lookalikeCanonical": "2613",
+      "sourceSentence": "The number of records screened during the literature search was 2,163."
+    },
+    {
+      "id": 8,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "START",
+      "attributeId": "R_RETENTION",
+      "text": "What is the data retention period after the study ends?",
+      "answer": "49 days",
+      "answerCanonical": "49d",
+      "lookalike": "47 days",
+      "lookalikeCanonical": "47d",
+      "sourceSentence": "Records will be kept for a data retention period of 49 days."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "12000",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 2,
+      "decoyAttributeId": "R_FOLLOWUPDATE",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 4,
+      "decoyDistanceChars": 1071,
+      "actualRelativePosition": 0.5509
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.4723
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1557
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.9729
+    },
+    {
+      "id": 6,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "22.1",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "R_CONTROL",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 4,
+      "decoyDistanceChars": 976,
+      "actualRelativePosition": 0.8761
+    },
+    {
+      "id": 8,
+      "decoyAttributeId": "R_INTERVENTION",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 732,
+      "actualRelativePosition": 0.0776
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "docId": "d01k-0-legal",
+  "docType": "legal",
+  "language": "en",
+  "nominalTokens": 1000,
+  "seed": 4747533505073051726,
+  "attempt": 0,
+  "chars": 4107,
+  "estimatedTokens": 1027,
+  "facts": [
+    {
+      "attributeId": "L_WITNESS",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "Rahul Gupta",
+      "canonical": "P32",
+      "nativeDigits": false,
+      "charStart": 356,
+      "relativePosition": 0.0867,
+      "paragraphIndex": 3,
+      "sentence": "The first witness to this agreement is Rahul Gupta."
+    },
+    {
+      "attributeId": "L_DEDUCTION",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "28%",
+      "canonical": "28",
+      "nativeDigits": false,
+      "charStart": 696,
+      "relativePosition": 0.1695,
+      "paragraphIndex": 5,
+      "sentence": "Deductions for damage may not exceed the maximum deposit deduction of 28% of the deposit."
+    },
+    {
+      "attributeId": "L_INCREASE",
+      "type": "PERCENTAGE",
+      "role": "DECOY",
+      "value": "29%",
+      "canonical": "29",
+      "nativeDigits": false,
+      "charStart": 1372,
+      "relativePosition": 0.3341,
+      "paragraphIndex": 8,
+      "sentence": "The annual rent increase under this agreement is 29%."
+    },
+    {
+      "attributeId": "L_LOCKIN",
+      "type": "DURATION",
+      "role": "NEIGHBOUR",
+      "value": "42 days",
+      "canonical": "42d",
+      "nativeDigits": false,
+      "charStart": 1474,
+      "relativePosition": 0.3589,
+      "paragraphIndex": 9,
+      "sentence": "The lock-in period of this agreement is 42 days."
+    },
+    {
+      "attributeId": "L_C_SUBLET",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "11.6",
+      "canonical": "11.6",
+      "nativeDigits": false,
+      "charStart": 2102,
+      "relativePosition": 0.5118,
+      "paragraphIndex": 12,
+      "sentence": "Clause 11.6 contains the subletting rules."
+    },
+    {
+      "attributeId": "L_POSSESSION",
+      "type": "DATE",
+      "role": "DECOY",
+      "value": "4 September 2027",
+      "canonical": "2027-09-04",
+      "nativeDigits": false,
+      "charStart": 2201,
+      "relativePosition": 0.5359,
+      "paragraphIndex": 13,
+      "sentence": "Karthik Nair shall hand over the keys on the possession date, 4 September 2027."
+    },
+    {
+      "attributeId": "L_RENEWAL",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "1 September 2027",
+      "canonical": "2027-09-01",
+      "nativeDigits": false,
+      "charStart": 2565,
+      "relativePosition": 0.6245,
+      "paragraphIndex": 15,
+      "sentence": "The renewal deadline for giving written notice is 1 September 2027."
+    },
+    {
+      "attributeId": "L_INVENTORY",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "825",
+      "canonical": "825",
+      "nativeDigits": false,
+      "charStart": 3229,
+      "relativePosition": 0.7862,
+      "paragraphIndex": 18,
+      "sentence": "The inventory list attached to this agreement records 825 items."
+    },
+    {
+      "attributeId": "L_RENT",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 33,000",
+      "canonical": "33000",
+      "nativeDigits": false,
+      "charStart": 3584,
+      "relativePosition": 0.8727,
+      "paragraphIndex": 20,
+      "sentence": "Rohan Deshpande shall pay Karthik Nair a monthly rent of Rs 33,000."
+    },
+    {
+      "attributeId": "L_METER",
+      "type": "SAMPLE_SIZE",
+      "role": "DECOY",
+      "value": "285",
+      "canonical": "285",
+      "nativeDigits": false,
+      "charStart": 3718,
+      "relativePosition": 0.9053,
+      "paragraphIndex": 21,
+      "sentence": "Electricity shall be billed from an opening meter reading of 285 units."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "ABSENT",
+      "factType": "NAME",
+      "position": "NONE",
+      "attributeId": "L_ARBITRATOR",
+      "text": "Who is the sole arbitrator for disputes?"
+    },
+    {
+      "id": 2,
+      "kind": "LOOKALIKE",
+      "factType": "SAMPLE_SIZE",
+      "position": "END",
+      "attributeId": "L_INVENTORY",
+      "text": "How many items are recorded in the inventory list?",
+      "answer": "825",
+      "answerCanonical": "825",
+      "lookalike": "285",
+      "lookalikeCanonical": "285",
+      "sourceSentence": "The inventory list attached to this agreement records 825 items."
+    },
+    {
+      "id": 3,
+      "kind": "FOUND",
+      "factType": "CLAUSE_NUMBER",
+      "position": "MIDDLE",
+      "attributeId": "L_C_SUBLET",
+      "text": "Which clause contains the subletting rules?",
+      "answer": "11.6",
+      "answerCanonical": "11.6",
+      "sourceSentence": "Clause 11.6 contains the subletting rules."
+    },
+    {
+      "id": 4,
+      "kind": "FOUND",
+      "factType": "NAME",
+      "position": "START",
+      "attributeId": "L_WITNESS",
+      "text": "Who is the first witness to the agreement?",
+      "answer": "Rahul Gupta",
+      "answerCanonical": "P32",
+      "sourceSentence": "The first witness to this agreement is Rahul Gupta."
+    },
+    {
+      "id": 5,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "END",
+      "attributeId": "L_RENT",
+      "text": "What is the monthly rent for the premises?",
+      "answer": "Rs 33,000",
+      "answerCanonical": "33000",
+      "sourceSentence": "Rohan Deshpande shall pay Karthik Nair a monthly rent of Rs 33,000."
+    },
+    {
+      "id": 6,
+      "kind": "ABSENT",
+      "factType": "DURATION",
+      "position": "NONE",
+      "attributeId": "L_GRACE",
+      "text": "How long is the grace period for paying rent without penalty?"
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "PERCENTAGE",
+      "position": "START",
+      "attributeId": "L_DEDUCTION",
+      "text": "What is the maximum deposit deduction for damage?",
+      "answer": "28%",
+      "answerCanonical": "28",
+      "lookalike": "29%",
+      "lookalikeCanonical": "29",
+      "sourceSentence": "Deductions for damage may not exceed the maximum deposit deduction of 28% of the deposit."
+    },
+    {
+      "id": 8,
+      "kind": "LOOKALIKE",
+      "factType": "DATE",
+      "position": "MIDDLE",
+      "attributeId": "L_RENEWAL",
+      "text": "What is the renewal deadline for giving written notice?",
+      "answer": "1 September 2027",
+      "answerCanonical": "2027-09-01",
+      "lookalike": "4 September 2027",
+      "lookalikeCanonical": "2027-09-04",
+      "sourceSentence": "The renewal deadline for giving written notice is 1 September 2027."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "P21",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 2,
+      "decoyAttributeId": "L_METER",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 489,
+      "actualRelativePosition": 0.7862
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.5118
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.0867
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8727
+    },
+    {
+      "id": 6,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "8m",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "L_INCREASE",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 676,
+      "actualRelativePosition": 0.1695
+    },
+    {
+      "id": 8,
+      "decoyAttributeId": "L_POSSESSION",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 364,
+      "actualRelativePosition": 0.6245
+    }
+  ]
+}

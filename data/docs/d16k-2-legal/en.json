@@ -1,0 +1,280 @@
+{
+  "docId": "d16k-2-legal",
+  "docType": "legal",
+  "language": "en",
+  "nominalTokens": 16000,
+  "seed": -3385901703594961450,
+  "attempt": 0,
+  "chars": 64023,
+  "estimatedTokens": 16006,
+  "facts": [
+    {
+      "attributeId": "L_C_PETS",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "19.2",
+      "canonical": "19.2",
+      "nativeDigits": false,
+      "charStart": 6506,
+      "relativePosition": 0.1016,
+      "paragraphIndex": 29,
+      "sentence": "Clause 19.2 contains the pet policy for the premises."
+    },
+    {
+      "attributeId": "L_START",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "4 November 2026",
+      "canonical": "2026-11-04",
+      "nativeDigits": false,
+      "charStart": 6841,
+      "relativePosition": 0.1069,
+      "paragraphIndex": 31,
+      "sentence": "The start date of this tenancy is 4 November 2026."
+    },
+    {
+      "attributeId": "L_C_UTILITIES",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "19.1",
+      "canonical": "19.1",
+      "nativeDigits": false,
+      "charStart": 7190,
+      "relativePosition": 0.1123,
+      "paragraphIndex": 33,
+      "sentence": "The utility billing rules are set out in Clause 19.1."
+    },
+    {
+      "attributeId": "L_REPAIRCAP",
+      "type": "AMOUNT",
+      "role": "NEIGHBOUR",
+      "value": "Rs 26,500",
+      "canonical": "26500",
+      "nativeDigits": false,
+      "charStart": 29958,
+      "relativePosition": 0.4679,
+      "paragraphIndex": 129,
+      "sentence": "Kunal Shah may order repairs without approval up to a repair limit of Rs 26,500."
+    },
+    {
+      "attributeId": "L_INTEREST",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "32%",
+      "canonical": "32",
+      "nativeDigits": false,
+      "charStart": 31786,
+      "relativePosition": 0.4965,
+      "paragraphIndex": 137,
+      "sentence": "The late payment interest rate on overdue amounts is 32% a year."
+    },
+    {
+      "attributeId": "L_ARBITRATOR",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "Sneha Kulkarni",
+      "canonical": "P07",
+      "nativeDigits": false,
+      "charStart": 32142,
+      "relativePosition": 0.502,
+      "paragraphIndex": 139,
+      "sentence": "Any dispute shall be referred to the sole arbitrator, Sneha Kulkarni."
+    },
+    {
+      "attributeId": "L_TERM",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "30 months",
+      "canonical": "30m",
+      "nativeDigits": false,
+      "charStart": 38195,
+      "relativePosition": 0.5966,
+      "paragraphIndex": 165,
+      "sentence": "The parties have fixed the term of the agreement at 30 months."
+    },
+    {
+      "attributeId": "L_AGENT",
+      "type": "NAME",
+      "role": "DECOY",
+      "value": "Gauri Kulkarni",
+      "canonical": "P09",
+      "nativeDigits": false,
+      "charStart": 51405,
+      "relativePosition": 0.8029,
+      "paragraphIndex": 220,
+      "sentence": "This tenancy was arranged by the estate agent, Gauri Kulkarni."
+    },
+    {
+      "attributeId": "L_GRACE",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "33 months",
+      "canonical": "33m",
+      "nativeDigits": false,
+      "charStart": 57561,
+      "relativePosition": 0.8991,
+      "paragraphIndex": 246,
+      "sentence": "Rent paid within the grace period of 33 months attracts no penalty."
+    },
+    {
+      "attributeId": "L_FLATS",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "666",
+      "canonical": "666",
+      "nativeDigits": false,
+      "charStart": 57936,
+      "relativePosition": 0.9049,
+      "paragraphIndex": 248,
+      "sentence": "According to the society register, there are 666 flats in the society."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "ABSENT",
+      "factType": "AMOUNT",
+      "position": "NONE",
+      "attributeId": "L_RENT",
+      "text": "What is the monthly rent for the premises?"
+    },
+    {
+      "id": 2,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "START",
+      "attributeId": "L_C_PETS",
+      "text": "Which clause contains the pet policy?",
+      "answer": "19.2",
+      "answerCanonical": "19.2",
+      "lookalike": "19.1",
+      "lookalikeCanonical": "19.1",
+      "sourceSentence": "Clause 19.2 contains the pet policy for the premises."
+    },
+    {
+      "id": 3,
+      "kind": "LOOKALIKE",
+      "factType": "NAME",
+      "position": "MIDDLE",
+      "attributeId": "L_ARBITRATOR",
+      "text": "Who is the sole arbitrator for disputes?",
+      "answer": "Sneha Kulkarni",
+      "answerCanonical": "P07",
+      "lookalike": "Gauri Kulkarni",
+      "lookalikeCanonical": "P09",
+      "sourceSentence": "Any dispute shall be referred to the sole arbitrator, Sneha Kulkarni."
+    },
+    {
+      "id": 4,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "END",
+      "attributeId": "L_FLATS",
+      "text": "How many flats are there in the society?",
+      "answer": "666",
+      "answerCanonical": "666",
+      "sourceSentence": "According to the society register, there are 666 flats in the society."
+    },
+    {
+      "id": 5,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "END",
+      "attributeId": "L_GRACE",
+      "text": "How long is the grace period for paying rent without penalty?",
+      "answer": "33 months",
+      "answerCanonical": "33m",
+      "lookalike": "30 months",
+      "lookalikeCanonical": "30m",
+      "sourceSentence": "Rent paid within the grace period of 33 months attracts no penalty."
+    },
+    {
+      "id": 6,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "L_INTEREST",
+      "text": "What is the late payment interest rate on overdue amounts?",
+      "answer": "32%",
+      "answerCanonical": "32",
+      "sourceSentence": "The late payment interest rate on overdue amounts is 32% a year."
+    },
+    {
+      "id": 7,
+      "kind": "ABSENT",
+      "factType": "DATE",
+      "position": "NONE",
+      "attributeId": "L_REVISION",
+      "text": "What is the rent revision date?"
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "DATE",
+      "position": "START",
+      "attributeId": "L_START",
+      "text": "What is the start date of the tenancy?",
+      "answer": "4 November 2026",
+      "answerCanonical": "2026-11-04",
+      "sourceSentence": "The start date of this tenancy is 4 November 2026."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "64000",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 2,
+      "decoyAttributeId": "L_C_UTILITIES",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 684,
+      "actualRelativePosition": 0.1016
+    },
+    {
+      "id": 3,
+      "decoyAttributeId": "L_AGENT",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 79,
+      "decoyDistanceChars": 19263,
+      "actualRelativePosition": 0.502
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.9049
+    },
+    {
+      "id": 5,
+      "decoyAttributeId": "L_TERM",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 79,
+      "decoyDistanceChars": 19366,
+      "actualRelativePosition": 0.8991
+    },
+    {
+      "id": 6,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.4965
+    },
+    {
+      "id": 7,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "2028-05-06",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1069
+    }
+  ]
+}

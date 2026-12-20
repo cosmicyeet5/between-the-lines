@@ -1,0 +1,280 @@
+{
+  "docId": "d16k-4-legal",
+  "docType": "legal",
+  "language": "en",
+  "nominalTokens": 16000,
+  "seed": -1821673395235659219,
+  "attempt": 0,
+  "chars": 64135,
+  "estimatedTokens": 16034,
+  "facts": [
+    {
+      "attributeId": "L_NOTICE",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "21 months",
+      "canonical": "21m",
+      "nativeDigits": false,
+      "charStart": 6264,
+      "relativePosition": 0.0977,
+      "paragraphIndex": 27,
+      "sentence": "The notice period for ending this agreement is 21 months."
+    },
+    {
+      "attributeId": "L_REPAIRCAP",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 44,500",
+      "canonical": "44500",
+      "nativeDigits": false,
+      "charStart": 6586,
+      "relativePosition": 0.1027,
+      "paragraphIndex": 29,
+      "sentence": "The repair limit for work that Kavya Iyer may order without approval is Rs 44,500."
+    },
+    {
+      "attributeId": "L_REPAINT",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "23 months",
+      "canonical": "23m",
+      "nativeDigits": false,
+      "charStart": 6725,
+      "relativePosition": 0.1049,
+      "paragraphIndex": 30,
+      "sentence": "Jyoti Chauhan shall repaint the premises after every repainting interval of 23 months."
+    },
+    {
+      "attributeId": "L_REPAIRSHARE",
+      "type": "PERCENTAGE",
+      "role": "NEIGHBOUR",
+      "value": "17%",
+      "canonical": "17",
+      "nativeDigits": false,
+      "charStart": 8657,
+      "relativePosition": 0.135,
+      "paragraphIndex": 38,
+      "sentence": "The tenant's share of major repairs is 17% of the cost."
+    },
+    {
+      "attributeId": "L_RENEWAL",
+      "type": "DATE",
+      "role": "DECOY",
+      "value": "24 November 2027",
+      "canonical": "2027-11-24",
+      "nativeDigits": false,
+      "charStart": 31499,
+      "relativePosition": 0.4911,
+      "paragraphIndex": 134,
+      "sentence": "Notice of renewal must reach the other party by the renewal deadline of 24 November 2027."
+    },
+    {
+      "attributeId": "L_MANAGER",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "Tanvi Joshi",
+      "canonical": "P19",
+      "nativeDigits": false,
+      "charStart": 31895,
+      "relativePosition": 0.4973,
+      "paragraphIndex": 136,
+      "sentence": "Day-to-day requests shall be sent to the property manager, Tanvi Joshi."
+    },
+    {
+      "attributeId": "L_START",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "23 November 2027",
+      "canonical": "2027-11-23",
+      "nativeDigits": false,
+      "charStart": 32254,
+      "relativePosition": 0.5029,
+      "paragraphIndex": 138,
+      "sentence": "This tenancy has a start date of 23 November 2027."
+    },
+    {
+      "attributeId": "L_C_PARKING",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "13.4",
+      "canonical": "13.4",
+      "nativeDigits": false,
+      "charStart": 38701,
+      "relativePosition": 0.6034,
+      "paragraphIndex": 165,
+      "sentence": "The parking rules for the building are set out in Clause 13.4."
+    },
+    {
+      "attributeId": "L_AREA",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "4,622",
+      "canonical": "4622",
+      "nativeDigits": false,
+      "charStart": 57443,
+      "relativePosition": 0.8957,
+      "paragraphIndex": 244,
+      "sentence": "The flat has a carpet area of 4,622 square feet."
+    },
+    {
+      "attributeId": "L_C_TERMINATION",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "13.2",
+      "canonical": "13.2",
+      "nativeDigits": false,
+      "charStart": 57784,
+      "relativePosition": 0.901,
+      "paragraphIndex": 246,
+      "sentence": "Clause 13.2 contains the termination rules."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "START",
+      "attributeId": "L_REPAIRCAP",
+      "text": "What is the repair limit up to which the tenant may order repairs without approval?",
+      "answer": "Rs 44,500",
+      "answerCanonical": "44500",
+      "sourceSentence": "The repair limit for work that Kavya Iyer may order without approval is Rs 44,500."
+    },
+    {
+      "id": 2,
+      "kind": "ABSENT",
+      "factType": "AMOUNT",
+      "position": "NONE",
+      "attributeId": "L_LATEFEE",
+      "text": "What is the late payment fee for a delayed rent instalment?"
+    },
+    {
+      "id": 3,
+      "kind": "FOUND",
+      "factType": "NAME",
+      "position": "MIDDLE",
+      "attributeId": "L_MANAGER",
+      "text": "Who is the property manager for the building?",
+      "answer": "Tanvi Joshi",
+      "answerCanonical": "P19",
+      "sourceSentence": "Day-to-day requests shall be sent to the property manager, Tanvi Joshi."
+    },
+    {
+      "id": 4,
+      "kind": "ABSENT",
+      "factType": "PERCENTAGE",
+      "position": "NONE",
+      "attributeId": "L_DEDUCTION",
+      "text": "What is the maximum deposit deduction for damage?"
+    },
+    {
+      "id": 5,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "START",
+      "attributeId": "L_NOTICE",
+      "text": "How long is the notice period for ending the agreement?",
+      "answer": "21 months",
+      "answerCanonical": "21m",
+      "lookalike": "23 months",
+      "lookalikeCanonical": "23m",
+      "sourceSentence": "The notice period for ending this agreement is 21 months."
+    },
+    {
+      "id": 6,
+      "kind": "LOOKALIKE",
+      "factType": "DATE",
+      "position": "MIDDLE",
+      "attributeId": "L_START",
+      "text": "What is the start date of the tenancy?",
+      "answer": "23 November 2027",
+      "answerCanonical": "2027-11-23",
+      "lookalike": "24 November 2027",
+      "lookalikeCanonical": "2027-11-24",
+      "sourceSentence": "This tenancy has a start date of 23 November 2027."
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "END",
+      "attributeId": "L_C_TERMINATION",
+      "text": "Which clause contains the termination rules?",
+      "answer": "13.2",
+      "answerCanonical": "13.2",
+      "lookalike": "13.4",
+      "lookalikeCanonical": "13.4",
+      "sourceSentence": "Clause 13.2 contains the termination rules."
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "END",
+      "attributeId": "L_AREA",
+      "text": "What is the carpet area of the flat in square feet?",
+      "answer": "4,622",
+      "answerCanonical": "4622",
+      "sourceSentence": "The flat has a carpet area of 4,622 square feet."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1027
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "74500",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.4973
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "22",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 5,
+      "decoyAttributeId": "L_REPAINT",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 461,
+      "actualRelativePosition": 0.0977
+    },
+    {
+      "id": 6,
+      "decoyAttributeId": "L_RENEWAL",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 755,
+      "actualRelativePosition": 0.5029
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "L_C_PARKING",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 79,
+      "decoyDistanceChars": 19083,
+      "actualRelativePosition": 0.901
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8957
+    }
+  ]
+}

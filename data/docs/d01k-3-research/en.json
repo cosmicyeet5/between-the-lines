@@ -1,0 +1,280 @@
+{
+  "docId": "d01k-3-research",
+  "docType": "research",
+  "language": "en",
+  "nominalTokens": 1000,
+  "seed": 7151389358296290096,
+  "attempt": 0,
+  "chars": 4162,
+  "estimatedTokens": 1041,
+  "facts": [
+    {
+      "attributeId": "R_INTERVENTION",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "23 months",
+      "canonical": "23m",
+      "nativeDigits": false,
+      "charStart": 113,
+      "relativePosition": 0.0272,
+      "paragraphIndex": 2,
+      "sentence": "The intervention period in the selected wards was 23 months."
+    },
+    {
+      "attributeId": "R_CONTROL",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "2,041",
+      "canonical": "2041",
+      "nativeDigits": false,
+      "charStart": 427,
+      "relativePosition": 0.1026,
+      "paragraphIndex": 4,
+      "sentence": "A total of 2,041 households formed the comparison group."
+    },
+    {
+      "attributeId": "R_RETENTION",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "20 months",
+      "canonical": "20m",
+      "nativeDigits": false,
+      "charStart": 1181,
+      "relativePosition": 0.2838,
+      "paragraphIndex": 8,
+      "sentence": "Records will be kept for a data retention period of 20 months."
+    },
+    {
+      "attributeId": "R_STAT",
+      "type": "NAME",
+      "role": "DECOY",
+      "value": "Karthik Nair",
+      "canonical": "P23",
+      "nativeDigits": false,
+      "charStart": 1497,
+      "relativePosition": 0.3597,
+      "paragraphIndex": 10,
+      "sentence": "The lead statistician for the analysis is Karthik Nair."
+    },
+    {
+      "attributeId": "R_COORD",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "Divya Nair",
+      "canonical": "P22",
+      "nativeDigits": false,
+      "charStart": 1839,
+      "relativePosition": 0.4419,
+      "paragraphIndex": 12,
+      "sentence": "Day-to-day field work was managed by the field coordinator, Divya Nair."
+    },
+    {
+      "attributeId": "R_MISSINGSHARE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "49%",
+      "canonical": "49",
+      "nativeDigits": false,
+      "charStart": 2162,
+      "relativePosition": 0.5195,
+      "paragraphIndex": 14,
+      "sentence": "The share of incomplete forms after data cleaning was 49%."
+    },
+    {
+      "attributeId": "R_GRANT",
+      "type": "AMOUNT",
+      "role": "DECOY",
+      "value": "Rs 57,500",
+      "canonical": "57500",
+      "nativeDigits": false,
+      "charStart": 2275,
+      "relativePosition": 0.5466,
+      "paragraphIndex": 15,
+      "sentence": "The study was supported by a total grant of Rs 57,500."
+    },
+    {
+      "attributeId": "R_EQUIP",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 59,500",
+      "canonical": "59500",
+      "nativeDigits": false,
+      "charStart": 3224,
+      "relativePosition": 0.7746,
+      "paragraphIndex": 20,
+      "sentence": "The equipment budget for the study was Rs 59,500."
+    },
+    {
+      "attributeId": "R_S_EXCLUSION",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "21.7",
+      "canonical": "21.7",
+      "nativeDigits": false,
+      "charStart": 3564,
+      "relativePosition": 0.8563,
+      "paragraphIndex": 22,
+      "sentence": "Section 21.7 lists the exclusion criteria."
+    },
+    {
+      "attributeId": "R_ETHICS",
+      "type": "DATE",
+      "role": "NEIGHBOUR",
+      "value": "3 February 2028",
+      "canonical": "2028-02-03",
+      "nativeDigits": false,
+      "charStart": 3660,
+      "relativePosition": 0.8794,
+      "paragraphIndex": 23,
+      "sentence": "The protocol received its ethics approval date of 3 February 2028."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "ABSENT",
+      "factType": "DATE",
+      "position": "NONE",
+      "attributeId": "R_FOLLOWUPDATE",
+      "text": "What was the final follow-up date?"
+    },
+    {
+      "id": 2,
+      "kind": "LOOKALIKE",
+      "factType": "AMOUNT",
+      "position": "END",
+      "attributeId": "R_EQUIP",
+      "text": "What was the equipment budget for the study?",
+      "answer": "Rs 59,500",
+      "answerCanonical": "59500",
+      "lookalike": "Rs 57,500",
+      "lookalikeCanonical": "57500",
+      "sourceSentence": "The equipment budget for the study was Rs 59,500."
+    },
+    {
+      "id": 3,
+      "kind": "FOUND",
+      "factType": "CLAUSE_NUMBER",
+      "position": "END",
+      "attributeId": "R_S_EXCLUSION",
+      "text": "Which section lists the exclusion criteria?",
+      "answer": "21.7",
+      "answerCanonical": "21.7",
+      "sourceSentence": "Section 21.7 lists the exclusion criteria."
+    },
+    {
+      "id": 4,
+      "kind": "LOOKALIKE",
+      "factType": "NAME",
+      "position": "MIDDLE",
+      "attributeId": "R_COORD",
+      "text": "Who is the field coordinator for the study?",
+      "answer": "Divya Nair",
+      "answerCanonical": "P22",
+      "lookalike": "Karthik Nair",
+      "lookalikeCanonical": "P23",
+      "sourceSentence": "Day-to-day field work was managed by the field coordinator, Divya Nair."
+    },
+    {
+      "id": 5,
+      "kind": "ABSENT",
+      "factType": "SAMPLE_SIZE",
+      "position": "NONE",
+      "attributeId": "R_ENROLLED",
+      "text": "How many households were enrolled in the study?"
+    },
+    {
+      "id": 6,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "START",
+      "attributeId": "R_INTERVENTION",
+      "text": "How long was the intervention period?",
+      "answer": "23 months",
+      "answerCanonical": "23m",
+      "lookalike": "20 months",
+      "lookalikeCanonical": "20m",
+      "sourceSentence": "The intervention period in the selected wards was 23 months."
+    },
+    {
+      "id": 7,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "R_MISSINGSHARE",
+      "text": "What was the share of incomplete forms after data cleaning?",
+      "answer": "49%",
+      "answerCanonical": "49",
+      "sourceSentence": "The share of incomplete forms after data cleaning was 49%."
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "START",
+      "attributeId": "R_CONTROL",
+      "text": "How many households were in the comparison group?",
+      "answer": "2,041",
+      "answerCanonical": "2041",
+      "sourceSentence": "A total of 2,041 households formed the comparison group."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "2027-11-07",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 2,
+      "decoyAttributeId": "R_GRANT",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 4,
+      "decoyDistanceChars": 949,
+      "actualRelativePosition": 0.7746
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8563
+    },
+    {
+      "id": 4,
+      "decoyAttributeId": "R_STAT",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 342,
+      "actualRelativePosition": 0.4419
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "2358",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 6,
+      "decoyAttributeId": "R_RETENTION",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 4,
+      "decoyDistanceChars": 1068,
+      "actualRelativePosition": 0.0272
+    },
+    {
+      "id": 7,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.5195
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1026
+    }
+  ]
+}

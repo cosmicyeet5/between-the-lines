@@ -1,0 +1,280 @@
+{
+  "docId": "d01k-2-legal",
+  "docType": "legal",
+  "language": "en",
+  "nominalTokens": 1000,
+  "seed": -1377993094504331291,
+  "attempt": 0,
+  "chars": 4273,
+  "estimatedTokens": 1068,
+  "facts": [
+    {
+      "attributeId": "L_GRACE",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "12 months",
+      "canonical": "12m",
+      "nativeDigits": false,
+      "charStart": 361,
+      "relativePosition": 0.0845,
+      "paragraphIndex": 3,
+      "sentence": "The grace period for paying rent without penalty is 12 months."
+    },
+    {
+      "attributeId": "L_MAINT",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 6,000",
+      "canonical": "6000",
+      "nativeDigits": false,
+      "charStart": 720,
+      "relativePosition": 0.1685,
+      "paragraphIndex": 5,
+      "sentence": "Gauri Kulkarni shall pay a maintenance charge of Rs 6,000 every month."
+    },
+    {
+      "attributeId": "L_LOCKIN",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "13 months",
+      "canonical": "13m",
+      "nativeDigits": false,
+      "charStart": 1532,
+      "relativePosition": 0.3585,
+      "paragraphIndex": 9,
+      "sentence": "Neither party may end this agreement during the lock-in period of 13 months."
+    },
+    {
+      "attributeId": "L_INCREASE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "51%",
+      "canonical": "51",
+      "nativeDigits": false,
+      "charStart": 1857,
+      "relativePosition": 0.4346,
+      "paragraphIndex": 11,
+      "sentence": "The rent shall rise each year by an annual rent increase of 51%."
+    },
+    {
+      "attributeId": "L_RENEWAL",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "7 September 2027",
+      "canonical": "2027-09-07",
+      "nativeDigits": false,
+      "charStart": 2230,
+      "relativePosition": 0.5219,
+      "paragraphIndex": 13,
+      "sentence": "Notice of renewal must reach the other party by the renewal deadline of 7 September 2027."
+    },
+    {
+      "attributeId": "L_TANK",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "2,151",
+      "canonical": "2151",
+      "nativeDigits": false,
+      "charStart": 3434,
+      "relativePosition": 0.8037,
+      "paragraphIndex": 18,
+      "sentence": "The overhead tank has a water storage capacity of 2,151 litres."
+    },
+    {
+      "attributeId": "L_START",
+      "type": "DATE",
+      "role": "DECOY",
+      "value": "5 September 2027",
+      "canonical": "2027-09-05",
+      "nativeDigits": false,
+      "charStart": 3564,
+      "relativePosition": 0.8341,
+      "paragraphIndex": 19,
+      "sentence": "The start date of this tenancy is 5 September 2027."
+    },
+    {
+      "attributeId": "L_C_SUBLET",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "7.5",
+      "canonical": "7.5",
+      "nativeDigits": false,
+      "charStart": 3672,
+      "relativePosition": 0.8593,
+      "paragraphIndex": 20,
+      "sentence": "The subletting rules are set out in Clause 7.5."
+    },
+    {
+      "attributeId": "L_NOTARY",
+      "type": "NAME",
+      "role": "NEIGHBOUR",
+      "value": "Harini Reddy",
+      "canonical": "P27",
+      "nativeDigits": false,
+      "charStart": 3778,
+      "relativePosition": 0.8842,
+      "paragraphIndex": 21,
+      "sentence": "This agreement was attested by the attesting notary, Harini Reddy."
+    },
+    {
+      "attributeId": "L_C_TERMINATION",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "7.9",
+      "canonical": "7.9",
+      "nativeDigits": false,
+      "charStart": 4177,
+      "relativePosition": 0.9775,
+      "paragraphIndex": 23,
+      "sentence": "The termination rules are set out in Clause 7.9."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "START",
+      "attributeId": "L_GRACE",
+      "text": "How long is the grace period for paying rent without penalty?",
+      "answer": "12 months",
+      "answerCanonical": "12m",
+      "lookalike": "13 months",
+      "lookalikeCanonical": "13m",
+      "sourceSentence": "The grace period for paying rent without penalty is 12 months."
+    },
+    {
+      "id": 2,
+      "kind": "LOOKALIKE",
+      "factType": "DATE",
+      "position": "MIDDLE",
+      "attributeId": "L_RENEWAL",
+      "text": "What is the renewal deadline for giving written notice?",
+      "answer": "7 September 2027",
+      "answerCanonical": "2027-09-07",
+      "lookalike": "5 September 2027",
+      "lookalikeCanonical": "2027-09-05",
+      "sourceSentence": "Notice of renewal must reach the other party by the renewal deadline of 7 September 2027."
+    },
+    {
+      "id": 3,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "L_INCREASE",
+      "text": "What is the annual rent increase?",
+      "answer": "51%",
+      "answerCanonical": "51",
+      "sourceSentence": "The rent shall rise each year by an annual rent increase of 51%."
+    },
+    {
+      "id": 4,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "END",
+      "attributeId": "L_C_TERMINATION",
+      "text": "Which clause contains the termination rules?",
+      "answer": "7.9",
+      "answerCanonical": "7.9",
+      "lookalike": "7.5",
+      "lookalikeCanonical": "7.5",
+      "sourceSentence": "The termination rules are set out in Clause 7.9."
+    },
+    {
+      "id": 5,
+      "kind": "ABSENT",
+      "factType": "AMOUNT",
+      "position": "NONE",
+      "attributeId": "L_DEPOSIT",
+      "text": "How much is the security deposit?"
+    },
+    {
+      "id": 6,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "START",
+      "attributeId": "L_MAINT",
+      "text": "What is the monthly maintenance charge?",
+      "answer": "Rs 6,000",
+      "answerCanonical": "6000",
+      "sourceSentence": "Gauri Kulkarni shall pay a maintenance charge of Rs 6,000 every month."
+    },
+    {
+      "id": 7,
+      "kind": "ABSENT",
+      "factType": "NAME",
+      "position": "NONE",
+      "attributeId": "L_WITNESS",
+      "text": "Who is the first witness to the agreement?"
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "END",
+      "attributeId": "L_TANK",
+      "text": "What is the water storage capacity of the overhead tank in litres?",
+      "answer": "2,151",
+      "answerCanonical": "2151",
+      "sourceSentence": "The overhead tank has a water storage capacity of 2,151 litres."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyAttributeId": "L_LOCKIN",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 4,
+      "decoyDistanceChars": 1171,
+      "actualRelativePosition": 0.0845
+    },
+    {
+      "id": 2,
+      "decoyAttributeId": "L_START",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 4,
+      "decoyDistanceChars": 1334,
+      "actualRelativePosition": 0.5219
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.4346
+    },
+    {
+      "id": 4,
+      "decoyAttributeId": "L_C_SUBLET",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 505,
+      "actualRelativePosition": 0.9775
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "61000",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 6,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1685
+    },
+    {
+      "id": 7,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "P13",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8037
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "docId": "d04k-4-legal",
+  "docType": "legal",
+  "language": "en",
+  "nominalTokens": 4000,
+  "seed": -840122428345574117,
+  "attempt": 0,
+  "chars": 16057,
+  "estimatedTokens": 4014,
+  "facts": [
+    {
+      "attributeId": "L_C_UTILITIES",
+      "type": "CLAUSE_NUMBER",
+      "role": "NEIGHBOUR",
+      "value": "11.5",
+      "canonical": "11.5",
+      "nativeDigits": false,
+      "charStart": 695,
+      "relativePosition": 0.0433,
+      "paragraphIndex": 4,
+      "sentence": "The utility billing rules are set out in Clause 11.5."
+    },
+    {
+      "attributeId": "L_END",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "11 May 2028",
+      "canonical": "2028-05-11",
+      "nativeDigits": false,
+      "charStart": 1577,
+      "relativePosition": 0.0982,
+      "paragraphIndex": 8,
+      "sentence": "This tenancy comes to an end on its end date, 11 May 2028."
+    },
+    {
+      "attributeId": "L_LATEFEE",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 20,500",
+      "canonical": "20500",
+      "nativeDigits": false,
+      "charStart": 1890,
+      "relativePosition": 0.1177,
+      "paragraphIndex": 10,
+      "sentence": "The late payment fee for each delayed instalment of rent is Rs 20,500."
+    },
+    {
+      "attributeId": "L_INSPECTION",
+      "type": "DATE",
+      "role": "DECOY",
+      "value": "7 May 2028",
+      "canonical": "2028-05-07",
+      "nativeDigits": false,
+      "charStart": 6226,
+      "relativePosition": 0.3877,
+      "paragraphIndex": 28,
+      "sentence": "The first inspection date is fixed as 7 May 2028."
+    },
+    {
+      "attributeId": "L_TANK",
+      "type": "SAMPLE_SIZE",
+      "role": "DECOY",
+      "value": "257",
+      "canonical": "257",
+      "nativeDigits": false,
+      "charStart": 7856,
+      "relativePosition": 0.4893,
+      "paragraphIndex": 35,
+      "sentence": "The water storage capacity of the overhead tank is 257 litres."
+    },
+    {
+      "attributeId": "L_FLATS",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "527",
+      "canonical": "527",
+      "nativeDigits": false,
+      "charStart": 8161,
+      "relativePosition": 0.5083,
+      "paragraphIndex": 37,
+      "sentence": "The number of flats in the society is 527."
+    },
+    {
+      "attributeId": "L_LOCKIN",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "25 days",
+      "canonical": "25d",
+      "nativeDigits": false,
+      "charStart": 8497,
+      "relativePosition": 0.5292,
+      "paragraphIndex": 39,
+      "sentence": "The lock-in period of this agreement is 25 days."
+    },
+    {
+      "attributeId": "L_AGENT",
+      "type": "NAME",
+      "role": "DECOY",
+      "value": "Bhavna Shah",
+      "canonical": "P15",
+      "nativeDigits": false,
+      "charStart": 9996,
+      "relativePosition": 0.6225,
+      "paragraphIndex": 46,
+      "sentence": "The estate agent who arranged this tenancy is Bhavna Shah."
+    },
+    {
+      "attributeId": "L_INTEREST",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "11%",
+      "canonical": "11",
+      "nativeDigits": false,
+      "charStart": 14068,
+      "relativePosition": 0.8761,
+      "paragraphIndex": 64,
+      "sentence": "The late payment interest rate on overdue amounts is 11% a year."
+    },
+    {
+      "attributeId": "L_NOTARY",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "Kunal Shah",
+      "canonical": "P14",
+      "nativeDigits": false,
+      "charStart": 14391,
+      "relativePosition": 0.8962,
+      "paragraphIndex": 66,
+      "sentence": "The attesting notary for this agreement is Kunal Shah."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "LOOKALIKE",
+      "factType": "DATE",
+      "position": "START",
+      "attributeId": "L_END",
+      "text": "What is the end date of the tenancy?",
+      "answer": "11 May 2028",
+      "answerCanonical": "2028-05-11",
+      "lookalike": "7 May 2028",
+      "lookalikeCanonical": "2028-05-07",
+      "sourceSentence": "This tenancy comes to an end on its end date, 11 May 2028."
+    },
+    {
+      "id": 2,
+      "kind": "ABSENT",
+      "factType": "AMOUNT",
+      "position": "NONE",
+      "attributeId": "L_RENT",
+      "text": "What is the monthly rent for the premises?"
+    },
+    {
+      "id": 3,
+      "kind": "ABSENT",
+      "factType": "CLAUSE_NUMBER",
+      "position": "NONE",
+      "attributeId": "L_C_SUBLET",
+      "text": "Which clause contains the subletting rules?"
+    },
+    {
+      "id": 4,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "START",
+      "attributeId": "L_LATEFEE",
+      "text": "What is the late payment fee for a delayed rent instalment?",
+      "answer": "Rs 20,500",
+      "answerCanonical": "20500",
+      "sourceSentence": "The late payment fee for each delayed instalment of rent is Rs 20,500."
+    },
+    {
+      "id": 5,
+      "kind": "FOUND",
+      "factType": "DURATION",
+      "position": "MIDDLE",
+      "attributeId": "L_LOCKIN",
+      "text": "How long is the lock-in period?",
+      "answer": "25 days",
+      "answerCanonical": "25d",
+      "sourceSentence": "The lock-in period of this agreement is 25 days."
+    },
+    {
+      "id": 6,
+      "kind": "LOOKALIKE",
+      "factType": "NAME",
+      "position": "END",
+      "attributeId": "L_NOTARY",
+      "text": "Who is the attesting notary for the agreement?",
+      "answer": "Kunal Shah",
+      "answerCanonical": "P14",
+      "lookalike": "Bhavna Shah",
+      "lookalikeCanonical": "P15",
+      "sourceSentence": "The attesting notary for this agreement is Kunal Shah."
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "SAMPLE_SIZE",
+      "position": "MIDDLE",
+      "attributeId": "L_FLATS",
+      "text": "How many flats are there in the society?",
+      "answer": "527",
+      "answerCanonical": "527",
+      "lookalike": "257",
+      "lookalikeCanonical": "257",
+      "sourceSentence": "The number of flats in the society is 527."
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "END",
+      "attributeId": "L_INTEREST",
+      "text": "What is the late payment interest rate on overdue amounts?",
+      "answer": "11%",
+      "answerCanonical": "11",
+      "sourceSentence": "The late payment interest rate on overdue amounts is 11% a year."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyAttributeId": "L_INSPECTION",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 18,
+      "decoyDistanceChars": 4649,
+      "actualRelativePosition": 0.0982
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "25500",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "21.1",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1177
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.5292
+    },
+    {
+      "id": 6,
+      "decoyAttributeId": "L_AGENT",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 18,
+      "decoyDistanceChars": 4395,
+      "actualRelativePosition": 0.8962
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "L_TANK",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 305,
+      "actualRelativePosition": 0.5083
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8761
+    }
+  ]
+}

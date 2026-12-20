@@ -1,0 +1,51 @@
+STUDY REVIEW REPORT
+
+This report reviews a community health study carried out in Pune and the surrounding area.
+
+The intervention period in the selected wards was 23 months. This information was checked by two members of the team.
+
+Field teams faced several practical challenges during data collection. Some neighbourhoods were difficult to reach during local festivals. Visits in these areas were rescheduled where possible.
+
+A total of 2,041 households formed the comparison group. This detail also appears in the study protocol.
+
+Effects appeared similar for households headed by women and by men. Younger mothers seemed to find the guide particularly useful. The study was not large enough to detect small differences between such groups.
+
+The analysis compared households that received the guide with those that did not. Results were adjusted for household size, income and distance to the nearest clinic. Households were compared within the same type of area wherever possible.
+
+Data cleaning followed a written plan agreed before analysis began. Unusual values were compared with field notes before being corrected. All changes made during cleaning were recorded in a log.
+
+Records will be kept for a data retention period of 20 months. This detail is recorded in the study file.
+
+Community members were invited to a final meeting to discuss the review. People asked practical questions about getting copies of the guide. The team agreed to share the updated guide as soon as it is ready.
+
+The lead statistician for the analysis is Karthik Nair. Readers may request the supporting documents from the study office.
+
+Questions about spending were the ones most often left blank. The researchers checked whether certain groups left more questions unanswered. Missing answers were handled using methods described in the analysis plan.
+
+Day-to-day field work was managed by the field coordinator, Divya Nair. This detail is recorded in the study file.
+
+Interviewers received refresher training midway through data collection. The refresher concentrated on the questions that had confused people. Consistency between interviewers improved after the refresher.
+
+The share of incomplete forms after data cleaning was 49%. The study team regards this information as reliable.
+
+The study was supported by a total grant of Rs 57,500. Readers may request the supporting documents from the study office.
+
+Every variable in the dataset is described in a data dictionary. For each variable, it gives the source question and the allowed values. Each variable is listed with its name, meaning and possible values.
+
+Several rural blocks could not be visited on time because of heavy rain. The schedule was extended to recover the days that were lost. Some visits had to be moved to the following week.
+
+Care seeking counted as appropriate only if it followed national guidelines. Household income was grouped into bands to reduce reporting errors. National guidelines were also used to decide which warning signs counted.
+
+Visits were planned for mornings and early evenings, when people were usually at home. Interviewers worked in pairs in areas that were less familiar to them. Each visit was logged with the time and the outcome.
+
+The equipment budget for the study was Rs 59,500. It is reported here as recorded in the study documents.
+
+Training for interviewers covered the questionnaire, the consent process and respectful behaviour. Each trainee carried out practice interviews and received feedback. Role play was used to practise difficult parts of the interview.
+
+Section 21.7 lists the exclusion criteria. No change to this detail was made during the study.
+
+The protocol received its ethics approval date of 3 February 2028. This detail was reported to the funder as well.
+
+Some forms were typed in twice by different people to check for errors. Differences between the two entries were checked against the paper forms. The error rate found in this way was low and stable over time.
+
+The ethics approval was renewed when the study was extended. The renewal request explained why the study needed more time. The renewal identified no new risks to participants.

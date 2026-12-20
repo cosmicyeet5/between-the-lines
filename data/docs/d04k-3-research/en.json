@@ -1,0 +1,280 @@
+{
+  "docId": "d04k-3-research",
+  "docType": "research",
+  "language": "en",
+  "nominalTokens": 4000,
+  "seed": 2695738656102166724,
+  "attempt": 0,
+  "chars": 16110,
+  "estimatedTokens": 4028,
+  "facts": [
+    {
+      "attributeId": "R_EQUIP",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 7,500",
+      "canonical": "7500",
+      "nativeDigits": false,
+      "charStart": 1567,
+      "relativePosition": 0.0973,
+      "paragraphIndex": 9,
+      "sentence": "The equipment budget for the study was Rs 7,500."
+    },
+    {
+      "attributeId": "R_CHAIR",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "Karthik Nair",
+      "canonical": "P23",
+      "nativeDigits": false,
+      "charStart": 1915,
+      "relativePosition": 0.1189,
+      "paragraphIndex": 11,
+      "sentence": "The independent monitoring group was led by the monitoring group chair, Karthik Nair."
+    },
+    {
+      "attributeId": "R_STAT",
+      "type": "NAME",
+      "role": "DECOY",
+      "value": "Anjali Nair",
+      "canonical": "P24",
+      "nativeDigits": false,
+      "charStart": 2535,
+      "relativePosition": 0.1574,
+      "paragraphIndex": 14,
+      "sentence": "The analysis was overseen by the lead statistician, Anjali Nair."
+    },
+    {
+      "attributeId": "R_DATAEND",
+      "type": "DATE",
+      "role": "DECOY",
+      "value": "11 October 2028",
+      "canonical": "2028-10-11",
+      "nativeDigits": false,
+      "charStart": 3738,
+      "relativePosition": 0.232,
+      "paragraphIndex": 20,
+      "sentence": "The data collection end date was 11 October 2028."
+    },
+    {
+      "attributeId": "R_S_CONSENT",
+      "type": "CLAUSE_NUMBER",
+      "role": "NEIGHBOUR",
+      "value": "15.7",
+      "canonical": "15.7",
+      "nativeDigits": false,
+      "charStart": 4422,
+      "relativePosition": 0.2745,
+      "paragraphIndex": 24,
+      "sentence": "The consent procedure is described in Section 15.7."
+    },
+    {
+      "attributeId": "R_RESPONSE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "57%",
+      "canonical": "57",
+      "nativeDigits": false,
+      "charStart": 8109,
+      "relativePosition": 0.5034,
+      "paragraphIndex": 43,
+      "sentence": "The response rate for the household survey was 57%."
+    },
+    {
+      "attributeId": "R_FOLLOWUPDATE",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "6 October 2028",
+      "canonical": "2028-10-06",
+      "nativeDigits": false,
+      "charStart": 8424,
+      "relativePosition": 0.5229,
+      "paragraphIndex": 45,
+      "sentence": "The final follow-up date for all households was 6 October 2028."
+    },
+    {
+      "attributeId": "R_TRAINING",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "29 months",
+      "canonical": "29m",
+      "nativeDigits": false,
+      "charStart": 14255,
+      "relativePosition": 0.8849,
+      "paragraphIndex": 73,
+      "sentence": "The interviewer training period before field work was 29 months."
+    },
+    {
+      "attributeId": "R_SURVEYS",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "542",
+      "canonical": "542",
+      "nativeDigits": false,
+      "charStart": 14604,
+      "relativePosition": 0.9065,
+      "paragraphIndex": 75,
+      "sentence": "Field teams collected 542 completed questionnaires."
+    },
+    {
+      "attributeId": "R_RETENTION",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "32 months",
+      "canonical": "32m",
+      "nativeDigits": false,
+      "charStart": 14891,
+      "relativePosition": 0.9243,
+      "paragraphIndex": 77,
+      "sentence": "Records will be kept for a data retention period of 32 months."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "END",
+      "attributeId": "R_SURVEYS",
+      "text": "How many completed questionnaires were collected?",
+      "answer": "542",
+      "answerCanonical": "542",
+      "sourceSentence": "Field teams collected 542 completed questionnaires."
+    },
+    {
+      "id": 2,
+      "kind": "ABSENT",
+      "factType": "AMOUNT",
+      "position": "NONE",
+      "attributeId": "R_LAB",
+      "text": "What was the laboratory budget for sample testing?"
+    },
+    {
+      "id": 3,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "END",
+      "attributeId": "R_TRAINING",
+      "text": "How long was the interviewer training period?",
+      "answer": "29 months",
+      "answerCanonical": "29m",
+      "lookalike": "32 months",
+      "lookalikeCanonical": "32m",
+      "sourceSentence": "The interviewer training period before field work was 29 months."
+    },
+    {
+      "id": 4,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "START",
+      "attributeId": "R_EQUIP",
+      "text": "What was the equipment budget for the study?",
+      "answer": "Rs 7,500",
+      "answerCanonical": "7500",
+      "sourceSentence": "The equipment budget for the study was Rs 7,500."
+    },
+    {
+      "id": 5,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "R_RESPONSE",
+      "text": "What was the response rate for the household survey?",
+      "answer": "57%",
+      "answerCanonical": "57",
+      "sourceSentence": "The response rate for the household survey was 57%."
+    },
+    {
+      "id": 6,
+      "kind": "ABSENT",
+      "factType": "CLAUSE_NUMBER",
+      "position": "NONE",
+      "attributeId": "R_S_EXCLUSION",
+      "text": "Which section lists the exclusion criteria?"
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "NAME",
+      "position": "START",
+      "attributeId": "R_CHAIR",
+      "text": "Who is the monitoring group chair?",
+      "answer": "Karthik Nair",
+      "answerCanonical": "P23",
+      "lookalike": "Anjali Nair",
+      "lookalikeCanonical": "P24",
+      "sourceSentence": "The independent monitoring group was led by the monitoring group chair, Karthik Nair."
+    },
+    {
+      "id": 8,
+      "kind": "LOOKALIKE",
+      "factType": "DATE",
+      "position": "MIDDLE",
+      "attributeId": "R_FOLLOWUPDATE",
+      "text": "What was the final follow-up date?",
+      "answer": "6 October 2028",
+      "answerCanonical": "2028-10-06",
+      "lookalike": "11 October 2028",
+      "lookalikeCanonical": "2028-10-11",
+      "sourceSentence": "The final follow-up date for all households was 6 October 2028."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.9065
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "23500",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 3,
+      "decoyAttributeId": "R_RETENTION",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 636,
+      "actualRelativePosition": 0.8849
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.0973
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.5034
+    },
+    {
+      "id": 6,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "2.6",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "R_STAT",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 620,
+      "actualRelativePosition": 0.1189
+    },
+    {
+      "id": 8,
+      "decoyAttributeId": "R_DATAEND",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 22,
+      "decoyDistanceChars": 4686,
+      "actualRelativePosition": 0.5229
+    }
+  ]
+}

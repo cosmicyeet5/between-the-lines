@@ -1,0 +1,280 @@
+{
+  "docId": "d50k-4-legal",
+  "docType": "legal",
+  "language": "en",
+  "nominalTokens": 50000,
+  "seed": -3425087761110644820,
+  "attempt": 0,
+  "chars": 200013,
+  "estimatedTokens": 50003,
+  "facts": [
+    {
+      "attributeId": "L_NOTARY",
+      "type": "NAME",
+      "role": "NEIGHBOUR",
+      "value": "Pooja Patel",
+      "canonical": "P12",
+      "nativeDigits": false,
+      "charStart": 1656,
+      "relativePosition": 0.0083,
+      "paragraphIndex": 8,
+      "sentence": "The attesting notary for this agreement is Pooja Patel."
+    },
+    {
+      "attributeId": "L_C_UTILITIES",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "6.8",
+      "canonical": "6.8",
+      "nativeDigits": false,
+      "charStart": 20243,
+      "relativePosition": 0.1012,
+      "paragraphIndex": 85,
+      "sentence": "Clause 6.8 contains the utility billing rules."
+    },
+    {
+      "attributeId": "L_START",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "26 September 2027",
+      "canonical": "2027-09-26",
+      "nativeDigits": false,
+      "charStart": 20622,
+      "relativePosition": 0.1031,
+      "paragraphIndex": 87,
+      "sentence": "The start date of this tenancy is 26 September 2027."
+    },
+    {
+      "attributeId": "L_C_PARKING",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "6.5",
+      "canonical": "6.5",
+      "nativeDigits": false,
+      "charStart": 80542,
+      "relativePosition": 0.4027,
+      "paragraphIndex": 332,
+      "sentence": "Clause 6.5 contains the parking rules for the building."
+    },
+    {
+      "attributeId": "L_MAINT",
+      "type": "AMOUNT",
+      "role": "DECOY",
+      "value": "Rs 54,000",
+      "canonical": "54000",
+      "nativeDigits": false,
+      "charStart": 99560,
+      "relativePosition": 0.4978,
+      "paragraphIndex": 411,
+      "sentence": "The monthly maintenance charge payable to the society is Rs 54,000."
+    },
+    {
+      "attributeId": "L_RENT",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 51,000",
+      "canonical": "51000",
+      "nativeDigits": false,
+      "charStart": 99897,
+      "relativePosition": 0.4995,
+      "paragraphIndex": 413,
+      "sentence": "The monthly rent for the premises is Rs 51,000."
+    },
+    {
+      "attributeId": "L_TANK",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "4,688",
+      "canonical": "4688",
+      "nativeDigits": false,
+      "charStart": 100272,
+      "relativePosition": 0.5013,
+      "paragraphIndex": 415,
+      "sentence": "The water storage capacity of the overhead tank is 4,688 litres."
+    },
+    {
+      "attributeId": "L_DEDUCTION",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "25%",
+      "canonical": "25",
+      "nativeDigits": false,
+      "charStart": 179604,
+      "relativePosition": 0.898,
+      "paragraphIndex": 741,
+      "sentence": "The maximum deposit deduction for damage is 25% of the deposit."
+    },
+    {
+      "attributeId": "L_LOCKIN",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "19 months",
+      "canonical": "19m",
+      "nativeDigits": false,
+      "charStart": 179724,
+      "relativePosition": 0.8986,
+      "paragraphIndex": 742,
+      "sentence": "The lock-in period of this agreement is 19 months."
+    },
+    {
+      "attributeId": "L_REPAINT",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "20 months",
+      "canonical": "20m",
+      "nativeDigits": false,
+      "charStart": 180080,
+      "relativePosition": 0.9003,
+      "paragraphIndex": 744,
+      "sentence": "Pranav Reddy shall repaint the premises after every repainting interval of 20 months."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "END",
+      "attributeId": "L_DEDUCTION",
+      "text": "What is the maximum deposit deduction for damage?",
+      "answer": "25%",
+      "answerCanonical": "25",
+      "sourceSentence": "The maximum deposit deduction for damage is 25% of the deposit."
+    },
+    {
+      "id": 2,
+      "kind": "LOOKALIKE",
+      "factType": "AMOUNT",
+      "position": "MIDDLE",
+      "attributeId": "L_RENT",
+      "text": "What is the monthly rent for the premises?",
+      "answer": "Rs 51,000",
+      "answerCanonical": "51000",
+      "lookalike": "Rs 54,000",
+      "lookalikeCanonical": "54000",
+      "sourceSentence": "The monthly rent for the premises is Rs 51,000."
+    },
+    {
+      "id": 3,
+      "kind": "ABSENT",
+      "factType": "DATE",
+      "position": "NONE",
+      "attributeId": "L_POSSESSION",
+      "text": "What is the possession date on which the keys are handed over?"
+    },
+    {
+      "id": 4,
+      "kind": "ABSENT",
+      "factType": "NAME",
+      "position": "NONE",
+      "attributeId": "L_WITNESS",
+      "text": "Who is the first witness to the agreement?"
+    },
+    {
+      "id": 5,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "START",
+      "attributeId": "L_C_UTILITIES",
+      "text": "Which clause contains the utility billing rules?",
+      "answer": "6.8",
+      "answerCanonical": "6.8",
+      "lookalike": "6.5",
+      "lookalikeCanonical": "6.5",
+      "sourceSentence": "Clause 6.8 contains the utility billing rules."
+    },
+    {
+      "id": 6,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "END",
+      "attributeId": "L_REPAINT",
+      "text": "What is the repainting interval for the premises?",
+      "answer": "20 months",
+      "answerCanonical": "20m",
+      "lookalike": "19 months",
+      "lookalikeCanonical": "19m",
+      "sourceSentence": "Pranav Reddy shall repaint the premises after every repainting interval of 20 months."
+    },
+    {
+      "id": 7,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "MIDDLE",
+      "attributeId": "L_TANK",
+      "text": "What is the water storage capacity of the overhead tank in litres?",
+      "answer": "4,688",
+      "answerCanonical": "4688",
+      "sourceSentence": "The water storage capacity of the overhead tank is 4,688 litres."
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "DATE",
+      "position": "START",
+      "attributeId": "L_START",
+      "text": "What is the start date of the tenancy?",
+      "answer": "26 September 2027",
+      "answerCanonical": "2027-09-26",
+      "sourceSentence": "The start date of this tenancy is 26 September 2027."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.898
+    },
+    {
+      "id": 2,
+      "decoyAttributeId": "L_MAINT",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 337,
+      "actualRelativePosition": 0.4995
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "2028-07-03",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "P20",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 5,
+      "decoyAttributeId": "L_C_PARKING",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 245,
+      "decoyDistanceChars": 60299,
+      "actualRelativePosition": 0.1012
+    },
+    {
+      "id": 6,
+      "decoyAttributeId": "L_LOCKIN",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 356,
+      "actualRelativePosition": 0.9003
+    },
+    {
+      "id": 7,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.5013
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1031
+    }
+  ]
+}

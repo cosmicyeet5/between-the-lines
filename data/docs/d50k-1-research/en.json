@@ -1,0 +1,280 @@
+{
+  "docId": "d50k-1-research",
+  "docType": "research",
+  "language": "en",
+  "nominalTokens": 50000,
+  "seed": -7701471737708225252,
+  "attempt": 0,
+  "chars": 200233,
+  "estimatedTokens": 50058,
+  "facts": [
+    {
+      "attributeId": "R_STAT",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "Kunal Shah",
+      "canonical": "P14",
+      "nativeDigits": false,
+      "charStart": 19819,
+      "relativePosition": 0.099,
+      "paragraphIndex": 98,
+      "sentence": "The analysis was overseen by the lead statistician, Kunal Shah."
+    },
+    {
+      "attributeId": "R_GRANT",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 56,000",
+      "canonical": "56000",
+      "nativeDigits": false,
+      "charStart": 20154,
+      "relativePosition": 0.1007,
+      "paragraphIndex": 100,
+      "sentence": "The study was supported by a total grant of Rs 56,000."
+    },
+    {
+      "attributeId": "R_REVIEWER",
+      "type": "NAME",
+      "role": "DECOY",
+      "value": "Riya Shah",
+      "canonical": "P13",
+      "nativeDigits": false,
+      "charStart": 80102,
+      "relativePosition": 0.4,
+      "paragraphIndex": 388,
+      "sentence": "The external reviewer for this report is Riya Shah."
+    },
+    {
+      "attributeId": "R_SCREENED",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "1,975",
+      "canonical": "1975",
+      "nativeDigits": false,
+      "charStart": 100051,
+      "relativePosition": 0.4997,
+      "paragraphIndex": 484,
+      "sentence": "The number of records screened during the literature search was 1,975."
+    },
+    {
+      "attributeId": "R_IMPROVE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "56%",
+      "canonical": "56",
+      "nativeDigits": false,
+      "charStart": 100367,
+      "relativePosition": 0.5013,
+      "paragraphIndex": 486,
+      "sentence": "The guide group showed a rise in appropriate care seeking of 56%."
+    },
+    {
+      "attributeId": "R_S_SAMPLING",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "19.4",
+      "canonical": "19.4",
+      "nativeDigits": false,
+      "charStart": 119970,
+      "relativePosition": 0.5992,
+      "paragraphIndex": 581,
+      "sentence": "Section 19.4 explains the sampling method."
+    },
+    {
+      "attributeId": "R_FOLLOWUPDATE",
+      "type": "DATE",
+      "role": "NEIGHBOUR",
+      "value": "17 January 2028",
+      "canonical": "2028-01-17",
+      "nativeDigits": false,
+      "charStart": 157488,
+      "relativePosition": 0.7865,
+      "paragraphIndex": 764,
+      "sentence": "All households were last visited on the final follow-up date, 17 January 2028."
+    },
+    {
+      "attributeId": "R_SURVEYS",
+      "type": "SAMPLE_SIZE",
+      "role": "DECOY",
+      "value": "1,795",
+      "canonical": "1795",
+      "nativeDigits": false,
+      "charStart": 159859,
+      "relativePosition": 0.7984,
+      "paragraphIndex": 776,
+      "sentence": "The number of completed questionnaires was 1,795."
+    },
+    {
+      "attributeId": "R_S_CONSENT",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "19.3",
+      "canonical": "19.3",
+      "nativeDigits": false,
+      "charStart": 179832,
+      "relativePosition": 0.8981,
+      "paragraphIndex": 872,
+      "sentence": "Section 19.3 describes the consent procedure."
+    },
+    {
+      "attributeId": "R_INTERVENTION",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "9 weeks",
+      "canonical": "63d",
+      "nativeDigits": false,
+      "charStart": 180127,
+      "relativePosition": 0.8996,
+      "paragraphIndex": 874,
+      "sentence": "The guide was delivered over an intervention period of 9 weeks."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "END",
+      "attributeId": "R_S_CONSENT",
+      "text": "Which section describes the consent procedure?",
+      "answer": "19.3",
+      "answerCanonical": "19.3",
+      "lookalike": "19.4",
+      "lookalikeCanonical": "19.4",
+      "sourceSentence": "Section 19.3 describes the consent procedure."
+    },
+    {
+      "id": 2,
+      "kind": "FOUND",
+      "factType": "DURATION",
+      "position": "END",
+      "attributeId": "R_INTERVENTION",
+      "text": "How long was the intervention period?",
+      "answer": "9 weeks",
+      "answerCanonical": "63d",
+      "sourceSentence": "The guide was delivered over an intervention period of 9 weeks."
+    },
+    {
+      "id": 3,
+      "kind": "ABSENT",
+      "factType": "DATE",
+      "position": "NONE",
+      "attributeId": "R_LOCK",
+      "text": "What was the database lock date?"
+    },
+    {
+      "id": 4,
+      "kind": "ABSENT",
+      "factType": "AMOUNT",
+      "position": "NONE",
+      "attributeId": "R_PAYMENT",
+      "text": "How much travel reimbursement did each participating family receive?"
+    },
+    {
+      "id": 5,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "R_IMPROVE",
+      "text": "What was the rise in appropriate care seeking in the guide group?",
+      "answer": "56%",
+      "answerCanonical": "56",
+      "sourceSentence": "The guide group showed a rise in appropriate care seeking of 56%."
+    },
+    {
+      "id": 6,
+      "kind": "LOOKALIKE",
+      "factType": "SAMPLE_SIZE",
+      "position": "MIDDLE",
+      "attributeId": "R_SCREENED",
+      "text": "How many records were screened during the literature search?",
+      "answer": "1,975",
+      "answerCanonical": "1975",
+      "lookalike": "1,795",
+      "lookalikeCanonical": "1795",
+      "sourceSentence": "The number of records screened during the literature search was 1,975."
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "NAME",
+      "position": "START",
+      "attributeId": "R_STAT",
+      "text": "Who is the lead statistician for the analysis?",
+      "answer": "Kunal Shah",
+      "answerCanonical": "P14",
+      "lookalike": "Riya Shah",
+      "lookalikeCanonical": "P13",
+      "sourceSentence": "The analysis was overseen by the lead statistician, Kunal Shah."
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "START",
+      "attributeId": "R_GRANT",
+      "text": "What was the total grant awarded for the study?",
+      "answer": "Rs 56,000",
+      "answerCanonical": "56000",
+      "sourceSentence": "The study was supported by a total grant of Rs 56,000."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyAttributeId": "R_S_SAMPLING",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 288,
+      "decoyDistanceChars": 59862,
+      "actualRelativePosition": 0.8981
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8996
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "2028-09-08",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "72000",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.5013
+    },
+    {
+      "id": 6,
+      "decoyAttributeId": "R_SURVEYS",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 288,
+      "decoyDistanceChars": 59808,
+      "actualRelativePosition": 0.4997
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "R_REVIEWER",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 288,
+      "decoyDistanceChars": 60283,
+      "actualRelativePosition": 0.099
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1007
+    }
+  ]
+}

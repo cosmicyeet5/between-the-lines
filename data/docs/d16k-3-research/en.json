@@ -1,0 +1,280 @@
+{
+  "docId": "d16k-3-research",
+  "docType": "research",
+  "language": "en",
+  "nominalTokens": 16000,
+  "seed": -8501071490346397213,
+  "attempt": 0,
+  "chars": 64007,
+  "estimatedTokens": 16002,
+  "facts": [
+    {
+      "attributeId": "R_DATAEND",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "2 July 2028",
+      "canonical": "2028-07-02",
+      "nativeDigits": false,
+      "charStart": 6205,
+      "relativePosition": 0.0969,
+      "paragraphIndex": 31,
+      "sentence": "Field work stopped on the data collection end date, 2 July 2028."
+    },
+    {
+      "attributeId": "R_IMPROVE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "29%",
+      "canonical": "29",
+      "nativeDigits": false,
+      "charStart": 6525,
+      "relativePosition": 0.1019,
+      "paragraphIndex": 33,
+      "sentence": "The rise in appropriate care seeking in the guide group was 29%."
+    },
+    {
+      "attributeId": "R_SUBMIT",
+      "type": "DATE",
+      "role": "DECOY",
+      "value": "6 July 2028",
+      "canonical": "2028-07-06",
+      "nativeDigits": false,
+      "charStart": 6638,
+      "relativePosition": 0.1037,
+      "paragraphIndex": 34,
+      "sentence": "The report was sent to the funder on the report submission date, 6 July 2028."
+    },
+    {
+      "attributeId": "R_S_CONSENT",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "13.5",
+      "canonical": "13.5",
+      "nativeDigits": false,
+      "charStart": 31716,
+      "relativePosition": 0.4955,
+      "paragraphIndex": 156,
+      "sentence": "The consent procedure is described in Section 13.5."
+    },
+    {
+      "attributeId": "R_SCREENED",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "3,173",
+      "canonical": "3173",
+      "nativeDigits": false,
+      "charStart": 32043,
+      "relativePosition": 0.5006,
+      "paragraphIndex": 158,
+      "sentence": "The literature search led to 3,173 records screened by the reviewers."
+    },
+    {
+      "attributeId": "R_S_ADVERSE",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "13.1",
+      "canonical": "13.1",
+      "nativeDigits": false,
+      "charStart": 32376,
+      "relativePosition": 0.5058,
+      "paragraphIndex": 160,
+      "sentence": "Section 13.1 describes the adverse event reporting process."
+    },
+    {
+      "attributeId": "R_RETENTION",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "55 days",
+      "canonical": "55d",
+      "nativeDigits": false,
+      "charStart": 38244,
+      "relativePosition": 0.5975,
+      "paragraphIndex": 189,
+      "sentence": "The data retention period after the study ends is 55 days."
+    },
+    {
+      "attributeId": "R_PI",
+      "type": "NAME",
+      "role": "NEIGHBOUR",
+      "value": "Isha Mehta",
+      "canonical": "P16",
+      "nativeDigits": false,
+      "charStart": 38557,
+      "relativePosition": 0.6024,
+      "paragraphIndex": 191,
+      "sentence": "The principal investigator of the study is Isha Mehta."
+    },
+    {
+      "attributeId": "R_FOLLOWUP",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "58 days",
+      "canonical": "58d",
+      "nativeDigits": false,
+      "charStart": 57500,
+      "relativePosition": 0.8983,
+      "paragraphIndex": 282,
+      "sentence": "Each household was followed for a follow-up period of 58 days."
+    },
+    {
+      "attributeId": "R_PRINTING",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 87,000",
+      "canonical": "87000",
+      "nativeDigits": false,
+      "charStart": 57798,
+      "relativePosition": 0.903,
+      "paragraphIndex": 284,
+      "sentence": "The printing budget for the guide was Rs 87,000."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "ABSENT",
+      "factType": "PERCENTAGE",
+      "position": "NONE",
+      "attributeId": "R_DROPOUT",
+      "text": "What was the dropout rate between the first survey and follow-up?"
+    },
+    {
+      "id": 2,
+      "kind": "LOOKALIKE",
+      "factType": "DATE",
+      "position": "START",
+      "attributeId": "R_DATAEND",
+      "text": "What was the data collection end date?",
+      "answer": "2 July 2028",
+      "answerCanonical": "2028-07-02",
+      "lookalike": "6 July 2028",
+      "lookalikeCanonical": "2028-07-06",
+      "sourceSentence": "Field work stopped on the data collection end date, 2 July 2028."
+    },
+    {
+      "id": 3,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "END",
+      "attributeId": "R_PRINTING",
+      "text": "What was the printing budget for the guide?",
+      "answer": "Rs 87,000",
+      "answerCanonical": "87000",
+      "sourceSentence": "The printing budget for the guide was Rs 87,000."
+    },
+    {
+      "id": 4,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "MIDDLE",
+      "attributeId": "R_S_CONSENT",
+      "text": "Which section describes the consent procedure?",
+      "answer": "13.5",
+      "answerCanonical": "13.5",
+      "lookalike": "13.1",
+      "lookalikeCanonical": "13.1",
+      "sourceSentence": "The consent procedure is described in Section 13.5."
+    },
+    {
+      "id": 5,
+      "kind": "ABSENT",
+      "factType": "NAME",
+      "position": "NONE",
+      "attributeId": "R_REVIEWER",
+      "text": "Who is the external reviewer for the report?"
+    },
+    {
+      "id": 6,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "START",
+      "attributeId": "R_IMPROVE",
+      "text": "What was the rise in appropriate care seeking in the guide group?",
+      "answer": "29%",
+      "answerCanonical": "29",
+      "sourceSentence": "The rise in appropriate care seeking in the guide group was 29%."
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "END",
+      "attributeId": "R_FOLLOWUP",
+      "text": "How long was the follow-up period for each household?",
+      "answer": "58 days",
+      "answerCanonical": "58d",
+      "lookalike": "55 days",
+      "lookalikeCanonical": "55d",
+      "sourceSentence": "Each household was followed for a follow-up period of 58 days."
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "MIDDLE",
+      "attributeId": "R_SCREENED",
+      "text": "How many records were screened during the literature search?",
+      "answer": "3,173",
+      "answerCanonical": "3173",
+      "sourceSentence": "The literature search led to 3,173 records screened by the reviewers."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "4",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 2,
+      "decoyAttributeId": "R_SUBMIT",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 433,
+      "actualRelativePosition": 0.0969
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.903
+    },
+    {
+      "id": 4,
+      "decoyAttributeId": "R_S_ADVERSE",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 660,
+      "actualRelativePosition": 0.4955
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "P33",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 6,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1019
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "R_RETENTION",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 91,
+      "decoyDistanceChars": 19256,
+      "actualRelativePosition": 0.8983
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.5006
+    }
+  ]
+}

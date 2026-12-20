@@ -1,0 +1,280 @@
+{
+  "docId": "d04k-1-research",
+  "docType": "research",
+  "language": "en",
+  "nominalTokens": 4000,
+  "seed": -6766541537611307602,
+  "attempt": 0,
+  "chars": 16157,
+  "estimatedTokens": 4039,
+  "facts": [
+    {
+      "attributeId": "R_PRINTING",
+      "type": "AMOUNT",
+      "role": "DECOY",
+      "value": "Rs 90,000",
+      "canonical": "90000",
+      "nativeDigits": false,
+      "charStart": 1190,
+      "relativePosition": 0.0737,
+      "paragraphIndex": 7,
+      "sentence": "A printing budget of Rs 90,000 was used to produce the guide."
+    },
+    {
+      "attributeId": "R_PUBFEE",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 89,000",
+      "canonical": "89000",
+      "nativeDigits": false,
+      "charStart": 1725,
+      "relativePosition": 0.1068,
+      "paragraphIndex": 10,
+      "sentence": "The publication fee for the open-access journal was Rs 89,000."
+    },
+    {
+      "attributeId": "R_REVIEWER",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "Nikhil Patel",
+      "canonical": "P11",
+      "nativeDigits": false,
+      "charStart": 2035,
+      "relativePosition": 0.126,
+      "paragraphIndex": 12,
+      "sentence": "The external reviewer for this report is Nikhil Patel."
+    },
+    {
+      "attributeId": "R_S_CONSENT",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "13.6",
+      "canonical": "13.6",
+      "nativeDigits": false,
+      "charStart": 3357,
+      "relativePosition": 0.2078,
+      "paragraphIndex": 19,
+      "sentence": "Section 13.6 describes the consent procedure."
+    },
+    {
+      "attributeId": "R_LOCK",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "8 August 2026",
+      "canonical": "2026-08-08",
+      "nativeDigits": false,
+      "charStart": 7836,
+      "relativePosition": 0.485,
+      "paragraphIndex": 41,
+      "sentence": "The database lock date was 8 August 2026."
+    },
+    {
+      "attributeId": "R_S_EXCLUSION",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "13.8",
+      "canonical": "13.8",
+      "nativeDigits": false,
+      "charStart": 8107,
+      "relativePosition": 0.5018,
+      "paragraphIndex": 43,
+      "sentence": "The exclusion criteria are listed in Section 13.8."
+    },
+    {
+      "attributeId": "R_DROPOUT",
+      "type": "PERCENTAGE",
+      "role": "DECOY",
+      "value": "38%",
+      "canonical": "38",
+      "nativeDigits": false,
+      "charStart": 13851,
+      "relativePosition": 0.8573,
+      "paragraphIndex": 71,
+      "sentence": "The dropout rate between the first survey and follow-up was 38%."
+    },
+    {
+      "attributeId": "R_SURVEYS",
+      "type": "SAMPLE_SIZE",
+      "role": "NEIGHBOUR",
+      "value": "3,620",
+      "canonical": "3620",
+      "nativeDigits": false,
+      "charStart": 13971,
+      "relativePosition": 0.8647,
+      "paragraphIndex": 72,
+      "sentence": "The number of completed questionnaires was 3,620."
+    },
+    {
+      "attributeId": "R_INTERVENTION",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "22 months",
+      "canonical": "22m",
+      "nativeDigits": false,
+      "charStart": 14272,
+      "relativePosition": 0.8833,
+      "paragraphIndex": 74,
+      "sentence": "The guide was delivered over an intervention period of 22 months."
+    },
+    {
+      "attributeId": "R_ADHERENCE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "35%",
+      "canonical": "35",
+      "nativeDigits": false,
+      "charStart": 14589,
+      "relativePosition": 0.903,
+      "paragraphIndex": 76,
+      "sentence": "Planned home visits reached a visit completion rate of 35%."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "ABSENT",
+      "factType": "SAMPLE_SIZE",
+      "position": "NONE",
+      "attributeId": "R_CONTROL",
+      "text": "How many households were in the comparison group?"
+    },
+    {
+      "id": 2,
+      "kind": "FOUND",
+      "factType": "DATE",
+      "position": "MIDDLE",
+      "attributeId": "R_LOCK",
+      "text": "What was the database lock date?",
+      "answer": "8 August 2026",
+      "answerCanonical": "2026-08-08",
+      "sourceSentence": "The database lock date was 8 August 2026."
+    },
+    {
+      "id": 3,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "MIDDLE",
+      "attributeId": "R_S_EXCLUSION",
+      "text": "Which section lists the exclusion criteria?",
+      "answer": "13.8",
+      "answerCanonical": "13.8",
+      "lookalike": "13.6",
+      "lookalikeCanonical": "13.6",
+      "sourceSentence": "The exclusion criteria are listed in Section 13.8."
+    },
+    {
+      "id": 4,
+      "kind": "FOUND",
+      "factType": "DURATION",
+      "position": "END",
+      "attributeId": "R_INTERVENTION",
+      "text": "How long was the intervention period?",
+      "answer": "22 months",
+      "answerCanonical": "22m",
+      "sourceSentence": "The guide was delivered over an intervention period of 22 months."
+    },
+    {
+      "id": 5,
+      "kind": "LOOKALIKE",
+      "factType": "AMOUNT",
+      "position": "START",
+      "attributeId": "R_PUBFEE",
+      "text": "How much was the publication fee?",
+      "answer": "Rs 89,000",
+      "answerCanonical": "89000",
+      "lookalike": "Rs 90,000",
+      "lookalikeCanonical": "90000",
+      "sourceSentence": "The publication fee for the open-access journal was Rs 89,000."
+    },
+    {
+      "id": 6,
+      "kind": "FOUND",
+      "factType": "NAME",
+      "position": "START",
+      "attributeId": "R_REVIEWER",
+      "text": "Who is the external reviewer for the report?",
+      "answer": "Nikhil Patel",
+      "answerCanonical": "P11",
+      "sourceSentence": "The external reviewer for this report is Nikhil Patel."
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "PERCENTAGE",
+      "position": "END",
+      "attributeId": "R_ADHERENCE",
+      "text": "What was the visit completion rate for planned home visits?",
+      "answer": "35%",
+      "answerCanonical": "35",
+      "lookalike": "38%",
+      "lookalikeCanonical": "38",
+      "sourceSentence": "Planned home visits reached a visit completion rate of 35%."
+    },
+    {
+      "id": 8,
+      "kind": "ABSENT",
+      "factType": "NAME",
+      "position": "NONE",
+      "attributeId": "R_PI",
+      "text": "Who is the principal investigator of the study?"
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "1623",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.485
+    },
+    {
+      "id": 3,
+      "decoyAttributeId": "R_S_CONSENT",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 22,
+      "decoyDistanceChars": 4750,
+      "actualRelativePosition": 0.5018
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8833
+    },
+    {
+      "id": 5,
+      "decoyAttributeId": "R_PRINTING",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 535,
+      "actualRelativePosition": 0.1068
+    },
+    {
+      "id": 6,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.126
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "R_DROPOUT",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 738,
+      "actualRelativePosition": 0.903
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "P21",
+      "actualRelativePosition": -1.0
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "docId": "d04k-0-legal",
+  "docType": "legal",
+  "language": "en",
+  "nominalTokens": 4000,
+  "seed": -7869997880442769412,
+  "attempt": 0,
+  "chars": 16154,
+  "estimatedTokens": 4039,
+  "facts": [
+    {
+      "attributeId": "L_TERM",
+      "type": "DURATION",
+      "role": "NEIGHBOUR",
+      "value": "7 weeks",
+      "canonical": "49d",
+      "nativeDigits": false,
+      "charStart": 1072,
+      "relativePosition": 0.0664,
+      "paragraphIndex": 6,
+      "sentence": "The term of the agreement is 7 weeks."
+    },
+    {
+      "attributeId": "L_WITNESS",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "Kavya Iyer",
+      "canonical": "P04",
+      "nativeDigits": false,
+      "charStart": 1424,
+      "relativePosition": 0.0882,
+      "paragraphIndex": 8,
+      "sentence": "The first witness to this agreement is Kavya Iyer."
+    },
+    {
+      "attributeId": "L_END",
+      "type": "DATE",
+      "role": "DECOY",
+      "value": "9 June 2028",
+      "canonical": "2028-06-09",
+      "nativeDigits": false,
+      "charStart": 1531,
+      "relativePosition": 0.0948,
+      "paragraphIndex": 9,
+      "sentence": "The end date of this tenancy is 9 June 2028."
+    },
+    {
+      "attributeId": "L_START",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "6 June 2028",
+      "canonical": "2028-06-06",
+      "nativeDigits": false,
+      "charStart": 1856,
+      "relativePosition": 0.1149,
+      "paragraphIndex": 11,
+      "sentence": "The start date of this tenancy is 6 June 2028."
+    },
+    {
+      "attributeId": "L_REPAIRSHARE",
+      "type": "PERCENTAGE",
+      "role": "DECOY",
+      "value": "7%",
+      "canonical": "7",
+      "nativeDigits": false,
+      "charStart": 7454,
+      "relativePosition": 0.4614,
+      "paragraphIndex": 35,
+      "sentence": "The tenant's share of major repairs is 7% of the cost."
+    },
+    {
+      "attributeId": "L_DEDUCTION",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "4%",
+      "canonical": "4",
+      "nativeDigits": false,
+      "charStart": 7807,
+      "relativePosition": 0.4833,
+      "paragraphIndex": 37,
+      "sentence": "The maximum deposit deduction for damage is 4% of the deposit."
+    },
+    {
+      "attributeId": "L_FLATS",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "4,617",
+      "canonical": "4617",
+      "nativeDigits": false,
+      "charStart": 8217,
+      "relativePosition": 0.5087,
+      "paragraphIndex": 39,
+      "sentence": "According to the society register, there are 4,617 flats in the society."
+    },
+    {
+      "attributeId": "L_C_TERMINATION",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "23.4",
+      "canonical": "23.4",
+      "nativeDigits": false,
+      "charStart": 14221,
+      "relativePosition": 0.8803,
+      "paragraphIndex": 64,
+      "sentence": "Clause 23.4 contains the termination rules."
+    },
+    {
+      "attributeId": "L_RENT",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 15,000",
+      "canonical": "15000",
+      "nativeDigits": false,
+      "charStart": 14547,
+      "relativePosition": 0.9005,
+      "paragraphIndex": 66,
+      "sentence": "Swathi Reddy shall pay Payal Chauhan a monthly rent of Rs 15,000."
+    },
+    {
+      "attributeId": "L_C_ARBITRATION",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "23.6",
+      "canonical": "23.6",
+      "nativeDigits": false,
+      "charStart": 14656,
+      "relativePosition": 0.9073,
+      "paragraphIndex": 67,
+      "sentence": "Clause 23.6 describes the arbitration procedure."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "FOUND",
+      "factType": "NAME",
+      "position": "START",
+      "attributeId": "L_WITNESS",
+      "text": "Who is the first witness to the agreement?",
+      "answer": "Kavya Iyer",
+      "answerCanonical": "P04",
+      "sourceSentence": "The first witness to this agreement is Kavya Iyer."
+    },
+    {
+      "id": 2,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "END",
+      "attributeId": "L_RENT",
+      "text": "What is the monthly rent for the premises?",
+      "answer": "Rs 15,000",
+      "answerCanonical": "15000",
+      "sourceSentence": "Swathi Reddy shall pay Payal Chauhan a monthly rent of Rs 15,000."
+    },
+    {
+      "id": 3,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "END",
+      "attributeId": "L_C_TERMINATION",
+      "text": "Which clause contains the termination rules?",
+      "answer": "23.4",
+      "answerCanonical": "23.4",
+      "lookalike": "23.6",
+      "lookalikeCanonical": "23.6",
+      "sourceSentence": "Clause 23.4 contains the termination rules."
+    },
+    {
+      "id": 4,
+      "kind": "LOOKALIKE",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "L_DEDUCTION",
+      "text": "What is the maximum deposit deduction for damage?",
+      "answer": "4%",
+      "answerCanonical": "4",
+      "lookalike": "7%",
+      "lookalikeCanonical": "7",
+      "sourceSentence": "The maximum deposit deduction for damage is 4% of the deposit."
+    },
+    {
+      "id": 5,
+      "kind": "ABSENT",
+      "factType": "DURATION",
+      "position": "NONE",
+      "attributeId": "L_REPAINT",
+      "text": "What is the repainting interval for the premises?"
+    },
+    {
+      "id": 6,
+      "kind": "LOOKALIKE",
+      "factType": "DATE",
+      "position": "START",
+      "attributeId": "L_START",
+      "text": "What is the start date of the tenancy?",
+      "answer": "6 June 2028",
+      "answerCanonical": "2028-06-06",
+      "lookalike": "9 June 2028",
+      "lookalikeCanonical": "2028-06-09",
+      "sourceSentence": "The start date of this tenancy is 6 June 2028."
+    },
+    {
+      "id": 7,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "MIDDLE",
+      "attributeId": "L_FLATS",
+      "text": "How many flats are there in the society?",
+      "answer": "4,617",
+      "answerCanonical": "4617",
+      "sourceSentence": "According to the society register, there are 4,617 flats in the society."
+    },
+    {
+      "id": 8,
+      "kind": "ABSENT",
+      "factType": "NAME",
+      "position": "NONE",
+      "attributeId": "L_ARBITRATOR",
+      "text": "Who is the sole arbitrator for disputes?"
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.0882
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.9005
+    },
+    {
+      "id": 3,
+      "decoyAttributeId": "L_C_ARBITRATION",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 435,
+      "actualRelativePosition": 0.8803
+    },
+    {
+      "id": 4,
+      "decoyAttributeId": "L_REPAIRSHARE",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 353,
+      "actualRelativePosition": 0.4833
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "25d",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 6,
+      "decoyAttributeId": "L_END",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 325,
+      "actualRelativePosition": 0.1149
+    },
+    {
+      "id": 7,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.5087
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "P18",
+      "actualRelativePosition": -1.0
+    }
+  ]
+}

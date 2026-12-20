@@ -1,0 +1,280 @@
+{
+  "docId": "d50k-3-research",
+  "docType": "research",
+  "language": "en",
+  "nominalTokens": 50000,
+  "seed": 8329180088214323634,
+  "attempt": 0,
+  "chars": 200019,
+  "estimatedTokens": 50005,
+  "facts": [
+    {
+      "attributeId": "R_SCREENED",
+      "type": "SAMPLE_SIZE",
+      "role": "DECOY",
+      "value": "3,320",
+      "canonical": "3320",
+      "nativeDigits": false,
+      "charStart": 19878,
+      "relativePosition": 0.0994,
+      "paragraphIndex": 98,
+      "sentence": "The number of records screened during the literature search was 3,320."
+    },
+    {
+      "attributeId": "R_LAB",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 45,500",
+      "canonical": "45500",
+      "nativeDigits": false,
+      "charStart": 20184,
+      "relativePosition": 0.1009,
+      "paragraphIndex": 100,
+      "sentence": "Sample testing was paid for from a laboratory budget of Rs 45,500."
+    },
+    {
+      "attributeId": "R_ENROLLED",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "3,230",
+      "canonical": "3230",
+      "nativeDigits": false,
+      "charStart": 20509,
+      "relativePosition": 0.1025,
+      "paragraphIndex": 102,
+      "sentence": "In total, 3,230 households enrolled in the study."
+    },
+    {
+      "attributeId": "R_IMPROVE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "18%",
+      "canonical": "18",
+      "nativeDigits": false,
+      "charStart": 99865,
+      "relativePosition": 0.4993,
+      "paragraphIndex": 484,
+      "sentence": "The guide group showed a rise in appropriate care seeking of 18%."
+    },
+    {
+      "attributeId": "R_CHAIR",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "Vikram Chauhan",
+      "canonical": "P35",
+      "nativeDigits": false,
+      "charStart": 100156,
+      "relativePosition": 0.5007,
+      "paragraphIndex": 486,
+      "sentence": "The independent monitoring group was led by the monitoring group chair, Vikram Chauhan."
+    },
+    {
+      "attributeId": "R_COORD",
+      "type": "NAME",
+      "role": "DECOY",
+      "value": "Jyoti Chauhan",
+      "canonical": "P36",
+      "nativeDigits": false,
+      "charStart": 100691,
+      "relativePosition": 0.5034,
+      "paragraphIndex": 489,
+      "sentence": "Day-to-day field work was managed by the field coordinator, Jyoti Chauhan."
+    },
+    {
+      "attributeId": "R_FOLLOWUP",
+      "type": "DURATION",
+      "role": "NEIGHBOUR",
+      "value": "53 days",
+      "canonical": "53d",
+      "nativeDigits": false,
+      "charStart": 173997,
+      "relativePosition": 0.8699,
+      "paragraphIndex": 843,
+      "sentence": "Each household was followed for a follow-up period of 53 days."
+    },
+    {
+      "attributeId": "R_S_PRIMARY",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "21.7",
+      "canonical": "21.7",
+      "nativeDigits": false,
+      "charStart": 179624,
+      "relativePosition": 0.898,
+      "paragraphIndex": 870,
+      "sentence": "Section 21.7 gives the primary outcome definition."
+    },
+    {
+      "attributeId": "R_FOLLOWUPDATE",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "1 March 2026",
+      "canonical": "2026-03-01",
+      "nativeDigits": false,
+      "charStart": 179970,
+      "relativePosition": 0.8998,
+      "paragraphIndex": 872,
+      "sentence": "The final follow-up date for all households was 1 March 2026."
+    },
+    {
+      "attributeId": "R_RECRUIT",
+      "type": "DATE",
+      "role": "DECOY",
+      "value": "5 March 2026",
+      "canonical": "2026-03-05",
+      "nativeDigits": false,
+      "charStart": 180319,
+      "relativePosition": 0.9015,
+      "paragraphIndex": 874,
+      "sentence": "The recruitment start date was 5 March 2026."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "ABSENT",
+      "factType": "DURATION",
+      "position": "NONE",
+      "attributeId": "R_TRAINING",
+      "text": "How long was the interviewer training period?"
+    },
+    {
+      "id": 2,
+      "kind": "LOOKALIKE",
+      "factType": "SAMPLE_SIZE",
+      "position": "START",
+      "attributeId": "R_ENROLLED",
+      "text": "How many households were enrolled in the study?",
+      "answer": "3,230",
+      "answerCanonical": "3230",
+      "lookalike": "3,320",
+      "lookalikeCanonical": "3320",
+      "sourceSentence": "In total, 3,230 households enrolled in the study."
+    },
+    {
+      "id": 3,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "START",
+      "attributeId": "R_LAB",
+      "text": "What was the laboratory budget for sample testing?",
+      "answer": "Rs 45,500",
+      "answerCanonical": "45500",
+      "sourceSentence": "Sample testing was paid for from a laboratory budget of Rs 45,500."
+    },
+    {
+      "id": 4,
+      "kind": "FOUND",
+      "factType": "CLAUSE_NUMBER",
+      "position": "END",
+      "attributeId": "R_S_PRIMARY",
+      "text": "Which section gives the primary outcome definition?",
+      "answer": "21.7",
+      "answerCanonical": "21.7",
+      "sourceSentence": "Section 21.7 gives the primary outcome definition."
+    },
+    {
+      "id": 5,
+      "kind": "ABSENT",
+      "factType": "AMOUNT",
+      "position": "NONE",
+      "attributeId": "R_PAYMENT",
+      "text": "How much travel reimbursement did each participating family receive?"
+    },
+    {
+      "id": 6,
+      "kind": "LOOKALIKE",
+      "factType": "DATE",
+      "position": "END",
+      "attributeId": "R_FOLLOWUPDATE",
+      "text": "What was the final follow-up date?",
+      "answer": "1 March 2026",
+      "answerCanonical": "2026-03-01",
+      "lookalike": "5 March 2026",
+      "lookalikeCanonical": "2026-03-05",
+      "sourceSentence": "The final follow-up date for all households was 1 March 2026."
+    },
+    {
+      "id": 7,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "R_IMPROVE",
+      "text": "What was the rise in appropriate care seeking in the guide group?",
+      "answer": "18%",
+      "answerCanonical": "18",
+      "sourceSentence": "The guide group showed a rise in appropriate care seeking of 18%."
+    },
+    {
+      "id": 8,
+      "kind": "LOOKALIKE",
+      "factType": "NAME",
+      "position": "MIDDLE",
+      "attributeId": "R_CHAIR",
+      "text": "Who is the monitoring group chair?",
+      "answer": "Vikram Chauhan",
+      "answerCanonical": "P35",
+      "lookalike": "Jyoti Chauhan",
+      "lookalikeCanonical": "P36",
+      "sourceSentence": "The independent monitoring group was led by the monitoring group chair, Vikram Chauhan."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "12m",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 2,
+      "decoyAttributeId": "R_SCREENED",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 631,
+      "actualRelativePosition": 0.1025
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1009
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.898
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "71000",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 6,
+      "decoyAttributeId": "R_RECRUIT",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 349,
+      "actualRelativePosition": 0.8998
+    },
+    {
+      "id": 7,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.4993
+    },
+    {
+      "id": 8,
+      "decoyAttributeId": "R_COORD",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 535,
+      "actualRelativePosition": 0.5007
+    }
+  ]
+}

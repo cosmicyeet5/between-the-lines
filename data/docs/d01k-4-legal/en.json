@@ -1,0 +1,280 @@
+{
+  "docId": "d01k-4-legal",
+  "docType": "legal",
+  "language": "en",
+  "nominalTokens": 1000,
+  "seed": -7081084093245821748,
+  "attempt": 0,
+  "chars": 4203,
+  "estimatedTokens": 1051,
+  "facts": [
+    {
+      "attributeId": "L_EXITPENALTY",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "10%",
+      "canonical": "10",
+      "nativeDigits": false,
+      "charStart": 156,
+      "relativePosition": 0.0371,
+      "paragraphIndex": 2,
+      "sentence": "The early exit penalty is 10% of one month's rent."
+    },
+    {
+      "attributeId": "L_POSSESSION",
+      "type": "DATE",
+      "role": "DECOY",
+      "value": "15 July 2027",
+      "canonical": "2027-07-15",
+      "nativeDigits": false,
+      "charStart": 262,
+      "relativePosition": 0.0623,
+      "paragraphIndex": 3,
+      "sentence": "The possession date, on which the keys are handed over, is 15 July 2027."
+    },
+    {
+      "attributeId": "L_END",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "16 July 2027",
+      "canonical": "2027-07-16",
+      "nativeDigits": false,
+      "charStart": 589,
+      "relativePosition": 0.1401,
+      "paragraphIndex": 5,
+      "sentence": "This tenancy comes to an end on its end date, 16 July 2027."
+    },
+    {
+      "attributeId": "L_METER",
+      "type": "SAMPLE_SIZE",
+      "role": "NEIGHBOUR",
+      "value": "2,991",
+      "canonical": "2991",
+      "nativeDigits": false,
+      "charStart": 1376,
+      "relativePosition": 0.3274,
+      "paragraphIndex": 9,
+      "sentence": "Electricity shall be billed from an opening meter reading of 2,991 units."
+    },
+    {
+      "attributeId": "L_C_TERMINATION",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "14.3",
+      "canonical": "14.3",
+      "nativeDigits": false,
+      "charStart": 1997,
+      "relativePosition": 0.4751,
+      "paragraphIndex": 12,
+      "sentence": "Clause 14.3 contains the termination rules."
+    },
+    {
+      "attributeId": "L_REFUND",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "28 days",
+      "canonical": "28d",
+      "nativeDigits": false,
+      "charStart": 2361,
+      "relativePosition": 0.5617,
+      "paragraphIndex": 14,
+      "sentence": "The refund period for returning the deposit after the tenancy ends is 28 days."
+    },
+    {
+      "attributeId": "L_C_SUBLET",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "14.5",
+      "canonical": "14.5",
+      "nativeDigits": false,
+      "charStart": 2492,
+      "relativePosition": 0.5929,
+      "paragraphIndex": 15,
+      "sentence": "The subletting rules are set out in Clause 14.5."
+    },
+    {
+      "attributeId": "L_WITNESS",
+      "type": "NAME",
+      "role": "DECOY",
+      "value": "Swathi Reddy",
+      "canonical": "P25",
+      "nativeDigits": false,
+      "charStart": 3074,
+      "relativePosition": 0.7314,
+      "paragraphIndex": 18,
+      "sentence": "This agreement was signed in the presence of the first witness, Swathi Reddy."
+    },
+    {
+      "attributeId": "L_BROKER",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 49,500",
+      "canonical": "49500",
+      "nativeDigits": false,
+      "charStart": 3491,
+      "relativePosition": 0.8306,
+      "paragraphIndex": 20,
+      "sentence": "The one-time brokerage fee paid for arranging this tenancy is Rs 49,500."
+    },
+    {
+      "attributeId": "L_ARBITRATOR",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "Harini Reddy",
+      "canonical": "P27",
+      "nativeDigits": false,
+      "charStart": 3873,
+      "relativePosition": 0.9215,
+      "paragraphIndex": 22,
+      "sentence": "The sole arbitrator for any dispute under this agreement is Harini Reddy."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "LOOKALIKE",
+      "factType": "DATE",
+      "position": "START",
+      "attributeId": "L_END",
+      "text": "What is the end date of the tenancy?",
+      "answer": "16 July 2027",
+      "answerCanonical": "2027-07-16",
+      "lookalike": "15 July 2027",
+      "lookalikeCanonical": "2027-07-15",
+      "sourceSentence": "This tenancy comes to an end on its end date, 16 July 2027."
+    },
+    {
+      "id": 2,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "MIDDLE",
+      "attributeId": "L_C_TERMINATION",
+      "text": "Which clause contains the termination rules?",
+      "answer": "14.3",
+      "answerCanonical": "14.3",
+      "lookalike": "14.5",
+      "lookalikeCanonical": "14.5",
+      "sourceSentence": "Clause 14.3 contains the termination rules."
+    },
+    {
+      "id": 3,
+      "kind": "ABSENT",
+      "factType": "PERCENTAGE",
+      "position": "NONE",
+      "attributeId": "L_REPAIRSHARE",
+      "text": "What is the tenant's share of major repairs?"
+    },
+    {
+      "id": 4,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "START",
+      "attributeId": "L_EXITPENALTY",
+      "text": "What is the early exit penalty?",
+      "answer": "10%",
+      "answerCanonical": "10",
+      "sourceSentence": "The early exit penalty is 10% of one month's rent."
+    },
+    {
+      "id": 5,
+      "kind": "LOOKALIKE",
+      "factType": "NAME",
+      "position": "END",
+      "attributeId": "L_ARBITRATOR",
+      "text": "Who is the sole arbitrator for disputes?",
+      "answer": "Harini Reddy",
+      "answerCanonical": "P27",
+      "lookalike": "Swathi Reddy",
+      "lookalikeCanonical": "P25",
+      "sourceSentence": "The sole arbitrator for any dispute under this agreement is Harini Reddy."
+    },
+    {
+      "id": 6,
+      "kind": "FOUND",
+      "factType": "DURATION",
+      "position": "MIDDLE",
+      "attributeId": "L_REFUND",
+      "text": "Within what refund period must the deposit be returned?",
+      "answer": "28 days",
+      "answerCanonical": "28d",
+      "sourceSentence": "The refund period for returning the deposit after the tenancy ends is 28 days."
+    },
+    {
+      "id": 7,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "END",
+      "attributeId": "L_BROKER",
+      "text": "How much was the brokerage fee?",
+      "answer": "Rs 49,500",
+      "answerCanonical": "49500",
+      "sourceSentence": "The one-time brokerage fee paid for arranging this tenancy is Rs 49,500."
+    },
+    {
+      "id": 8,
+      "kind": "ABSENT",
+      "factType": "SAMPLE_SIZE",
+      "position": "NONE",
+      "attributeId": "L_AREA",
+      "text": "What is the carpet area of the flat in square feet?"
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyAttributeId": "L_POSSESSION",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 327,
+      "actualRelativePosition": 0.1401
+    },
+    {
+      "id": 2,
+      "decoyAttributeId": "L_C_SUBLET",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 495,
+      "actualRelativePosition": 0.4751
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "42",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.0371
+    },
+    {
+      "id": 5,
+      "decoyAttributeId": "L_WITNESS",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 799,
+      "actualRelativePosition": 0.9215
+    },
+    {
+      "id": 6,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.5617
+    },
+    {
+      "id": 7,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8306
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "3813",
+      "actualRelativePosition": -1.0
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "docId": "d04k-2-legal",
+  "docType": "legal",
+  "language": "en",
+  "nominalTokens": 4000,
+  "seed": 6830559612214853288,
+  "attempt": 0,
+  "chars": 16182,
+  "estimatedTokens": 4046,
+  "facts": [
+    {
+      "attributeId": "L_FLATS",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "3,644",
+      "canonical": "3644",
+      "nativeDigits": false,
+      "charStart": 1490,
+      "relativePosition": 0.0921,
+      "paragraphIndex": 8,
+      "sentence": "According to the society register, there are 3,644 flats in the society."
+    },
+    {
+      "attributeId": "L_RENT",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 67,000",
+      "canonical": "67000",
+      "nativeDigits": false,
+      "charStart": 1841,
+      "relativePosition": 0.1138,
+      "paragraphIndex": 10,
+      "sentence": "The monthly rent for the premises is Rs 67,000."
+    },
+    {
+      "attributeId": "L_MANAGER",
+      "type": "NAME",
+      "role": "NEIGHBOUR",
+      "value": "Nidhi Gupta",
+      "canonical": "P31",
+      "nativeDigits": false,
+      "charStart": 2477,
+      "relativePosition": 0.1531,
+      "paragraphIndex": 13,
+      "sentence": "Day-to-day requests shall be sent to the property manager, Nidhi Gupta."
+    },
+    {
+      "attributeId": "L_TANK",
+      "type": "SAMPLE_SIZE",
+      "role": "DECOY",
+      "value": "3,317",
+      "canonical": "3317",
+      "nativeDigits": false,
+      "charStart": 6578,
+      "relativePosition": 0.4065,
+      "paragraphIndex": 30,
+      "sentence": "The overhead tank has a water storage capacity of 3,317 litres."
+    },
+    {
+      "attributeId": "L_TAXSHARE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "53%",
+      "canonical": "53",
+      "nativeDigits": false,
+      "charStart": 7703,
+      "relativePosition": 0.476,
+      "paragraphIndex": 35,
+      "sentence": "Riya Shah shall bear a property tax share of 53%."
+    },
+    {
+      "attributeId": "L_POSSESSION",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "26 October 2027",
+      "canonical": "2027-10-26",
+      "nativeDigits": false,
+      "charStart": 8096,
+      "relativePosition": 0.5003,
+      "paragraphIndex": 37,
+      "sentence": "The possession date, on which the keys are handed over, is 26 October 2027."
+    },
+    {
+      "attributeId": "L_END",
+      "type": "DATE",
+      "role": "DECOY",
+      "value": "28 October 2027",
+      "canonical": "2027-10-28",
+      "nativeDigits": false,
+      "charStart": 8681,
+      "relativePosition": 0.5365,
+      "paragraphIndex": 40,
+      "sentence": "The end date of this tenancy is 28 October 2027."
+    },
+    {
+      "attributeId": "L_NOTICE",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "6 weeks",
+      "canonical": "42d",
+      "nativeDigits": false,
+      "charStart": 9947,
+      "relativePosition": 0.6147,
+      "paragraphIndex": 46,
+      "sentence": "Either party may end this agreement by giving a notice period of 6 weeks."
+    },
+    {
+      "attributeId": "L_C_SUBLET",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "14.6",
+      "canonical": "14.6",
+      "nativeDigits": false,
+      "charStart": 14331,
+      "relativePosition": 0.8856,
+      "paragraphIndex": 65,
+      "sentence": "Clause 14.6 contains the subletting rules."
+    },
+    {
+      "attributeId": "L_GRACE",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "3 weeks",
+      "canonical": "21d",
+      "nativeDigits": false,
+      "charStart": 14628,
+      "relativePosition": 0.904,
+      "paragraphIndex": 67,
+      "sentence": "Rent paid within the grace period of 3 weeks attracts no penalty."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "LOOKALIKE",
+      "factType": "SAMPLE_SIZE",
+      "position": "START",
+      "attributeId": "L_FLATS",
+      "text": "How many flats are there in the society?",
+      "answer": "3,644",
+      "answerCanonical": "3644",
+      "lookalike": "3,317",
+      "lookalikeCanonical": "3317",
+      "sourceSentence": "According to the society register, there are 3,644 flats in the society."
+    },
+    {
+      "id": 2,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "START",
+      "attributeId": "L_RENT",
+      "text": "What is the monthly rent for the premises?",
+      "answer": "Rs 67,000",
+      "answerCanonical": "67000",
+      "sourceSentence": "The monthly rent for the premises is Rs 67,000."
+    },
+    {
+      "id": 3,
+      "kind": "LOOKALIKE",
+      "factType": "DATE",
+      "position": "MIDDLE",
+      "attributeId": "L_POSSESSION",
+      "text": "What is the possession date on which the keys are handed over?",
+      "answer": "26 October 2027",
+      "answerCanonical": "2027-10-26",
+      "lookalike": "28 October 2027",
+      "lookalikeCanonical": "2027-10-28",
+      "sourceSentence": "The possession date, on which the keys are handed over, is 26 October 2027."
+    },
+    {
+      "id": 4,
+      "kind": "ABSENT",
+      "factType": "AMOUNT",
+      "position": "NONE",
+      "attributeId": "L_DEPOSIT",
+      "text": "How much is the security deposit?"
+    },
+    {
+      "id": 5,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "L_TAXSHARE",
+      "text": "What property tax share does the tenant pay?",
+      "answer": "53%",
+      "answerCanonical": "53",
+      "sourceSentence": "Riya Shah shall bear a property tax share of 53%."
+    },
+    {
+      "id": 6,
+      "kind": "ABSENT",
+      "factType": "NAME",
+      "position": "NONE",
+      "attributeId": "L_WITNESS",
+      "text": "Who is the first witness to the agreement?"
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "END",
+      "attributeId": "L_GRACE",
+      "text": "How long is the grace period for paying rent without penalty?",
+      "answer": "3 weeks",
+      "answerCanonical": "21d",
+      "lookalike": "6 weeks",
+      "lookalikeCanonical": "42d",
+      "sourceSentence": "Rent paid within the grace period of 3 weeks attracts no penalty."
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "CLAUSE_NUMBER",
+      "position": "END",
+      "attributeId": "L_C_SUBLET",
+      "text": "Which clause contains the subletting rules?",
+      "answer": "14.6",
+      "answerCanonical": "14.6",
+      "sourceSentence": "Clause 14.6 contains the subletting rules."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyAttributeId": "L_TANK",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 19,
+      "decoyDistanceChars": 5088,
+      "actualRelativePosition": 0.0921
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1138
+    },
+    {
+      "id": 3,
+      "decoyAttributeId": "L_END",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 585,
+      "actualRelativePosition": 0.5003
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "19000",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.476
+    },
+    {
+      "id": 6,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "P19",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "L_NOTICE",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 19,
+      "decoyDistanceChars": 4681,
+      "actualRelativePosition": 0.904
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8856
+    }
+  ]
+}
