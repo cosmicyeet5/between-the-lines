@@ -143,6 +143,7 @@ public class Runner {
                     todo, items.size());
 
             for (WorkItem w : items) {
+                if (Thread.currentThread().isInterrupted()) throw new InterruptedException("stopped");
                 String prompt = prompt(w);
                 String key = key(t, w, prompt);
                 ResultRow old = existing.get(key);

@@ -11,7 +11,7 @@ there, and whether an instruction hidden inside the document can hijack it.
 Provider problems (rate limits, API errors, safety blocks, cut-off answers, documents too long for
 the model) are not model failures: they are counted separately and left out of the break rate.
 
-> **Build status:** all 7 build steps are written and tested offline (64 tests, mock models, stub servers).
+> **Build status:** all 7 build steps and the web UI are written and tested offline (68 tests, mock models, stub servers).
 > Nothing has been run against a real provider yet: that needs your keys. Follow "Running it for real" below.
 
 ---
@@ -115,6 +115,28 @@ Same steps, but use `./run.sh` instead of `run.bat`, `./mvnw` instead of `mvnw.c
 
 ---
 
+## The web UI
+
+Everything above also works from a page in your browser:
+
+```bat
+run.bat ui
+```
+
+It opens `http://localhost:8731/`. The page lists the eight steps in order with one Run button
+each, and highlights the next one. It shows the live output with a Stop button, whether
+`confirmFreeTier` is on and which API keys are set (never their values), how far each translation
+has got, links to every report and CSV, and every document. Opening a document shows its questions,
+the right answers, what each model said, and where each fact sits in the text.
+
+- **Set your keys first**, in the same Command Prompt window, before `run.bat ui`. The page reads
+  them from that window.
+- It only listens on your own computer (127.0.0.1). Other machines on your network cannot reach it.
+- One job runs at a time, the same as the command line. Stop pauses a run at its next call, and
+  pressing Run again resumes it without repeating calls.
+- Close the Command Prompt window (or press Ctrl+C in it) to stop the UI.
+- If you already had `target\btl.jar` from before, run `run.bat rebuild` once to get the UI.
+
 ## Commands
 
 | Command | What it does | Calls a model? |
@@ -131,6 +153,7 @@ Same steps, but use `./run.sh` instead of `run.bat`, `./mvnw` instead of `mvnw.c
 | `report` | Rebuilds `results\report.html` and `results\results.csv` from `results\results.jsonl` | no |
 | `snapshot` | Copies `results\results.jsonl` (+ config) into `snapshot\`, the one results folder kept in git | no |
 | `replay` | Rebuilds the report from `snapshot\` into `results\replay\`. No API calls, no keys | no |
+| `ui` | Opens the web UI at `http://localhost:8731/` (see above). `--port N` picks another port, `--no-browser` only prints the address | only when you press a quota step |
 
 ---
 

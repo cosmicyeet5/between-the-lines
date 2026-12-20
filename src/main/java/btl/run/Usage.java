@@ -45,6 +45,17 @@ public class Usage {
         return counts.getOrDefault(providerModel, Map.of()).getOrDefault(today(), 0);
     }
 
+    /** Calls made today, per provider/model, for the UI. */
+    public Map<String, Integer> allToday() {
+        Map<String, Integer> out = new LinkedHashMap<>();
+        String d = today();
+        counts.forEach((k, v) -> {
+            Integer n = v.get(d);
+            if (n != null && n > 0) out.put(k, n);
+        });
+        return out;
+    }
+
     public void add(String providerModel) throws IOException {
         counts.computeIfAbsent(providerModel, k -> new LinkedHashMap<>()).merge(today(), 1, Integer::sum);
         Files.createDirectories(file.getParent());

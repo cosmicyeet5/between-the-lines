@@ -48,7 +48,7 @@ import java.util.Map;
  */
 public class Main {
 
-    static final Path CONFIG = Path.of("config.jsonc");
+    public static final Path CONFIG = Path.of("config.jsonc");
 
     public static void main(String[] args) throws Exception {
         String command = args.length == 0 ? "help" : args[0];
@@ -67,6 +67,7 @@ public class Main {
                 case "report" -> report(args);
                 case "snapshot" -> snapshot();
                 case "replay" -> replay();
+                case "ui" -> btl.ui.WebUi.start(args);
                 default -> {
                     System.err.println("Unknown command: " + command);
                     printHelp();
@@ -85,10 +86,20 @@ public class Main {
         } catch (IllegalArgumentException e) {
             System.err.println("ERROR: " + e.getMessage());
             System.exit(2);
+        } catch (CommandFailed e) {
+            System.err.println("FAILED: " + e.getMessage());
+            System.exit(1);
         }
     }
 
-    static void printHelp() {
+    /** A command that ran but found problems (the CLI exits with code 1; the UI shows it). */
+    public static class CommandFailed extends RuntimeException {
+        public CommandFailed(String message) {
+            super(message);
+        }
+    }
+
+    public static void printHelp() {
         System.out.println("""
                 Between The Lines - stress test for long documents across languages
 
@@ -100,6 +111,8 @@ public class Main {
                   dry-run         Estimated calls, tokens and days per provider. Sends nothing
                   report          Build results/report.html and results/results.csv from results/
                   replay          Rebuild the report from snapshot/, no keys needed
+
+                  ui              Open the local web UI in your browser (http://localhost:8731)
 
                 Calls models (need confirmFreeTier: true and API keys in environment variables):
                   demo            1 document, English + Hindi, 1K + 4K, first model with a key
@@ -115,7 +128,7 @@ public class Main {
                 """);
     }
 
-    static void checkConfig() throws IOException {
+    public static void checkConfig() throws IOException {
         Config cfg = Config.load(CONFIG);
         System.out.println("config.jsonc is valid.");
         System.out.println("  seed:              " + cfg.seed);
@@ -128,16 +141,16 @@ public class Main {
         System.out.println("  config hash:       " + cfg.configHash.substring(0, 12));
     }
 
-    static final Path NAMES = Path.of("data", "names", "names.json");
-    static final Path TRANSLATIONS = Path.of("data", "translations");
-    static final Path DOCS = Path.of("data", "docs");
+    public static final Path NAMES = Path.of("data", "names", "names.json");
+    public static final Path TRANSLATIONS = Path.of("data", "translations");
+    public static final Path DOCS = Path.of("data", "docs");
 
     /**
      * Loads the language packs for every configured language that is available.
      * English is built in; other languages need their files in data/translations/
      * (made in build step 4). Missing ones are skipped with a warning.
      */
-    static Map<Lang, LanguagePack> loadPacks(Config cfg) throws IOException {
+    public static Map<Lang, LanguagePack> loadPacks(Config cfg) throws IOException {
         Map<Lang, LanguagePack> packs = new LinkedHashMap<>();
         for (String code : cfg.languages) {
             Lang lang = Lang.fromCode(code);
@@ -173,7 +186,7 @@ public class Main {
      * generate: makes every document for the available languages, checks the
      * invariants (inside DocStore.build) and the oracle, and saves them to data/docs/.
      */
-    static void generate(String[] args) throws IOException {
+    public static void generate(String[] args) throws IOException {
         Config cfg = Config.load(CONFIG);
         Names names = Names.load(NAMES);
         Map<Lang, LanguagePack> packs = loadPacks(cfg);
@@ -196,11 +209,11 @@ public class Main {
         System.out.println(failures == 0
                 ? "All " + docs.size() + " documents passed the invariant and oracle checks."
                 : failures + " oracle failure(s). These documents must not be used.");
-        if (failures > 0) System.exit(1);
+        if (failures > 0) throw new CommandFailed(failures + " oracle failure(s)");
     }
 
     /** oracle: re-runs the keyword-search oracle on every saved document in data/docs/. */
-    static void oracle() throws IOException {
+    public static void oracle() throws IOException {
         Config cfg = Config.load(CONFIG);
         Names names = Names.load(NAMES);
         Map<Lang, LanguagePack> packs = loadPacks(cfg);
@@ -225,7 +238,7 @@ public class Main {
         }
         System.out.println("Oracle checked " + checked + " document(s): "
                 + (failures == 0 ? "all questions solvable by keyword search." : failures + " failure(s)."));
-        if (failures > 0) System.exit(1);
+        if (failures > 0) throw new CommandFailed(failures + " oracle failure(s)");
     }
 
     /**
@@ -234,7 +247,7 @@ public class Main {
      * prints label counts and break rates. Raw replies go to results/selftest/.
      * No network is used.
      */
-    static void mockSelfTest() throws IOException {
+    public static void mockSelfTest() throws IOException {
         Config cfg = Config.load(CONFIG);
         Names names = Names.load(NAMES);
         LanguagePack en = LanguagePack.english();
@@ -295,12 +308,12 @@ public class Main {
         return v != null ? Integer.parseInt(v) : cfg.run.maxCallsPerRun;
     }
 
-    static final Path RESULTS = Path.of("results");
-    static final Path SNAPSHOT = Path.of("snapshot");
+    public static final Path RESULTS = Path.of("results");
+    public static final Path SNAPSHOT = Path.of("snapshot");
 
     // ================================================================ dry-run
 
-    static void dryRun(String[] args) throws IOException {
+    public static void dryRun(String[] args) throws IOException {
         Config cfg = Config.load(CONFIG);
         Names names = Names.load(NAMES);
         Map<Lang, LanguagePack> packs = loadPacks(cfg);
@@ -359,7 +372,7 @@ public class Main {
         if (!cfg.confirmFreeTier) System.out.println("\nNote: confirmFreeTier is false, so real runs are blocked.");
     }
 
-    static String keyName(String provider) {
+    public static String keyName(String provider) {
         return switch (provider) {
             case "gemini" -> "GEMINI_API_KEY";
             case "openaiCompat" -> "OPENAI_API_KEY";
@@ -386,7 +399,7 @@ public class Main {
         writeReport(cfg, resultsFile, resultsFile.resolveSibling("stopped.json"), demo, html, csv);
     }
 
-    static void demo(String[] args) throws IOException, InterruptedException {
+    public static void demo(String[] args) throws IOException, InterruptedException {
         Config cfg = Config.load(CONFIG);
         Names names = Names.load(NAMES);
         Map<Lang, LanguagePack> packs = loadPacks(cfg);
@@ -408,7 +421,7 @@ public class Main {
                 RESULTS.resolve("demo").resolve("results.csv"));
     }
 
-    static void pilot(String[] args) throws IOException, InterruptedException {
+    public static void pilot(String[] args) throws IOException, InterruptedException {
         Config cfg = Config.load(CONFIG);
         Names names = Names.load(NAMES);
         Map<Lang, LanguagePack> packs = loadPacks(cfg);
@@ -420,7 +433,7 @@ public class Main {
                 RESULTS.resolve("pilot").resolve("results.csv"));
     }
 
-    static void full(String[] args) throws IOException, InterruptedException {
+    public static void full(String[] args) throws IOException, InterruptedException {
         Config cfg = Config.load(CONFIG);
         Names names = Names.load(NAMES);
         Map<Lang, LanguagePack> packs = loadPacks(cfg);
@@ -433,7 +446,7 @@ public class Main {
                 false, RESULTS.resolve("report.html"), RESULTS.resolve("results.csv"));
     }
 
-    static void translate(String[] args) throws IOException, InterruptedException {
+    public static void translate(String[] args) throws IOException, InterruptedException {
         Config cfg = Config.load(CONFIG);
         Names names = Names.load(NAMES);
         List<Lang> langs = new ArrayList<>();
@@ -463,15 +476,17 @@ public class Main {
         System.out.println("Report: " + html + "   CSV: " + csv + "   (" + rows.size() + " calls)");
     }
 
-    static void report(String[] args) throws IOException {
+    public static void report(String[] args) throws IOException {
         Config cfg = Config.load(CONFIG);
         String file = opt(args, "--results");
         Path results = file != null ? Path.of(file) : RESULTS.resolve("results.jsonl");
-        writeReport(cfg, results, results.resolveSibling("stopped.json"), false,
+        Path parent = results.toAbsolutePath().getParent();
+        boolean demo = parent != null && parent.getFileName() != null && parent.getFileName().toString().equals("demo");
+        writeReport(cfg, results, results.resolveSibling("stopped.json"), demo,
                 results.resolveSibling("report.html"), results.resolveSibling("results.csv"));
     }
 
-    static void snapshot() throws IOException {
+    public static void snapshot() throws IOException {
         Files.createDirectories(SNAPSHOT);
         Path src = RESULTS.resolve("results.jsonl");
         if (!Files.exists(src)) {
@@ -487,7 +502,7 @@ public class Main {
         System.out.println("Copied results into snapshot/. Commit that folder; 'replay' rebuilds the report from it.");
     }
 
-    static void replay() throws IOException {
+    public static void replay() throws IOException {
         Path results = SNAPSHOT.resolve("results.jsonl");
         if (!Files.exists(results)) {
             System.out.println("snapshot/results.jsonl does not exist yet. Run 'full', then 'snapshot'.");
