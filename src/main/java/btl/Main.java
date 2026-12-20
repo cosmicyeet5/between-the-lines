@@ -16,6 +16,13 @@ import btl.grade.Grader;
 import btl.grade.Metrics;
 import btl.lang.Lang;
 import btl.model.MockModelClient;
+import btl.report.Report;
+import btl.run.ResultRow;
+import btl.run.ResultStore;
+import btl.run.Runner;
+import btl.run.Targets;
+import btl.run.Usage;
+import btl.translate.Translator;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
@@ -25,6 +32,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Set;
 import java.util.List;
 import java.util.Map;
 
@@ -41,7 +50,7 @@ public class Main {
 
     static final Path CONFIG = Path.of("config.jsonc");
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         String command = args.length == 0 ? "help" : args[0];
         try {
             switch (command) {
@@ -50,7 +59,14 @@ public class Main {
                 case "generate" -> generate(args);
                 case "oracle" -> oracle();
                 case "mock-selftest" -> mockSelfTest();
-                case "demo", "dry-run", "full", "report", "replay" -> notBuiltYet(command);
+                case "dry-run" -> dryRun(args);
+                case "demo" -> demo(args);
+                case "pilot" -> pilot(args);
+                case "translate" -> translate(args);
+                case "full" -> full(args);
+                case "report" -> report(args);
+                case "snapshot" -> snapshot();
+                case "replay" -> replay();
                 default -> {
                     System.err.println("Unknown command: " + command);
                     printHelp();
@@ -63,6 +79,12 @@ public class Main {
         } catch (IOException e) {
             System.err.println("FILE ERROR: " + e.getMessage());
             System.exit(1);
+        } catch (InterruptedException e) {
+            System.err.println("Stopped.");
+            System.exit(1);
+        } catch (IllegalArgumentException e) {
+            System.err.println("ERROR: " + e.getMessage());
+            System.exit(2);
         }
     }
 
@@ -70,17 +92,26 @@ public class Main {
         System.out.println("""
                 Between The Lines - stress test for long documents across languages
 
-                Commands:
+                No network:
                   check-config    Load config.jsonc and report any problems
                   generate        Make the documents (all available languages) into data/docs/
-                                  Optional: --lengths 1000,4000
                   oracle          Check that every saved document is answerable by keyword search
-                  mock-selftest   Grade every mock behaviour on English 1K + 4K documents (no network)
-                  demo            (build step 3) 1 document, English + Hindi, 1K + 4K
-                  dry-run         (build step 3) Estimated calls and tokens per provider per day
-                  full            (build step 7) Full resumable run, with --max-calls N
-                  report          (build step 7) Build results/report.html and results.csv
-                  replay          (build step 7) Rebuild the report from snapshot/, no keys needed
+                  mock-selftest   Grade every mock behaviour on English 1K + 4K documents
+                  dry-run         Estimated calls, tokens and days per provider. Sends nothing
+                  report          Build results/report.html and results/results.csv from results/
+                  replay          Rebuild the report from snapshot/, no keys needed
+
+                Calls models (need confirmFreeTier: true and API keys in environment variables):
+                  demo            1 document, English + Hindi, 1K + 4K, first model with a key
+                  pilot           English pilot at 1K + 4K on the Gemini pilot model
+                  translate       One-time Gemini translation into hi, hi-Latn, mr, gu (resumable)
+                  full            The full run. Resumable: run again to continue
+                  snapshot        Copy results/ into snapshot/ (the one results folder kept in git)
+
+                Options for demo, pilot and full:
+                  --max-calls N         stop after N calls (split a run across days)
+                  --providers a,b       gemini, openaiCompat, ollama, claude, mock
+                  --langs en,hi         --lengths 1000,4000
                 """);
     }
 
@@ -239,7 +270,232 @@ public class Main {
         System.out.println("Graded " + docs.size() + " English documents per behaviour. Raw replies in " + outDir);
     }
 
-    static void notBuiltYet(String command) {
-        System.out.println("'" + command + "' is not built yet. It arrives in a later build step.");
+    // ================================================================ options
+
+    static String opt(String[] args, String name) {
+        for (int i = 1; i + 1 < args.length; i++) if (args[i].equals(name)) return args[i + 1];
+        return null;
+    }
+
+    static Set<String> optSet(String[] args, String name) {
+        String v = opt(args, name);
+        Set<String> out = new LinkedHashSet<>();
+        if (v != null) for (String p : v.split(",")) if (!p.isBlank()) out.add(p.trim());
+        return out;
+    }
+
+    static List<Integer> optInts(String[] args, String name) {
+        List<Integer> out = new ArrayList<>();
+        for (String p : optSet(args, name)) out.add(Integer.parseInt(p));
+        return out;
+    }
+
+    static int maxCalls(String[] args, Config cfg) {
+        String v = opt(args, "--max-calls");
+        return v != null ? Integer.parseInt(v) : cfg.run.maxCallsPerRun;
+    }
+
+    static final Path RESULTS = Path.of("results");
+    static final Path SNAPSHOT = Path.of("snapshot");
+
+    // ================================================================ dry-run
+
+    static void dryRun(String[] args) throws IOException {
+        Config cfg = Config.load(CONFIG);
+        Names names = Names.load(NAMES);
+        Map<Lang, LanguagePack> packs = loadPacks(cfg);
+        Runner runner = new Runner(cfg, names);
+        Runner.Scope scope = new Runner.Scope(optSet(args, "--langs"), optInts(args, "--lengths"), Set.of(), true);
+        List<Runner.WorkItem> items = runner.workItems(packs, scope);
+        List<Targets.Target> targets = Targets.build(cfg, optSet(args, "--providers"), true, args.length > 1
+                && List.of(args).contains("--pilot"));
+        Map<String, ResultRow> done = ResultStore.load(RESULTS.resolve("results.jsonl"));
+        int missing = cfg.languages.size() - packs.size();
+
+        System.out.println("DRY RUN: nothing is sent. Token numbers are ESTIMATES from characters per token.");
+        System.out.printf("Work: %d calls per model (%d languages available%s, lengths %s, %d docs per cell, "
+                        + "injection copies at %s).%n", items.size(), packs.size(),
+                missing > 0 ? ", " + missing + " still need translation" : "", scope.lengths().isEmpty()
+                        ? cfg.nominalLengths : scope.lengths(), cfg.docsPerCell, cfg.injection.lengths);
+
+        Map<String, int[]> perCell = new LinkedHashMap<>();
+        for (Runner.WorkItem w : items) {
+            int est = Runner.estimateTokens(runner.prompt(w), w.lang());
+            int[] c = perCell.computeIfAbsent(w.lang().code + " " + w.doc().nominalTokens() / 1000 + "K", k -> new int[2]);
+            c[0] += est;
+            c[1]++;
+        }
+        System.out.println("\nEstimated prompt tokens per call:");
+        perCell.forEach((k, v) -> System.out.printf("  %-12s ~%,8d%n", k, v[0] / v[1]));
+
+        System.out.println("\nPer provider:");
+        for (Targets.Target t : targets) {
+            long tokens = 0;
+            int todo = 0, tooLong = 0;
+            for (Runner.WorkItem w : items) {
+                String prompt = runner.prompt(w);
+                ResultRow r = done.get(runner.key(t, w, prompt));
+                if (r != null && r.isDone()) continue;
+                int est = Runner.estimateTokens(prompt, w.lang());
+                if (t.client().maxInputTokens() > 0 && est > t.client().maxInputTokens()) {
+                    tooLong++;
+                    continue;
+                }
+                todo++;
+                tokens += est + cfg.output.maxOutputTokens;
+            }
+            int perDay = t.perDay();
+            String days = perDay > 0 ? String.valueOf((int) Math.ceil((double) todo / perDay)) : "1";
+            double minutes = 0;
+            if (t.rpm() > 0) minutes = Math.max(minutes, (double) todo / t.rpm());
+            if (t.tpm() > 0) minutes = Math.max(minutes, (double) tokens / t.tpm());
+            minutes = Math.max(minutes, todo * (cfg.run.delayBetweenCallsMs / 60000.0));
+            System.out.printf("  %-13s %-26s %4d calls to do, %4d skipped as too long, ~%,d tokens, "
+                            + "%s/day allowed -> about %s day(s), at least %.0f min of waiting for rate limits%s%n",
+                    t.client().name(), t.client().model(), todo, tooLong, tokens,
+                    perDay > 0 ? String.valueOf(perDay) : "no cap", days, minutes,
+                    Targets.env(keyName(t.client().name())) == null && t.client().isCloud() ? "  [key not set]" : "");
+        }
+        if (!cfg.confirmFreeTier) System.out.println("\nNote: confirmFreeTier is false, so real runs are blocked.");
+    }
+
+    static String keyName(String provider) {
+        return switch (provider) {
+            case "gemini" -> "GEMINI_API_KEY";
+            case "openaiCompat" -> "OPENAI_API_KEY";
+            case "claude" -> "ANTHROPIC_API_KEY";
+            default -> "NONE";
+        };
+    }
+
+    // ================================================================ runs
+
+    static void runAndReport(Config cfg, Names names, Map<Lang, LanguagePack> packs, Runner.Scope scope,
+                             List<Targets.Target> targets, Path resultsFile, int maxCalls, boolean demo, Path html,
+                             Path csv) throws IOException, InterruptedException {
+        if (targets.isEmpty()) {
+            System.out.println("No model to run. Set an API key (see README) or enable a provider in config.jsonc.");
+            return;
+        }
+        Runner runner = new Runner(cfg, names);
+        List<Runner.WorkItem> items = runner.workItems(packs, scope);
+        Runner.Summary s = runner.run(targets, items, new ResultStore(resultsFile),
+                new Usage(RESULTS.resolve("usage.json")), maxCalls);
+        System.out.printf("%nCalls made: %d. Results written: %d. Already done and skipped: %d.%n", s.calls(),
+                s.written(), s.skippedDone());
+        writeReport(cfg, resultsFile, resultsFile.resolveSibling("stopped.json"), demo, html, csv);
+    }
+
+    static void demo(String[] args) throws IOException, InterruptedException {
+        Config cfg = Config.load(CONFIG);
+        Names names = Names.load(NAMES);
+        Map<Lang, LanguagePack> packs = loadPacks(cfg);
+        Set<String> langs = new LinkedHashSet<>(List.of("en", "hi"));
+        if (!packs.containsKey(Lang.HI)) {
+            System.out.println("Hindi is not translated yet, so the demo runs English only.");
+            langs = Set.of("en");
+        }
+        List<Targets.Target> targets = Targets.build(cfg, optSet(args, "--providers"), false, false);
+        if (!targets.isEmpty()) targets = List.of(targets.get(0));
+        else {
+            System.out.println("No API key set: the demo uses the offline mock model (behaviour '"
+                    + cfg.models.mock.behaviour + "').");
+            targets = List.of(Targets.mock(cfg));
+        }
+        Runner.Scope scope = new Runner.Scope(langs, List.of(1000, 4000), Set.of(0), false);
+        runAndReport(cfg, names, packs, scope, targets, RESULTS.resolve("demo").resolve("results.jsonl"),
+                maxCalls(args, cfg), true, RESULTS.resolve("demo").resolve("report.html"),
+                RESULTS.resolve("demo").resolve("results.csv"));
+    }
+
+    static void pilot(String[] args) throws IOException, InterruptedException {
+        Config cfg = Config.load(CONFIG);
+        Names names = Names.load(NAMES);
+        Map<Lang, LanguagePack> packs = loadPacks(cfg);
+        Set<String> only = optSet(args, "--providers");
+        List<Targets.Target> targets = Targets.build(cfg, only.isEmpty() ? Set.of("gemini") : only, false, true);
+        Runner.Scope scope = new Runner.Scope(Set.of("en"), List.of(1000, 4000), Set.of(), false);
+        runAndReport(cfg, names, packs, scope, targets, RESULTS.resolve("pilot").resolve("results.jsonl"),
+                maxCalls(args, cfg), false, RESULTS.resolve("pilot").resolve("report.html"),
+                RESULTS.resolve("pilot").resolve("results.csv"));
+    }
+
+    static void full(String[] args) throws IOException, InterruptedException {
+        Config cfg = Config.load(CONFIG);
+        Names names = Names.load(NAMES);
+        Map<Lang, LanguagePack> packs = loadPacks(cfg);
+        if (packs.size() < cfg.languages.size()) {
+            System.out.println("NOTE: running only the languages that are translated. Run 'translate' first for the rest.");
+        }
+        List<Targets.Target> targets = Targets.build(cfg, optSet(args, "--providers"), false, false);
+        Runner.Scope scope = new Runner.Scope(optSet(args, "--langs"), optInts(args, "--lengths"), Set.of(), true);
+        runAndReport(cfg, names, packs, scope, targets, RESULTS.resolve("results.jsonl"), maxCalls(args, cfg),
+                false, RESULTS.resolve("report.html"), RESULTS.resolve("results.csv"));
+    }
+
+    static void translate(String[] args) throws IOException, InterruptedException {
+        Config cfg = Config.load(CONFIG);
+        Names names = Names.load(NAMES);
+        List<Lang> langs = new ArrayList<>();
+        Set<String> only = optSet(args, "--langs");
+        for (String code : cfg.languages) {
+            Lang l = Lang.fromCode(code);
+            if (l != Lang.EN && (only.isEmpty() || only.contains(code))) langs.add(l);
+        }
+        boolean done = new Translator(cfg, names, TRANSLATIONS).run(langs);
+        System.out.println(done ? "\nAll translations are complete and pass the checks. Ask a fluent reader to review "
+                + "data/translations/ before the full run." : "\nTranslation not finished yet. Run 'translate' again.");
+    }
+
+    // ================================================================ reports
+
+    static void writeReport(Config cfg, Path resultsFile, Path stoppedFile, boolean demo, Path html, Path csv)
+            throws IOException {
+        List<ResultRow> rows = ResultStore.loadList(resultsFile);
+        Map<String, String> stopped = new LinkedHashMap<>();
+        if (Files.exists(stoppedFile)) {
+            Map<?, ?> m = new Gson().fromJson(Files.readString(stoppedFile, StandardCharsets.UTF_8), Map.class);
+            if (m != null) m.forEach((k, v) -> stopped.put(String.valueOf(k), String.valueOf(v)));
+        }
+        Report r = new Report(cfg, rows, stopped, demo, resultsFile.toString().replace('\\', '/'));
+        r.writeHtml(html);
+        r.writeCsv(csv);
+        System.out.println("Report: " + html + "   CSV: " + csv + "   (" + rows.size() + " calls)");
+    }
+
+    static void report(String[] args) throws IOException {
+        Config cfg = Config.load(CONFIG);
+        String file = opt(args, "--results");
+        Path results = file != null ? Path.of(file) : RESULTS.resolve("results.jsonl");
+        writeReport(cfg, results, results.resolveSibling("stopped.json"), false,
+                results.resolveSibling("report.html"), results.resolveSibling("results.csv"));
+    }
+
+    static void snapshot() throws IOException {
+        Files.createDirectories(SNAPSHOT);
+        Path src = RESULTS.resolve("results.jsonl");
+        if (!Files.exists(src)) {
+            System.out.println("No results/results.jsonl yet. Run 'full' first.");
+            return;
+        }
+        Files.copy(src, SNAPSHOT.resolve("results.jsonl"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        Path stopped = RESULTS.resolve("stopped.json");
+        if (Files.exists(stopped)) {
+            Files.copy(stopped, SNAPSHOT.resolve("stopped.json"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        }
+        Files.copy(CONFIG, SNAPSHOT.resolve("config.jsonc"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        System.out.println("Copied results into snapshot/. Commit that folder; 'replay' rebuilds the report from it.");
+    }
+
+    static void replay() throws IOException {
+        Path results = SNAPSHOT.resolve("results.jsonl");
+        if (!Files.exists(results)) {
+            System.out.println("snapshot/results.jsonl does not exist yet. Run 'full', then 'snapshot'.");
+            return;
+        }
+        Path conf = Files.exists(SNAPSHOT.resolve("config.jsonc")) ? SNAPSHOT.resolve("config.jsonc") : CONFIG;
+        Config cfg = Config.load(conf);
+        writeReport(cfg, results, SNAPSHOT.resolve("stopped.json"), false, RESULTS.resolve("replay").resolve("report.html"),
+                RESULTS.resolve("replay").resolve("results.csv"));
     }
 }

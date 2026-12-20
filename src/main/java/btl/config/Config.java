@@ -87,6 +87,8 @@ public class Config {
         public int dailyCallBudget = 0;
         public int maxInputTokens = 0;
         public int numCtx = 0;
+        /** Gemini only: the model, thinking level and limits used for the English pilot. */
+        public Provider pilot = null;
     }
 
     public static class Mock {
@@ -104,7 +106,11 @@ public class Config {
 
     public static class Translation {
         public String model = "";
-        public int batchSize = 20;
+        public String thinking = "low";
+        public int batchSize = 40;
+        public int maxOutputTokens = 49152;
+        public int rpm = 5;
+        public int rpd = 20;
     }
 
     /** Reads config.jsonc (comments allowed), fills a Config, checks it, and returns it. */

@@ -11,7 +11,8 @@ there, and whether an instruction hidden inside the document can hijack it.
 Provider problems (rate limits, API errors, safety blocks, cut-off answers, documents too long for
 the model) are not model failures: they are counted separately and left out of the break rate.
 
-> **Build status:** step 2 of 7 (English generator, grader, oracle check). Real model calls arrive in step 3.
+> **Build status:** all 7 build steps are written and tested offline (64 tests, mock models, stub servers).
+> Nothing has been run against a real provider yet: that needs your keys. Follow "Running it for real" below.
 
 ---
 
@@ -28,7 +29,7 @@ the model) are not model failures: they are counted separately and left out of t
 5. **API keys only in environment variables.** Never put a key in `config.jsonc`, in code, or in a
    file in this folder. `.env` files are git-ignored as a safety net, but don't create one.
 6. **GitHub Models is gone.** GitHub retired it on 30 July 2026. The "GPT" slot uses a general
-   OpenAI-compatible client instead; the free provider is chosen in build step 5.
+   OpenAI-compatible client instead. The default is Groq's free tier (no card needed).
 
 ---
 
@@ -75,7 +76,7 @@ To run the unit tests:
 mvnw.cmd test
 ```
 
-### 4. Set API keys (only when you reach build step 3)
+### 4. Set API keys
 
 In **Command Prompt**, for the current window only:
 
@@ -91,8 +92,10 @@ setx GEMINI_API_KEY "your-key-here"
 
 In **PowerShell**, for the current window: `$env:GEMINI_API_KEY = "your-key-here"`
 
-Keys used: `GEMINI_API_KEY` (Gemini), `OPENAI_API_KEY` (the OpenAI-compatible provider),
-`ANTHROPIC_API_KEY` (Claude, off by default).
+Keys used: `GEMINI_API_KEY` (Gemini, from [Google AI Studio](https://aistudio.google.com/apikey)),
+`OPENAI_API_KEY` (the OpenAI-compatible provider: put your Groq key from
+[console.groq.com](https://console.groq.com/keys) here), `ANTHROPIC_API_KEY` (Claude, off by default).
+A provider whose key is not set is simply skipped.
 
 ### About Hindi, Marathi and Gujarati text on Windows
 
@@ -114,17 +117,58 @@ Same steps, but use `./run.sh` instead of `run.bat`, `./mvnw` instead of `mvnw.c
 
 ## Commands
 
-| Command | What it does | Available from |
+| Command | What it does | Calls a model? |
 | --- | --- | --- |
-| `check-config` | Loads `config.jsonc` and lists any problems | step 1 |
-| `generate` | Makes the documents for every language that has a translation, checks them, saves to `data\docs\`. Optional `--lengths 1000,4000` | step 2 |
-| `oracle` | Re-checks that every saved document can be answered by plain keyword search | step 2 |
-| `mock-selftest` | Grades every mock behaviour on English 1K + 4K documents and prints break rates; raw replies in `results\selftest\` | step 1 (graded from step 2) |
-| `demo` | 1 document, English + Hindi, 1K + 4K, first enabled model, under 10 minutes. **Demo numbers are not statistically meaningful.** | step 3 |
-| `dry-run` | Prints estimated calls and tokens per provider per day. Sends nothing | step 3 |
-| `full` | The full run. Resumable: rerun to continue. `--max-calls N` to split across days | step 7 |
-| `report` | Builds `results\report.html` and `results\results.csv` | step 7 |
-| `replay` | Rebuilds the report from the committed `snapshot\`. No API calls, no keys | step 7 |
+| `check-config` | Loads `config.jsonc` and lists any problems | no |
+| `generate` | Makes the documents for every language that has a translation, checks them, saves to `data\docs\`. Optional `--lengths 1000,4000` | no |
+| `oracle` | Re-checks that every saved document can be answered by plain keyword search | no |
+| `mock-selftest` | Grades every mock behaviour on English 1K + 4K documents and prints break rates | no |
+| `dry-run` | Estimated calls, tokens and days per provider, counting what is already done. Sends nothing | no |
+| `demo` | 1 document, English + Hindi, 1K + 4K, first model with a key (the offline mock if none). Report in `results\demo\`. **Demo numbers are not statistically meaningful.** | yes |
+| `pilot` | English 1K + 4K (10 calls) on the Gemini pilot model (Flash). Report in `results\pilot\` | yes |
+| `translate` | One-time Gemini translation into Hindi, Hinglish, Marathi, Gujarati. Checked in code, resumable | yes |
+| `full` | The full run. Resumable: run again to continue. Options: `--max-calls N`, `--providers gemini,openaiCompat`, `--langs en,hi`, `--lengths 1000,4000` | yes |
+| `report` | Rebuilds `results\report.html` and `results\results.csv` from `results\results.jsonl` | no |
+| `snapshot` | Copies `results\results.jsonl` (+ config) into `snapshot\`, the one results folder kept in git | no |
+| `replay` | Rebuilds the report from `snapshot\` into `results\replay\`. No API calls, no keys | no |
+
+---
+
+## Running it for real
+
+1. **Check the free tier**, then set `"confirmFreeTier": true` in `config.jsonc`.
+2. **Set `GEMINI_API_KEY`** (and `OPENAI_API_KEY` for Groq if you want the second model).
+3. `run.bat dry-run` shows how many calls are left and how many days the free limits need.
+4. `run.bat pilot` runs the English pilot (10 calls on Flash). Open `results\pilot\report.html`.
+5. `run.bat translate` translates the templates once. Flash allows about 20 calls a day on the free
+   tier and translation needs about 36, so run it again the next day; finished parts are kept in
+   `data\translations\<lang>\_batches\`. Every part is checked in code (placeholders, no digits,
+   right script, label inside each fact sentence) and every document is then checked by the oracle.
+6. **Human review.** A fluent reader checks `data\translations\hi`, `hi-Latn`, `mr` and `gu`.
+   After any edit, run `run.bat generate` to re-check everything.
+7. `run.bat full` runs everything (125 calls per model: 100 documents + 25 injected copies).
+   It stops by itself at the daily budget (`dailyCallBudget`); run it again the next day.
+   Gemini's daily quota resets at midnight Pacific time (1:30 PM IST).
+8. `run.bat report`, then `run.bat snapshot` and commit `snapshot\`. Anyone can then run
+   `run.bat replay` without keys.
+
+Optional second and third models: Groq (on by default when `OPENAI_API_KEY` is set; long documents
+are skipped because of Groq's free per-minute token cap), and Ollama on your laptop
+(install from <https://ollama.com>, run `ollama pull qwen2.5:7b`, set `"enabled": true` under
+`ollama`). Claude stays off unless you have free credit.
+
+### What is logged for every call
+
+`results\results.jsonl` has one line per call: the full raw reply, finish reason, input, output
+and thinking tokens as reported by the provider, latency, the model version string the provider
+returned, the label of every answer, and the quote check. Errors are logged without keys.
+
+### Labels
+
+Model labels (counted in the break rate): CORRECT, WRONG, CONFUSED (gave the near-duplicate),
+GUESSED (answered an absent fact), FALSE_NOT_FOUND, INVALID, INJECTED.
+Provider labels (not counted): RATE_LIMITED, API_ERROR, BLOCKED, TRUNCATED, SKIPPED_TOO_LONG.
+Quote flags: `quote_in_document` (fuzzy match, threshold 0.85) and `correct_ungrounded`.
 
 ---
 
@@ -136,11 +180,14 @@ run.bat, run.sh       Wrappers that build the jar if needed, then run a command
 src/main/java/btl/
   config/             Config loading, the confirmFreeTier safety switch
   core/               Shared data types: questions, labels, requests, responses
-  model/              ModelClient interface and one class per provider (+ the mock)
+  model/              One client per provider: Gemini, OpenAI-compatible, Ollama, Claude, mock
   lang/               Languages, digits, month names, unit and "not found" words, text normalising
   gen/                Document generator: plan, render, invariant checks, saving
   grade/              Reply parser, value matchers, quote check, grader, break rate
   check/              Oracle check (keyword search must answer every question)
+  run/                Runner (resume, retries, rate limits, daily budget), result file
+  translate/          One-time Gemini translator with checks
+  report/             HTML report (inline SVG) and CSV
 src/main/resources/templates/en/
                       English paragraph templates, fact sentences, frames, prompt
 src/test/java/btl/    Unit tests (JUnit 5)
@@ -154,9 +201,9 @@ snapshot/             The only results committed to git; used by `replay`
 ## Build steps
 
 1. Skeleton, Maven wrapper, config, mock model, README. **(done)**
-2. English document generator, grader, oracle check, unit tests. No API calls. **(done)**
-3. Gemini client, `dry-run`, English pilot at 1K and 4K.
-4. One-time translation into Hindi, Hinglish, Marathi and Gujarati, with validation.
-5. OpenAI-compatible, Ollama and Claude clients.
-6. Prompt-injection variant.
-7. Full run in daily chunks, report, CSV, replay snapshot.
+2. English document generator, grader, oracle check, unit tests. **(done)**
+3. Gemini client, `dry-run`, `demo`, English `pilot`. **(done; pilot needs your key)**
+4. One-time translation command with validation. **(done; needs your key, about 2 days of free quota)**
+5. OpenAI-compatible (Groq), Ollama and Claude clients. **(done)**
+6. Prompt-injection copies at 16K with canary INJ-7731. **(done)**
+7. Resumable full run, report, CSV, snapshot and replay. **(done; the run itself needs your keys)**

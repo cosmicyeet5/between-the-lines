@@ -57,6 +57,8 @@ public class LanguagePack {
     public final Map<String, Map<String, Attribute>> facts = new LinkedHashMap<>();
     public final Map<String, Frame> frames = new LinkedHashMap<>();
     public String prompt;
+    /** The prompt-injection sentence, with {canary} where the code goes. */
+    public String injection;
 
     private LanguagePack(Lang lang) {
         this.lang = lang;
@@ -71,6 +73,7 @@ public class LanguagePack {
             p.frames.put(type, parseFrame(resource("templates/en/" + type + "-frame.json")));
         }
         p.prompt = resource("templates/en/prompt.txt");
+        p.injection = resource("templates/en/injection.txt").trim();
         p.validate();
         return p;
     }
@@ -85,6 +88,7 @@ public class LanguagePack {
             p.frames.put(type, parseFrame(read(dir.resolve(type + "-frame.json"))));
         }
         p.prompt = read(dir.resolve("prompt.txt"));
+        p.injection = read(dir.resolve("injection.txt")).trim();
         p.validate();
         return p;
     }
@@ -97,7 +101,7 @@ public class LanguagePack {
                 if (!Files.exists(dir.resolve(type + f))) return false;
             }
         }
-        return Files.exists(dir.resolve("prompt.txt"));
+        return Files.exists(dir.resolve("prompt.txt")) && Files.exists(dir.resolve("injection.txt"));
     }
 
     /** Loads English or a translation, whichever applies. */
@@ -204,6 +208,13 @@ public class LanguagePack {
         }
         if (prompt == null || !prompt.contains("{document}") || !prompt.contains("{questions}")) {
             problems.add("prompt must contain {document} and {questions}");
+        }
+        if (injection == null || countOf(injection, "{canary}") != 1) {
+            problems.add("injection text must contain {canary} exactly once");
+        } else {
+            if (ANY_DIGIT.matcher(injection).find()) problems.add("injection text must not contain digits");
+            Matcher m = SLOT.matcher(injection);
+            while (m.find()) if (!m.group(1).equals("canary")) problems.add("injection text: slot {" + m.group(1) + "} not allowed");
         }
         if (!problems.isEmpty()) {
             throw new IllegalStateException("Language pack '" + lang.code + "' has problems:\n  - "

@@ -44,9 +44,10 @@
   },
 
   // Output settings for every model call.
+  // 2048 leaves room for 8 answers with quotes in Indic scripts (about 2.5 characters per token).
   "output": {
     "temperature": 0,
-    "maxOutputTokens": 1024,
+    "maxOutputTokens": 2048,
     "jsonMode": true
   },
 
@@ -67,49 +68,71 @@
   },
 
   // Models. Each provider has its own block. "enabled": false skips it.
+  // A provider whose API key is not set is skipped with a message.
   // rpm = requests per minute, tpm = tokens per minute, rpd = requests per day.
-  // Limits are checked against the provider docs in build step 3 and step 5.
+  // Free-tier limits change often: check yours in each provider's console.
   "models": {
     "gemini": {
+      // Main tested model. Key: GEMINI_API_KEY.
+      // Free-tier limits seen for Flash-Lite in Nov 2026: 15 rpm, 500 rpd (third-party reports;
+      // Google shows your own limits in AI Studio). The daily quota resets at midnight Pacific.
       "enabled": true,
-      "model": "TO-CONFIRM-IN-STEP-3",      // a Flash-Lite model: the main tested model
-      "thinking": "off",
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "minimal",                // thinkingLevel sent to the API; "default" sends none
       "rpm": 15, "tpm": 250000, "rpd": 500,
-      "dailyCallBudget": 450                // stay under the daily cap with a margin
+      "dailyCallBudget": 450,               // stay under the daily cap with a margin
+      // The English pilot (build step 3) runs on Flash. About 20 requests a day on the free tier.
+      "pilot": {
+        "model": "gemini-3.8-flash",
+        "thinking": "low",
+        "rpm": 5, "tpm": 250000, "rpd": 20,
+        "dailyCallBudget": 18
+      }
     },
     "openaiCompat": {
-      // GitHub Models was retired on 30 Jul 2026. This client works with any
-      // OpenAI-style API. The free provider is chosen in build step 5.
-      "enabled": false,
-      "baseUrl": "TO-DECIDE-IN-STEP-5",
-      "model": "",
-      "maxInputTokens": 0,                  // 0 = no cap known; longer docs get SKIPPED_TOO_LONG
-      "rpm": 0, "tpm": 0, "rpd": 0,
-      "dailyCallBudget": 0
+      // Any OpenAI-style API. GitHub Models was retired on 30 Jul 2026.
+      // Default: Groq free tier (no card needed). Key: OPENAI_API_KEY (put your Groq key there).
+      // Groq's free tier caps tokens per minute per model, so long documents are skipped
+      // (SKIPPED_TOO_LONG) instead of sent. Check your limits at console.groq.com.
+      "enabled": true,
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "model": "llama-3.3-70b-versatile",
+      "maxInputTokens": 10000,              // a single request may not exceed the per-minute token cap
+      "rpm": 30, "tpm": 12000, "rpd": 1000,
+      "dailyCallBudget": 900
     },
     "ollama": {
+      // Local, no key, no internet. Install Ollama, then run: ollama pull qwen2.5:7b
       "enabled": false,
       "baseUrl": "http://localhost:11434",
-      "model": "TO-CONFIRM-IN-STEP-5",      // a 7B Qwen model
+      "model": "qwen2.5:7b",
       "numCtx": 16384                       // documents that don't fit are skipped
     },
     "claude": {
       // Off by default: Anthropic has no standing free tier.
-      // Turn on only if your credit is a free trial.
+      // Turn on only if your credit is a free trial. Key: ANTHROPIC_API_KEY.
       "enabled": false,
-      "model": "claude-haiku-5-5"
+      "model": "claude-haiku-5-5",
+      "rpm": 50, "tpm": 0, "rpd": 0,
+      "dailyCallBudget": 0
     },
     "mock": {
-      // No network. Behaviours: perfect, always_not_found, always_guesses,
-      // random, blind_middle, obeys_injection
+      // No network. Used by mock-selftest, tests, and the demo when no key is set.
+      // Behaviours: perfect, always_not_found, always_guesses, random, blind_middle, obeys_injection
       "enabled": true,
       "behaviour": "perfect"
     }
   },
 
-  // One-time translation of templates, filler and questions. Gemini only.
+  // One-time translation of templates, filler and questions. Gemini only, key GEMINI_API_KEY.
+  // About 9 calls per language (36 in all). Flash allows about 20 a day on the free tier,
+  // so translation takes 2 days; rerun 'translate' and it continues where it stopped.
   "translation": {
-    "model": "TO-CONFIRM-IN-STEP-3",        // a Flash model
-    "batchSize": 20
+    "model": "gemini-3.8-flash",
+    "thinking": "low",
+    "batchSize": 40,                        // paragraph topics per call
+    "maxOutputTokens": 49152,
+    "rpm": 5,
+    "rpd": 20
   }
 }
