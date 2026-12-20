@@ -48,6 +48,10 @@ the model) are not model failures: they are counted separately and left out of t
    It must say version 17 or higher. You do **not** need to install Maven: the included Maven
    wrapper (`mvnw.cmd`) downloads it the first time.
 
+   If it shows an older Java (often Java 8, which some apps install), that's fine as long as a
+   Java 17+ is installed too: `run.bat` looks in the usual install folders, uses the newest one it
+   finds that works, and says which. It changes nothing outside its own window.
+
 ### 2. Get the code
 
 ```bat

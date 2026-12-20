@@ -171,8 +171,9 @@ final class Pages {
         }
 
         StringBuilder h = new StringBuilder("<section class=\"panel\" aria-labelledby=\"steps-h\">");
-        h.append("<h2 id=\"steps-h\">Steps</h2><p class=\"lede\">Run them in order. Steps 1 to 4 send nothing over ")
-                .append("the internet. Steps 5 to 7 use free API quota and stop on their own at each daily limit.</p>");
+        h.append("<h2 id=\"steps-h\">Steps</h2><p class=\"lede\">Run them in order. Steps 1, 2 and 4 never send ")
+                .append("anything over the internet, and step 3 only does once a key is set. Steps 5 to 7 use free API ")
+                .append("quota and stop on their own at each daily limit.</p>");
         h.append("<ol class=\"steps\">");
         for (Step st : steps) h.append(st.html(ui, st.n() == next));
         h.append("</ol>");
