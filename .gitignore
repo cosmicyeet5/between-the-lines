@@ -1,0 +1,19 @@
+# Build output
+target/
+
+# Live results and caches. The ONLY results folder allowed in git is snapshot/.
+results/
+cache/
+data/cache/
+
+# Secrets: API keys must only ever live in environment variables.
+.env
+.env.*
+*.key
+
+# Editors and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

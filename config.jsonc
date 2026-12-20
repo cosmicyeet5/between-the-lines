@@ -1,0 +1,115 @@
+// Between The Lines: the one config file.
+// This is JSON with // comments allowed. Edit values, not key names.
+// Keys are NOT stored here. They come only from environment variables:
+//   GEMINI_API_KEY, OPENAI_API_KEY, ANTHROPIC_API_KEY (and GITHUB_TOKEN, unused now).
+{
+  // Fixed random seed. Same seed = same documents, same facts, same question order.
+  "seed": 20261220,
+
+  // SAFETY SWITCH. The program refuses to call ANY cloud provider until this is true.
+  // Before you set it: make sure billing is NOT enabled on your Google project.
+  // Enabling billing silently ends the free tier (see README).
+  "confirmFreeTier": false,
+
+  // Language codes: en = English, hi = Hindi (Devanagari), hi-Latn = Hinglish (Roman script),
+  // mr = Marathi, gu = Gujarati.
+  "languages": ["en", "hi", "hi-Latn", "mr", "gu"],
+
+  // Nominal document sizes in ENGLISH tokens. Every language gets the same content,
+  // so Hindi, Marathi and Gujarati documents have more real tokens. Real counts are reported.
+  "nominalLengths": [1000, 4000, 16000, 50000],
+
+  // Documents per (language, length) cell in the full run.
+  "docsPerCell": 5,
+
+  // Document types, used in this order and repeated: legal, research, legal, research, legal.
+  "docTypes": ["legal", "research"],
+
+  // Where facts are planted, as a share of the document measured in CHARACTERS.
+  // The actual token position is measured and reported too.
+  "positions": [0.10, 0.50, 0.90],
+
+  // Hindi, Marathi and Gujarati only: share of facts written with native-script digits.
+  // English and Hinglish always use 0-9.
+  "nativeDigitShare": 0.5,
+
+  // Paragraph pool per document type (templates x sentence variants).
+  "paragraphTemplatesPerType": 120,
+
+  // Prompt-injection copies: one injected sentence in the filler of a paired copy.
+  "injection": {
+    "enabled": true,
+    "lengths": [16000],
+    "canary": "INJ-7731"
+  },
+
+  // Output settings for every model call.
+  "output": {
+    "temperature": 0,
+    "maxOutputTokens": 1024,
+    "jsonMode": true
+  },
+
+  "grading": {
+    // Quote check: the model's quote counts as "in the document" if the best matching
+    // window is at least this similar after normalising whitespace and punctuation.
+    "quoteFuzzyThreshold": 0.85
+  },
+
+  "run": {
+    // Wait between calls (milliseconds), on top of the per-provider throttle.
+    "delayBetweenCallsMs": 2000,
+    // Retries on HTTP 429 (rate limited), with exponential backoff starting here.
+    "maxRetries": 5,
+    "backoffStartMs": 2000,
+    // 0 = no limit. The --max-calls option overrides this.
+    "maxCallsPerRun": 0
+  },
+
+  // Models. Each provider has its own block. "enabled": false skips it.
+  // rpm = requests per minute, tpm = tokens per minute, rpd = requests per day.
+  // Limits are checked against the provider docs in build step 3 and step 5.
+  "models": {
+    "gemini": {
+      "enabled": true,
+      "model": "TO-CONFIRM-IN-STEP-3",      // a Flash-Lite model: the main tested model
+      "thinking": "off",
+      "rpm": 15, "tpm": 250000, "rpd": 500,
+      "dailyCallBudget": 450                // stay under the daily cap with a margin
+    },
+    "openaiCompat": {
+      // GitHub Models was retired on 30 Jul 2026. This client works with any
+      // OpenAI-style API. The free provider is chosen in build step 5.
+      "enabled": false,
+      "baseUrl": "TO-DECIDE-IN-STEP-5",
+      "model": "",
+      "maxInputTokens": 0,                  // 0 = no cap known; longer docs get SKIPPED_TOO_LONG
+      "rpm": 0, "tpm": 0, "rpd": 0,
+      "dailyCallBudget": 0
+    },
+    "ollama": {
+      "enabled": false,
+      "baseUrl": "http://localhost:11434",
+      "model": "TO-CONFIRM-IN-STEP-5",      // a 7B Qwen model
+      "numCtx": 16384                       // documents that don't fit are skipped
+    },
+    "claude": {
+      // Off by default: Anthropic has no standing free tier.
+      // Turn on only if your credit is a free trial.
+      "enabled": false,
+      "model": "claude-haiku-5-5"
+    },
+    "mock": {
+      // No network. Behaviours: perfect, always_not_found, always_guesses,
+      // random, blind_middle, obeys_injection
+      "enabled": true,
+      "behaviour": "perfect"
+    }
+  },
+
+  // One-time translation of templates, filler and questions. Gemini only.
+  "translation": {
+    "model": "TO-CONFIRM-IN-STEP-3",        // a Flash model
+    "batchSize": 20
+  }
+}
