@@ -18,3 +18,4 @@ data/cache/
 .DS_Store
 Thumbs.db
 .ui-kits/
+site/

@@ -86,4 +86,19 @@ class WebUiTest {
         assertTrue(Long.parseLong(log.headers().firstValue("X-Next-Offset").orElse("0")) > 0);
         assertTrue(get("/api/status").body().contains("\"running\":false"));
     }
+
+    @Test
+    void readOnlyCopyHasNoFormsAndMarksSampleData(@org.junit.jupiter.api.io.TempDir java.nio.file.Path dir)
+            throws Exception {
+        java.nio.file.Path out = dir.resolve("site");
+        StaticSite.export(new String[]{"export-site", out.toString()});
+        String index = java.nio.file.Files.readString(out.resolve("index.html"));
+        assertFalse(index.contains("<form"), "no buttons that could start a run");
+        assertFalse(index.contains("GEMINI_API_KEY"), "says nothing about keys");
+        assertTrue(index.contains("No real AI model has been tested yet"));
+        java.nio.file.Path report = out.resolve("reports").resolve("sample.html");
+        if (java.nio.file.Files.exists(report)) {
+            assertTrue(java.nio.file.Files.readString(report).contains("Sample data."));
+        }
+    }
 }

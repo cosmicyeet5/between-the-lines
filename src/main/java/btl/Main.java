@@ -59,6 +59,7 @@ public class Main {
                 case "generate" -> generate(args);
                 case "oracle" -> oracle();
                 case "mock-selftest" -> mockSelfTest();
+                case "export-site" -> btl.ui.StaticSite.export(args);
                 case "dry-run" -> dryRun(args);
                 case "demo" -> demo(args);
                 case "pilot" -> pilot(args);
@@ -113,6 +114,7 @@ public class Main {
                   replay          Rebuild the report from snapshot/, no keys needed
 
                   ui              Open the local web UI in your browser (http://localhost:8731)
+                  export-site     Write a read-only copy of the UI to site/ for hosting (no Run buttons)
 
                 Calls models (need confirmFreeTier: true and API keys in environment variables):
                   demo            1 document, English + Hindi, 1K + 4K, first model with a key
@@ -247,6 +249,35 @@ public class Main {
      * prints label counts and break rates. Raw replies go to results/selftest/.
      * No network is used.
      */
+    /** Break rate of each mock behaviour on the English 1K + 4K documents, computed in memory (for the web copy). */
+    public static Map<String, Double> selfTestBreakRates() throws IOException {
+        Config cfg = Config.load(CONFIG);
+        Names names = Names.load(NAMES);
+        LanguagePack en = LanguagePack.english();
+        Generator gen = new Generator(cfg, en, names);
+        Map<Lang, LanguagePack> packs = Map.of(Lang.EN, en);
+        Grader grader = new Grader(names, cfg.injection.canary, cfg.grading.quoteFuzzyThreshold);
+        List<Renderer.RenderedDoc> docs = new ArrayList<>();
+        for (int nominal : List.of(1000, 4000)) {
+            for (int i = 0; i < cfg.docsPerCell; i++) {
+                docs.add(DocStore.build(gen, packs, names, gen.docTypeFor(i), nominal, i).get(Lang.EN));
+            }
+        }
+        Map<String, Double> out = new LinkedHashMap<>();
+        for (MockBehaviour b : MockBehaviour.values()) {
+            MockModelClient mock = new MockModelClient(b, cfg.injection.canary, cfg.seed);
+            List<GradedAnswer> all = new ArrayList<>();
+            for (Renderer.RenderedDoc d : docs) {
+                String prompt = PromptBuilder.build(en, d.text(), d.questions());
+                ModelResponse r = mock.call(new ModelRequest(prompt, d.text(), d.questions(), "en",
+                        d.docId() + "|en|mock"));
+                all.addAll(grader.grade(d.questions(), r, d.text()));
+            }
+            out.put(b.name().toLowerCase(), Metrics.breakRate(all));
+        }
+        return out;
+    }
+
     public static void mockSelfTest() throws IOException {
         Config cfg = Config.load(CONFIG);
         Names names = Names.load(NAMES);

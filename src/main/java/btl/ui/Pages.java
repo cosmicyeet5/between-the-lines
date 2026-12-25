@@ -365,13 +365,18 @@ final class Pages {
     // ---------------------------------------------------------------- documents
 
     static String documentsPanel(State s) {
+        return documentsPanel(s, false);
+    }
+
+    /** hosted: links point at the static pages of the read-only web copy. */
+    static String documentsPanel(State s, boolean hosted) {
         StringBuilder h = new StringBuilder("<section class=\"panel\" id=\"docs\" aria-labelledby=\"docs-h\">")
                 .append("<h2 id=\"docs-h\">Documents</h2>");
         if (s.docs.isEmpty()) {
             return h.append("<p class=\"empty\">No documents yet. Run step 1.</p></section>").toString();
         }
-        h.append("<p class=\"lede\">Open one to see its questions, the right answers, what each model said, and where ")
-                .append("each fact sits in the text.</p>");
+        h.append("<p class=\"lede\">Open one to see its questions, the right answers, ")
+                .append(hosted ? "" : "what each model said, ").append("and where each fact sits in the text.</p>");
         // Rows: length. Columns: document number. Cells: the type and one link per language.
         Map<String, Map<String, String[]>> grid = new TreeMap<>();
         List<String> cols = new ArrayList<>();
@@ -397,7 +402,8 @@ final class Pages {
                             .append("</span><span class=\"langs\">");
                     for (String l : d[1].split(",")) {
                         if (l.isEmpty()) continue;
-                        h.append("<a href=\"/doc?id=").append(esc(d[0])).append("&amp;lang=").append(esc(l))
+                        h.append("<a href=\"").append(hosted ? "/doc/" + esc(d[0]) + "-" + esc(l) + ".html"
+                                        : "/doc?id=" + esc(d[0]) + "&amp;lang=" + esc(l))
                                 .append("\" title=\"").append(esc(langName(l))).append("\">").append(esc(shortLang(l)))
                                 .append("</a>");
                     }
@@ -625,6 +631,7 @@ final class Pages {
             .langs{display:flex;flex-wrap:wrap;gap:.25rem .75rem}
             .langs a{font-weight:500;padding-block:.15rem}
             .foot{color:var(--muted);font-size:.8125rem;margin-top:2rem}
+            .intro{margin-bottom:1.5rem}.cmd{margin:.5rem 0 0}
 
             /* document page */
             .sub-page h1{font-size:1.5rem;margin:.5rem 0 .25rem;letter-spacing:-.01em}

@@ -145,7 +145,7 @@ public final class WebUi {
             }
             switch (path) {
                 case "/" -> send(ex, 200, "text/html; charset=utf-8", Pages.index(this, first(q, "msg")));
-                case "/doc" -> send(ex, 200, "text/html; charset=utf-8", docPage(first(q, "id"), first(q, "lang")));
+                case "/doc" -> send(ex, 200, "text/html; charset=utf-8", docPage(first(q, "id"), first(q, "lang"), false));
                 case "/api/status" -> send(ex, 200, "application/json", new Gson().toJson(jobs.status()));
                 case "/api/log" -> {
                     long from = parseLong(first(q, "from"));
@@ -230,7 +230,8 @@ public final class WebUi {
 
     // ================================================================ document viewer
 
-    String docPage(String id, String lang) throws IOException {
+    /** The document viewer. hosted: the read-only web copy, which shows no model answers. */
+    static String docPage(String id, String lang, boolean hosted) throws IOException {
         if (id == null || !id.matches("d\\d{2}k-\\d+-(legal|research)") || lang == null
                 || !Config.KNOWN_LANGUAGES.contains(lang)) {
             return Pages.page("Document", "<p>Unknown document.</p><p><a href=\"/\">Back</a></p>");
@@ -242,7 +243,7 @@ public final class WebUi {
         }
         Renderer.RenderedDoc d = new DocStore(Main.DOCS).load(id, lang);
         StringBuilder h = new StringBuilder();
-        h.append("<p><a href=\"/#docs\">&larr; All documents</a></p>");
+        h.append("<p><a href=\"/").append(hosted ? "index.html" : "").append("#docs\">&larr; All documents</a></p>");
         h.append("<h1>").append(Pages.esc(Pages.docTitle(id))).append(" <span class=\"muted\">&middot; ")
                 .append(Pages.esc(Pages.langName(lang))).append("</span></h1><p class=\"muted\"><code>").append(Pages.esc(id))
                 .append("</code></p>");
@@ -253,8 +254,9 @@ public final class WebUi {
 
         // Questions and any model answers for this document.
         Map<String, Map<Integer, GradedAnswer>> answers = new LinkedHashMap<>();
-        for (Path f : List.of(Main.RESULTS.resolve("results.jsonl"), Main.RESULTS.resolve("pilot").resolve("results.jsonl"),
-                Main.RESULTS.resolve("demo").resolve("results.jsonl"))) {
+        List<Path> resultFiles = hosted ? List.of() : List.of(Main.RESULTS.resolve("results.jsonl"), Main.RESULTS.resolve("pilot").resolve("results.jsonl"),
+                Main.RESULTS.resolve("demo").resolve("results.jsonl"));
+        for (Path f : resultFiles) {
             for (ResultRow r : ResultStore.loadList(f)) {
                 if (!r.docId().equals(id) || !r.language().equals(lang) || r.injected()
                         || r.nominalTokens() != d.nominalTokens()) continue;
