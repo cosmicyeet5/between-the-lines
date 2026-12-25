@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>d04k-4-legal en</title><style>:root{color-scheme:light dark;
+  --ground:#f6f5f2;--panel:#fff;--ink:#1c1b19;--muted:#5d5a54;--line:rgba(28,27,25,.13);
+  --line-strong:rgba(28,27,25,.28);--accent:#0b5bd3;--accent-ink:#fff;--accent-soft:#e7effb;
+  --ok:#17703a;--ok-soft:#e5f2e9;--warn:#8a5a00;--warn-soft:#fbf1dc;--danger:#b3261e;
+  --term:#16171a;--term-ink:#e3e3de;
+  --r-sm:4px;--r-md:6px;--r-lg:8px;
+  --font:"Segoe UI Variable Text","Segoe UI","Noto Sans","Noto Sans Devanagari","Noto Sans Gujarati",
+    "Nirmala UI",system-ui,-apple-system,sans-serif;
+  --mono:"Cascadia Mono",Consolas,"SF Mono",ui-monospace,"Noto Sans Mono",monospace}
+@media (prefers-color-scheme:dark){:root{
+  --ground:#141413;--panel:#1d1d1b;--ink:#ecebe7;--muted:#a9a69f;--line:rgba(236,235,231,.12);
+  --line-strong:rgba(236,235,231,.26);--accent:#6ea8ff;--accent-ink:#0d1420;--accent-soft:#1d2a3d;
+  --ok:#6fcf8e;--ok-soft:#1b2d21;--warn:#e9b65c;--warn-soft:#33291a;--danger:#ff8a80;--term:#0e0e0d}}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:var(--font);font-size:1rem;line-height:1.5;color:var(--ink);background:var(--ground);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:80rem;margin-inline:auto;padding-inline:1.5rem}
+.skip{position:absolute;inset-inline-start:-999px}.skip:focus{inset-inline-start:1rem;top:.5rem;z-index:20;
+  background:var(--panel);padding:.5rem .75rem;border-radius:var(--r-sm)}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-sm)}
+code{font-family:var(--mono);font-size:.875em;background:var(--line);padding:.05em .35em;border-radius:var(--r-sm)}
+h2{font-size:1.125rem;line-height:1.3;margin:0 0 .25rem;font-weight:650;letter-spacing:-.005em}
+h3{font-size:1rem;line-height:1.35;margin:0;font-weight:600}
+.muted{color:var(--muted)}
+.hint{color:var(--muted);font-size:.875rem;margin:.75rem 0 0;max-width:62ch}
+.lede{color:var(--muted);margin:0 0 1rem;max-width:62ch}
+
+/* top bar */
+.top{background:var(--panel);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap}
+.name{margin:0;font-weight:700;font-size:1.0625rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.tagline{color:var(--muted);font-size:.875rem}
+.job{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;color:var(--muted);
+  font-variant-numeric:tabular-nums;min-height:2rem}
+.job .dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--line-strong)}
+.job.is-running{color:var(--ink)}.job.is-running .dot{background:var(--accent);animation:pulse 1.4s ease-in-out infinite}
+.job.is-down .dot{background:var(--danger)}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.job.is-running .dot{animation:none}}
+
+main{padding-block:1.5rem 3rem}
+.notice{margin:0 0 1.5rem;padding:.75rem 1rem;border-radius:var(--r-md);background:var(--accent-soft);
+  border:1px solid var(--line);max-width:62rem}
+.notice--warn{background:var(--warn-soft)}
+
+.layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.5rem;align-items:start}
+.col-main,.col-side{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;min-width:0}
+@media (max-width:60rem){.layout{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.25rem 1.5rem 1.5rem}
+#docs{margin-top:1.5rem}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.75rem}
+.panel-head h2{margin:0}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.75rem;padding:1rem 0;
+  border-bottom:1px solid var(--line)}
+.num{font-variant-numeric:tabular-nums;font-weight:600;color:var(--muted);width:1.75rem;height:1.75rem;
+  display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:50%;font-size:.8125rem;
+  margin-top:.05rem}
+.step-body{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1rem;align-items:start;margin:0}
+.step-body>*{grid-column:1}.step-body>.btn{grid-column:2;grid-row:1 / span 6;align-self:start}
+.step-head{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+.step p{margin:.25rem 0 0;color:var(--muted);max-width:62ch}
+.step p.blocked{color:var(--warn);font-size:.875rem}
+.tag{font-size:.8125rem;font-weight:500;line-height:1;padding:.3rem .5rem;border-radius:var(--r-sm);
+  border:1px solid var(--line-strong);color:var(--muted);white-space:nowrap}
+.tag--done{border-color:transparent;background:var(--ok-soft);color:var(--ok)}
+.tag--next{border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+@media (max-width:36rem){.step-body{grid-template-columns:minmax(0,1fr)}
+  .step-body>.btn{grid-column:1;grid-row:auto;margin-top:.75rem;justify-self:start}}
+
+.opts{border:0;padding:0;margin:.75rem 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1rem}
+.opts legend{font-size:.8125rem;font-weight:500;color:var(--muted);padding:0;margin-bottom:.25rem;float:left;width:100%}
+.check{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;cursor:pointer}
+.check input{width:1.05rem;height:1.05rem;accent-color:var(--accent);margin:0}
+.field{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;flex-wrap:wrap}
+.field input{font:inherit;width:5.5rem;min-height:2.25rem;padding:.25rem .5rem;border:1px solid var(--line-strong);
+  border-radius:var(--r-sm);background:var(--panel);color:var(--ink);font-variant-numeric:tabular-nums}
+.field .hint{margin:0}
+
+/* buttons: one primary shape, one quiet text style, one danger outline */
+.btn{font:inherit;font-weight:600;font-size:.9375rem;min-height:2.75rem;min-width:5.5rem;padding:0 1.25rem;
+  border-radius:var(--r-md);border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);
+  cursor:pointer;transition:transform .08s ease,background-color .15s ease,border-color .15s ease}
+.btn:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn--primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn--primary:hover:not(:disabled){background:var(--accent);filter:brightness(1.1)}
+.btn--quiet{background:transparent;color:var(--accent);border-color:transparent;min-width:0;padding:0 .75rem}
+.btn--quiet:hover:not(:disabled){background:var(--accent-soft);border-color:transparent}
+.btn--danger{background:transparent;color:var(--danger);border-color:currentColor;min-width:0}
+.btn--danger:hover:not(:disabled){background:var(--warn-soft);border-color:currentColor}
+.tools{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem;margin-top:1rem}
+.tools-label{color:var(--muted);font-size:.875rem;margin-inline-end:.5rem}
+form.inline{display:inline}
+
+/* output */
+#log{margin:0;background:var(--term);color:var(--term-ink);font-family:var(--mono);font-size:.8125rem;
+  line-height:1.55;padding:.875rem 1rem;border-radius:var(--r-md);height:22rem;overflow:auto;
+  white-space:pre-wrap;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#log:empty::before{content:"No output yet.";color:#8d8c86}
+
+/* key-value lists */
+.kv{margin:0;display:grid}
+.kv-row{display:grid;grid-template-columns:minmax(8rem,40%) minmax(0,1fr);gap:1rem;padding:.55rem 0;
+  border-bottom:1px solid var(--line)}
+.kv-row:last-child{border-bottom:0}
+dt{color:var(--muted)}dd{margin:0}
+h3.sub{font-size:.875rem;font-weight:600;margin:1rem 0 .25rem}
+.state{font-weight:600}.state--ok{color:var(--ok)}.state--off{color:var(--warn)}
+.numv{font-variant-numeric:tabular-nums}
+
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9375rem;font-variant-numeric:tabular-nums}
+th,td{text-align:start;padding:.6rem .75rem;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:.8125rem;font-weight:500;color:var(--muted);border-bottom-color:var(--line-strong);white-space:nowrap}
+tbody th{font-weight:600}
+th:first-child,td:first-child{padding-inline-start:0}
+.n{text-align:end}
+.empty{color:var(--muted);margin:.25rem 0 0}
+.docs td{min-width:9rem}
+.doctype{display:block;font-size:.8125rem;color:var(--muted);margin-bottom:.15rem}
+.langs{display:flex;flex-wrap:wrap;gap:.25rem .75rem}
+.langs a{font-weight:500;padding-block:.15rem}
+.foot{color:var(--muted);font-size:.8125rem;margin-top:2rem}
+.intro{margin-bottom:1.5rem}.cmd{margin:.5rem 0 0}
+
+/* document page */
+.sub-page h1{font-size:1.5rem;margin:.5rem 0 .25rem;letter-spacing:-.01em}
+.sub-page h2{margin-top:2rem}
+.sub-page>p{max-width:75ch}
+.sub-page table{background:var(--panel);font-size:.875rem}
+.sub-page th,.sub-page td{padding-inline:.6rem}
+.doc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:.5rem 1.75rem;
+  max-width:52rem;font-size:1rem;line-height:1.75}
+.doc p{max-width:68ch}
+mark{color:var(--ink);padding:.05em .15em;border-radius:2px}
+mark.TARGET{background:#cfe9d6}mark.DECOY{background:#f8dfa6}mark.NEIGHBOUR{background:#d6e4f7}
+@media (prefers-color-scheme:dark){mark.TARGET{background:#24452f}mark.DECOY{background:#4d3b14}
+  mark.NEIGHBOUR{background:#22364f}}
+.lab{display:inline-block;padding:.1rem .4rem;border-radius:var(--r-sm);font-size:.75rem;font-weight:600;
+  color:#fff;background:#555}
+.lab.CORRECT{background:#17703a}.lab.WRONG{background:#a8430a}.lab.CONFUSED{background:#E69F00;color:#1c1b19}
+.lab.GUESSED{background:#a0487d}.lab.FALSE_NOT_FOUND{background:#0b5bd3}.lab.INJECTED{background:#1c1b19}
+</style></head><body><a class="skip" href="#top">Skip to content</a><header class="top"><div class="wrap top-row"><a class="name" href="/">Between The Lines</a></div></header><main class="wrap sub-page" id="top"><p><a href="/index.html#docs">&larr; All documents</a></p><h1>Legal document, 4K, set 5 <span class="muted">&middot; English</span></h1><p class="muted"><code>d04k-4-legal</code></p><p class="muted">16,057 characters, about 4,014 tokens (estimate). Highlights: <mark class="TARGET">answer</mark> <mark class="DECOY">near-duplicate (lookalike)</mark> <mark class="NEIGHBOUR">same kind of fact, for a question whose answer is absent</mark></p><h2>Questions</h2><table><tr><th>#</th><th>Kind</th><th>Where</th><th>Question</th><th>Right answer</th><th>Near-duplicate</th></tr><tr><td>1</td><td>lookalike</td><td>start</td><td>What is the end date of the tenancy?</td><td>11 May 2028</td><td>7 May 2028</td></tr><tr><td>2</td><td>absent</td><td>none</td><td>What is the monthly rent for the premises?</td><td><i>not in the document</i></td><td></td></tr><tr><td>3</td><td>absent</td><td>none</td><td>Which clause contains the subletting rules?</td><td><i>not in the document</i></td><td></td></tr><tr><td>4</td><td>found</td><td>start</td><td>What is the late payment fee for a delayed rent instalment?</td><td>Rs 20,500</td><td></td></tr><tr><td>5</td><td>found</td><td>middle</td><td>How long is the lock-in period?</td><td>25 days</td><td></td></tr><tr><td>6</td><td>lookalike</td><td>end</td><td>Who is the attesting notary for the agreement?</td><td>Kunal Shah</td><td>Bhavna Shah</td></tr><tr><td>7</td><td>lookalike</td><td>middle</td><td>How many flats are there in the society?</td><td>527</td><td>257</td></tr><tr><td>8</td><td>found</td><td>end</td><td>What is the late payment interest rate on overdue amounts?</td><td>11%</td><td></td></tr></table><h2>Document</h2><div class="doc" lang="en"><p>RESIDENTIAL LEASE AGREEMENT</p><p>This agreement is made at Pune between Isha Mehta, the owner of the premises, and Gauri Kulkarni, who will live in them.</p><p>The deposit held by Isha Mehta does not earn interest for Gauri Kulkarni unless agreed otherwise. Gauri Kulkarni may not use the deposit in place of rent unless Isha Mehta agrees in writing. Any deduction from the deposit must be explained in writing and backed by bills.</p><p>Any change in the bank account used for payments must be told to Isha Mehta in writing. Isha Mehta shall likewise inform Gauri Kulkarni of any change in the account for receiving rent. A payment made to an old account before notice of a change is not the payer&#39;s fault.</p><p><mark class="NEIGHBOUR" title="L_C_UTILITIES (neighbour, at 4%)">The utility billing rules are set out in Clause 11.5.</mark> Both parties shall keep a written record of this term.</p><p>Gauri Kulkarni shall compensate Isha Mehta for loss caused by a breach of this agreement by Gauri Kulkarni. Loss suffered by Gauri Kulkarni because Isha Mehta broke this agreement will be made good by Isha Mehta. Neither party is responsible for losses that could not reasonably have been foreseen.</p><p>Every vehicle parked in the building must have valid papers and insurance. Washing vehicles in the parking area is allowed only where the society permits it. Gauri Kulkarni shall have any vehicle that leaks oil repaired to protect the parking floor.</p><p>Either party may end this agreement as set out in its termination provisions. Payments that fell due before termination remain payable after it. When the agreement ends, Gauri Kulkarni will hand back the premises empty.</p><p><mark class="TARGET" title="L_END (target, at 10%)">This tenancy comes to an end on its end date, 11 May 2028.</mark> The parties agree that this term is fair and reasonable.</p><p>Whether residents may use the terrace depends on the society rules. Gauri Kulkarni shall not store personal items on the terrace. Gatherings on the terrace require the permission of the society.</p><p><mark class="TARGET" title="L_LATEFEE (target, at 12%)">The late payment fee for each delayed instalment of rent is Rs 20,500.</mark> Both parties shall keep a written record of this term.</p><p>Before leaving, Gauri Kulkarni will give Isha Mehta a forwarding address. Letters arriving for Gauri Kulkarni after the tenancy shall be forwarded or kept for collection. Letters addressed to Gauri Kulkarni will not be opened by Isha Mehta.</p><p>Headings in this agreement are for convenience only and do not change its meaning. Where the context allows, the singular includes the plural and the plural includes the singular. References to a party include its legal heirs and permitted successors.</p><p>A photograph and proof of identity of Gauri Kulkarni have been given to Isha Mehta. Isha Mehta shall keep these documents securely and not share them with others. Once no longer needed, the documents will be returned or securely destroyed.</p><p>No discrimination on grounds of religion, caste, gender or food habits will be made by Isha Mehta. Society rules must be applied equally to every resident. Any concern about unfair treatment may be raised with Isha Mehta in writing.</p><p>Isha Mehta is responsible for fixing damp walls and leaking ceilings. Early signs of damp should be reported quickly to keep the damage from spreading. Belongings damaged by leakage are not covered unless Isha Mehta was careless after being told.</p><p>Membership of the society and the right to vote at its meetings stay with Isha Mehta. Where permitted, Gauri Kulkarni may sit in on society meetings without voting. Isha Mehta shall pass on to Gauri Kulkarni any society decision that affects daily living.</p><p>Both parties shall keep the financial terms of this agreement confidential. Sharing is permitted when the law requires it or with legal and tax advisers. The duty to keep the terms private continues even after the tenancy is over.</p><p>Gauri Kulkarni may change the lock of the main door for security reasons after informing Isha Mehta. Gauri Kulkarni should offer Isha Mehta a spare key to any new lock, for use in emergencies only. The original lock must be refitted or left in good order at the end of the tenancy.</p><p>Pets may be kept only if they are allowed by the society rules and do not disturb neighbours. Pet waste in shared areas must be cleaned up promptly by Gauri Kulkarni. Damage caused by pets to the premises shall be made good by Gauri Kulkarni.</p><p>Gauri Kulkarni agrees to separate wet and dry waste in line with the rules of the local municipal body. Garbage should be left only at the collection points marked by the society, never in the corridors. Hazardous items such as batteries and broken glass should be wrapped and disposed of separately.</p><p>Isha Mehta may enter the premises for inspection after giving reasonable notice to Gauri Kulkarni. Inspection visits should, as far as possible, be fixed at a time that suits Gauri Kulkarni. In an emergency like a fire or a serious leak, Isha Mehta may enter without prior notice.</p><p>Smoking inside the premises is discouraged and is not allowed in common areas. Stains or smells caused by smoking may be treated as damage beyond normal wear. Cigarette ends must never be thrown from windows or the balcony.</p><p>The keys named in the inventory have been given to Gauri Kulkarni by Isha Mehta. Gauri Kulkarni may make extra copies of keys for family members. Every key, including any copies made, shall be handed back at the end of the tenancy.</p><p>Either party may appoint a representative to deal with routine matters under this agreement. Such an appointment must be told to the other party in writing. Without special authority, a representative cannot change any term of this agreement.</p><p>Loss of income or business opportunity is not recoverable from the other party. This limit does not apply to deliberate wrongdoing or fraud. This limit does not apply where a party has acted dishonestly.</p><p>If a neighbour or other person makes a claim arising from the use of the premises, the parties shall inform each other. The party whose actions caused the claim will handle it and bear its cost. The other party shall give reasonable help in dealing with the claim.</p><p>Any named guarantor agrees to pay what Gauri Kulkarni does not pay. Before a claim is made against the guarantor, the guarantor will be informed. The guarantee ends once every amount due under this agreement is paid.</p><p><mark class="DECOY" title="L_INSPECTION (decoy, at 39%)">The first inspection date is fixed as 7 May 2028.</mark> The parties agree that this term is fair and reasonable.</p><p>In this agreement, the premises means the flat described in the first schedule, with its fittings. The tenancy is the period for which Gauri Kulkarni has the right to live in the premises. The building means the structure in which the premises are located.</p><p>Drivers working for Gauri Kulkarni must wait only in the areas marked by the society. Staff such as drivers must follow the building&#39;s rules on behaviour and cleanliness. Vehicles shall not be left with engines running in the compound.</p><p>If tax must be deducted from rent by law, Gauri Kulkarni will deduct it and issue a certificate. Isha Mehta will supply a valid tax identification number for this. Each party shall bear its own tax obligations arising from this agreement.</p><p>Isha Mehta confirms that, to the best of their knowledge, the building is structurally safe. Gauri Kulkarni shall report any cracks, sagging or other signs of structural weakness at once. A qualified engineer will be asked by Isha Mehta to examine any structural concern.</p><p>Power cuts by the electricity supplier are outside the control of Isha Mehta. Use of any backup generator run by the society follows the society&#39;s rules. Gauri Kulkarni should protect sensitive electronic equipment with a suitable surge protector.</p><p>The refund of the deposit shall be made by bank transfer to the account of Gauri Kulkarni. Before moving out, Gauri Kulkarni should give Isha Mehta the correct bank details. Any delay in the refund caused by incorrect details shall not be held against Isha Mehta.</p><p><mark class="DECOY" title="L_TANK (decoy, at 49%)">The water storage capacity of the overhead tank is 257 litres.</mark> Neither party may change this term on its own.</p><p>Delay in enforcing any term does not mean that the right to enforce it is given up. A party can waive a breach only by saying so in writing. Waiving one breach does not waive any later breach.</p><p><mark class="TARGET" title="L_FLATS (target, at 51%)">The number of flats in the society is 527.</mark> This term is to be read together with the rest of this agreement.</p><p>The purpose of an inspection is to check the condition of the premises, not to inconvenience anyone. Isha Mehta may be accompanied by a repair person during an inspection. Gauri Kulkarni may be present during any inspection.</p><p><mark class="TARGET" title="L_LOCKIN (target, at 53%)">The lock-in period of this agreement is 25 days.</mark> This term has been explained to both parties.</p><p>Drainage lines shall not be used to dispose of oil, plastic or other solid waste. The society looks after blockages in the shared drainage lines. Gauri Kulkarni shall allow access to the premises for drainage repairs when required.</p><p>Insurance of the structure against fire and natural disasters is the duty of Isha Mehta. Personal property of Gauri Kulkarni is not covered by the building insurance of Isha Mehta. Each party shall inform the other promptly of any event that may lead to an insurance claim.</p><p>Any change to this agreement must be written down and signed by both parties. A change agreed over the phone or by message takes effect only once confirmed in writing. Each signed change shall be attached to this agreement.</p><p>Isha Mehta shall issue a receipt for every payment received from Gauri Kulkarni. An electronic receipt sent by email or message is as valid as a paper one. A receipt may be given in electronic form if both parties agree.</p><p>If talks do not settle a disagreement, the parties may try mediation before going to court. Both parties must accept the mediator as a neutral person. The cost of mediation shall be shared equally unless the parties agree otherwise.</p><p>The parties may agree to renew this tenancy on terms acceptable to both. Any renewal must be put in a new written agreement. Until a renewal is signed, the terms of this agreement continue only as the law allows.</p><p><mark class="DECOY" title="L_AGENT (decoy, at 62%)">The estate agent who arranged this tenancy is Bhavna Shah.</mark> This term has been explained to both parties.</p><p>Gauri Kulkarni shall not put up signboards or advertisements on the outside of the premises. A simple name plate at the main door is allowed. Temporary festive decorations are allowed if they leave the walls undamaged.</p><p>Gauri Kulkarni is free to celebrate festivals and practise religion at home. These practices must not create a fire risk or cause unreasonable disturbance. Religious practices shall not cause a fire risk or disturb neighbours.</p><p>If Isha Mehta decides to sell the premises, Gauri Kulkarni shall be informed in writing. Gauri Kulkarni shall allow buyers to view the premises at reasonable times after notice. A sale does not end this tenancy unless the parties agree otherwise.</p><p>Any notice under this agreement shall be in writing. Notices may be delivered by hand, by registered post or by email. An emailed notice counts as delivered once it arrives in the recipient&#39;s inbox.</p><p>The schedules attached to this agreement form part of it. The first schedule describes the premises and the second schedule lists the fixtures and furniture. The schedules may be updated only by written agreement.</p><p>One parking space allotted to the premises may be used by Gauri Kulkarni. Cars and scooters must be parked only in the allotted space, never across driveways. Any extra parking will be charged by the society as per its rules.</p><p>Isha Mehta shall consider reasonable requests to make the premises more accessible. With consent, Gauri Kulkarni may make small changes for accessibility at their own cost. Requests shall be made in writing and answered within a reasonable time.</p><p>This agreement is written in English and has been explained to both parties in a language they follow. Where a translated copy differs from the English text, the English text will be followed. Gauri Kulkarni has received a copy of this agreement for reference.</p><p>Belongings left in the premises after the tenancy may be treated as abandoned once notice is given. Gauri Kulkarni will be given a fair opportunity to collect any items left behind. The cost of clearing abandoned items may be recovered from Gauri Kulkarni.</p><p>When nobody is at home, the main door should always be locked. Loss of personal belongings from the premises is not the responsibility of Isha Mehta. Windows and balcony doors should be closed when the premises are empty.</p><p>Any disagreement should first be discussed openly and honestly between the parties. Problems should be raised early rather than being left to grow. Each party shall respond to the concerns of the other within a reasonable time.</p><p>Where the building has a pool, gym or clubhouse, its use follows the society rules. The society may charge a separate fee for these facilities. Guests may use these facilities only together with a resident.</p><p>Gauri Kulkarni shall not repaint the walls in a different colour without the consent of Isha Mehta. Small marks and nail holes are treated as normal wear and tear. Small nail holes made for hanging pictures are treated as normal use.</p><p>Meter readings for all utilities will be noted by both parties when the tenancy begins. Charges for the period before the start of the tenancy remain with Isha Mehta. At the end of the tenancy, final readings shall be taken together.</p><p>If either party breaks a term, the other party shall give written notice describing the breach. The party at fault will be given a fair opportunity to correct the breach. Further action may be taken only if the breach is not corrected.</p><p>Parcels may be collected at the gate or delivered to the door, as allowed by the society. Parcels left with the security staff are kept at the risk of the resident. Gauri Kulkarni should collect parcels promptly to avoid crowding at the gate.</p><p>Gauri Kulkarni may arrange an internet connection at the premises at their own cost. No holes may be drilled through outer walls for cables without the agreement of Isha Mehta. Cables shall be laid neatly and shall not be fixed across common walls.</p><p><mark class="TARGET" title="L_INTEREST (target, at 88%)">The late payment interest rate on overdue amounts is 11% a year.</mark> This term applies throughout the tenancy.</p><p>The witnesses confirm by their signatures that the parties signed in front of them. The witnesses have no rights or duties under this agreement. The signature page records the names and addresses of the witnesses.</p><p><mark class="TARGET" title="L_NOTARY (target, at 90%)">The attesting notary for this agreement is Kunal Shah.</mark> This term has been explained to both parties.</p><p>Where the law requires it, this agreement shall be registered with the proper authority. The parties will attend the registration office, or register online, when required. A copy of the registered agreement shall be given to each party.</p><p>Both parties will sign a move-in checklist that records the condition of every room. Photographs may be added to the checklist as evidence of the condition. The checklist will be the reference point when the premises are checked at the end.</p><p>All payments under this agreement shall be made by bank transfer to the account nominated in writing by Isha Mehta. The parties have agreed that cash will not be used for any payment unless they first agree otherwise in writing. Money counts as paid on the day it is credited, not on the day the transfer is started.</p><p>Municipal property tax on the premises is payable by Isha Mehta unless the parties agree otherwise. Municipal water charges will be paid in the way set out in this agreement. Each party shall show proof of payment of its taxes and charges on request.</p><p>The fixtures listed in the schedule belong to Isha Mehta and remain in the premises. Reasonable care must be taken of every fixture while Gauri Kulkarni lives in the premises. Gauri Kulkarni shall not remove any fixture from the premises.</p><p>Only Gauri Kulkarni and the immediate family members named at the time of signing may live in the premises. Any additional long-term occupant requires the prior written consent of Isha Mehta. Any change in the people living at the premises shall be reported to Isha Mehta.
+</p></div></main></body></html>

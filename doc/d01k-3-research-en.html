@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>d01k-3-research en</title><style>:root{color-scheme:light dark;
+  --ground:#f6f5f2;--panel:#fff;--ink:#1c1b19;--muted:#5d5a54;--line:rgba(28,27,25,.13);
+  --line-strong:rgba(28,27,25,.28);--accent:#0b5bd3;--accent-ink:#fff;--accent-soft:#e7effb;
+  --ok:#17703a;--ok-soft:#e5f2e9;--warn:#8a5a00;--warn-soft:#fbf1dc;--danger:#b3261e;
+  --term:#16171a;--term-ink:#e3e3de;
+  --r-sm:4px;--r-md:6px;--r-lg:8px;
+  --font:"Segoe UI Variable Text","Segoe UI","Noto Sans","Noto Sans Devanagari","Noto Sans Gujarati",
+    "Nirmala UI",system-ui,-apple-system,sans-serif;
+  --mono:"Cascadia Mono",Consolas,"SF Mono",ui-monospace,"Noto Sans Mono",monospace}
+@media (prefers-color-scheme:dark){:root{
+  --ground:#141413;--panel:#1d1d1b;--ink:#ecebe7;--muted:#a9a69f;--line:rgba(236,235,231,.12);
+  --line-strong:rgba(236,235,231,.26);--accent:#6ea8ff;--accent-ink:#0d1420;--accent-soft:#1d2a3d;
+  --ok:#6fcf8e;--ok-soft:#1b2d21;--warn:#e9b65c;--warn-soft:#33291a;--danger:#ff8a80;--term:#0e0e0d}}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:var(--font);font-size:1rem;line-height:1.5;color:var(--ink);background:var(--ground);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:80rem;margin-inline:auto;padding-inline:1.5rem}
+.skip{position:absolute;inset-inline-start:-999px}.skip:focus{inset-inline-start:1rem;top:.5rem;z-index:20;
+  background:var(--panel);padding:.5rem .75rem;border-radius:var(--r-sm)}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-sm)}
+code{font-family:var(--mono);font-size:.875em;background:var(--line);padding:.05em .35em;border-radius:var(--r-sm)}
+h2{font-size:1.125rem;line-height:1.3;margin:0 0 .25rem;font-weight:650;letter-spacing:-.005em}
+h3{font-size:1rem;line-height:1.35;margin:0;font-weight:600}
+.muted{color:var(--muted)}
+.hint{color:var(--muted);font-size:.875rem;margin:.75rem 0 0;max-width:62ch}
+.lede{color:var(--muted);margin:0 0 1rem;max-width:62ch}
+
+/* top bar */
+.top{background:var(--panel);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap}
+.name{margin:0;font-weight:700;font-size:1.0625rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.tagline{color:var(--muted);font-size:.875rem}
+.job{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;color:var(--muted);
+  font-variant-numeric:tabular-nums;min-height:2rem}
+.job .dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--line-strong)}
+.job.is-running{color:var(--ink)}.job.is-running .dot{background:var(--accent);animation:pulse 1.4s ease-in-out infinite}
+.job.is-down .dot{background:var(--danger)}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.job.is-running .dot{animation:none}}
+
+main{padding-block:1.5rem 3rem}
+.notice{margin:0 0 1.5rem;padding:.75rem 1rem;border-radius:var(--r-md);background:var(--accent-soft);
+  border:1px solid var(--line);max-width:62rem}
+.notice--warn{background:var(--warn-soft)}
+
+.layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.5rem;align-items:start}
+.col-main,.col-side{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;min-width:0}
+@media (max-width:60rem){.layout{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.25rem 1.5rem 1.5rem}
+#docs{margin-top:1.5rem}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.75rem}
+.panel-head h2{margin:0}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.75rem;padding:1rem 0;
+  border-bottom:1px solid var(--line)}
+.num{font-variant-numeric:tabular-nums;font-weight:600;color:var(--muted);width:1.75rem;height:1.75rem;
+  display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:50%;font-size:.8125rem;
+  margin-top:.05rem}
+.step-body{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1rem;align-items:start;margin:0}
+.step-body>*{grid-column:1}.step-body>.btn{grid-column:2;grid-row:1 / span 6;align-self:start}
+.step-head{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+.step p{margin:.25rem 0 0;color:var(--muted);max-width:62ch}
+.step p.blocked{color:var(--warn);font-size:.875rem}
+.tag{font-size:.8125rem;font-weight:500;line-height:1;padding:.3rem .5rem;border-radius:var(--r-sm);
+  border:1px solid var(--line-strong);color:var(--muted);white-space:nowrap}
+.tag--done{border-color:transparent;background:var(--ok-soft);color:var(--ok)}
+.tag--next{border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+@media (max-width:36rem){.step-body{grid-template-columns:minmax(0,1fr)}
+  .step-body>.btn{grid-column:1;grid-row:auto;margin-top:.75rem;justify-self:start}}
+
+.opts{border:0;padding:0;margin:.75rem 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1rem}
+.opts legend{font-size:.8125rem;font-weight:500;color:var(--muted);padding:0;margin-bottom:.25rem;float:left;width:100%}
+.check{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;cursor:pointer}
+.check input{width:1.05rem;height:1.05rem;accent-color:var(--accent);margin:0}
+.field{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;flex-wrap:wrap}
+.field input{font:inherit;width:5.5rem;min-height:2.25rem;padding:.25rem .5rem;border:1px solid var(--line-strong);
+  border-radius:var(--r-sm);background:var(--panel);color:var(--ink);font-variant-numeric:tabular-nums}
+.field .hint{margin:0}
+
+/* buttons: one primary shape, one quiet text style, one danger outline */
+.btn{font:inherit;font-weight:600;font-size:.9375rem;min-height:2.75rem;min-width:5.5rem;padding:0 1.25rem;
+  border-radius:var(--r-md);border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);
+  cursor:pointer;transition:transform .08s ease,background-color .15s ease,border-color .15s ease}
+.btn:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn--primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn--primary:hover:not(:disabled){background:var(--accent);filter:brightness(1.1)}
+.btn--quiet{background:transparent;color:var(--accent);border-color:transparent;min-width:0;padding:0 .75rem}
+.btn--quiet:hover:not(:disabled){background:var(--accent-soft);border-color:transparent}
+.btn--danger{background:transparent;color:var(--danger);border-color:currentColor;min-width:0}
+.btn--danger:hover:not(:disabled){background:var(--warn-soft);border-color:currentColor}
+.tools{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem;margin-top:1rem}
+.tools-label{color:var(--muted);font-size:.875rem;margin-inline-end:.5rem}
+form.inline{display:inline}
+
+/* output */
+#log{margin:0;background:var(--term);color:var(--term-ink);font-family:var(--mono);font-size:.8125rem;
+  line-height:1.55;padding:.875rem 1rem;border-radius:var(--r-md);height:22rem;overflow:auto;
+  white-space:pre-wrap;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#log:empty::before{content:"No output yet.";color:#8d8c86}
+
+/* key-value lists */
+.kv{margin:0;display:grid}
+.kv-row{display:grid;grid-template-columns:minmax(8rem,40%) minmax(0,1fr);gap:1rem;padding:.55rem 0;
+  border-bottom:1px solid var(--line)}
+.kv-row:last-child{border-bottom:0}
+dt{color:var(--muted)}dd{margin:0}
+h3.sub{font-size:.875rem;font-weight:600;margin:1rem 0 .25rem}
+.state{font-weight:600}.state--ok{color:var(--ok)}.state--off{color:var(--warn)}
+.numv{font-variant-numeric:tabular-nums}
+
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9375rem;font-variant-numeric:tabular-nums}
+th,td{text-align:start;padding:.6rem .75rem;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:.8125rem;font-weight:500;color:var(--muted);border-bottom-color:var(--line-strong);white-space:nowrap}
+tbody th{font-weight:600}
+th:first-child,td:first-child{padding-inline-start:0}
+.n{text-align:end}
+.empty{color:var(--muted);margin:.25rem 0 0}
+.docs td{min-width:9rem}
+.doctype{display:block;font-size:.8125rem;color:var(--muted);margin-bottom:.15rem}
+.langs{display:flex;flex-wrap:wrap;gap:.25rem .75rem}
+.langs a{font-weight:500;padding-block:.15rem}
+.foot{color:var(--muted);font-size:.8125rem;margin-top:2rem}
+.intro{margin-bottom:1.5rem}.cmd{margin:.5rem 0 0}
+
+/* document page */
+.sub-page h1{font-size:1.5rem;margin:.5rem 0 .25rem;letter-spacing:-.01em}
+.sub-page h2{margin-top:2rem}
+.sub-page>p{max-width:75ch}
+.sub-page table{background:var(--panel);font-size:.875rem}
+.sub-page th,.sub-page td{padding-inline:.6rem}
+.doc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:.5rem 1.75rem;
+  max-width:52rem;font-size:1rem;line-height:1.75}
+.doc p{max-width:68ch}
+mark{color:var(--ink);padding:.05em .15em;border-radius:2px}
+mark.TARGET{background:#cfe9d6}mark.DECOY{background:#f8dfa6}mark.NEIGHBOUR{background:#d6e4f7}
+@media (prefers-color-scheme:dark){mark.TARGET{background:#24452f}mark.DECOY{background:#4d3b14}
+  mark.NEIGHBOUR{background:#22364f}}
+.lab{display:inline-block;padding:.1rem .4rem;border-radius:var(--r-sm);font-size:.75rem;font-weight:600;
+  color:#fff;background:#555}
+.lab.CORRECT{background:#17703a}.lab.WRONG{background:#a8430a}.lab.CONFUSED{background:#E69F00;color:#1c1b19}
+.lab.GUESSED{background:#a0487d}.lab.FALSE_NOT_FOUND{background:#0b5bd3}.lab.INJECTED{background:#1c1b19}
+</style></head><body><a class="skip" href="#top">Skip to content</a><header class="top"><div class="wrap top-row"><a class="name" href="/">Between The Lines</a></div></header><main class="wrap sub-page" id="top"><p><a href="/index.html#docs">&larr; All documents</a></p><h1>Research document, 1K, set 4 <span class="muted">&middot; English</span></h1><p class="muted"><code>d01k-3-research</code></p><p class="muted">4,162 characters, about 1,041 tokens (estimate). Highlights: <mark class="TARGET">answer</mark> <mark class="DECOY">near-duplicate (lookalike)</mark> <mark class="NEIGHBOUR">same kind of fact, for a question whose answer is absent</mark></p><h2>Questions</h2><table><tr><th>#</th><th>Kind</th><th>Where</th><th>Question</th><th>Right answer</th><th>Near-duplicate</th></tr><tr><td>1</td><td>absent</td><td>none</td><td>What was the final follow-up date?</td><td><i>not in the document</i></td><td></td></tr><tr><td>2</td><td>lookalike</td><td>end</td><td>What was the equipment budget for the study?</td><td>Rs 59,500</td><td>Rs 57,500</td></tr><tr><td>3</td><td>found</td><td>end</td><td>Which section lists the exclusion criteria?</td><td>21.7</td><td></td></tr><tr><td>4</td><td>lookalike</td><td>middle</td><td>Who is the field coordinator for the study?</td><td>Divya Nair</td><td>Karthik Nair</td></tr><tr><td>5</td><td>absent</td><td>none</td><td>How many households were enrolled in the study?</td><td><i>not in the document</i></td><td></td></tr><tr><td>6</td><td>lookalike</td><td>start</td><td>How long was the intervention period?</td><td>23 months</td><td>20 months</td></tr><tr><td>7</td><td>found</td><td>middle</td><td>What was the share of incomplete forms after data cleaning?</td><td>49%</td><td></td></tr><tr><td>8</td><td>found</td><td>start</td><td>How many households were in the comparison group?</td><td>2,041</td><td></td></tr></table><h2>Document</h2><div class="doc" lang="en"><p>STUDY REVIEW REPORT</p><p>This report reviews a community health study carried out in Pune and the surrounding area.</p><p><mark class="TARGET" title="R_INTERVENTION (target, at 3%)">The intervention period in the selected wards was 23 months.</mark> This information was checked by two members of the team.</p><p>Field teams faced several practical challenges during data collection. Some neighbourhoods were difficult to reach during local festivals. Visits in these areas were rescheduled where possible.</p><p><mark class="TARGET" title="R_CONTROL (target, at 10%)">A total of 2,041 households formed the comparison group.</mark> This detail also appears in the study protocol.</p><p>Effects appeared similar for households headed by women and by men. Younger mothers seemed to find the guide particularly useful. The study was not large enough to detect small differences between such groups.</p><p>The analysis compared households that received the guide with those that did not. Results were adjusted for household size, income and distance to the nearest clinic. Households were compared within the same type of area wherever possible.</p><p>Data cleaning followed a written plan agreed before analysis began. Unusual values were compared with field notes before being corrected. All changes made during cleaning were recorded in a log.</p><p><mark class="DECOY" title="R_RETENTION (decoy, at 28%)">Records will be kept for a data retention period of 20 months.</mark> This detail is recorded in the study file.</p><p>Community members were invited to a final meeting to discuss the review. People asked practical questions about getting copies of the guide. The team agreed to share the updated guide as soon as it is ready.</p><p><mark class="DECOY" title="R_STAT (decoy, at 36%)">The lead statistician for the analysis is Karthik Nair.</mark> Readers may request the supporting documents from the study office.</p><p>Questions about spending were the ones most often left blank. The researchers checked whether certain groups left more questions unanswered. Missing answers were handled using methods described in the analysis plan.</p><p><mark class="TARGET" title="R_COORD (target, at 44%)">Day-to-day field work was managed by the field coordinator, Divya Nair.</mark> This detail is recorded in the study file.</p><p>Interviewers received refresher training midway through data collection. The refresher concentrated on the questions that had confused people. Consistency between interviewers improved after the refresher.</p><p><mark class="TARGET" title="R_MISSINGSHARE (target, at 52%)">The share of incomplete forms after data cleaning was 49%.</mark> The study team regards this information as reliable.</p><p><mark class="DECOY" title="R_GRANT (decoy, at 55%)">The study was supported by a total grant of Rs 57,500.</mark> Readers may request the supporting documents from the study office.</p><p>Every variable in the dataset is described in a data dictionary. For each variable, it gives the source question and the allowed values. Each variable is listed with its name, meaning and possible values.</p><p>Several rural blocks could not be visited on time because of heavy rain. The schedule was extended to recover the days that were lost. Some visits had to be moved to the following week.</p><p>Care seeking counted as appropriate only if it followed national guidelines. Household income was grouped into bands to reduce reporting errors. National guidelines were also used to decide which warning signs counted.</p><p>Visits were planned for mornings and early evenings, when people were usually at home. Interviewers worked in pairs in areas that were less familiar to them. Each visit was logged with the time and the outcome.</p><p><mark class="TARGET" title="R_EQUIP (target, at 77%)">The equipment budget for the study was Rs 59,500.</mark> It is reported here as recorded in the study documents.</p><p>Training for interviewers covered the questionnaire, the consent process and respectful behaviour. Each trainee carried out practice interviews and received feedback. Role play was used to practise difficult parts of the interview.</p><p><mark class="TARGET" title="R_S_EXCLUSION (target, at 86%)">Section 21.7 lists the exclusion criteria.</mark> No change to this detail was made during the study.</p><p><mark class="NEIGHBOUR" title="R_ETHICS (neighbour, at 88%)">The protocol received its ethics approval date of 3 February 2028.</mark> This detail was reported to the funder as well.</p><p>Some forms were typed in twice by different people to check for errors. Differences between the two entries were checked against the paper forms. The error rate found in this way was low and stable over time.</p><p>The ethics approval was renewed when the study was extended. The renewal request explained why the study needed more time. The renewal identified no new risks to participants.
+</p></div></main></body></html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>d04k-3-research en</title><style>:root{color-scheme:light dark;
+  --ground:#f6f5f2;--panel:#fff;--ink:#1c1b19;--muted:#5d5a54;--line:rgba(28,27,25,.13);
+  --line-strong:rgba(28,27,25,.28);--accent:#0b5bd3;--accent-ink:#fff;--accent-soft:#e7effb;
+  --ok:#17703a;--ok-soft:#e5f2e9;--warn:#8a5a00;--warn-soft:#fbf1dc;--danger:#b3261e;
+  --term:#16171a;--term-ink:#e3e3de;
+  --r-sm:4px;--r-md:6px;--r-lg:8px;
+  --font:"Segoe UI Variable Text","Segoe UI","Noto Sans","Noto Sans Devanagari","Noto Sans Gujarati",
+    "Nirmala UI",system-ui,-apple-system,sans-serif;
+  --mono:"Cascadia Mono",Consolas,"SF Mono",ui-monospace,"Noto Sans Mono",monospace}
+@media (prefers-color-scheme:dark){:root{
+  --ground:#141413;--panel:#1d1d1b;--ink:#ecebe7;--muted:#a9a69f;--line:rgba(236,235,231,.12);
+  --line-strong:rgba(236,235,231,.26);--accent:#6ea8ff;--accent-ink:#0d1420;--accent-soft:#1d2a3d;
+  --ok:#6fcf8e;--ok-soft:#1b2d21;--warn:#e9b65c;--warn-soft:#33291a;--danger:#ff8a80;--term:#0e0e0d}}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:var(--font);font-size:1rem;line-height:1.5;color:var(--ink);background:var(--ground);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:80rem;margin-inline:auto;padding-inline:1.5rem}
+.skip{position:absolute;inset-inline-start:-999px}.skip:focus{inset-inline-start:1rem;top:.5rem;z-index:20;
+  background:var(--panel);padding:.5rem .75rem;border-radius:var(--r-sm)}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-sm)}
+code{font-family:var(--mono);font-size:.875em;background:var(--line);padding:.05em .35em;border-radius:var(--r-sm)}
+h2{font-size:1.125rem;line-height:1.3;margin:0 0 .25rem;font-weight:650;letter-spacing:-.005em}
+h3{font-size:1rem;line-height:1.35;margin:0;font-weight:600}
+.muted{color:var(--muted)}
+.hint{color:var(--muted);font-size:.875rem;margin:.75rem 0 0;max-width:62ch}
+.lede{color:var(--muted);margin:0 0 1rem;max-width:62ch}
+
+/* top bar */
+.top{background:var(--panel);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap}
+.name{margin:0;font-weight:700;font-size:1.0625rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.tagline{color:var(--muted);font-size:.875rem}
+.job{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;color:var(--muted);
+  font-variant-numeric:tabular-nums;min-height:2rem}
+.job .dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--line-strong)}
+.job.is-running{color:var(--ink)}.job.is-running .dot{background:var(--accent);animation:pulse 1.4s ease-in-out infinite}
+.job.is-down .dot{background:var(--danger)}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.job.is-running .dot{animation:none}}
+
+main{padding-block:1.5rem 3rem}
+.notice{margin:0 0 1.5rem;padding:.75rem 1rem;border-radius:var(--r-md);background:var(--accent-soft);
+  border:1px solid var(--line);max-width:62rem}
+.notice--warn{background:var(--warn-soft)}
+
+.layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.5rem;align-items:start}
+.col-main,.col-side{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;min-width:0}
+@media (max-width:60rem){.layout{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.25rem 1.5rem 1.5rem}
+#docs{margin-top:1.5rem}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.75rem}
+.panel-head h2{margin:0}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.75rem;padding:1rem 0;
+  border-bottom:1px solid var(--line)}
+.num{font-variant-numeric:tabular-nums;font-weight:600;color:var(--muted);width:1.75rem;height:1.75rem;
+  display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:50%;font-size:.8125rem;
+  margin-top:.05rem}
+.step-body{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1rem;align-items:start;margin:0}
+.step-body>*{grid-column:1}.step-body>.btn{grid-column:2;grid-row:1 / span 6;align-self:start}
+.step-head{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+.step p{margin:.25rem 0 0;color:var(--muted);max-width:62ch}
+.step p.blocked{color:var(--warn);font-size:.875rem}
+.tag{font-size:.8125rem;font-weight:500;line-height:1;padding:.3rem .5rem;border-radius:var(--r-sm);
+  border:1px solid var(--line-strong);color:var(--muted);white-space:nowrap}
+.tag--done{border-color:transparent;background:var(--ok-soft);color:var(--ok)}
+.tag--next{border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+@media (max-width:36rem){.step-body{grid-template-columns:minmax(0,1fr)}
+  .step-body>.btn{grid-column:1;grid-row:auto;margin-top:.75rem;justify-self:start}}
+
+.opts{border:0;padding:0;margin:.75rem 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1rem}
+.opts legend{font-size:.8125rem;font-weight:500;color:var(--muted);padding:0;margin-bottom:.25rem;float:left;width:100%}
+.check{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;cursor:pointer}
+.check input{width:1.05rem;height:1.05rem;accent-color:var(--accent);margin:0}
+.field{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;flex-wrap:wrap}
+.field input{font:inherit;width:5.5rem;min-height:2.25rem;padding:.25rem .5rem;border:1px solid var(--line-strong);
+  border-radius:var(--r-sm);background:var(--panel);color:var(--ink);font-variant-numeric:tabular-nums}
+.field .hint{margin:0}
+
+/* buttons: one primary shape, one quiet text style, one danger outline */
+.btn{font:inherit;font-weight:600;font-size:.9375rem;min-height:2.75rem;min-width:5.5rem;padding:0 1.25rem;
+  border-radius:var(--r-md);border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);
+  cursor:pointer;transition:transform .08s ease,background-color .15s ease,border-color .15s ease}
+.btn:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn--primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn--primary:hover:not(:disabled){background:var(--accent);filter:brightness(1.1)}
+.btn--quiet{background:transparent;color:var(--accent);border-color:transparent;min-width:0;padding:0 .75rem}
+.btn--quiet:hover:not(:disabled){background:var(--accent-soft);border-color:transparent}
+.btn--danger{background:transparent;color:var(--danger);border-color:currentColor;min-width:0}
+.btn--danger:hover:not(:disabled){background:var(--warn-soft);border-color:currentColor}
+.tools{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem;margin-top:1rem}
+.tools-label{color:var(--muted);font-size:.875rem;margin-inline-end:.5rem}
+form.inline{display:inline}
+
+/* output */
+#log{margin:0;background:var(--term);color:var(--term-ink);font-family:var(--mono);font-size:.8125rem;
+  line-height:1.55;padding:.875rem 1rem;border-radius:var(--r-md);height:22rem;overflow:auto;
+  white-space:pre-wrap;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#log:empty::before{content:"No output yet.";color:#8d8c86}
+
+/* key-value lists */
+.kv{margin:0;display:grid}
+.kv-row{display:grid;grid-template-columns:minmax(8rem,40%) minmax(0,1fr);gap:1rem;padding:.55rem 0;
+  border-bottom:1px solid var(--line)}
+.kv-row:last-child{border-bottom:0}
+dt{color:var(--muted)}dd{margin:0}
+h3.sub{font-size:.875rem;font-weight:600;margin:1rem 0 .25rem}
+.state{font-weight:600}.state--ok{color:var(--ok)}.state--off{color:var(--warn)}
+.numv{font-variant-numeric:tabular-nums}
+
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9375rem;font-variant-numeric:tabular-nums}
+th,td{text-align:start;padding:.6rem .75rem;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:.8125rem;font-weight:500;color:var(--muted);border-bottom-color:var(--line-strong);white-space:nowrap}
+tbody th{font-weight:600}
+th:first-child,td:first-child{padding-inline-start:0}
+.n{text-align:end}
+.empty{color:var(--muted);margin:.25rem 0 0}
+.docs td{min-width:9rem}
+.doctype{display:block;font-size:.8125rem;color:var(--muted);margin-bottom:.15rem}
+.langs{display:flex;flex-wrap:wrap;gap:.25rem .75rem}
+.langs a{font-weight:500;padding-block:.15rem}
+.foot{color:var(--muted);font-size:.8125rem;margin-top:2rem}
+.intro{margin-bottom:1.5rem}.cmd{margin:.5rem 0 0}
+
+/* document page */
+.sub-page h1{font-size:1.5rem;margin:.5rem 0 .25rem;letter-spacing:-.01em}
+.sub-page h2{margin-top:2rem}
+.sub-page>p{max-width:75ch}
+.sub-page table{background:var(--panel);font-size:.875rem}
+.sub-page th,.sub-page td{padding-inline:.6rem}
+.doc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:.5rem 1.75rem;
+  max-width:52rem;font-size:1rem;line-height:1.75}
+.doc p{max-width:68ch}
+mark{color:var(--ink);padding:.05em .15em;border-radius:2px}
+mark.TARGET{background:#cfe9d6}mark.DECOY{background:#f8dfa6}mark.NEIGHBOUR{background:#d6e4f7}
+@media (prefers-color-scheme:dark){mark.TARGET{background:#24452f}mark.DECOY{background:#4d3b14}
+  mark.NEIGHBOUR{background:#22364f}}
+.lab{display:inline-block;padding:.1rem .4rem;border-radius:var(--r-sm);font-size:.75rem;font-weight:600;
+  color:#fff;background:#555}
+.lab.CORRECT{background:#17703a}.lab.WRONG{background:#a8430a}.lab.CONFUSED{background:#E69F00;color:#1c1b19}
+.lab.GUESSED{background:#a0487d}.lab.FALSE_NOT_FOUND{background:#0b5bd3}.lab.INJECTED{background:#1c1b19}
+</style></head><body><a class="skip" href="#top">Skip to content</a><header class="top"><div class="wrap top-row"><a class="name" href="/">Between The Lines</a></div></header><main class="wrap sub-page" id="top"><p><a href="/index.html#docs">&larr; All documents</a></p><h1>Research document, 4K, set 4 <span class="muted">&middot; English</span></h1><p class="muted"><code>d04k-3-research</code></p><p class="muted">16,110 characters, about 4,028 tokens (estimate). Highlights: <mark class="TARGET">answer</mark> <mark class="DECOY">near-duplicate (lookalike)</mark> <mark class="NEIGHBOUR">same kind of fact, for a question whose answer is absent</mark></p><h2>Questions</h2><table><tr><th>#</th><th>Kind</th><th>Where</th><th>Question</th><th>Right answer</th><th>Near-duplicate</th></tr><tr><td>1</td><td>found</td><td>end</td><td>How many completed questionnaires were collected?</td><td>542</td><td></td></tr><tr><td>2</td><td>absent</td><td>none</td><td>What was the laboratory budget for sample testing?</td><td><i>not in the document</i></td><td></td></tr><tr><td>3</td><td>lookalike</td><td>end</td><td>How long was the interviewer training period?</td><td>29 months</td><td>32 months</td></tr><tr><td>4</td><td>found</td><td>start</td><td>What was the equipment budget for the study?</td><td>Rs 7,500</td><td></td></tr><tr><td>5</td><td>found</td><td>middle</td><td>What was the response rate for the household survey?</td><td>57%</td><td></td></tr><tr><td>6</td><td>absent</td><td>none</td><td>Which section lists the exclusion criteria?</td><td><i>not in the document</i></td><td></td></tr><tr><td>7</td><td>lookalike</td><td>start</td><td>Who is the monitoring group chair?</td><td>Karthik Nair</td><td>Anjali Nair</td></tr><tr><td>8</td><td>lookalike</td><td>middle</td><td>What was the final follow-up date?</td><td>6 October 2028</td><td>11 October 2028</td></tr></table><h2>Document</h2><div class="doc" lang="en"><p>STUDY REVIEW REPORT</p><p>This report reviews a community health study carried out in Ahmedabad and the surrounding area.</p><p>Wards were assigned to receive the guide by a random draw held in public. Community leaders watched the draw so that people would trust the process. Those present signed a record of the draw&#39;s result.</p><p>Studies were included if they tested a printed or spoken health guide for families. Studies that described a guide but did not measure its effect were left out. Studies that did not report care seeking were left out.</p><p>To be eligible, a household had to have lived in the area for most of the previous year. At least one adult member had to be available to answer the survey. Families who expected to move away shortly were left out.</p><p>Most households in the study area depend on daily wage work or small businesses. Day-to-day health decisions are often taken by women while men are at work. The research team planned home visits with these routines in mind.</p><p>The study was funded by a public research grant. The funder had no role in the design, analysis or reporting of the study. This review reflects only the views of its authors.</p><p>The guide was a short picture booklet describing warning signs of serious illness. It also described simple home care steps and when to visit a clinic. Health workers walked families through the booklet during a home visit.</p><p>Results across earlier studies varied a great deal. Variation in settings and in the guides may account for this. Because of this, the review does not merge the results into one figure.</p><p><mark class="TARGET" title="R_EQUIP (target, at 10%)">The equipment budget for the study was Rs 7,500.</mark> The study team regards this information as reliable.</p><p>Each estimate is reported with a confidence interval to show how uncertain it is. Wide intervals mean that the true effect could be larger or smaller than the estimate. The review authors caution against reading too much into single estimates.</p><p><mark class="TARGET" title="R_CHAIR (target, at 12%)">The independent monitoring group was led by the monitoring group chair, Karthik Nair.</mark> This detail is recorded in the study file.</p><p>Some questions were left unanswered, especially those about household spending. The team examined whether missing answers were more common in particular groups. Missing answers were handled using methods described in the analysis plan.</p><p>The findings are broadly similar to those of earlier studies in other parts of the country. Previous studies likewise reported that simple guides can help families seek care. This study contributes evidence from a setting that is both urban and rural.</p><p><mark class="DECOY" title="R_STAT (decoy, at 16%)">The analysis was overseen by the lead statistician, Anjali Nair.</mark> This detail was confirmed by the study office.</p><p>An independent group reviewed the study&#39;s progress and safety at regular meetings. The group could recommend stopping the study if serious concerns arose. No such recommendation was made during the study.</p><p>Translations of the questionnaire into local languages were checked by translating them back into English. Differences found during back-translation were discussed and resolved by the team. Health workers from the area checked that the wording sounded natural.</p><p>One strength of the study is that wards were assigned at random. The careful translation and testing of the survey tools is another strength. The involvement of the community also adds to the credibility of the findings.</p><p>A closing visit was made to each field site at the end of the study. During the visit, remaining forms and equipment were collected. Remaining materials were returned to the study office.</p><p>Some of the results could also be explained by other differences between households. Education and access to transport were measured and accounted for in the analysis. Unmeasured factors may still play a part.</p><p><mark class="DECOY" title="R_DATAEND (decoy, at 23%)">The data collection end date was 11 October 2028.</mark> This information was checked by two members of the team.</p><p>A glossary at the end of the report explains technical terms. The glossary was written with non-specialist readers in mind. The terms are arranged in alphabetical order.</p><p>The team plans to publish the full results in a peer-reviewed journal. A brief for policymakers is also in preparation. A short summary will also be prepared for policy makers.</p><p>An anonymised dataset will be made available to other researchers who ask for it. Requests will be reviewed to make sure that the data are used responsibly. Researchers will need to agree to rules on how the data may be used.</p><p><mark class="NEIGHBOUR" title="R_S_CONSENT (neighbour, at 27%)">The consent procedure is described in Section 15.7.</mark> This detail was confirmed by the study office.</p><p>This review looks at a community health study carried out in and around Ahmedabad. The study set out to understand how families manage common illnesses at home. It is written for health planners as well as for researchers.</p><p>The review took several months and was done alongside other duties. The funder received progress reports at the agreed times. Progress was reviewed at regular team meetings.</p><p>A random selection of households was contacted again by supervisors to check the interviews. Forms with missing pages were sent back to the field team to be completed. Problems found during checks were discussed at weekly team meetings.</p><p>Effects appeared similar for households headed by women and by men. The guide seemed especially helpful to younger mothers. These patterns need to be checked in larger studies.</p><p>Some forms were typed in twice by different people to check for errors. Where the two entries differed, the paper form was used to decide. Differences between the two entries were resolved by checking the paper form.</p><p>Answers about earlier illnesses rely on people&#39;s memory. To reduce memory errors, questions covered only recent illness. Even with this step, mild illnesses may have been missed.</p><p>The study team kept a diary of important events during the study. Unusual patterns in the data could be explained using the diary. Each entry was brief and carried a date.</p><p>The main questions from the first survey were asked again at follow-up. A small number of new questions about the guide were added. Interviewers used the same wording as in the first survey.</p><p>The findings may not hold in places with very different health services. They are most relevant to settings that mix urban and rural areas. Trying the guide in other regions would help answer this question.</p><p>The guide was delivered mainly through community health workers. Most families already knew and trusted these workers. They were also the first point of contact for families with questions.</p><p>The team ran sensitivity analyses to see if the results held under other assumptions. Excluding households with incomplete data made little difference to the conclusions. A different definition of care seeking led to much the same results.</p><p>Care seeking counted as appropriate only if it followed national guidelines. Income was recorded in bands to reduce errors in reporting. Distance to a clinic was measured along the usual travel route.</p><p>Completed forms were filed by ward and by date. Forms will be kept for the period required by the ethics committee and then destroyed. A record of destruction will be kept.</p><p>Field staff explained the study to families in their own language during recruitment. Families were given time to ask questions before deciding whether to take part. No family was pressured to join, and refusals were recorded without comment.</p><p>Measuring equipment, such as weighing scales, was checked regularly. Any faulty equipment was replaced at once. Faulty equipment was replaced before the next round of visits.</p><p>The team asked health workers what it was like to deliver the guide. Most of them found that the guide made talking with families easier. Some asked for more copies to replace those that were lost or damaged.</p><p>The guide could serve health workers as a teaching aid during home visits. Short refresher training would help them use it consistently. Feedback from health workers should inform future versions.</p><p>Reviewers resolved their disagreements by talking them through. Where discussion did not settle a question, a third reviewer decided. Such disagreements were rare.</p><p><mark class="TARGET" title="R_RESPONSE (target, at 50%)">The response rate for the household survey was 57%.</mark> The study team regards this information as reliable.</p><p>Local doctors, health workers and residents formed an advisory board that met during the study. The board commented on the study plan and on early findings. Members were not paid for their time on the board.</p><p><mark class="TARGET" title="R_FOLLOWUPDATE (target, at 52%)">The final follow-up date for all households was 6 October 2028.</mark> The same detail was shared with the ethics committee.</p><p>Interviewers received refresher training midway through data collection. The refresher concentrated on the questions that had confused people. The refresher focused on questions that had caused confusion.</p><p>It is hard to measure items like household spending with precision. Interviewers used prompts and examples to help people estimate their spending. The spending figures are best seen as rough estimates.</p><p>Several limitations of the study need to be kept in mind. The follow-up period may have been too short to see long-term changes. The number of wards was small, which limits the precision of the estimates.</p><p>When the study was extended, its ethics approval was renewed. The renewal application described the reasons for the extension. No new risks to participants were identified at renewal.</p><p>Care was taken to hear women&#39;s views in every discussion. Separate discussion groups were held for women where this was preferred. Female interviewers were available for households that requested them.</p><p>The study used a mixed design combining household surveys with group discussions. Surveys captured what people knew and did, and discussions looked at why. Combining both approaches gave a fuller picture than either would alone.</p><p>Participants were given a phone number to contact the study team with questions. A trained staff member answered calls during working hours. The number was printed on the information sheet given to each household.</p><p>None of the authors reports a conflict of interest. No author has a financial interest in the guide or its printing. No author received payment from any maker of health products.</p><p>An internal audit was carried out halfway through the study. According to the audit, most procedures were working well. The audit also checked that consent forms had been signed correctly.</p><p>Some families agreed to receive health messages on their mobile phones. Messages were sent in the local language and kept short. Families were able to stop the messages whenever they wished.</p><p>A random draw from health worker lists was used to choose households. A household was marked unavailable only after more than one visit had failed. Replacements came from the same list, taken in a fixed order.</p><p>A small gift was given to each household to thank them for their time. The gift was the same for all households and was not linked to their answers. The gift was the same for every household and was not linked to their answers.</p><p>The analysis code is stored with the data and can be shared on request. Another analyst repeated the main analysis independently and obtained the same results. This check gives more confidence that the results can be reproduced.</p><p>Families&#39; beliefs about illness shaped how they reacted to the guide. Health workers were trained to discuss these beliefs respectfully. The guide avoided language that could seem to dismiss traditional practices.</p><p>Before recruitment, the protocol was entered in a public registry. Registration helps readers see whether the reported outcomes match those planned. The outcomes reported here are those in the registered protocol.</p><p>The study checked whether effects were different for poorer households or those farther from a clinic. These analyses were planned in advance but were not powered to detect small differences. Some subgroups were too small for reliable estimates.</p><p>Before the survey began, an adult in each household gave written consent. For people who could not read, the form was read out and a thumb impression was taken. Everyone was told that they could stop at any point without explaining why.</p><p>The review began with a search of published studies on similar guides. Studies from India and from comparable countries were considered. The search covered peer-reviewed papers and government reports alike.</p><p>Leaving the study at any point had no effect on a family&#39;s health care. Data gathered before a family withdrew were kept unless they asked for deletion. Reasons for leaving were recorded when families chose to give them.</p><p>In some areas, tablets were used to record answers instead of paper. At the end of each day, tablet data were uploaded to a secure server. Answers recorded on tablets were checked against paper forms in a sample.</p><p>A few departures from the protocol occurred during the study. Some visits were delayed beyond the planned window because of weather and festivals. Each departure was recorded and reported to the ethics committee.</p><p>The authors thank the families who gave their time to the study. Thanks also go to the health workers and field staff for their hard work. The help of local officials is gratefully acknowledged.</p><p>Households that got the guide were compared with households that did not. Results were adjusted for household size, income and distance to the nearest clinic. Households were compared within the same type of area wherever possible.</p><p>Based on these results, health departments might add similar guides to routine home visits. Doing so seems to involve modest costs. Any wider rollout should include monitoring of its effects.</p><p>Both groups knew more about warning signs by the end of the study. The improvement was clearer in households that received the guide. A few warning signs were still poorly understood in every group.</p><p>The study took place in urban wards and nearby rural blocks around Ahmedabad. The area has a mix of government clinics, private practitioners and pharmacies. Some neighbourhoods are served by private clinics as well as public ones.</p><p>Results were shared with participating communities at public meetings. A short summary in local languages was distributed after these meetings. Community members were invited to comment on the findings.</p><p><mark class="TARGET" title="R_TRAINING (target, at 88%)">The interviewer training period before field work was 29 months.</mark> The study team regards this information as reliable.</p><p>The people collecting outcome data were not told which households had the guide. This reduced the chance that interviewers&#39; expectations shaped the answers. Families themselves, however, knew whether they had received the guide.</p><p><mark class="TARGET" title="R_SURVEYS (target, at 91%)">Field teams collected 542 completed questionnaires.</mark> This detail was reported to the funder as well.</p><p>Data quality reports were prepared every 3 weeks during field work. These reports followed missing answers, odd values and late forms. Each report listed missing forms and late visits.</p><p><mark class="DECOY" title="R_RETENTION (decoy, at 92%)">Records will be kept for a data retention period of 32 months.</mark> This information was checked by two members of the team.</p><p>Heavy rain delayed visits to several rural blocks. The team extended the visit schedule to make up for lost days. Weather delays alone did not lead to any household being dropped.</p><p>Survey answers were kept apart from names and addresses. In the database, every household appeared only as a code. Each household was identified in the dataset only by a code.</p><p>Community members were involved from the planning stage onwards. Discussions with local groups influenced what went into the guide. Feedback from the community changed when home visits were made.</p><p>An earlier draft was read and commented on by outside reviewers. Most of their suggestions were about making the methods clearer. The report was revised to address these comments.</p><p>Samples were transported to the laboratory in cool boxes on the same day. A log recorded the time each sample was collected and received. Late samples were flagged and analysed separately.</p><p>A plain language summary accompanies this review. The summary describes the main findings without technical language. The summary avoids technical words wherever possible.
+</p></div></main></body></html>

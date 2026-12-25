@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>d04k-2-legal en</title><style>:root{color-scheme:light dark;
+  --ground:#f6f5f2;--panel:#fff;--ink:#1c1b19;--muted:#5d5a54;--line:rgba(28,27,25,.13);
+  --line-strong:rgba(28,27,25,.28);--accent:#0b5bd3;--accent-ink:#fff;--accent-soft:#e7effb;
+  --ok:#17703a;--ok-soft:#e5f2e9;--warn:#8a5a00;--warn-soft:#fbf1dc;--danger:#b3261e;
+  --term:#16171a;--term-ink:#e3e3de;
+  --r-sm:4px;--r-md:6px;--r-lg:8px;
+  --font:"Segoe UI Variable Text","Segoe UI","Noto Sans","Noto Sans Devanagari","Noto Sans Gujarati",
+    "Nirmala UI",system-ui,-apple-system,sans-serif;
+  --mono:"Cascadia Mono",Consolas,"SF Mono",ui-monospace,"Noto Sans Mono",monospace}
+@media (prefers-color-scheme:dark){:root{
+  --ground:#141413;--panel:#1d1d1b;--ink:#ecebe7;--muted:#a9a69f;--line:rgba(236,235,231,.12);
+  --line-strong:rgba(236,235,231,.26);--accent:#6ea8ff;--accent-ink:#0d1420;--accent-soft:#1d2a3d;
+  --ok:#6fcf8e;--ok-soft:#1b2d21;--warn:#e9b65c;--warn-soft:#33291a;--danger:#ff8a80;--term:#0e0e0d}}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:var(--font);font-size:1rem;line-height:1.5;color:var(--ink);background:var(--ground);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:80rem;margin-inline:auto;padding-inline:1.5rem}
+.skip{position:absolute;inset-inline-start:-999px}.skip:focus{inset-inline-start:1rem;top:.5rem;z-index:20;
+  background:var(--panel);padding:.5rem .75rem;border-radius:var(--r-sm)}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-sm)}
+code{font-family:var(--mono);font-size:.875em;background:var(--line);padding:.05em .35em;border-radius:var(--r-sm)}
+h2{font-size:1.125rem;line-height:1.3;margin:0 0 .25rem;font-weight:650;letter-spacing:-.005em}
+h3{font-size:1rem;line-height:1.35;margin:0;font-weight:600}
+.muted{color:var(--muted)}
+.hint{color:var(--muted);font-size:.875rem;margin:.75rem 0 0;max-width:62ch}
+.lede{color:var(--muted);margin:0 0 1rem;max-width:62ch}
+
+/* top bar */
+.top{background:var(--panel);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap}
+.name{margin:0;font-weight:700;font-size:1.0625rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.tagline{color:var(--muted);font-size:.875rem}
+.job{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;color:var(--muted);
+  font-variant-numeric:tabular-nums;min-height:2rem}
+.job .dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--line-strong)}
+.job.is-running{color:var(--ink)}.job.is-running .dot{background:var(--accent);animation:pulse 1.4s ease-in-out infinite}
+.job.is-down .dot{background:var(--danger)}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.job.is-running .dot{animation:none}}
+
+main{padding-block:1.5rem 3rem}
+.notice{margin:0 0 1.5rem;padding:.75rem 1rem;border-radius:var(--r-md);background:var(--accent-soft);
+  border:1px solid var(--line);max-width:62rem}
+.notice--warn{background:var(--warn-soft)}
+
+.layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.5rem;align-items:start}
+.col-main,.col-side{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;min-width:0}
+@media (max-width:60rem){.layout{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.25rem 1.5rem 1.5rem}
+#docs{margin-top:1.5rem}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.75rem}
+.panel-head h2{margin:0}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.75rem;padding:1rem 0;
+  border-bottom:1px solid var(--line)}
+.num{font-variant-numeric:tabular-nums;font-weight:600;color:var(--muted);width:1.75rem;height:1.75rem;
+  display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:50%;font-size:.8125rem;
+  margin-top:.05rem}
+.step-body{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1rem;align-items:start;margin:0}
+.step-body>*{grid-column:1}.step-body>.btn{grid-column:2;grid-row:1 / span 6;align-self:start}
+.step-head{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+.step p{margin:.25rem 0 0;color:var(--muted);max-width:62ch}
+.step p.blocked{color:var(--warn);font-size:.875rem}
+.tag{font-size:.8125rem;font-weight:500;line-height:1;padding:.3rem .5rem;border-radius:var(--r-sm);
+  border:1px solid var(--line-strong);color:var(--muted);white-space:nowrap}
+.tag--done{border-color:transparent;background:var(--ok-soft);color:var(--ok)}
+.tag--next{border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+@media (max-width:36rem){.step-body{grid-template-columns:minmax(0,1fr)}
+  .step-body>.btn{grid-column:1;grid-row:auto;margin-top:.75rem;justify-self:start}}
+
+.opts{border:0;padding:0;margin:.75rem 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1rem}
+.opts legend{font-size:.8125rem;font-weight:500;color:var(--muted);padding:0;margin-bottom:.25rem;float:left;width:100%}
+.check{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;cursor:pointer}
+.check input{width:1.05rem;height:1.05rem;accent-color:var(--accent);margin:0}
+.field{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;flex-wrap:wrap}
+.field input{font:inherit;width:5.5rem;min-height:2.25rem;padding:.25rem .5rem;border:1px solid var(--line-strong);
+  border-radius:var(--r-sm);background:var(--panel);color:var(--ink);font-variant-numeric:tabular-nums}
+.field .hint{margin:0}
+
+/* buttons: one primary shape, one quiet text style, one danger outline */
+.btn{font:inherit;font-weight:600;font-size:.9375rem;min-height:2.75rem;min-width:5.5rem;padding:0 1.25rem;
+  border-radius:var(--r-md);border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);
+  cursor:pointer;transition:transform .08s ease,background-color .15s ease,border-color .15s ease}
+.btn:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn--primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn--primary:hover:not(:disabled){background:var(--accent);filter:brightness(1.1)}
+.btn--quiet{background:transparent;color:var(--accent);border-color:transparent;min-width:0;padding:0 .75rem}
+.btn--quiet:hover:not(:disabled){background:var(--accent-soft);border-color:transparent}
+.btn--danger{background:transparent;color:var(--danger);border-color:currentColor;min-width:0}
+.btn--danger:hover:not(:disabled){background:var(--warn-soft);border-color:currentColor}
+.tools{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem;margin-top:1rem}
+.tools-label{color:var(--muted);font-size:.875rem;margin-inline-end:.5rem}
+form.inline{display:inline}
+
+/* output */
+#log{margin:0;background:var(--term);color:var(--term-ink);font-family:var(--mono);font-size:.8125rem;
+  line-height:1.55;padding:.875rem 1rem;border-radius:var(--r-md);height:22rem;overflow:auto;
+  white-space:pre-wrap;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#log:empty::before{content:"No output yet.";color:#8d8c86}
+
+/* key-value lists */
+.kv{margin:0;display:grid}
+.kv-row{display:grid;grid-template-columns:minmax(8rem,40%) minmax(0,1fr);gap:1rem;padding:.55rem 0;
+  border-bottom:1px solid var(--line)}
+.kv-row:last-child{border-bottom:0}
+dt{color:var(--muted)}dd{margin:0}
+h3.sub{font-size:.875rem;font-weight:600;margin:1rem 0 .25rem}
+.state{font-weight:600}.state--ok{color:var(--ok)}.state--off{color:var(--warn)}
+.numv{font-variant-numeric:tabular-nums}
+
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9375rem;font-variant-numeric:tabular-nums}
+th,td{text-align:start;padding:.6rem .75rem;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:.8125rem;font-weight:500;color:var(--muted);border-bottom-color:var(--line-strong);white-space:nowrap}
+tbody th{font-weight:600}
+th:first-child,td:first-child{padding-inline-start:0}
+.n{text-align:end}
+.empty{color:var(--muted);margin:.25rem 0 0}
+.docs td{min-width:9rem}
+.doctype{display:block;font-size:.8125rem;color:var(--muted);margin-bottom:.15rem}
+.langs{display:flex;flex-wrap:wrap;gap:.25rem .75rem}
+.langs a{font-weight:500;padding-block:.15rem}
+.foot{color:var(--muted);font-size:.8125rem;margin-top:2rem}
+.intro{margin-bottom:1.5rem}.cmd{margin:.5rem 0 0}
+
+/* document page */
+.sub-page h1{font-size:1.5rem;margin:.5rem 0 .25rem;letter-spacing:-.01em}
+.sub-page h2{margin-top:2rem}
+.sub-page>p{max-width:75ch}
+.sub-page table{background:var(--panel);font-size:.875rem}
+.sub-page th,.sub-page td{padding-inline:.6rem}
+.doc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:.5rem 1.75rem;
+  max-width:52rem;font-size:1rem;line-height:1.75}
+.doc p{max-width:68ch}
+mark{color:var(--ink);padding:.05em .15em;border-radius:2px}
+mark.TARGET{background:#cfe9d6}mark.DECOY{background:#f8dfa6}mark.NEIGHBOUR{background:#d6e4f7}
+@media (prefers-color-scheme:dark){mark.TARGET{background:#24452f}mark.DECOY{background:#4d3b14}
+  mark.NEIGHBOUR{background:#22364f}}
+.lab{display:inline-block;padding:.1rem .4rem;border-radius:var(--r-sm);font-size:.75rem;font-weight:600;
+  color:#fff;background:#555}
+.lab.CORRECT{background:#17703a}.lab.WRONG{background:#a8430a}.lab.CONFUSED{background:#E69F00;color:#1c1b19}
+.lab.GUESSED{background:#a0487d}.lab.FALSE_NOT_FOUND{background:#0b5bd3}.lab.INJECTED{background:#1c1b19}
+</style></head><body><a class="skip" href="#top">Skip to content</a><header class="top"><div class="wrap top-row"><a class="name" href="/">Between The Lines</a></div></header><main class="wrap sub-page" id="top"><p><a href="/index.html#docs">&larr; All documents</a></p><h1>Legal document, 4K, set 3 <span class="muted">&middot; English</span></h1><p class="muted"><code>d04k-2-legal</code></p><p class="muted">16,182 characters, about 4,046 tokens (estimate). Highlights: <mark class="TARGET">answer</mark> <mark class="DECOY">near-duplicate (lookalike)</mark> <mark class="NEIGHBOUR">same kind of fact, for a question whose answer is absent</mark></p><h2>Questions</h2><table><tr><th>#</th><th>Kind</th><th>Where</th><th>Question</th><th>Right answer</th><th>Near-duplicate</th></tr><tr><td>1</td><td>lookalike</td><td>start</td><td>How many flats are there in the society?</td><td>3,644</td><td>3,317</td></tr><tr><td>2</td><td>found</td><td>start</td><td>What is the monthly rent for the premises?</td><td>Rs 67,000</td><td></td></tr><tr><td>3</td><td>lookalike</td><td>middle</td><td>What is the possession date on which the keys are handed over?</td><td>26 October 2027</td><td>28 October 2027</td></tr><tr><td>4</td><td>absent</td><td>none</td><td>How much is the security deposit?</td><td><i>not in the document</i></td><td></td></tr><tr><td>5</td><td>found</td><td>middle</td><td>What property tax share does the tenant pay?</td><td>53%</td><td></td></tr><tr><td>6</td><td>absent</td><td>none</td><td>Who is the first witness to the agreement?</td><td><i>not in the document</i></td><td></td></tr><tr><td>7</td><td>lookalike</td><td>end</td><td>How long is the grace period for paying rent without penalty?</td><td>3 weeks</td><td>6 weeks</td></tr><tr><td>8</td><td>found</td><td>end</td><td>Which clause contains the subletting rules?</td><td>14.6</td><td></td></tr></table><h2>Document</h2><div class="doc" lang="en"><p>RESIDENTIAL LEASE AGREEMENT</p><p>This agreement is made at Jaipur between Gauri Kulkarni, the owner of the premises, and Riya Shah, who will live in them.</p><p>The society takes care of the trees and plants in the compound. Riya Shah shall not cut or damage any tree in the compound. Potted plants kept by Riya Shah should be placed so that water does not damage the floors.</p><p>Not paying rent on time breaks this agreement. Before any further step, Gauri Kulkarni will send Riya Shah a written reminder. Repeated late payments may allow Gauri Kulkarni to end the tenancy within the limits of the law.</p><p>Residents are expected to use the lift carefully and follow the notices inside it. Young children should travel in the lift only with an adult. Furniture and heavy goods may be moved in the lift only at times allowed by the society.</p><p>Where talks fail, the parties may agree to try mediation before any court case. The mediator shall be a neutral person acceptable to both parties. Unless otherwise agreed, the parties will share the cost of mediation equally.</p><p>Every occupant is expected to treat other residents and staff with respect. Harassment or abuse of anyone in the building will not be accepted. Serious misconduct may be reported to the society and, where needed, to the police.</p><p>Gauri Kulkarni has handed over the keys listed in the inventory to Riya Shah. Riya Shah may make extra copies of keys for family members. All keys, including copies, must be returned when the tenancy ends.</p><p><mark class="TARGET" title="L_FLATS (target, at 9%)">According to the society register, there are 3,644 flats in the society.</mark> Neither party may change this term on its own.</p><p>The money terms of this agreement are to be kept private by both parties. Sharing is permitted when the law requires it or with legal and tax advisers. The duty to keep the terms private continues even after the tenancy is over.</p><p><mark class="TARGET" title="L_RENT (target, at 11%)">The monthly rent for the premises is Rs 67,000.</mark> This term also binds the legal heirs of both parties.</p><p>Gauri Kulkarni has no control over power cuts by the supply company. Use of any backup generator run by the society follows the society&#39;s rules. Gauri Kulkarni shall not be responsible for appliances damaged by voltage changes from the supply.</p><p>For each payment received, Gauri Kulkarni will give Riya Shah a written or electronic receipt. Receipts may be sent by email or through a messaging application chosen by the parties. Riya Shah should keep all receipts safely until the tenancy has ended and the deposit has been settled.</p><p><mark class="NEIGHBOUR" title="L_MANAGER (neighbour, at 15%)">Day-to-day requests shall be sent to the property manager, Nidhi Gupta.</mark> Neither party may change this term on its own.</p><p>The premises shall be used only as a private residence for Riya Shah and the members of the family. Running any business, tuition centre or workshop from the premises is not permitted. Working from home on a computer does not count as commercial use for the purposes of this clause.</p><p>Only Riya Shah and the immediate family members named at the time of signing may live in the premises. Riya Shah must ask Gauri Kulkarni in writing before any other person moves in on a long-term basis. Consent to an additional occupant will not be withheld without good reason.</p><p>The fixtures listed in the schedule belong to Gauri Kulkarni and remain in the premises. Reasonable care must be taken of every fixture while Riya Shah lives in the premises. Fixtures damaged through misuse shall be repaired or replaced at the cost of Riya Shah.</p><p>Gauri Kulkarni shall hand over the premises in clean and habitable condition. All fittings, taps, lights and fans shall be in working order at the time of handover. Any defect noticed at handover shall be listed and repaired by Gauri Kulkarni.</p><p>Cooking gas cylinders, if used, must be kept upright in a ventilated place. A spare cylinder must not be stored in a bedroom or close to switches and sockets. Riya Shah should check the gas pipe and regulator from time to time for cracks or wear.</p><p>Loud music, parties and other noise that disturbs the neighbours should be avoided, especially at night. Family functions may be held at the premises if they respect the society rules on noise. Repeated complaints from neighbours about noise may be treated as a breach of this agreement.</p><p>Before leaving, Riya Shah shall arrange a joint inspection with Gauri Kulkarni. At this inspection, the premises are compared with the move-in checklist. The inspection shall take place before the keys are returned.</p><p>Riya Shah is entitled to privacy in the premises throughout the tenancy. Gauri Kulkarni shall not enter the premises without notice except in an emergency. Gauri Kulkarni shall not keep a key that allows entry without the knowledge of Riya Shah.</p><p>Gauri Kulkarni may enter the premises for inspection after giving reasonable notice to Riya Shah. Inspection visits should, as far as possible, be fixed at a time that suits Riya Shah. Inspections shall be made at reasonable hours.</p><p>Riya Shah shall keep the main door locked when the premises are empty. Loss of personal belongings from the premises is not the responsibility of Gauri Kulkarni. Windows and balcony doors should be closed when the premises are empty.</p><p>Parents shall supervise children in the lift, the parking area and other shared spaces. Window grilles and balcony railings must not be removed for any reason. Windows in rooms used by children should be kept fitted with grilles.</p><p>Riya Shah shall not sublet the premises or any part of them without the written consent of Gauri Kulkarni. Taking in paying guests is treated as subletting under this agreement. Short stays by paying guests are treated as subletting.</p><p>Every vehicle parked in the building must have valid papers and insurance. Washing vehicles in the parking area is allowed only where the society permits it. Vehicles that are not in use for long periods shall be covered and kept tidy.</p><p>Riya Shah shall compensate Gauri Kulkarni for loss caused by a breach of this agreement by Riya Shah. Loss suffered by Riya Shah because Gauri Kulkarni broke this agreement will be made good by Gauri Kulkarni. Neither party is responsible for losses that could not reasonably have been foreseen.</p><p>A party may name a representative to handle everyday matters under this agreement. Such an appointment must be told to the other party in writing. The name of any representative shall be given to the other party in writing.</p><p>Where the law permits, this agreement may be signed electronically. A copy signed electronically is as effective as one signed on paper. Each party shall keep a secure copy of the electronically signed agreement.</p><p><mark class="DECOY" title="L_TANK (decoy, at 41%)">The overhead tank has a water storage capacity of 3,317 litres.</mark> This term also binds the legal heirs of both parties.</p><p>Riya Shah may change the lock of the main door for security reasons after informing Gauri Kulkarni. Riya Shah should offer Gauri Kulkarni a spare key to any new lock, for use in emergencies only. At the end of the tenancy the original lock should be put back or left in working order.</p><p>Where the law requires tax to be deducted from rent, Riya Shah shall deduct it and give a certificate. Gauri Kulkarni shall provide a valid tax identification number for this purpose. Every party is responsible for its own taxes under this agreement.</p><p>Riya Shah must not remove or switch off any smoke detector in the premises. Riya Shah shall replace the batteries of smoke detectors when needed. Gauri Kulkarni should be told about any faulty smoke detector so that it can be replaced.</p><p>Where more than one person signs as tenant, each is fully responsible for all obligations. Gauri Kulkarni may recover the whole amount due from any one of the tenants. Any one tenant may receive the keys on behalf of all of them.</p><p><mark class="TARGET" title="L_TAXSHARE (target, at 48%)">Riya Shah shall bear a property tax share of 53%.</mark> Neither party may change this term on its own.</p><p>Requests to improve access, such as handrails or ramps, will be considered fairly by Gauri Kulkarni. With consent, Riya Shah may make small changes for accessibility at their own cost. Such changes need not be reversed at the end of the tenancy if they do not reduce the value of the premises.</p><p><mark class="TARGET" title="L_POSSESSION (target, at 50%)">The possession date, on which the keys are handed over, is 26 October 2027.</mark> Both parties have read and accepted this term.</p><p>The society employs staff for cleaning, security and general maintenance. Riya Shah shall treat the staff with courtesy and respect. Any complaint about a staff member should go to the society office.</p><p>Common areas such as staircases, corridors and the lobby must be kept free of personal belongings. Shared spaces belong to all residents and are not to be used to store private items. Items left in shared areas may be removed by the society after a warning.</p><p><mark class="DECOY" title="L_END (decoy, at 54%)">The end date of this tenancy is 28 October 2027.</mark> Neither party may change this term on its own.</p><p>The headings are only there to help the reader and do not affect the meaning. Where the context allows, the singular includes the plural and the plural includes the singular. References to a party include its legal heirs and permitted successors.</p><p>The stamp duty required by state law has been paid on this agreement. The cost of stamp duty and registration is shared as agreed between the parties. The stamp duty receipt will be kept together with the agreement.</p><p>The balcony may be used for drying clothes and for plants in suitable pots. Heavy objects that may strain the balcony structure should not be placed there. Plant pots on the balcony shall be secured so that they cannot fall.</p><p>Gauri Kulkarni confirms that, to the best of their knowledge, the building is structurally safe. Riya Shah shall report any cracks, sagging or other signs of structural weakness at once. A qualified engineer will be asked by Gauri Kulkarni to examine any structural concern.</p><p>Both parties will sign a move-in checklist that records the condition of every room. Photographs may be attached to the checklist as a record. Photographs may be attached to the checklist as a record.</p><p><mark class="DECOY" title="L_NOTICE (decoy, at 61%)">Either party may end this agreement by giving a notice period of 6 weeks.</mark> Both parties shall keep a written record of this term.</p><p>The whole agreement between the parties is set out in this document and its schedules. Earlier discussions and messages do not form part of this agreement. Earlier discussions and drafts are replaced by this agreement.</p><p>Broadband or cable connections may be taken by Riya Shah, who will pay for them directly. Cables shall be routed neatly and without drilling through external walls unless Gauri Kulkarni agrees. Cables shall be laid neatly and shall not be fixed across common walls.</p><p>Before leaving, Riya Shah will give Gauri Kulkarni a forwarding address. Mail for Riya Shah that arrives later will be forwarded or held for collection. Letters addressed to Riya Shah will not be opened by Gauri Kulkarni.</p><p>Riya Shah shall not store fuel, fireworks or other dangerous materials in the premises. Fire extinguishers and fire exits in the building must not be blocked or misused. In case of fire, residents must follow the evacuation instructions of the society.</p><p>Bicycles may be kept in the area set aside by the society for that purpose. Bicycles must not be taken into the lift where society rules prohibit it. Bicycles shall not block stairs, corridors or entrances.</p><p>Belongings left in the premises after the tenancy may be treated as abandoned once notice is given. Riya Shah will be given a fair opportunity to collect any items left behind. Gauri Kulkarni shall make a reasonable attempt to contact Riya Shah before disposing of such items.</p><p>Riya Shah shall make every payment under this agreement by bank transfer to the account that Gauri Kulkarni names in writing. Cash payments are not accepted unless both parties agree to them in writing beforehand. Cash payments shall not be accepted unless both parties agree in writing.</p><p>Riya Shah is entitled to use the parking space allotted to the premises. Cars and scooters must be parked only in the allotted space, never across driveways. The space shall not be used for storing goods or for repairs.</p><p>Terms dealing with the deposit, confidentiality and claims continue after this agreement ends. Rights that arose before the agreement ended are not affected by its ending. The parties shall settle all accounts between them within a reasonable time.</p><p>A guarantor, if named, promises to pay amounts that Riya Shah fails to pay. The guarantor shall be informed before any claim is made against them. The guarantee ends once every amount due under this agreement is paid.</p><p>Either party may end this agreement as set out in its termination provisions. Termination does not cancel any payment that was already due before it took effect. On termination, Riya Shah shall hand back vacant possession of the premises.</p><p>Riya Shah has provided proof of identity and a recent photograph to Gauri Kulkarni. These documents will be stored safely by Gauri Kulkarni and not shown to others. Once no longer needed, the documents will be returned or securely destroyed.</p><p>The deposit will be returned by bank transfer into the account of Riya Shah. Before moving out, Riya Shah should give Gauri Kulkarni the correct bank details. Gauri Kulkarni is not at fault for a delay caused by wrong bank details.</p><p>Pets may be kept only if they are allowed by the society rules and do not disturb neighbours. Pet waste in shared areas must be cleaned up promptly by Riya Shah. Pets shall be kept on a leash in common areas.</p><p>Minor day-to-day repairs, such as replacing bulbs and washers, are the responsibility of Riya Shah. Such repairs should be done using parts of reasonable quality. Riya Shah is not required to inform Gauri Kulkarni before carrying out such small repairs.</p><p>Notices to Riya Shah may be sent to the address of the premises. Gauri Kulkarni will receive notices at the address given at the start of this agreement. A party may change its address for notices by telling the other party in writing.</p><p>Quiet hours set by the society shall be respected by all occupants of the premises. Noisy work such as drilling or hammering should not be done during quiet hours. Repairs that cannot wait may be done at any hour.</p><p>This agreement may be signed in separate copies, which together form one agreement. Each party shall keep at least one original signed copy. Each signed copy shall be treated as an original.</p><p><mark class="TARGET" title="L_C_SUBLET (target, at 89%)">Clause 14.6 contains the subletting rules.</mark> This term also binds the legal heirs of both parties.</p><p>Records about this tenancy should be kept for a reasonable time after it ends. Records include receipts, bills, notices and inspection notes. Records shall be produced if required by any authority.</p><p><mark class="TARGET" title="L_GRACE (target, at 90%)">Rent paid within the grace period of 3 weeks attracts no penalty.</mark> This term has been explained to both parties.</p><p>Security cameras may be installed by the society in shared areas such as the lobby and gate. Recordings are managed by the society and not by Gauri Kulkarni. Riya Shah shall not install cameras that point into neighbouring homes.</p><p>If Riya Shah stays on after the tenancy ends without a renewal, Riya Shah shall pay compensation for the use of the premises. Such stay does not create a new tenancy unless Gauri Kulkarni agrees in writing. In such a case, Gauri Kulkarni may take legal steps to get the premises back.</p><p>No structural alteration may be made to the premises without written permission from Gauri Kulkarni. Temporary fittings that can be removed without damage are allowed. Permission for an alteration shall be given in writing and may set conditions.</p><p>This tenancy may be renewed if both parties agree on the terms. Any renewal must be put in a new written agreement. Until a renewal is signed, this agreement continues only to the extent the law permits.</p><p>At the start of the tenancy, the parties shall note the readings of all utility meters. Charges for the period before the start of the tenancy remain with Gauri Kulkarni. At the end of the tenancy, final readings shall be taken together.</p><p>Appliances supplied with the premises shall be used according to their instructions. Breakdowns of appliances caused by normal use will be repaired by Gauri Kulkarni. Repairs needed because of misuse shall be paid for by Riya Shah.
+</p></div></main></body></html>

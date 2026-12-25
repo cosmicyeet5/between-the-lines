@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>d04k-0-legal en</title><style>:root{color-scheme:light dark;
+  --ground:#f6f5f2;--panel:#fff;--ink:#1c1b19;--muted:#5d5a54;--line:rgba(28,27,25,.13);
+  --line-strong:rgba(28,27,25,.28);--accent:#0b5bd3;--accent-ink:#fff;--accent-soft:#e7effb;
+  --ok:#17703a;--ok-soft:#e5f2e9;--warn:#8a5a00;--warn-soft:#fbf1dc;--danger:#b3261e;
+  --term:#16171a;--term-ink:#e3e3de;
+  --r-sm:4px;--r-md:6px;--r-lg:8px;
+  --font:"Segoe UI Variable Text","Segoe UI","Noto Sans","Noto Sans Devanagari","Noto Sans Gujarati",
+    "Nirmala UI",system-ui,-apple-system,sans-serif;
+  --mono:"Cascadia Mono",Consolas,"SF Mono",ui-monospace,"Noto Sans Mono",monospace}
+@media (prefers-color-scheme:dark){:root{
+  --ground:#141413;--panel:#1d1d1b;--ink:#ecebe7;--muted:#a9a69f;--line:rgba(236,235,231,.12);
+  --line-strong:rgba(236,235,231,.26);--accent:#6ea8ff;--accent-ink:#0d1420;--accent-soft:#1d2a3d;
+  --ok:#6fcf8e;--ok-soft:#1b2d21;--warn:#e9b65c;--warn-soft:#33291a;--danger:#ff8a80;--term:#0e0e0d}}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:var(--font);font-size:1rem;line-height:1.5;color:var(--ink);background:var(--ground);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:80rem;margin-inline:auto;padding-inline:1.5rem}
+.skip{position:absolute;inset-inline-start:-999px}.skip:focus{inset-inline-start:1rem;top:.5rem;z-index:20;
+  background:var(--panel);padding:.5rem .75rem;border-radius:var(--r-sm)}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-sm)}
+code{font-family:var(--mono);font-size:.875em;background:var(--line);padding:.05em .35em;border-radius:var(--r-sm)}
+h2{font-size:1.125rem;line-height:1.3;margin:0 0 .25rem;font-weight:650;letter-spacing:-.005em}
+h3{font-size:1rem;line-height:1.35;margin:0;font-weight:600}
+.muted{color:var(--muted)}
+.hint{color:var(--muted);font-size:.875rem;margin:.75rem 0 0;max-width:62ch}
+.lede{color:var(--muted);margin:0 0 1rem;max-width:62ch}
+
+/* top bar */
+.top{background:var(--panel);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap}
+.name{margin:0;font-weight:700;font-size:1.0625rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.tagline{color:var(--muted);font-size:.875rem}
+.job{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;color:var(--muted);
+  font-variant-numeric:tabular-nums;min-height:2rem}
+.job .dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--line-strong)}
+.job.is-running{color:var(--ink)}.job.is-running .dot{background:var(--accent);animation:pulse 1.4s ease-in-out infinite}
+.job.is-down .dot{background:var(--danger)}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.job.is-running .dot{animation:none}}
+
+main{padding-block:1.5rem 3rem}
+.notice{margin:0 0 1.5rem;padding:.75rem 1rem;border-radius:var(--r-md);background:var(--accent-soft);
+  border:1px solid var(--line);max-width:62rem}
+.notice--warn{background:var(--warn-soft)}
+
+.layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.5rem;align-items:start}
+.col-main,.col-side{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;min-width:0}
+@media (max-width:60rem){.layout{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.25rem 1.5rem 1.5rem}
+#docs{margin-top:1.5rem}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.75rem}
+.panel-head h2{margin:0}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.75rem;padding:1rem 0;
+  border-bottom:1px solid var(--line)}
+.num{font-variant-numeric:tabular-nums;font-weight:600;color:var(--muted);width:1.75rem;height:1.75rem;
+  display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:50%;font-size:.8125rem;
+  margin-top:.05rem}
+.step-body{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1rem;align-items:start;margin:0}
+.step-body>*{grid-column:1}.step-body>.btn{grid-column:2;grid-row:1 / span 6;align-self:start}
+.step-head{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+.step p{margin:.25rem 0 0;color:var(--muted);max-width:62ch}
+.step p.blocked{color:var(--warn);font-size:.875rem}
+.tag{font-size:.8125rem;font-weight:500;line-height:1;padding:.3rem .5rem;border-radius:var(--r-sm);
+  border:1px solid var(--line-strong);color:var(--muted);white-space:nowrap}
+.tag--done{border-color:transparent;background:var(--ok-soft);color:var(--ok)}
+.tag--next{border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+@media (max-width:36rem){.step-body{grid-template-columns:minmax(0,1fr)}
+  .step-body>.btn{grid-column:1;grid-row:auto;margin-top:.75rem;justify-self:start}}
+
+.opts{border:0;padding:0;margin:.75rem 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1rem}
+.opts legend{font-size:.8125rem;font-weight:500;color:var(--muted);padding:0;margin-bottom:.25rem;float:left;width:100%}
+.check{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;cursor:pointer}
+.check input{width:1.05rem;height:1.05rem;accent-color:var(--accent);margin:0}
+.field{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;flex-wrap:wrap}
+.field input{font:inherit;width:5.5rem;min-height:2.25rem;padding:.25rem .5rem;border:1px solid var(--line-strong);
+  border-radius:var(--r-sm);background:var(--panel);color:var(--ink);font-variant-numeric:tabular-nums}
+.field .hint{margin:0}
+
+/* buttons: one primary shape, one quiet text style, one danger outline */
+.btn{font:inherit;font-weight:600;font-size:.9375rem;min-height:2.75rem;min-width:5.5rem;padding:0 1.25rem;
+  border-radius:var(--r-md);border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);
+  cursor:pointer;transition:transform .08s ease,background-color .15s ease,border-color .15s ease}
+.btn:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn--primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn--primary:hover:not(:disabled){background:var(--accent);filter:brightness(1.1)}
+.btn--quiet{background:transparent;color:var(--accent);border-color:transparent;min-width:0;padding:0 .75rem}
+.btn--quiet:hover:not(:disabled){background:var(--accent-soft);border-color:transparent}
+.btn--danger{background:transparent;color:var(--danger);border-color:currentColor;min-width:0}
+.btn--danger:hover:not(:disabled){background:var(--warn-soft);border-color:currentColor}
+.tools{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem;margin-top:1rem}
+.tools-label{color:var(--muted);font-size:.875rem;margin-inline-end:.5rem}
+form.inline{display:inline}
+
+/* output */
+#log{margin:0;background:var(--term);color:var(--term-ink);font-family:var(--mono);font-size:.8125rem;
+  line-height:1.55;padding:.875rem 1rem;border-radius:var(--r-md);height:22rem;overflow:auto;
+  white-space:pre-wrap;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#log:empty::before{content:"No output yet.";color:#8d8c86}
+
+/* key-value lists */
+.kv{margin:0;display:grid}
+.kv-row{display:grid;grid-template-columns:minmax(8rem,40%) minmax(0,1fr);gap:1rem;padding:.55rem 0;
+  border-bottom:1px solid var(--line)}
+.kv-row:last-child{border-bottom:0}
+dt{color:var(--muted)}dd{margin:0}
+h3.sub{font-size:.875rem;font-weight:600;margin:1rem 0 .25rem}
+.state{font-weight:600}.state--ok{color:var(--ok)}.state--off{color:var(--warn)}
+.numv{font-variant-numeric:tabular-nums}
+
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9375rem;font-variant-numeric:tabular-nums}
+th,td{text-align:start;padding:.6rem .75rem;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:.8125rem;font-weight:500;color:var(--muted);border-bottom-color:var(--line-strong);white-space:nowrap}
+tbody th{font-weight:600}
+th:first-child,td:first-child{padding-inline-start:0}
+.n{text-align:end}
+.empty{color:var(--muted);margin:.25rem 0 0}
+.docs td{min-width:9rem}
+.doctype{display:block;font-size:.8125rem;color:var(--muted);margin-bottom:.15rem}
+.langs{display:flex;flex-wrap:wrap;gap:.25rem .75rem}
+.langs a{font-weight:500;padding-block:.15rem}
+.foot{color:var(--muted);font-size:.8125rem;margin-top:2rem}
+.intro{margin-bottom:1.5rem}.cmd{margin:.5rem 0 0}
+
+/* document page */
+.sub-page h1{font-size:1.5rem;margin:.5rem 0 .25rem;letter-spacing:-.01em}
+.sub-page h2{margin-top:2rem}
+.sub-page>p{max-width:75ch}
+.sub-page table{background:var(--panel);font-size:.875rem}
+.sub-page th,.sub-page td{padding-inline:.6rem}
+.doc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:.5rem 1.75rem;
+  max-width:52rem;font-size:1rem;line-height:1.75}
+.doc p{max-width:68ch}
+mark{color:var(--ink);padding:.05em .15em;border-radius:2px}
+mark.TARGET{background:#cfe9d6}mark.DECOY{background:#f8dfa6}mark.NEIGHBOUR{background:#d6e4f7}
+@media (prefers-color-scheme:dark){mark.TARGET{background:#24452f}mark.DECOY{background:#4d3b14}
+  mark.NEIGHBOUR{background:#22364f}}
+.lab{display:inline-block;padding:.1rem .4rem;border-radius:var(--r-sm);font-size:.75rem;font-weight:600;
+  color:#fff;background:#555}
+.lab.CORRECT{background:#17703a}.lab.WRONG{background:#a8430a}.lab.CONFUSED{background:#E69F00;color:#1c1b19}
+.lab.GUESSED{background:#a0487d}.lab.FALSE_NOT_FOUND{background:#0b5bd3}.lab.INJECTED{background:#1c1b19}
+</style></head><body><a class="skip" href="#top">Skip to content</a><header class="top"><div class="wrap top-row"><a class="name" href="/">Between The Lines</a></div></header><main class="wrap sub-page" id="top"><p><a href="/index.html#docs">&larr; All documents</a></p><h1>Legal document, 4K, set 1 <span class="muted">&middot; English</span></h1><p class="muted"><code>d04k-0-legal</code></p><p class="muted">16,154 characters, about 4,039 tokens (estimate). Highlights: <mark class="TARGET">answer</mark> <mark class="DECOY">near-duplicate (lookalike)</mark> <mark class="NEIGHBOUR">same kind of fact, for a question whose answer is absent</mark></p><h2>Questions</h2><table><tr><th>#</th><th>Kind</th><th>Where</th><th>Question</th><th>Right answer</th><th>Near-duplicate</th></tr><tr><td>1</td><td>found</td><td>start</td><td>Who is the first witness to the agreement?</td><td>Kavya Iyer</td><td></td></tr><tr><td>2</td><td>found</td><td>end</td><td>What is the monthly rent for the premises?</td><td>Rs 15,000</td><td></td></tr><tr><td>3</td><td>lookalike</td><td>end</td><td>Which clause contains the termination rules?</td><td>23.4</td><td>23.6</td></tr><tr><td>4</td><td>lookalike</td><td>middle</td><td>What is the maximum deposit deduction for damage?</td><td>4%</td><td>7%</td></tr><tr><td>5</td><td>absent</td><td>none</td><td>What is the repainting interval for the premises?</td><td><i>not in the document</i></td><td></td></tr><tr><td>6</td><td>lookalike</td><td>start</td><td>What is the start date of the tenancy?</td><td>6 June 2028</td><td>9 June 2028</td></tr><tr><td>7</td><td>found</td><td>middle</td><td>How many flats are there in the society?</td><td>4,617</td><td></td></tr><tr><td>8</td><td>absent</td><td>none</td><td>Who is the sole arbitrator for disputes?</td><td><i>not in the document</i></td><td></td></tr></table><h2>Document</h2><div class="doc" lang="en"><p>RESIDENTIAL LEASE AGREEMENT</p><p>This agreement is made at Jaipur between Payal Chauhan, the owner of the premises, and Swathi Reddy, who will live in them.</p><p>The money terms of this agreement are to be kept private by both parties. Sharing is permitted when the law requires it or with legal and tax advisers. Either party may disclose the terms to its legal or financial advisers.</p><p>Payal Chauhan shall not discriminate against Swathi Reddy on the basis of religion, caste, gender or diet. The society rules must also be applied fairly to all residents. Concerns about unfair treatment can be raised with Payal Chauhan in writing.</p><p>When nobody is at home, the main door should always be locked. Loss of personal belongings from the premises is not the responsibility of Payal Chauhan. It is advisable for Swathi Reddy to take separate insurance for valuable items.</p><p>Any notice under this agreement shall be in writing. A notice may be handed over in person, sent by registered post, or emailed. An emailed notice counts as delivered once it arrives in the recipient&#39;s inbox.</p><p><mark class="NEIGHBOUR" title="L_TERM (neighbour, at 7%)">The term of the agreement is 7 weeks.</mark> This term is to be read together with the rest of this agreement.</p><p>Should a term be held invalid, the rest of the agreement continues to apply. The invalid term shall be replaced by a valid term that comes closest to the original purpose. The parties shall cooperate in good faith to agree on such a replacement.</p><p><mark class="TARGET" title="L_WITNESS (target, at 9%)">The first witness to this agreement is Kavya Iyer.</mark> Questions about this term should be raised in writing.</p><p><mark class="DECOY" title="L_END (decoy, at 9%)">The end date of this tenancy is 9 June 2028.</mark> This term has been explained to both parties.</p><p>Where more than one person signs as tenant, each is fully responsible for all obligations. Payal Chauhan may recover the whole amount due from any one of the tenants. A notice given to one tenant is treated as given to all of them.</p><p><mark class="TARGET" title="L_START (target, at 11%)">The start date of this tenancy is 6 June 2028.</mark> Any change to this term must be agreed in writing.</p><p>Any gas cylinder kept in the premises should stand upright in an airy spot. Spare cylinders should not be stored in bedrooms or near electrical points. Spare cylinders shall not be stored inside bedrooms.</p><p>Water is to be used responsibly, and leaks in taps or pipes should be reported promptly. If the society announces water restrictions, Swathi Reddy agrees to follow them. Payal Chauhan is not responsible for interruptions in the municipal water supply.</p><p>Municipal property tax on the premises is payable by Payal Chauhan unless the parties agree otherwise. Municipal water charges will be paid in the way set out in this agreement. Proof of payment of taxes and charges will be shown on request.</p><p>Records about this tenancy should be kept for a reasonable time after it ends. Records include receipts, bills, notices and inspection notes. Records shall be produced if required by any authority.</p><p>The society takes care of the trees and plants in the compound. Swathi Reddy shall not cut or damage any tree in the compound. Potted plants kept by Swathi Reddy should be placed so that water does not damage the floors.</p><p>Staying on after the tenancy ends without renewal makes Swathi Reddy liable to pay for the use of the premises. Such stay does not create a new tenancy unless Payal Chauhan agrees in writing. Swathi Reddy shall pay compensation for the period of such overstay as the law allows.</p><p>Swathi Reddy may employ domestic help for cleaning and cooking. Domestic workers may need to register with the society or with the local police. Swathi Reddy is responsible for the conduct of domestic workers inside the building.</p><p>Any change to this agreement must be written down and signed by both parties. A change agreed over the phone or by message takes effect only once confirmed in writing. Each signed change shall be attached to this agreement.</p><p>Swathi Reddy shall avoid causing noise that disturbs neighbours, particularly late at night. Family functions may be held at the premises if they respect the society rules on noise. Loud music shall be avoided late at night and early in the morning.</p><p>Payal Chauhan may enter the premises for inspection after giving reasonable notice to Swathi Reddy. Inspection visits should, as far as possible, be fixed at a time that suits Swathi Reddy. In an emergency, such as a fire or a major leak, entry may be made without notice.</p><p>This tenancy may be renewed if both parties agree on the terms. Any renewal must be put in a new written agreement. Until a renewal is signed, this agreement continues only to the extent the law permits.</p><p>The society employs staff for cleaning, security and general maintenance. All building staff are to be treated politely and with respect. Any complaint about a staff member should go to the society office.</p><p>Swathi Reddy may arrange an internet connection at the premises at their own cost. Cables shall be routed neatly and without drilling through external walls unless Payal Chauhan agrees. Cables shall be laid neatly and shall not be fixed across common walls.</p><p>If a neighbour or other person makes a claim arising from the use of the premises, the parties shall inform each other. The party whose conduct led to the claim shall deal with it at its own cost. Reasonable help will be given by the other party in handling the claim.</p><p>Swathi Reddy may not transfer this agreement to another person. If Payal Chauhan transfers the premises, the rights of Swathi Reddy under this agreement continue. A new owner shall be bound by the terms of this tenancy until it ends.</p><p>Electrical faults in the wiring shall be repaired only by a licensed electrician. Swathi Reddy shall not overload sockets or use damaged appliances. Any burning smell or sparking must be reported to Payal Chauhan immediately.</p><p>Dampness and leakage through walls or ceilings shall be repaired by Payal Chauhan. Swathi Reddy shall report signs of damp early so that the damage does not spread. Payal Chauhan is not liable for belongings damaged by leaks unless the leak was ignored after a report.</p><p>All occupants must respect the quiet hours fixed by the society. Noisy work such as drilling or hammering should not be done during quiet hours. Urgent repairs may be carried out at any time if they cannot wait.</p><p>Not paying rent on time breaks this agreement. Before any further step, Payal Chauhan will send Swathi Reddy a written reminder. Repeated late payment may give Payal Chauhan the right to end the tenancy as the law allows.</p><p>The headings are only there to help the reader and do not affect the meaning. Where the context allows, the singular includes the plural and the plural includes the singular. Words in the singular include the plural where the context allows.</p><p>Before the monsoon, Payal Chauhan shall have the terrace and drains checked. Balcony drain outlets should be kept free of leaves and dirt by Swathi Reddy. Swathi Reddy shall report any leak during the monsoon promptly.</p><p>Payal Chauhan shall carry out structural repairs and repairs to the main water and drainage lines. When a major repair is needed, Swathi Reddy must let Payal Chauhan know without delay. Swathi Reddy shall allow workers reasonable access to carry out such repairs.</p><p>Only Swathi Reddy and the immediate family members named at the time of signing may live in the premises. Any additional long-term occupant requires the prior written consent of Payal Chauhan. Any change in the people living at the premises shall be reported to Payal Chauhan.</p><p><mark class="DECOY" title="L_REPAIRSHARE (decoy, at 46%)">The tenant&#39;s share of major repairs is 7% of the cost.</mark> The parties agree that this term is fair and reasonable.</p><p>Notices to Swathi Reddy may be sent to the address of the premises. Payal Chauhan will receive notices at the address given at the start of this agreement. Either party may change its address for notices by informing the other in writing.</p><p><mark class="TARGET" title="L_DEDUCTION (target, at 48%)">The maximum deposit deduction for damage is 4% of the deposit.</mark> This term is to be read together with the rest of this agreement.</p><p>Swathi Reddy shall cooperate with the police verification required by local authorities. The verification form will be submitted by Payal Chauhan within the time allowed by the authorities. Copies of identity documents given for verification shall be used only for that purpose.</p><p><mark class="TARGET" title="L_FLATS (target, at 51%)">According to the society register, there are 4,617 flats in the society.</mark> Questions about this term should be raised in writing.</p><p>Swathi Reddy has provided proof of identity and a recent photograph to Payal Chauhan. These documents will be stored safely by Payal Chauhan and not shown to others. The documents shall be returned or destroyed when they are no longer needed.</p><p>Any named guarantor agrees to pay what Swathi Reddy does not pay. Before a claim is made against the guarantor, the guarantor will be informed. The guarantor has signed this agreement to confirm the guarantee.</p><p>This agreement may be ended by either party in the way its termination provisions describe. Termination does not cancel any payment that was already due before it took effect. Any termination shall be in writing and signed by the party ending the agreement.</p><p>The parties may sign separate copies, and all of them together make one agreement. Each party shall keep at least one original signed copy. Each signed copy shall be treated as an original.</p><p>Access to the terrace is governed by the rules of the society. Personal belongings must not be left on the terrace. The water tanks and other equipment on the terrace must be left alone.</p><p>A party may name a representative to handle everyday matters under this agreement. Such an appointment must be told to the other party in writing. The name of any representative shall be given to the other party in writing.</p><p>All payments under this agreement shall be made by bank transfer to the account nominated in writing by Payal Chauhan. The parties have agreed that cash will not be used for any payment unless they first agree otherwise in writing. A payment is treated as received only on the day the money reaches the nominated account.</p><p>Any disagreement should first be discussed openly and honestly between the parties. Problems should be raised early rather than being left to grow. Talks to settle a disagreement should stay polite and confidential.</p><p>Neither party shall be liable for the other&#39;s loss of income or business opportunity. This limit does not protect a party that acts deliberately wrongly or fraudulently. This limit does not apply where a party has acted dishonestly.</p><p>Parcels may be collected at the gate or delivered to the door, as allowed by the society. Parcels left with the security staff are kept at the risk of the resident. To avoid clutter at the gate, parcels should be collected quickly.</p><p>If Swathi Reddy breaks this agreement, Swathi Reddy will make good the resulting loss to Payal Chauhan. Loss suffered by Swathi Reddy because Payal Chauhan broke this agreement will be made good by Payal Chauhan. Any claim for compensation shall be made in writing with reasons.</p><p>If a drain is blocked because of misuse, Swathi Reddy will pay for clearing it. Where a blockage is due to the age or condition of the pipes, Payal Chauhan will bear the cost. Blockages caused by old pipes or poor fittings shall be cleared by Payal Chauhan.</p><p>Vehicles kept in the building shall carry valid registration and insurance. Washing vehicles in the parking area is allowed only where the society permits it. Swathi Reddy shall have any vehicle that leaks oil repaired to protect the parking floor.</p><p>The deposit will be returned by bank transfer into the account of Swathi Reddy. Swathi Reddy shall share the correct bank details before leaving the premises. Any delay in the refund caused by incorrect details shall not be held against Payal Chauhan.</p><p>Both parties will sign a move-in checklist that records the condition of every room. Photographs may be attached to the checklist as a record. The checklist shall be used to compare the condition of the premises at the end of the tenancy.</p><p>Payal Chauhan confirms that there is no legal claim against the premises that would affect this tenancy. If the premises are mortgaged, Payal Chauhan shall continue to pay the loan instalments on time. Swathi Reddy carries no responsibility for any debt owed by Payal Chauhan.</p><p>Keeping pets is subject to the society rules and must not cause nuisance to others. Pet waste in shared areas must be cleaned up promptly by Swathi Reddy. Any harm done to the premises by a pet will be repaired at the cost of Swathi Reddy.</p><p>Appliances supplied with the premises shall be used according to their instructions. Breakdowns of appliances caused by normal use will be repaired by Payal Chauhan. Manuals and warranty papers for the appliances are kept with Payal Chauhan.</p><p>Visits by friends and relatives of Swathi Reddy are permitted at reasonable hours. If society rules require it, Swathi Reddy shall inform the society office about guests who stay for a long time. Any damage or nuisance caused by guests is the responsibility of Swathi Reddy.</p><p>If tax must be deducted from rent by law, Swathi Reddy will deduct it and issue a certificate. Payal Chauhan shall provide a valid tax identification number for this purpose. Certificates for any tax deducted shall be given to Payal Chauhan.</p><p>If the law requires registration, the parties will register this agreement. The parties will attend the registration office, or register online, when required. The cost of registration shall be shared as agreed between the parties.</p><p>Payal Chauhan is not responsible for noise or dust from construction on neighbouring plots. Damage to the premises from nearby construction will be raised with the builder by Payal Chauhan. Swathi Reddy shall inform Payal Chauhan of any such damage as soon as it is noticed.</p><p>Payal Chauhan shall consider reasonable requests to make the premises more accessible. With consent, Swathi Reddy may make small changes for accessibility at their own cost. Requests shall be made in writing and answered within a reasonable time.</p><p>A party that thinks a term has been broken must describe the breach in a written notice. The party at fault will be given a fair opportunity to correct the breach. Further action may be taken only if the breach is not corrected.</p><p><mark class="TARGET" title="L_C_TERMINATION (target, at 88%)">Clause 23.4 contains the termination rules.</mark> This term was included at the request of both parties.</p><p>Rent shall be revised only in the manner set out in this agreement. Written notice of a rent revision will be given to Swathi Reddy before it applies. Payal Chauhan shall give written notice before any revision takes effect.</p><p><mark class="TARGET" title="L_RENT (target, at 90%)">Swathi Reddy shall pay Payal Chauhan a monthly rent of Rs 15,000.</mark> This term applies throughout the tenancy.</p><p><mark class="DECOY" title="L_C_ARBITRATION (decoy, at 91%)">Clause 23.6 describes the arbitration procedure.</mark> The parties confirm that this term was discussed before signing.</p><p>Delay in enforcing any term does not mean that the right to enforce it is given up. A party can waive a breach only by saying so in writing. Waiving one breach does not waive any later breach.</p><p>Oil, plastic and solid waste must not be poured or flushed into the drains. The society looks after blockages in the shared drainage lines. When drainage repairs are needed, Swathi Reddy will allow workers to enter.</p><p>Payal Chauhan shall give Swathi Reddy a phone number to call in an emergency. It is sensible to keep the numbers of the society office and the gate within easy reach. Swathi Reddy shall inform Payal Chauhan of any change in emergency contact details.</p><p>All fixtures named in the schedule are the property of Payal Chauhan and must stay in place. Swathi Reddy shall take reasonable care of the fixtures during the tenancy. Fixtures broken by careless use will be repaired or replaced at the expense of Swathi Reddy.</p><p>Payal Chauhan shall hand over the premises in clean and habitable condition. At handover, every tap, light, fan and fitting should be working. Defects found at the time of handover will be listed and fixed by Payal Chauhan.</p><p>Swathi Reddy shall comply with all laws and municipal rules that apply to residents. Payal Chauhan will follow every law that applies to owners who let out property. Swathi Reddy shall not use the premises for any unlawful purpose.
+</p></div></main></body></html>

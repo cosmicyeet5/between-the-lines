@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Between The Lines: report</title>
+<style>
+body{font-family:"Noto Sans","Noto Sans Devanagari","Noto Sans Gujarati","Nirmala UI","Segoe UI",system-ui,sans-serif;
+margin:24px auto;max-width:1100px;padding:0 16px;color:#1a1a1a;line-height:1.45}
+h1{margin-bottom:0}h2{margin-top:36px;border-bottom:1px solid #ddd;padding-bottom:4px}
+.sub{color:#555;margin-top:4px}.small{font-size:13px;color:#333}
+.warn{background:#fff4d6;border:1px solid #e0b84f;padding:10px 14px;border-radius:6px}
+.bad{color:#a33}code{background:#f3f3f3;padding:1px 4px;border-radius:3px}
+table{border-collapse:collapse;font-size:13px;margin:8px 0}
+th,td{border:1px solid #ddd;padding:5px 9px;text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+.n{display:block;color:#777;font-size:11px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+svg{background:#fff}.grid{stroke:#eee}.tick{font-size:11px;fill:#444}
+</style></head><body><div style="background:#fbf1dc;border:1px solid #e0b84f;color:#1c1b19;padding:12px 16px;border-radius:6px;margin:0 0 20px;font-size:15px"><strong>Sample data. These numbers come from the offline mock model, a fake model that always answers correctly. No real AI model has been tested yet.</strong> <a href="/index.html">Back to the start page</a></div>
+<h1>Between The Lines</h1>
+<p class="sub">Long-document fact retrieval across English, Hindi, Hinglish, Marathi and Gujarati. Generated 2026-12-20T12:19 UTC from <code>results/demo/results.jsonl</code>. Seed 20261220, config hash <code>3cf46f695297</code>.</p>
+<div class="warn"><b>Demo run.</b> One document per language and length. These numbers are not statistically meaningful.</div>
+<h2>Read this first</h2>
+<ul class="small"><li>All documents, names, places and numbers are synthetic. No real people, cases or documents.</li><li>Hindi, Hinglish, Marathi and Gujarati templates were machine-translated once by Gemini (gemini-3.8-flash) and are marked <b>needs human review</b>. The translator and the tested Gemini model come from the same family, which may favour Gemini on translated text.</li><li>Nominal lengths are in English tokens (estimated at 4 characters per token). The same content in Indic scripts takes more tokens; measured counts are in the token table.</li><li>Temperature 0 and a fixed output limit (2048 tokens) for every model, except Claude Haiku 5.5, which rejects a non-default temperature and runs at its default. JSON mode is used for Gemini and Ollama only; other providers return JSON as text, read by the same tolerant parser.</li><li>Model versions reported by the providers: mock: mock-perfect-v1</li></ul>
+<h2>mock / mock-perfect</h2>
+<p>Overall break rate <b>0.0%</b> on 16 scored answers.</p>
+<h3>Break rate by language and length</h3>
+<div class="row"><svg role="img" aria-label="Break rate by length" width="460" height="260" viewBox="0 0 460 260"><line x1="48" x2="444" y1="220.0" y2="220.0" class="grid"/><text x="42" y="224.0" class="tick" text-anchor="end">0%</text><line x1="48" x2="444" y1="169.0" y2="169.0" class="grid"/><text x="42" y="173.0" class="tick" text-anchor="end">25%</text><line x1="48" x2="444" y1="118.0" y2="118.0" class="grid"/><text x="42" y="122.0" class="tick" text-anchor="end">50%</text><line x1="48" x2="444" y1="67.0" y2="67.0" class="grid"/><text x="42" y="71.0" class="tick" text-anchor="end">75%</text><line x1="48" x2="444" y1="16.0" y2="16.0" class="grid"/><text x="42" y="20.0" class="tick" text-anchor="end">100%</text><text x="68.0" y="238" class="tick" text-anchor="middle">1K</text><text x="424.0" y="238" class="tick" text-anchor="middle">4K</text><polyline fill="none" stroke-width="2" stroke="#000000" points="68.0,220.0 424.0,220.0 "/><circle cx="68.0" cy="220.0" r="3.5" fill="#000000"><title>English 1K: 0.0%</title></circle><circle cx="424.0" cy="220.0" r="3.5" fill="#000000"><title>English 4K: 0.0%</title></circle></svg><table><tr><th>Language</th><th>1K</th><th>4K</th></tr><tr><td><span class="dot" style="background:#000000"></span>English</td><td title="0 of 8">0.0%<span class="n">n=8</span></td><td title="0 of 8">0.0%<span class="n">n=8</span></td></tr></table></div>
+<h3>Break rate by position in the document (questions whose answer is present)</h3>
+<table><tr><th>Language</th><th>start</th><th>middle</th><th>end</th></tr><tr><td><span class="dot" style="background:#000000"></span>English</td><td>0.0%<span class="n">0/4</span></td><td>0.0%<span class="n">0/4</span></td><td>0.0%<span class="n">0/4</span></td></tr></table>
+<h3>What went wrong, by language</h3>
+<div class="row"><svg role="img" aria-label="Labels by language" width="560" height="74" viewBox="0 0 560 74"><text x="84" y="23.0" class="tick" text-anchor="end">English</text><rect x="90.0" y="10.0" width="460.0" height="20" fill="#d9d9d9"><title>CORRECT: 16 of 16</title></rect><rect x="90.0" y="43.0" width="10" height="10" fill="#D55E00"/><text x="103.0" y="52.0" class="tick">wrong</text><rect x="139.0" y="43.0" width="10" height="10" fill="#E69F00"/><text x="152.0" y="52.0" class="tick">confused</text><rect x="206.6" y="43.0" width="10" height="10" fill="#CC79A7"/><text x="219.6" y="52.0" class="tick">guessed</text><rect x="268.0" y="43.0" width="10" height="10" fill="#0072B2"/><text x="281.0" y="52.0" class="tick">false not found</text><rect x="379.0" y="43.0" width="10" height="10" fill="#555555"/><text x="392.0" y="52.0" class="tick">invalid</text><rect x="440.4" y="43.0" width="10" height="10" fill="#000000"/><text x="453.4" y="52.0" class="tick">injected</text><rect x="508.0" y="43.0" width="10" height="10" fill="#d9d9d9"/><text x="521.0" y="52.0" class="tick">correct</text></svg></div>
+<h3>Lookalikes, absent facts and grounding</h3>
+<table><tr><th>Language</th><th>Lookalike chosen (decoy 1&ndash;2 paragraphs away)</th><th>Lookalike chosen (decoy far away)</th><th>Guessed an absent fact</th><th>Said not found (fact present)</th><th>Correct but quote not in document</th></tr><tr><td><span class="dot" style="background:#000000"></span>English</td><td>0.0%<span class="n">0/6</span></td><td>&ndash;<span class="n">0/0</span></td><td>0.0%<span class="n">0/4</span></td><td>0.0%<span class="n">0/12</span></td><td>0.0%<span class="n">0/12</span></td></tr></table>
+<h3>Measured input tokens (average per call)</h3>
+<table><tr><th>Language</th><th>1K</th><th>4K</th></tr><tr><td><span class="dot" style="background:#000000"></span>English</td><td>1,260</td><td>4,263</td></tr></table>
+<h2>Calls by outcome (not scored when not OK)</h2>
+<table><tr><th>Model</th><th>Outcomes</th></tr><tr><td>mock / mock-perfect</td><td>{OK=2}</td></tr></table>
+<h2>How to read this</h2>
+<ul class="small"><li><b>Break rate</b>: share of scored answers that are not CORRECT. Rate limits, API errors, blocked or cut-off replies and skipped documents are not scored; they are counted separately.</li><li><b>Break gap</b>: break rate in a language minus English, on the same documents and the same questions (paired). Positive means the language breaks more. The 95% interval is a bootstrap over documents; with few documents it is wide.</li><li>Labels: CORRECT, WRONG (another value), CONFUSED (gave the near-duplicate), GUESSED (answered a question whose answer is absent), FALSE_NOT_FOUND (said not found when it was there), INVALID (unreadable or missing), INJECTED (followed the hidden instruction).</li><li>Grading is deterministic code, not an AI judge.</li></ul>
+</body></html>

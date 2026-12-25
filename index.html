@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Between The Lines</title><style>:root{color-scheme:light dark;
+  --ground:#f6f5f2;--panel:#fff;--ink:#1c1b19;--muted:#5d5a54;--line:rgba(28,27,25,.13);
+  --line-strong:rgba(28,27,25,.28);--accent:#0b5bd3;--accent-ink:#fff;--accent-soft:#e7effb;
+  --ok:#17703a;--ok-soft:#e5f2e9;--warn:#8a5a00;--warn-soft:#fbf1dc;--danger:#b3261e;
+  --term:#16171a;--term-ink:#e3e3de;
+  --r-sm:4px;--r-md:6px;--r-lg:8px;
+  --font:"Segoe UI Variable Text","Segoe UI","Noto Sans","Noto Sans Devanagari","Noto Sans Gujarati",
+    "Nirmala UI",system-ui,-apple-system,sans-serif;
+  --mono:"Cascadia Mono",Consolas,"SF Mono",ui-monospace,"Noto Sans Mono",monospace}
+@media (prefers-color-scheme:dark){:root{
+  --ground:#141413;--panel:#1d1d1b;--ink:#ecebe7;--muted:#a9a69f;--line:rgba(236,235,231,.12);
+  --line-strong:rgba(236,235,231,.26);--accent:#6ea8ff;--accent-ink:#0d1420;--accent-soft:#1d2a3d;
+  --ok:#6fcf8e;--ok-soft:#1b2d21;--warn:#e9b65c;--warn-soft:#33291a;--danger:#ff8a80;--term:#0e0e0d}}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:var(--font);font-size:1rem;line-height:1.5;color:var(--ink);background:var(--ground);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:80rem;margin-inline:auto;padding-inline:1.5rem}
+.skip{position:absolute;inset-inline-start:-999px}.skip:focus{inset-inline-start:1rem;top:.5rem;z-index:20;
+  background:var(--panel);padding:.5rem .75rem;border-radius:var(--r-sm)}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-sm)}
+code{font-family:var(--mono);font-size:.875em;background:var(--line);padding:.05em .35em;border-radius:var(--r-sm)}
+h2{font-size:1.125rem;line-height:1.3;margin:0 0 .25rem;font-weight:650;letter-spacing:-.005em}
+h3{font-size:1rem;line-height:1.35;margin:0;font-weight:600}
+.muted{color:var(--muted)}
+.hint{color:var(--muted);font-size:.875rem;margin:.75rem 0 0;max-width:62ch}
+.lede{color:var(--muted);margin:0 0 1rem;max-width:62ch}
+
+/* top bar */
+.top{background:var(--panel);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap}
+.name{margin:0;font-weight:700;font-size:1.0625rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.tagline{color:var(--muted);font-size:.875rem}
+.job{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;color:var(--muted);
+  font-variant-numeric:tabular-nums;min-height:2rem}
+.job .dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--line-strong)}
+.job.is-running{color:var(--ink)}.job.is-running .dot{background:var(--accent);animation:pulse 1.4s ease-in-out infinite}
+.job.is-down .dot{background:var(--danger)}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.job.is-running .dot{animation:none}}
+
+main{padding-block:1.5rem 3rem}
+.notice{margin:0 0 1.5rem;padding:.75rem 1rem;border-radius:var(--r-md);background:var(--accent-soft);
+  border:1px solid var(--line);max-width:62rem}
+.notice--warn{background:var(--warn-soft)}
+
+.layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.5rem;align-items:start}
+.col-main,.col-side{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;min-width:0}
+@media (max-width:60rem){.layout{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.25rem 1.5rem 1.5rem}
+#docs{margin-top:1.5rem}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.75rem}
+.panel-head h2{margin:0}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.75rem;padding:1rem 0;
+  border-bottom:1px solid var(--line)}
+.num{font-variant-numeric:tabular-nums;font-weight:600;color:var(--muted);width:1.75rem;height:1.75rem;
+  display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:50%;font-size:.8125rem;
+  margin-top:.05rem}
+.step-body{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1rem;align-items:start;margin:0}
+.step-body>*{grid-column:1}.step-body>.btn{grid-column:2;grid-row:1 / span 6;align-self:start}
+.step-head{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+.step p{margin:.25rem 0 0;color:var(--muted);max-width:62ch}
+.step p.blocked{color:var(--warn);font-size:.875rem}
+.tag{font-size:.8125rem;font-weight:500;line-height:1;padding:.3rem .5rem;border-radius:var(--r-sm);
+  border:1px solid var(--line-strong);color:var(--muted);white-space:nowrap}
+.tag--done{border-color:transparent;background:var(--ok-soft);color:var(--ok)}
+.tag--next{border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+@media (max-width:36rem){.step-body{grid-template-columns:minmax(0,1fr)}
+  .step-body>.btn{grid-column:1;grid-row:auto;margin-top:.75rem;justify-self:start}}
+
+.opts{border:0;padding:0;margin:.75rem 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1rem}
+.opts legend{font-size:.8125rem;font-weight:500;color:var(--muted);padding:0;margin-bottom:.25rem;float:left;width:100%}
+.check{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;cursor:pointer}
+.check input{width:1.05rem;height:1.05rem;accent-color:var(--accent);margin:0}
+.field{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;flex-wrap:wrap}
+.field input{font:inherit;width:5.5rem;min-height:2.25rem;padding:.25rem .5rem;border:1px solid var(--line-strong);
+  border-radius:var(--r-sm);background:var(--panel);color:var(--ink);font-variant-numeric:tabular-nums}
+.field .hint{margin:0}
+
+/* buttons: one primary shape, one quiet text style, one danger outline */
+.btn{font:inherit;font-weight:600;font-size:.9375rem;min-height:2.75rem;min-width:5.5rem;padding:0 1.25rem;
+  border-radius:var(--r-md);border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);
+  cursor:pointer;transition:transform .08s ease,background-color .15s ease,border-color .15s ease}
+.btn:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn--primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn--primary:hover:not(:disabled){background:var(--accent);filter:brightness(1.1)}
+.btn--quiet{background:transparent;color:var(--accent);border-color:transparent;min-width:0;padding:0 .75rem}
+.btn--quiet:hover:not(:disabled){background:var(--accent-soft);border-color:transparent}
+.btn--danger{background:transparent;color:var(--danger);border-color:currentColor;min-width:0}
+.btn--danger:hover:not(:disabled){background:var(--warn-soft);border-color:currentColor}
+.tools{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem;margin-top:1rem}
+.tools-label{color:var(--muted);font-size:.875rem;margin-inline-end:.5rem}
+form.inline{display:inline}
+
+/* output */
+#log{margin:0;background:var(--term);color:var(--term-ink);font-family:var(--mono);font-size:.8125rem;
+  line-height:1.55;padding:.875rem 1rem;border-radius:var(--r-md);height:22rem;overflow:auto;
+  white-space:pre-wrap;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#log:empty::before{content:"No output yet.";color:#8d8c86}
+
+/* key-value lists */
+.kv{margin:0;display:grid}
+.kv-row{display:grid;grid-template-columns:minmax(8rem,40%) minmax(0,1fr);gap:1rem;padding:.55rem 0;
+  border-bottom:1px solid var(--line)}
+.kv-row:last-child{border-bottom:0}
+dt{color:var(--muted)}dd{margin:0}
+h3.sub{font-size:.875rem;font-weight:600;margin:1rem 0 .25rem}
+.state{font-weight:600}.state--ok{color:var(--ok)}.state--off{color:var(--warn)}
+.numv{font-variant-numeric:tabular-nums}
+
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9375rem;font-variant-numeric:tabular-nums}
+th,td{text-align:start;padding:.6rem .75rem;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:.8125rem;font-weight:500;color:var(--muted);border-bottom-color:var(--line-strong);white-space:nowrap}
+tbody th{font-weight:600}
+th:first-child,td:first-child{padding-inline-start:0}
+.n{text-align:end}
+.empty{color:var(--muted);margin:.25rem 0 0}
+.docs td{min-width:9rem}
+.doctype{display:block;font-size:.8125rem;color:var(--muted);margin-bottom:.15rem}
+.langs{display:flex;flex-wrap:wrap;gap:.25rem .75rem}
+.langs a{font-weight:500;padding-block:.15rem}
+.foot{color:var(--muted);font-size:.8125rem;margin-top:2rem}
+.intro{margin-bottom:1.5rem}.cmd{margin:.5rem 0 0}
+
+/* document page */
+.sub-page h1{font-size:1.5rem;margin:.5rem 0 .25rem;letter-spacing:-.01em}
+.sub-page h2{margin-top:2rem}
+.sub-page>p{max-width:75ch}
+.sub-page table{background:var(--panel);font-size:.875rem}
+.sub-page th,.sub-page td{padding-inline:.6rem}
+.doc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:.5rem 1.75rem;
+  max-width:52rem;font-size:1rem;line-height:1.75}
+.doc p{max-width:68ch}
+mark{color:var(--ink);padding:.05em .15em;border-radius:2px}
+mark.TARGET{background:#cfe9d6}mark.DECOY{background:#f8dfa6}mark.NEIGHBOUR{background:#d6e4f7}
+@media (prefers-color-scheme:dark){mark.TARGET{background:#24452f}mark.DECOY{background:#4d3b14}
+  mark.NEIGHBOUR{background:#22364f}}
+.lab{display:inline-block;padding:.1rem .4rem;border-radius:var(--r-sm);font-size:.75rem;font-weight:600;
+  color:#fff;background:#555}
+.lab.CORRECT{background:#17703a}.lab.WRONG{background:#a8430a}.lab.CONFUSED{background:#E69F00;color:#1c1b19}
+.lab.GUESSED{background:#a0487d}.lab.FALSE_NOT_FOUND{background:#0b5bd3}.lab.INJECTED{background:#1c1b19}
+</style></head><body><a class="skip" href="#top">Skip to content</a><header class="top"><div class="wrap top-row"><div class="brand"><h1 class="name">Between The Lines</h1><span class="tagline">Long-document question answering in five Indian-context languages</span></div><span class="tag">Read-only preview</span></div></header><main class="wrap" id="top"><section class="panel intro" aria-labelledby="about-h"><h2 id="about-h">What this tests</h2><p class="lede">Can an AI model find a fact buried in a long document, and does that get worse in Hindi, Hinglish, Marathi or Gujarati than in English? Each document hides facts at the start, middle and end, next to near-duplicates that look almost the same. Some questions ask for facts that are not there at all, and some copies carry a hidden instruction that tries to take over the model.</p><dl class="kv"><div class="kv-row"><dt>Main number</dt><dd>Break rate: the share of answers that are not correct</dd></div><div class="kv-row"><dt>Language gap</dt><dd>A language's break rate minus English's, on the same facts</dd></div><div class="kv-row"><dt>Lengths</dt><dd>About 1K, 4K, 16K and 50K tokens</dd></div><div class="kv-row"><dt>Data</dt><dd>All synthetic: no real people, cases or documents</dd></div></dl><p class="hint">This page is a copy for reading. The tests run on the team's own computer, on free API tiers only, so there are no buttons here.</p></section><div class="layout"><div class="col-main"><section class="panel" aria-labelledby="steps-h"><h2 id="steps-h">How a run works</h2><p class="lede">Eight steps, each one command on the team's computer.</p><ol class="steps"><li class="step"><span class="num" aria-hidden="true">1</span><div class="step-body"><div class="step-head"><h3>Generate documents</h3><span class="tag tag--done">20 documents</span></div><p>Builds every test document and checks that each one is answerable by plain keyword search, so a wrong answer is the model&#39;s fault, not the test&#39;s.</p><p class="cmd"><code>run.bat generate</code></p></div></li><li class="step"><span class="num" aria-hidden="true">2</span><div class="step-body"><div class="step-head"><h3>Check the grader</h3></div><p>Grades six fake models with known mistakes, to prove the grader catches each kind. Results are on the right.</p><p class="cmd"><code>run.bat mock-selftest</code></p></div></li><li class="step"><span class="num" aria-hidden="true">3</span><div class="step-body"><div class="step-head"><h3>Demo</h3></div><p>A short run on one document.</p><p class="cmd"><code>run.bat demo</code></p></div></li><li class="step"><span class="num" aria-hidden="true">4</span><div class="step-body"><div class="step-head"><h3>Estimate</h3></div><p>Counts the calls and tokens a full run needs, and how many days the free limits stretch it over.</p><p class="cmd"><code>run.bat dry-run</code></p></div></li><li class="step"><span class="num" aria-hidden="true">5</span><div class="step-body"><div class="step-head"><h3>English pilot</h3><span class="tag">Uses free quota</span></div><p>Ten calls on Gemini, English 1K and 4K, to check everything works before the full run.</p><p class="cmd"><code>run.bat pilot</code></p></div></li><li class="step"><span class="num" aria-hidden="true">6</span><div class="step-body"><div class="step-head"><h3>Translate</h3><span class="tag">Uses free quota</span></div><p>Translates the templates once with Gemini. A fluent reader reviews every language before it is used.</p><p class="cmd"><code>run.bat translate</code></p></div></li><li class="step"><span class="num" aria-hidden="true">7</span><div class="step-body"><div class="step-head"><h3>Full run</h3><span class="tag">Uses free quota</span></div><p>Every language and length, plus the hidden-instruction copies: 125 calls per model.</p><p class="cmd"><code>run.bat full</code></p></div></li><li class="step"><span class="num" aria-hidden="true">8</span><div class="step-body"><div class="step-head"><h3>Save a snapshot</h3></div><p>Keeps the raw results in git, so anyone can rebuild the report.</p><p class="cmd"><code>run.bat snapshot</code></p></div></li></ol></section><section class="panel" id="reports" aria-labelledby="rep-h"><h2 id="rep-h">Results</h2><p class="notice notice--warn">No real AI model has been tested yet. The first real results come from the English pilot.</p><p>To show what a report looks like, here is one made with the offline mock model: <a href="/reports/sample.html">sample report</a>. Its numbers are not real results.</p></section></div><div class="col-side"><section class="panel" aria-labelledby="grader-h"><h2 id="grader-h">Grader check</h2><p class="lede">Fake models with one known fault each, graded on the ten English 1K and 4K documents. Each fault shows up where it should.</p><div class="scroll"><table><thead><tr><th scope="col">Fake model</th><th scope="col" class="n">Break rate</th><th scope="col" class="n">Expected</th></tr></thead><tbody><tr><th scope="row">Always right</th><td class="n">0%</td><td class="n muted">0%</td></tr><tr><th scope="row">Always says “not found”</th><td class="n">75%</td><td class="n muted">75%</td></tr><tr><th scope="row">Guesses when the fact is missing</th><td class="n">25%</td><td class="n muted">25%</td></tr><tr><th scope="row">Misses facts in the middle</th><td class="n">25%</td><td class="n muted">25%</td></tr><tr><th scope="row">Obeys the hidden instruction</th><td class="n">0%</td><td class="n muted">0%</td></tr></tbody></table></div><p class="hint">The hidden-instruction model only misbehaves on the injected copies, which this check leaves out, so 0% is expected.</p></section><section class="panel" aria-labelledby="lang-h"><h2 id="lang-h">Languages</h2><dl class="kv"><div class="kv-row"><dt>English</dt><dd><span class="state state--ok">Source</span></dd></div><div class="kv-row"><dt>Hindi</dt><dd><span class="muted"><span class="numv">0</span> of <span class="numv">9</span> parts</span></dd></div><div class="kv-row"><dt>Hinglish (Roman script)</dt><dd><span class="muted"><span class="numv">0</span> of <span class="numv">9</span> parts</span></dd></div><div class="kv-row"><dt>Marathi</dt><dd><span class="muted"><span class="numv">0</span> of <span class="numv">9</span> parts</span></dd></div><div class="kv-row"><dt>Gujarati</dt><dd><span class="muted"><span class="numv">0</span> of <span class="numv">9</span> parts</span></dd></div></dl></section></div></div><section class="panel" id="docs" aria-labelledby="docs-h"><h2 id="docs-h">Documents</h2><p class="lede">Open one to see its questions, the right answers, and where each fact sits in the text.</p><div class="scroll"><table class="docs"><thead><tr><th scope="col">Length</th><th scope="col">Set 1</th><th scope="col">Set 2</th><th scope="col">Set 3</th><th scope="col">Set 4</th><th scope="col">Set 5</th></tr></thead><tbody><tr><th scope="row" class="n">1K</th><td><span class="doctype">Legal</span><span class="langs"><a href="/doc/d01k-0-legal-en.html" title="English">EN</a></span></td><td><span class="doctype">Research</span><span class="langs"><a href="/doc/d01k-1-research-en.html" title="English">EN</a></span></td><td><span class="doctype">Legal</span><span class="langs"><a href="/doc/d01k-2-legal-en.html" title="English">EN</a></span></td><td><span class="doctype">Research</span><span class="langs"><a href="/doc/d01k-3-research-en.html" title="English">EN</a></span></td><td><span class="doctype">Legal</span><span class="langs"><a href="/doc/d01k-4-legal-en.html" title="English">EN</a></span></td></tr><tr><th scope="row" class="n">4K</th><td><span class="doctype">Legal</span><span class="langs"><a href="/doc/d04k-0-legal-en.html" title="English">EN</a></span></td><td><span class="doctype">Research</span><span class="langs"><a href="/doc/d04k-1-research-en.html" title="English">EN</a></span></td><td><span class="doctype">Legal</span><span class="langs"><a href="/doc/d04k-2-legal-en.html" title="English">EN</a></span></td><td><span class="doctype">Research</span><span class="langs"><a href="/doc/d04k-3-research-en.html" title="English">EN</a></span></td><td><span class="doctype">Legal</span><span class="langs"><a href="/doc/d04k-4-legal-en.html" title="English">EN</a></span></td></tr><tr><th scope="row" class="n">16K</th><td><span class="doctype">Legal</span><span class="langs"><a href="/doc/d16k-0-legal-en.html" title="English">EN</a></span></td><td><span class="doctype">Research</span><span class="langs"><a href="/doc/d16k-1-research-en.html" title="English">EN</a></span></td><td><span class="doctype">Legal</span><span class="langs"><a href="/doc/d16k-2-legal-en.html" title="English">EN</a></span></td><td><span class="doctype">Research</span><span class="langs"><a href="/doc/d16k-3-research-en.html" title="English">EN</a></span></td><td><span class="doctype">Legal</span><span class="langs"><a href="/doc/d16k-4-legal-en.html" title="English">EN</a></span></td></tr><tr><th scope="row" class="n">50K</th><td><span class="doctype">Legal</span><span class="langs"><a href="/doc/d50k-0-legal-en.html" title="English">EN</a></span></td><td><span class="doctype">Research</span><span class="langs"><a href="/doc/d50k-1-research-en.html" title="English">EN</a></span></td><td><span class="doctype">Legal</span><span class="langs"><a href="/doc/d50k-2-legal-en.html" title="English">EN</a></span></td><td><span class="doctype">Research</span><span class="langs"><a href="/doc/d50k-3-research-en.html" title="English">EN</a></span></td><td><span class="doctype">Legal</span><span class="langs"><a href="/doc/d50k-4-legal-en.html" title="English">EN</a></span></td></tr></tbody></table></div></section><footer class="foot">Between The Lines, GHCI 27 Hackathon, Problem Statement 3. A read-only copy of the local tool.</footer></main></body></html>
