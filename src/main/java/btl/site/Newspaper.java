@@ -17,6 +17,7 @@ import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -434,8 +435,12 @@ final class Newspaper {
         if (found.isEmpty()) return;
         SiteData.Example e = found.get(0);
         names.add(name);
-        out.add(Map.of("doc", e.doc().text().strip(), "question", e.item().question(), "answer", e.item().firstAnswer(),
-                "quote", e.item().firstQuote().strip()));
+        Map<String, String> card = new LinkedHashMap<>();   // a fixed order, so the same data always writes the same page
+        card.put("doc", e.doc().text().strip());
+        card.put("question", e.item().question());
+        card.put("answer", e.item().firstAnswer());
+        card.put("quote", e.item().firstQuote().strip());
+        out.add(card);
     }
 
     // ================================================================ how it works
