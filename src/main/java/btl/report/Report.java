@@ -106,8 +106,9 @@ public class Report {
         h.append("<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">\n")
                 .append("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n")
                 .append("<title>Between The Lines: report</title>\n<style>\n").append(CSS).append("</style></head><body>\n");
-        h.append("<h1>Between The Lines</h1>\n<p class=\"sub\">Long-document fact retrieval across English, Hindi, "
-                + "Hinglish, Marathi and Gujarati. Generated ").append(Instant.now().toString(), 0, 16)
+        h.append("<h1>Between The Lines</h1>\n<p class=\"sub\">Long-document fact retrieval in ")
+                .append(String.join(", ", present(rows.stream().map(ResultRow::language).collect(Collectors.toSet()))
+                        .stream().map(LANG_NAME::get).toList())).append(". Generated ").append(Instant.now().toString(), 0, 16)
                 .append(" UTC from <code>").append(esc(source)).append("</code>. Seed ").append(cfg.seed)
                 .append(", config hash <code>").append(esc(cfg.configHash.length() >= 12 ? cfg.configHash.substring(0, 12) : cfg.configHash))
                 .append("</code>.</p>\n");
@@ -167,7 +168,9 @@ public class Report {
                         + "and runs at its default. JSON mode is used for Gemini and Ollama only; other providers "
                         + "return JSON as text, read by the same tolerant parser.</li>");
         Set<String> versions = new TreeSet<>();
-        for (ResultRow r : rows) if (r.modelVersion() != null && !r.modelVersion().isBlank()) versions.add(r.provider() + ": " + r.modelVersion());
+        for (ResultRow r : rows) if (r.modelVersion() != null && !r.modelVersion().isBlank()) {
+            versions.add(r.provider() + ": " + r.modelVersion().replaceFirst("^.*[/\\\\](?=[^/\\\\]+\\.gguf$)", ""));   // file name, not its folder
+        }
         if (!versions.isEmpty()) h.append("<li>Model versions reported by the providers: ").append(esc(String.join("; ", versions))).append("</li>");
         if (!stopped.isEmpty()) {
             h.append("<li class=\"bad\">Providers stopped during the run: ");
@@ -556,6 +559,7 @@ public class Report {
             .n{display:block;color:#777;font-size:11px}
             .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
             .row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+            @media (max-width:720px){table{display:block;overflow-x:auto}svg{max-width:100%;height:auto}}
             svg{background:#fff}.grid{stroke:#eee}.tick{font-size:11px;fill:#444}
             """;
 }
