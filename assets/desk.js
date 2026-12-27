@@ -1,4 +1,4 @@
-// The fact-check desk in the browser. Same rules as btl.desk.FactCheckDesk; word lists come from
+// The checker (fact-check desk) in the browser. Same rules as btl.desk.FactCheckDesk; word lists come from
 // words.js, which export-site writes from the Java constants. Nothing typed here leaves the page.
 (function (root) {
   "use strict";
@@ -150,39 +150,4 @@
     return at("PASSED", picked);
   };
   root.BTL_DESK = Desk;
-
-  // ---------------------------------------------------------------- the page
-  if (typeof document === "undefined") return;
-  var form = document.getElementById("desk-form");
-  if (!form) return;
-  var out = document.getElementById("desk-out");
-  var examples = JSON.parse(document.getElementById("desk-examples").textContent);
-  var picks = Array.prototype.slice.call(document.querySelectorAll("[data-example]"));
-  function run() {
-    var f = form.elements;
-    if (!f.doc.value.trim() || !f.question.value.trim()) {
-      out.className = "stamp"; out.textContent = "";
-      add("p", "verdict", "Add a document and a question first.");
-      return;
-    }
-    var r = new Desk(f.doc.value).check(f.question.value, f.answer.value, f.quote.value);
-    var pass = r.reason.indexOf("PASSED") === 0;
-    out.className = "stamp " + (pass ? "pass" : "hold"); out.textContent = "";
-    add("p", "big", pass ? "Print it" : "Hold it");
-    add("p", "verdict", W.reasons[r.reason] + ".");
-    if (r.sentence) add("p", "proofline", "\u201c" + r.sentence + "\u201d");
-  }
-  function add(tag, cls, text) {
-    var e = document.createElement(tag); e.className = cls; e.textContent = text; out.appendChild(e);
-  }
-  function load(i) {
-    var x = examples[i], f = form.elements;
-    f.doc.value = x.doc; f.question.value = x.question; f.answer.value = x.answer; f.quote.value = x.quote;
-    picks.forEach(function (p, k) { p.setAttribute("aria-pressed", String(k === i)); });
-    run();
-  }
-  picks.forEach(function (p, i) { p.addEventListener("click", function () { load(i); }); });
-  form.addEventListener("submit", function (e) { e.preventDefault(); run(); out.scrollIntoView({ block: "nearest" }); });
-  form.addEventListener("input", function () { picks.forEach(function (p) { p.setAttribute("aria-pressed", "false"); }); });
-  if (examples.length) load(0);
 })(typeof window === "undefined" ? globalThis : window);

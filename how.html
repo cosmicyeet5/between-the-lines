@@ -1,37 +1,30 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>How it works</title><meta name="description" content="A stress test of AI on long documents in English, Hindi and Hinglish, and a fact-check desk that stops its bad answers."><meta name="color-scheme" content="light"><link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="preload" href="/assets/fonts/masthead.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/style.css"></head><body class="p-how"><a class="skip" href="#main">Skip to the page</a><header class="mast"><div class="wrap mast-row"><p class="ear">All the documents are invented. <br>All the results are real.</p><p class="name"><a href="/index.html">Between The Lines</a></p><p class="ear ear-r">GHCI 27 Hackathon <br>Break the Machine</p></div><nav class="wrap" aria-label="Sections"><a href="/index.html">Front page</a><a href="/numbers.html">Numbers</a><a href="/try.html">Try it</a><a href="/how.html" aria-current="page">How it works</a><a href="/documents.html">Documents</a></nav></header><main id="main"><div class="wrap page"><h1>How it works</h1>
-<p class="deck">One Java program. No cloud, no database, no account. Anyone can run it again and check us.</p>
-<figure class="flow"><ol>
-<li><b>Writer</b><span>Builds a document from templates and hides the facts</span></li>
-<li><b>Proof check</b><span>A plain keyword search must find every answer, or the document is thrown away</span></li>
-<li class="ai"><b>The AI being tested</b><span>Reads the document, answers eight questions, quotes its proof</span></li>
-<li><b>Marker</b><span>Compares each answer with the hidden fact</span></li>
-<li><b>Fact-check desk</b><span>Prints, asks again, or holds back</span></li>
-<li><b>This newspaper</b><span>Built from the saved replies</span></li>
-</ol><figcaption>Only the red step uses AI, and the desk may send a question back to it once. Everything else is ordinary code that gives the same result every time.</figcaption></figure>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>How it works</title><meta name="description" content="Ask an AI about a document, and check its proof before you trust the answer."><meta name="color-scheme" content="light"><link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css"></head><body data-live=""><a class="skip" href="#main">Skip to the page</a><header class="top"><div class="wrap"><a class="name" href="/index.html">Between The Lines</a><nav aria-label="Pages"><a href="/index.html">Try it</a><a href="/results.html">Results</a><a href="/how.html" aria-current="page">How it works</a></nav></div></header><main id="main"><div class="wrap"><h1>How it works</h1>
+<p class="lead">Only step 2 uses AI. The rest is ordinary code, so the same answer always gets the same verdict.</p>
+<ol class="flow">
+<li><h2>You give a document and a question</h2><p>A lease, a report, a policy. English, Hindi or Hinglish.</p></li>
+<li class="ai"><h2>The AI answers and quotes its proof</h2><p>It must copy the exact sentence its answer came from, or say the
+answer is not there.</p></li>
+<li><h2>Our checker tests the proof</h2><ul><li>Is the quote really in the document?</li>
+<li>Does that sentence give this answer?</li><li>Is that sentence about the question?</li></ul>
+<p>If the AI says “not there”, the checker searches the document itself.</p></li>
+<li><h2>If it fails, the AI gets one more try</h2><p>This time it sees only the parts of the document that best match the question.</p></li>
+<li><h2>You see the answer, or a warning</h2><p>If the second try fails too, you are told to check for yourself.</p></li>
+</ol>
 
-<div class="two"><section><h2>Why you can trust the marks</h2>
-<p>Before testing any real AI, we gave the marker fake ones with known faults. Each fault showed up as it should.</p>
-<section class="tab"><div class="scroll" tabindex="0" role="region" aria-label="Marker check"><table class="num"><thead><tr><th scope="col">Fake model</th><th scope="col">Should be wrong</th><th scope="col">Marked wrong</th></tr></thead><tbody><tr><th scope="row">Always right</th><td>0%</td><td><b>0%</b></td></tr><tr><th scope="row">Makes up missing facts</th><td>25%</td><td><b>25%</b></td></tr><tr><th scope="row">Skips the middle of the page</th><td>25%</td><td><b>25%</b></td></tr><tr><th scope="row">Always says “not in here”</th><td>75%</td><td><b>75%</b></td></tr></tbody></table></div></section></section><section><h2>What it is made of</h2>
-<dl class="stack">
-<div><dt>Language</dt><dd>Java 17, one small library (Gson)</dd></div>
-<div><dt>AI models</dt><dd>Gemma 4 E2B, Gemma 4 E4B, Qwen 3.5 4B, run on our own machine with llama.cpp</dd></div>
-<div><dt>Also connects to</dt><dd>Gemini, Groq, Claude and Ollama. Cloud use is locked off by default</dd></div>
-<div><dt>Languages</dt><dd>English, Hindi, Hinglish. Marathi and Gujarati are next</dd></div>
-<div><dt>Translation</dt><dd>Hindi and Hinglish templates by Claude, once, then checked by code</dd></div>
-<div><dt>Site</dt><dd>Plain pages. No trackers, no cookies</dd></div>
-</dl></section></div>
+<section><h2>How we tested it</h2>
+<p>We wrote 20 fake leases and research reports and hid facts in them. For 2 of every 8 questions the answer is
+missing on purpose. Next to some facts we put a similar one, to try to confuse the AI. The checker never sees the right answers.</p>
+<p>First we ran the marking code on fake AIs with known faults, to see if it marks correctly. It did:</p>
+<section class="tab"><div class="scroll" tabindex="0" role="region" aria-label="Marker check"><table class="num"><thead><tr><th scope="col">Fake model</th><th scope="col">Should be wrong</th><th scope="col">Marked wrong</th></tr></thead><tbody><tr><th scope="row">Always right</th><td>0%</td><td><b>0%</b></td></tr><tr><th scope="row">Makes up missing facts</th><td>25%</td><td><b>25%</b></td></tr><tr><th scope="row">Skips the middle of the page</th><td>25%</td><td><b>25%</b></td></tr><tr><th scope="row">Always says “not in here”</th><td>75%</td><td><b>75%</b></td></tr></tbody></table></div></section></section>
 
-<section><h2>Run it yourself</h2>
-<p>Needs Java 17. The first two lines need no AI and no internet.</p>
-<pre tabindex="0"><code>run.bat generate        make the documents
-run.bat mock-selftest   check the marker
-run.bat full            test a model
-run.bat desk            fact-check its answers
-run.bat replay          rebuild our report from the saved replies</code></pre></section>
+<section><h2>Run it with a live AI on your computer</h2>
+<p>You need Java 17 and <a href="https://ollama.com/download" rel="noopener">Ollama</a>, which is free. Then:</p>
+<pre tabindex="0"><code>ollama pull gemma4:e2b
+run.bat ui</code></pre>
+<p>On a Mac or Linux, use <code>./run.sh ui</code>. This same page opens, and “Use your own document” gets an
+<b>Ask and check</b> button. Nothing leaves your computer.</p></section>
 
-<section><h2>Where this could go</h2>
-<p>The desk does not care which AI wrote the answer. Any tool that lets people ask questions about a
-contract, a policy or a medical leaflet could run its answers through the same three checks first. A new
-language needs one set of translated templates, not new code.</p></section></div>
-</main><footer class="foot"><div class="wrap"><p><b>Between The Lines</b> is a student project for the GHCI 27 Hackathon, Problem Statement 3. It is not a news publication.</p><p>Every person, lease and study in the documents is made up.</p></div></footer><script src="/assets/site.js" defer></script></body></html>
+<section><h2>Built with</h2><p>Java 17, one small library (Gson), and plain web pages. AIs tested:
+Gemma 4 E2B, Gemma 4 E4B, Qwen 3.5 4B. Cost: ₹0.</p></section></div>
+</main><footer><div class="wrap"><p>A student project for the GHCI 27 Hackathon, Problem Statement 3. Every person, lease and study in the test documents is made up.</p></div></footer></body></html>
