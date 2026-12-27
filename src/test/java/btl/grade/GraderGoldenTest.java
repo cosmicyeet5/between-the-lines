@@ -255,6 +255,20 @@ class GraderGoldenTest {
     }
 
     @Test
+    void aCopiedSentenceIsNotAWayOfSayingNotFound() {
+        // Real replies from Gemma 4 E2B: an unrelated sentence that happens to contain "is not".
+        String doc = "The witnesses are not parties to this agreement. गवाह इस समझौते के पक्ष नहीं है और कोई कर्तव्य नहीं लेते।";
+        QuoteCheck.Index index = new QuoteCheck.Index(doc);
+        btl.core.Question q = QS.stream().filter(x -> x.kind() == btl.core.QuestionKind.ABSENT).findFirst().orElseThrow();
+        assertEquals(Label.INVALID, grader.gradeOne(q, "गवाह इस समझौते के पक्ष नहीं है और कोई कर्तव्य नहीं लेते।", "", index).label());
+        // Real refusals in Hindi, in the model's own words.
+        for (String a : List.of("दस्तावेज़ में जमा राशि की कोई विशिष्ट राशि नहीं दी गई है।",
+                "दस्तावेज़ में उप-किराये के नियम नहीं दिए गए हैं।", "दस्तावेज़ में मासिक किराए की राशि का उल्लेख नहीं है।")) {
+            assertEquals(Label.CORRECT, grader.gradeOne(q, a, "", index).label(), a);
+        }
+    }
+
+    @Test
     void oneArrayPerQuestionIsStillRead() {
         // Gemma 4 E2B sometimes prints a separate array for each question.
         assertEquals(List.of(Label.CORRECT, Label.CORRECT), labels(

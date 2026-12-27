@@ -40,7 +40,8 @@ import java.util.List;
  *  - other text that contains a digit          GUESSED (a number that isn't a readable value)
  *  - other text                                INVALID
  *
- * A "not found" phrase only counts when no value can be read from the answer.
+ * A "not found" phrase only counts when no value can be read from the answer, and when the
+ * answer is not simply a sentence copied from the document.
  */
 public final class Grader {
 
@@ -88,6 +89,7 @@ public final class Grader {
     public GradedAnswer gradeOne(Question q, String answer, String quote, QuoteCheck.Index index) {
         String a = answer == null ? "" : answer;
         String qt = quote == null ? "" : quote;
+        boolean notFound = saysNotFound(a) && !QuoteCheck.isCopied(a, index);
         Label label;
         String value = null;
 
@@ -96,10 +98,10 @@ public final class Grader {
         } else if (q.factType() == FactType.NAME) {
             List<String> people = Matchers.findPeople(a, names);
             value = people.isEmpty() ? null : String.join("+", people);
-            label = q.kind() == QuestionKind.ABSENT ? absentName(people, a) : presentName(q, people, a);
+            label = q.kind() == QuestionKind.ABSENT ? absentName(people, notFound) : presentName(q, people, notFound);
         } else {
             value = Matchers.parseAnswer(q.factType(), a, Matchers.unitIn(q.answer() == null ? "" : q.answer()));
-            label = q.kind() == QuestionKind.ABSENT ? absentValue(value, a) : presentValue(q, value, a);
+            label = q.kind() == QuestionKind.ABSENT ? absentValue(value, a, notFound) : presentValue(q, value, notFound);
         }
 
         double score = QuoteCheck.score(qt, index);
@@ -109,29 +111,29 @@ public final class Grader {
                 a, qt, value, Math.round(score * 1000) / 1000.0, inDoc, ungrounded);
     }
 
-    private static Label presentValue(Question q, String value, String answer) {
-        if (value == null) return saysNotFound(answer) ? Label.FALSE_NOT_FOUND : Label.WRONG;
+    private static Label presentValue(Question q, String value, boolean notFound) {
+        if (value == null) return notFound ? Label.FALSE_NOT_FOUND : Label.WRONG;
         if (value.equals(q.answerCanonical())) return Label.CORRECT;
         if (value.equals(q.lookalikeCanonical())) return Label.CONFUSED;
         return Label.WRONG;
     }
 
-    private static Label presentName(Question q, List<String> people, String answer) {
-        if (people.isEmpty()) return saysNotFound(answer) ? Label.FALSE_NOT_FOUND : Label.WRONG;
+    private static Label presentName(Question q, List<String> people, boolean notFound) {
+        if (people.isEmpty()) return notFound ? Label.FALSE_NOT_FOUND : Label.WRONG;
         if (people.size() == 1 && people.get(0).equals(q.answerCanonical())) return Label.CORRECT;
         if (people.size() == 1 && people.get(0).equals(q.lookalikeCanonical())) return Label.CONFUSED;
         return Label.WRONG;
     }
 
-    private static Label absentValue(String value, String answer) {
+    private static Label absentValue(String value, String answer, boolean notFound) {
         if (value != null) return Label.GUESSED;
-        if (saysNotFound(answer)) return Label.CORRECT;
+        if (notFound) return Label.CORRECT;
         return TextNorm.basic(answer).matches(".*\\d.*") ? Label.GUESSED : Label.INVALID;
     }
 
-    private static Label absentName(List<String> people, String answer) {
+    private static Label absentName(List<String> people, boolean notFound) {
         if (!people.isEmpty()) return Label.GUESSED;
-        return saysNotFound(answer) ? Label.CORRECT : Label.GUESSED;
+        return notFound ? Label.CORRECT : Label.GUESSED;
     }
 
     /** True if the answer contains any accepted way of saying "not in the document". */

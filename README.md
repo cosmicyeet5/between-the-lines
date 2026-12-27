@@ -210,7 +210,8 @@ document takes 30 seconds to 2 minutes.
 ### How the fact-check desk was tuned
 
 Its two thresholds were set on English documents and Gemma 4 E2B's English answers, then frozen. Hindi,
-Hinglish and the other models were not used to set anything. It matches key words, so it works best when
+Hinglish and the other models were not used to set anything. One rule was added later, after reading the Hindi replies: a sentence copied from
+the document is never treated as "not found". The desk matches key words, so it works best when
 a question uses the document's own words; a very different wording is held back for a person.
 `node src/test/js/desk-parity.js` checks that the copy on the website gives the same verdicts.
 

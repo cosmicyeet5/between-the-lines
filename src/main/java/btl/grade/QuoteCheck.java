@@ -56,6 +56,16 @@ public final class QuoteCheck {
         }
     }
 
+    /**
+     * True if this text is a passage of the document, word for word (20 characters or more).
+     * A sentence copied from the document is never a way of saying "not found", even when it
+     * happens to contain words like "is not" ("The witnesses are not parties to this agreement").
+     */
+    public static boolean isCopied(String text, Index doc) {
+        String t = TextNorm.forQuote(text);
+        return t.length() >= 20 && doc.whole.contains(" " + t + " ");
+    }
+
     /** Similarity in [0, 1] between the quote and the closest passage of the document. 0 for an empty quote. */
     public static double score(String quote, Index doc) {
         String q = TextNorm.forQuote(quote);

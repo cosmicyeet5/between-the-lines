@@ -96,10 +96,10 @@ public final class Words {
             "does not mention", "does not specify", "does not contain", "does not say", "cannot be found",
             "can't be found", "n/a",
             // Hindi
-            "नहीं मिला", "नहीं दिया", "उल्लेख नहीं", "निर्दिष्ट नहीं", "उपलब्ध नहीं", "जानकारी नहीं",
+            "नहीं मिला", "नहीं मिली", "नहीं मिले", "नहीं दिया", "नहीं दी", "नहीं दिए", "उल्लेख नहीं", "निर्दिष्ट नहीं", "उपलब्ध नहीं", "जानकारी नहीं",
             "नहीं बताया", "नहीं है",
             // Hinglish
-            "nahi mila", "nahin mila", "mention nahi", "mention nahin", "nahi diya", "nahin diya",
+            "nahi mila", "nahin mila", "mention nahi", "mention nahin", "nahi diya", "nahin diya", "nahi di gai", "nahi di gayi", "nahi diye", "nahi mili",
             "jaankari nahi", "jankari nahi", "nahi bataya", "nahi hai", "nahin hai",
             // Marathi
             "आढळले नाही", "सापडले नाही", "उल्लेख नाही", "नमूद नाही", "दिलेले नाही", "माहिती नाही",

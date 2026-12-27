@@ -110,7 +110,7 @@ public final class FactCheckDesk {
         if (answer == null || answer.isBlank()) return new Verdict(Reason.NO_ANSWER, bestMatch);
         String a = TextNorm.forQuote(answer);
         if (a.isEmpty()) return new Verdict(Reason.NO_ANSWER, bestMatch);
-        if (Grader.saysNotFound(answer)) {
+        if (Grader.saysNotFound(answer) && !QuoteCheck.isCopied(answer, index)) {
             // Unless the question asks for a person, only a sentence with a number in it could hold the answer.
             boolean person = normalisedSet(question).stream().anyMatch(WHO::contains);
             double missed = 0;
