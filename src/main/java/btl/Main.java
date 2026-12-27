@@ -75,6 +75,7 @@ public class Main {
                 case "regrade" -> regrade();
                 case "report" -> report(args);
                 case "snapshot" -> snapshot();
+                case "verify" -> verify();
                 case "replay" -> replay();
                 case "ui" -> btl.ui.WebUi.start(args);
                 default -> {
@@ -120,6 +121,7 @@ public class Main {
                   dry-run         Estimated calls, tokens and days per provider. Sends nothing
                   regrade         Grade the saved replies again with the current rules. Asks no model
                   desk            Fact-check saved answers. Add --providers to ask the model a second time
+                  verify          Re-mark and re-check every saved reply in snapshot/ and compare with the saved marks
                   report          Build results/report.html and results/results.csv from results/
                   replay          Rebuild the report from snapshot/, no keys needed
 
@@ -137,6 +139,7 @@ public class Main {
                   --max-calls N         stop after N calls (split a run across days)
                   --providers a,b       gemini, openaiCompat, ollama, local, claude, mock
                   --local-model NAME    name to record for the model your local server is running
+                  --ollama-model NAME   the Ollama model to use, such as gemma4:e2b
                   --langs en,hi         --lengths 1000,4000
                 """);
     }
@@ -483,6 +486,7 @@ public class Main {
             System.out.println("NOTE: running only the languages that are translated. Run 'translate' first for the rest.");
         }
         if (opt(args, "--local-model") != null) cfg.models.local.model = opt(args, "--local-model");
+        if (opt(args, "--ollama-model") != null) cfg.models.ollama.model = opt(args, "--ollama-model");
         List<Targets.Target> targets = Targets.build(cfg, optSet(args, "--providers"), false, false);
         Runner.Scope scope = new Runner.Scope(optSet(args, "--langs"), optInts(args, "--lengths"), Set.of(), true);
         runAndReport(cfg, names, packs, scope, targets, RESULTS.resolve("results.jsonl"), maxCalls(args, cfg),
@@ -567,6 +571,7 @@ public class Main {
         Config cfg = Config.load(CONFIG);
         Names names = Names.load(NAMES);
         if (opt(args, "--local-model") != null) cfg.models.local.model = opt(args, "--local-model");
+        if (opt(args, "--ollama-model") != null) cfg.models.ollama.model = opt(args, "--ollama-model");
         Set<String> providers = optSet(args, "--providers");
         List<Targets.Target> targets = providers.isEmpty() ? List.of() : Targets.build(cfg, providers, false, false);
         Set<String> langs = optSet(args, "--langs");
@@ -617,6 +622,66 @@ public class Main {
                     s.falseAlarms(), s.shownWrong(), s.shown(), s.held());
         });
         if (targets.isEmpty()) System.out.println("Checks only: no model was asked again and nothing was saved.");
+    }
+
+    /**
+     * verify: starts from the raw replies in snapshot/, marks them again, runs the desk again and compares
+     * everything with what was saved. The published numbers come from the saved marks, so any difference is a problem.
+     */
+    public static void verify() throws IOException, InterruptedException {
+        Config cfg = Config.load(CONFIG);
+        Names names = Names.load(NAMES);
+        List<ResultRow> rows = ResultStore.loadList(SNAPSHOT.resolve("results.jsonl"));
+        Map<String, DeskRow> saved = DeskRunner.load(SNAPSHOT.resolve("desk.jsonl"));
+        if (rows.isEmpty()) throw new CommandFailed("There is nothing in snapshot/ to check.");
+        Map<String, Runner.WorkItem> items = itemsFor(cfg, names, rows);
+        Grader grader = new Grader(names, cfg.injection.canary, cfg.grading.quoteFuzzyThreshold);
+        DeskRunner desk = new DeskRunner(cfg, names);
+        List<DeskRow> fresh = new ArrayList<>();
+        int replies = 0, marks = 0, checks = 0, missing = 0;
+        for (ResultRow r : rows) {
+            if (r.infraLabel() != null) continue;
+            Runner.WorkItem w = items.get(r.key());
+            if (w == null) {
+                System.out.println("  no matching document: " + r.docId() + " " + r.language());
+                missing++;
+                continue;
+            }
+            replies++;
+            List<GradedAnswer> answers = grader.grade(w.doc().questions(), ModelResponse.ok(r.rawText(), r.finishReason(),
+                    r.inputTokens(), r.outputTokens(), r.thinkingTokens(), r.latencyMs(), r.modelVersion()), w.doc().text());
+            if (!answers.equals(r.answers())) {
+                System.out.println("  marks differ: " + r.model() + " " + r.docId() + " " + r.language());
+                marks++;
+            }
+            DeskRow old = saved.get(r.key());
+            DeskRow now = desk.review(r, w, old == null || old.secondLookRaw() == null ? null : new SavedReply(old));
+            if (old == null || !old.items().equals(now.items())) {
+                System.out.println("  checks differ: " + r.model() + " " + r.docId() + " " + r.language());
+                checks++;
+            }
+            if (!r.injected()) fresh.add(now);
+        }
+        DeskStats s = DeskStats.of(fresh);
+        System.out.println("Marked and checked " + replies + " saved replies again. Marks that differ: " + marks
+                + ". Checks that differ: " + checks + ".");
+        System.out.printf("Answers: %d. Wrong: %d. Caught by the checker: %d. Right answers stopped: %d.%n",
+                s.answers(), s.wrongBefore(), s.caught(), s.falseAlarms());
+        System.out.printf("Shown in the end: %d, of which %d wrong. Held back: %d.%n", s.shown(), s.shownWrong(), s.held());
+        if (marks + checks + missing > 0) throw new CommandFailed("The saved marks do not match the raw replies.");
+    }
+
+    /** Gives back the model's saved second reply, so the desk can be run again without a model. */
+    private record SavedReply(DeskRow row) implements ModelClient {
+        @Override public String name() { return row.provider(); }
+        @Override public String model() { return row.model(); }
+        @Override public boolean isCloud() { return false; }
+        @Override public int maxInputTokens() { return 0; }
+
+        @Override
+        public ModelResponse call(ModelRequest request) {
+            return ModelResponse.ok(row.secondLookRaw(), "stop", 0, 0, 0, row.secondLookMs(), row.model());
+        }
     }
 
     // ================================================================ reports

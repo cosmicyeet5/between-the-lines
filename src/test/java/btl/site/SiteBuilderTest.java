@@ -87,4 +87,10 @@ class SiteBuilderTest {
         assertEquals("0%", Html.pct(0));
         assertEquals("\u2013", Html.pct(Double.NaN));
     }
+
+    /** Throws if any saved mark or check cannot be reproduced from the raw replies. */
+    @Test
+    void savedMarksMatchTheRawReplies() throws Exception {
+        btl.Main.verify();
+    }
 }

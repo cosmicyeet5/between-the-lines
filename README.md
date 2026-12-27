@@ -64,7 +64,7 @@ machine with llama.cpp, in English, Hindi and Hinglish. No cloud model has been 
 ### 2. Get the code
 
 ```bat
-git clone https://github.com/<your-username>/between-the-lines.git
+git clone https://github.com/cosmicyeet5/between-the-lines.git
 cd between-the-lines
 ```
 
@@ -174,12 +174,13 @@ CSV and document.
 | `demo` | 1 document, English + Hindi, 1K + 4K, first model with a key (the offline mock if none). Report in `results\demo\`. **Demo numbers are not statistically meaningful.** | yes |
 | `pilot` | English 1K + 4K (10 calls) on the Gemini pilot model (Flash). Report in `results\pilot\` | yes |
 | `translate` | One-time translation into Hindi, Hinglish, Marathi, Gujarati. Checked in code, resumable. Languages whose parts are already in `data\translations\<lang>\_batches\` (Hindi and Hinglish are) are only re-checked, with no key | only for missing languages |
-| `full` | The full run. Resumable: run again to continue. Options: `--max-calls N`, `--providers gemini,openaiCompat`, `--langs en,hi`, `--lengths 1000,4000`, `--local-model NAME` | yes |
-| `desk` | Puts the saved answers through the fact-check desk. With `--providers local --local-model NAME` it also asks the model a second time and saves `results\desk.jsonl` | only with `--providers` |
+| `full` | The full run. Resumable: run again to continue. Options: `--max-calls N`, `--providers gemini,openaiCompat`, `--langs en,hi`, `--lengths 1000,4000`, `--local-model NAME`, `--ollama-model NAME` | yes |
+| `desk` | Puts the saved answers in `results\` through the fact-check desk. With `--providers local --local-model NAME` it also asks the model a second time and saves `results\desk.jsonl` | only with `--providers` |
 | `regrade` | Grades the saved replies again with the current rules | no |
 | `export-site` | Writes the public site to `site\` as plain files | no |
 | `report` | Rebuilds `results\report.html` and `results\results.csv` from `results\results.jsonl` | no |
 | `snapshot` | Copies `results\results.jsonl` (+ config) into `snapshot\`, the one results folder kept in git | no |
+| `verify` | Starts from the raw replies in `snapshot\`: marks them again, runs the checker again, and compares with the saved marks | no |
 | `replay` | Rebuilds the report from `snapshot\` into `results\replay\`. No API calls, no keys | no |
 | `ui` | Opens the prototype at `http://localhost:8731/` (see above). `--port N` picks another port, `--no-browser` only prints the address | only when you ask a live AI or press a quota step |
 
@@ -205,8 +206,8 @@ CSV and document.
 
 Optional second and third models: Groq (on by default when `OPENAI_API_KEY` is set; long documents
 are skipped because of Groq's free per-minute token cap), and Ollama on your laptop
-(install from <https://ollama.com>, run `ollama pull qwen2.5:7b`, set `"enabled": true` under
-`ollama`). Claude stays off unless you have free credit.
+(install from <https://ollama.com>, run `ollama pull gemma4:e2b`, then
+`run.bat full --providers ollama --ollama-model gemma4:e2b --langs en --lengths 1000`). Claude stays off unless you have free credit.
 
 ### Testing an open model on your own computer (no key, no limit, no cost)
 

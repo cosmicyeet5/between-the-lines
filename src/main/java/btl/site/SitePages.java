@@ -112,8 +112,11 @@ final class SitePages {
                 m.put("quote", i.firstQuote());
                 m.put("right", i.firstLabel() == Label.CORRECT);
                 if (i.secondAnswer() != null) {
-                    m.put("again", Map.of("answer", i.secondAnswer(), "quote", i.secondQuote() == null ? "" : i.secondQuote(),
-                            "right", i.secondLabel() == Label.CORRECT));
+                    Map<String, Object> again = new LinkedHashMap<>();   // keeps its order, so every export is identical
+                    again.put("answer", i.secondAnswer());
+                    again.put("quote", i.secondQuote() == null ? "" : i.secondQuote());
+                    again.put("right", i.secondLabel() == Label.CORRECT);
+                    m.put("again", again);
                 }
                 mine.put(String.valueOf(i.questionId()), m);
             }
