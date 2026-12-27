@@ -80,8 +80,8 @@ final class Pages {
 
         StringBuilder h = new StringBuilder();
         h.append("<header class=\"top\"><div class=\"wrap top-row\"><div class=\"brand\"><h1 class=\"name\">")
-                .append("Between The Lines</h1><span class=\"tagline\">Long-document question answering in five ")
-                .append("Indian-context languages</span></div><div class=\"job\" id=\"job\" role=\"status\">")
+                .append("Between The Lines</h1><span class=\"tagline\">Control desk: run the tests ")
+                .append("on this computer</span></div><div class=\"job\" id=\"job\" role=\"status\">")
                 .append("<span class=\"dot\" aria-hidden=\"true\"></span><span id=\"job-text\">Connecting</span></div>")
                 .append("</div></header><main class=\"wrap\" id=\"top\">");
         if (msg != null && !msg.isBlank()) {
@@ -368,18 +368,13 @@ final class Pages {
     // ---------------------------------------------------------------- documents
 
     static String documentsPanel(State s) {
-        return documentsPanel(s, false);
-    }
-
-    /** hosted: links point at the static pages of the read-only web copy. */
-    static String documentsPanel(State s, boolean hosted) {
         StringBuilder h = new StringBuilder("<section class=\"panel\" id=\"docs\" aria-labelledby=\"docs-h\">")
                 .append("<h2 id=\"docs-h\">Documents</h2>");
         if (s.docs.isEmpty()) {
             return h.append("<p class=\"empty\">No documents yet. Run step 1.</p></section>").toString();
         }
         h.append("<p class=\"lede\">Open one to see its questions, the right answers, ")
-                .append(hosted ? "" : "what each model said, ").append("and where each fact sits in the text.</p>");
+                .append("what each model said, and where each fact sits in the text.</p>");
         // Rows: length. Columns: document number. Cells: the type and one link per language.
         Map<String, Map<String, String[]>> grid = new TreeMap<>();
         List<String> cols = new ArrayList<>();
@@ -405,8 +400,7 @@ final class Pages {
                             .append("</span><span class=\"langs\">");
                     for (String l : d[1].split(",")) {
                         if (l.isEmpty()) continue;
-                        h.append("<a href=\"").append(hosted ? "/doc/" + esc(d[0]) + "-" + esc(l) + ".html"
-                                        : "/doc?id=" + esc(d[0]) + "&amp;lang=" + esc(l))
+                        h.append("<a href=\"").append("/doc?id=" + esc(d[0]) + "&amp;lang=" + esc(l))
                                 .append("\" title=\"").append(esc(langName(l))).append("\">").append(esc(shortLang(l)))
                                 .append("</a>");
                     }
@@ -498,25 +492,25 @@ final class Pages {
                 + "</div></header><main class=\"wrap sub-page\" id=\"top\">" + body + "</main>";
         return "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
                 + "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
-                + "<meta name=\"color-scheme\" content=\"light dark\">"
+                + "<meta name=\"color-scheme\" content=\"light\">"
                 + "<title>" + esc(title) + "</title><style>" + CSS + "</style></head><body>"
                 + "<a class=\"skip\" href=\"#top\">Skip to content</a>" + b + "</body></html>";
     }
 
     static final String CSS = """
-            :root{color-scheme:light dark;
-              --ground:#f6f5f2;--panel:#fff;--ink:#1c1b19;--muted:#5d5a54;--line:rgba(28,27,25,.13);
-              --line-strong:rgba(28,27,25,.28);--accent:#0b5bd3;--accent-ink:#fff;--accent-soft:#e7effb;
-              --ok:#17703a;--ok-soft:#e5f2e9;--warn:#8a5a00;--warn-soft:#fbf1dc;--danger:#b3261e;
+            @font-face{font-family:Masthead;src:url(/assets/masthead.woff2) format("woff2");font-weight:100 900}
+            @font-face{font-family:News;src:url(/assets/newsreader.woff2) format("woff2");font-weight:200 800}
+            @font-face{font-family:Label;src:url(/assets/franklin.woff2) format("woff2");font-weight:100 900}
+            @font-face{font-family:NewsHindi;src:url(/assets/tiro-devanagari.woff2) format("woff2");unicode-range:U+0900-097F}
+            :root{color-scheme:light;
+              --ground:#fff;--panel:#fff;--ink:#121212;--muted:#5c5c5c;--line:#d9d9d9;
+              --line-strong:#8c8c8c;--accent:#121212;--accent-ink:#fff;--accent-soft:#f1f1f1;
+              --ok:#17703a;--ok-soft:#e5f2e9;--warn:#8a5a00;--warn-soft:#fbf1dc;--danger:#b5261b;
               --term:#16171a;--term-ink:#e3e3de;
-              --r-sm:4px;--r-md:6px;--r-lg:8px;
-              --font:"Segoe UI Variable Text","Segoe UI","Noto Sans","Noto Sans Devanagari","Noto Sans Gujarati",
+              --r-sm:0;--r-md:0;--r-lg:0;--serif:News,NewsHindi,Georgia,serif;
+              --font:Label,NewsHindi,"Segoe UI Variable Text","Segoe UI","Noto Sans","Noto Sans Devanagari","Noto Sans Gujarati",
                 "Nirmala UI",system-ui,-apple-system,sans-serif;
               --mono:"Cascadia Mono",Consolas,"SF Mono",ui-monospace,"Noto Sans Mono",monospace}
-            @media (prefers-color-scheme:dark){:root{
-              --ground:#141413;--panel:#1d1d1b;--ink:#ecebe7;--muted:#a9a69f;--line:rgba(236,235,231,.12);
-              --line-strong:rgba(236,235,231,.26);--accent:#6ea8ff;--accent-ink:#0d1420;--accent-soft:#1d2a3d;
-              --ok:#6fcf8e;--ok-soft:#1b2d21;--warn:#e9b65c;--warn-soft:#33291a;--danger:#ff8a80;--term:#0e0e0d}}
             *{box-sizing:border-box}html,body{margin:0}
             body{font-family:var(--font);font-size:1rem;line-height:1.5;color:var(--ink);background:var(--ground);
               -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -526,17 +520,18 @@ final class Pages {
             a{color:var(--accent);text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}
             :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-sm)}
             code{font-family:var(--mono);font-size:.875em;background:var(--line);padding:.05em .35em;border-radius:var(--r-sm)}
-            h2{font-size:1.125rem;line-height:1.3;margin:0 0 .25rem;font-weight:650;letter-spacing:-.005em}
+            h2{font-size:1.625rem;line-height:1.2;margin:0 0 .25rem;font-weight:650;letter-spacing:-.005em}
             h3{font-size:1rem;line-height:1.35;margin:0;font-weight:600}
             .muted{color:var(--muted)}
             .hint{color:var(--muted);font-size:.875rem;margin:.75rem 0 0;max-width:62ch}
             .lede{color:var(--muted);margin:0 0 1rem;max-width:62ch}
 
-            /* top bar */
-            .top{background:var(--panel);border-bottom:1px solid var(--line)}
+            /* top bar: the masthead of the public site, smaller */
+            h2,.sub-page h1{font-family:var(--serif)}
+            .top{border-bottom:4px double var(--ink);padding-block:.75rem}
             .top-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem;flex-wrap:wrap}
             .brand{display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap}
-            .name{margin:0;font-weight:700;font-size:1.0625rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+            .name{margin:0;font:500 2.5rem/1 Masthead,"Old English Text MT",serif;color:var(--ink);text-decoration:none}
             .tagline{color:var(--muted);font-size:.875rem}
             .job{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;color:var(--muted);
               font-variant-numeric:tabular-nums;min-height:2rem}
@@ -551,10 +546,10 @@ final class Pages {
               border:1px solid var(--line);max-width:62rem}
             .notice--warn{background:var(--warn-soft)}
 
-            .layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.5rem;align-items:start}
+            .layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:3rem;align-items:start}
             .col-main,.col-side{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;min-width:0}
             @media (max-width:60rem){.layout{grid-template-columns:minmax(0,1fr)}}
-            .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.25rem 1.5rem 1.5rem}
+            .panel{border-top:1px solid var(--ink);padding:1rem 0 1.5rem}
             #docs{margin-top:1.5rem}
             .panel-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.75rem}
             .panel-head h2{margin:0}
@@ -634,21 +629,18 @@ final class Pages {
             .langs{display:flex;flex-wrap:wrap;gap:.25rem .75rem}
             .langs a{font-weight:500;padding-block:.15rem}
             .foot{color:var(--muted);font-size:.8125rem;margin-top:2rem}
-            .intro{margin-bottom:1.5rem}.cmd{margin:.5rem 0 0}
-
+            
             /* document page */
-            .sub-page h1{font-size:1.5rem;margin:.5rem 0 .25rem;letter-spacing:-.01em}
+            .sub-page h1{font-size:2.5rem;line-height:1.1;margin:.5rem 0 .25rem;letter-spacing:-.01em}
             .sub-page h2{margin-top:2rem}
             .sub-page>p{max-width:75ch}
             .sub-page table{background:var(--panel);font-size:.875rem}
             .sub-page th,.sub-page td{padding-inline:.6rem}
-            .doc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:.5rem 1.75rem;
-              max-width:52rem;font-size:1rem;line-height:1.75}
+            .doc{border-top:1px solid var(--ink);padding:.5rem 0;font-family:var(--serif);
+              max-width:52rem;font-size:1.125rem;line-height:1.75}
             .doc p{max-width:68ch}
             mark{color:var(--ink);padding:.05em .15em;border-radius:2px}
             mark.TARGET{background:#cfe9d6}mark.DECOY{background:#f8dfa6}mark.NEIGHBOUR{background:#d6e4f7}
-            @media (prefers-color-scheme:dark){mark.TARGET{background:#24452f}mark.DECOY{background:#4d3b14}
-              mark.NEIGHBOUR{background:#22364f}}
             .lab{display:inline-block;padding:.1rem .4rem;border-radius:var(--r-sm);font-size:.75rem;font-weight:600;
               color:#fff;background:#555}
             .lab.CORRECT{background:#17703a}.lab.WRONG{background:#a8430a}.lab.CONFUSED{background:#E69F00;color:#1c1b19}

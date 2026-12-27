@@ -18,6 +18,7 @@ import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.BindException;
 import java.net.InetAddress;
@@ -145,13 +146,19 @@ public final class WebUi {
             }
             switch (path) {
                 case "/" -> send(ex, 200, "text/html; charset=utf-8", Pages.index(this, first(q, "msg")));
-                case "/doc" -> send(ex, 200, "text/html; charset=utf-8", docPage(first(q, "id"), first(q, "lang"), false));
+                case "/doc" -> send(ex, 200, "text/html; charset=utf-8", docPage(first(q, "id"), first(q, "lang")));
                 case "/api/status" -> send(ex, 200, "application/json", new Gson().toJson(jobs.status()));
                 case "/api/log" -> {
                     long from = parseLong(first(q, "from"));
                     String[] r = jobs.logFrom(from);
                     ex.getResponseHeaders().add("X-Next-Offset", r[1]);
                     send(ex, 200, "text/plain; charset=utf-8", r[0]);
+                }
+                case "/assets/masthead.woff2", "/assets/newsreader.woff2", "/assets/franklin.woff2",
+                        "/assets/tiro-devanagari.woff2" -> {
+                    try (InputStream in = WebUi.class.getResourceAsStream("/site/fonts/" + path.substring(8))) {
+                        sendBytes(ex, 200, "font/woff2", in.readAllBytes());
+                    }
                 }
                 default -> {
                     Path f = Pages.FILES.get(path);
@@ -230,8 +237,8 @@ public final class WebUi {
 
     // ================================================================ document viewer
 
-    /** The document viewer. hosted: the read-only web copy, which shows no model answers. */
-    static String docPage(String id, String lang, boolean hosted) throws IOException {
+    /** The document viewer. */
+    static String docPage(String id, String lang) throws IOException {
         if (id == null || !id.matches("d\\d{2}k-\\d+-(legal|research)") || lang == null
                 || !Config.KNOWN_LANGUAGES.contains(lang)) {
             return Pages.page("Document", "<p>Unknown document.</p><p><a href=\"/\">Back</a></p>");
@@ -243,7 +250,7 @@ public final class WebUi {
         }
         Renderer.RenderedDoc d = new DocStore(Main.DOCS).load(id, lang);
         StringBuilder h = new StringBuilder();
-        h.append("<p><a href=\"/").append(hosted ? "index.html" : "").append("#docs\">&larr; All documents</a></p>");
+        h.append("<p><a href=\"/#docs\">&larr; All documents</a></p>");
         h.append("<h1>").append(Pages.esc(Pages.docTitle(id))).append(" <span class=\"muted\">&middot; ")
                 .append(Pages.esc(Pages.langName(lang))).append("</span></h1><p class=\"muted\"><code>").append(Pages.esc(id))
                 .append("</code></p>");
@@ -254,7 +261,7 @@ public final class WebUi {
 
         // Questions and any model answers for this document.
         Map<String, Map<Integer, GradedAnswer>> answers = new LinkedHashMap<>();
-        List<Path> resultFiles = hosted ? List.of() : List.of(Main.RESULTS.resolve("results.jsonl"), Main.RESULTS.resolve("pilot").resolve("results.jsonl"),
+        List<Path> resultFiles = List.of(Main.RESULTS.resolve("results.jsonl"), Main.RESULTS.resolve("pilot").resolve("results.jsonl"),
                 Main.RESULTS.resolve("demo").resolve("results.jsonl"));
         for (Path f : resultFiles) {
             for (ResultRow r : ResultStore.loadList(f)) {
@@ -265,7 +272,7 @@ public final class WebUi {
                 answers.put(r.provider() + " / " + r.model() + (r.infraLabel() != null ? " (" + r.infraLabel() + ")" : ""), m);
             }
         }
-        h.append("<h2>Questions</h2><table><tr><th>#</th><th>Kind</th><th>Where</th><th>Question</th><th>Right answer</th>"
+        h.append("<h2>Questions</h2><div class=\"scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Questions\"><table><tr><th>#</th><th>Kind</th><th>Where</th><th>Question</th><th>Right answer</th>"
                 + "<th>Near-duplicate</th>");
         for (String model : answers.keySet()) h.append("<th>").append(Pages.esc(model)).append("</th>");
         h.append("</tr>");
@@ -286,7 +293,7 @@ public final class WebUi {
             }
             h.append("</tr>");
         }
-        h.append("</table>");
+        h.append("</table></div>");
 
         // Document text with facts highlighted.
         h.append("<h2>Document</h2><div class=\"doc\" lang=\"").append(Pages.esc(lang)).append("\">");

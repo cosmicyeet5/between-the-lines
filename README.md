@@ -11,8 +11,16 @@ there, and whether an instruction hidden inside the document can hijack it.
 Provider problems (rate limits, API errors, safety blocks, cut-off answers, documents too long for
 the model) are not model failures: they are counted separately and left out of the break rate.
 
-> **Build status:** all 7 build steps and the web UI are written and tested offline (68 tests, mock models, stub servers).
-> Nothing has been run against a real provider yet: that needs your keys. Follow "Running it for real" below.
+**The fix: a fact-check desk.** Finding failures is half of the job. The desk checks every answer
+before a person sees it, without knowing the right answer: is the quote really in the document, is the
+answer in the quote, and is the quote about the question? Answers that fail go back to the model once,
+with only the passages that matter. If they fail again, the reader is told to check for themselves.
+
+**Live site:** <https://between-the-lines-dusky.vercel.app>. The results there come from
+`snapshot/`. Rebuild them yourself with `run.bat replay` (report) or `run.bat export-site` (site).
+
+**What has been tested:** small open models (Gemma 4 and Qwen 3.5, 4-bit files) running on our own
+machine with llama.cpp, in English, Hindi and Hinglish. No cloud model has been tested yet.
 
 ---
 
@@ -152,8 +160,11 @@ the right answers, what each model said, and where each fact sits in the text.
 | `dry-run` | Estimated calls, tokens and days per provider, counting what is already done. Sends nothing | no |
 | `demo` | 1 document, English + Hindi, 1K + 4K, first model with a key (the offline mock if none). Report in `results\demo\`. **Demo numbers are not statistically meaningful.** | yes |
 | `pilot` | English 1K + 4K (10 calls) on the Gemini pilot model (Flash). Report in `results\pilot\` | yes |
-| `translate` | One-time Gemini translation into Hindi, Hinglish, Marathi, Gujarati. Checked in code, resumable | yes |
-| `full` | The full run. Resumable: run again to continue. Options: `--max-calls N`, `--providers gemini,openaiCompat`, `--langs en,hi`, `--lengths 1000,4000` | yes |
+| `translate` | One-time translation into Hindi, Hinglish, Marathi, Gujarati. Checked in code, resumable. Languages whose parts are already in `data\translations\<lang>\_batches\` (Hindi and Hinglish are) are only re-checked, with no key | only for missing languages |
+| `full` | The full run. Resumable: run again to continue. Options: `--max-calls N`, `--providers gemini,openaiCompat`, `--langs en,hi`, `--lengths 1000,4000`, `--local-model NAME` | yes |
+| `desk` | Puts the saved answers through the fact-check desk. With `--providers local --local-model NAME` it also asks the model a second time and saves `results\desk.jsonl` | only with `--providers` |
+| `regrade` | Grades the saved replies again with the current rules | no |
+| `export-site` | Writes the public site to `site\` as plain files | no |
 | `report` | Rebuilds `results\report.html` and `results\results.csv` from `results\results.jsonl` | no |
 | `snapshot` | Copies `results\results.jsonl` (+ config) into `snapshot\`, the one results folder kept in git | no |
 | `replay` | Rebuilds the report from `snapshot\` into `results\replay\`. No API calls, no keys | no |
@@ -184,6 +195,25 @@ are skipped because of Groq's free per-minute token cap), and Ollama on your lap
 (install from <https://ollama.com>, run `ollama pull qwen2.5:7b`, set `"enabled": true` under
 `ollama`). Claude stays off unless you have free credit.
 
+### Testing an open model on your own computer (no key, no limit, no cost)
+
+1. Get [llama.cpp](https://github.com/ggml-org/llama.cpp/releases) and a GGUF model file. We used the
+   4-bit files `ai/gemma4` (e2b, e4b) and `ai/qwen3.5` (4b) from Docker Hub.
+2. Start it: `llama-server -m model.gguf -c 32768 -np 1 --port 8099 --reasoning-budget 0`
+3. `run.bat full --providers local --local-model my-model-name --langs en,hi,hi-Latn --lengths 1000,4000`
+4. `run.bat desk --providers local --local-model my-model-name`
+
+The `local` provider only accepts an address on this computer, so it can never reach a paid service.
+It needs about 4 to 8 GB of free memory. On a 4-core machine without a graphics card, one short
+document takes 30 seconds to 2 minutes.
+
+### How the fact-check desk was tuned
+
+Its two thresholds were set on English documents and Gemma 4 E2B's English answers, then frozen. Hindi,
+Hinglish and the other models were not used to set anything. It matches key words, so it works best when
+a question uses the document's own words; a very different wording is held back for a person.
+`node src/test/js/desk-parity.js` checks that the copy on the website gives the same verdicts.
+
 ### What is logged for every call
 
 `results\results.jsonl` has one line per call: the full raw reply, finish reason, input, output
@@ -207,19 +237,21 @@ run.bat, run.sh       Wrappers that build the jar if needed, then run a command
 src/main/java/btl/
   config/             Config loading, the confirmFreeTier safety switch
   core/               Shared data types: questions, labels, requests, responses
-  model/              One client per provider: Gemini, OpenAI-compatible, Ollama, Claude, mock
+  model/              One client per provider: Gemini, OpenAI-compatible, Ollama, local server, Claude, mock
   lang/               Languages, digits, month names, unit and "not found" words, text normalising
   gen/                Document generator: plan, render, invariant checks, saving
   grade/              Reply parser, value matchers, quote check, grader, break rate
   check/              Oracle check (keyword search must answer every question)
   run/                Runner (resume, retries, rate limits, daily budget), result file
-  translate/          One-time Gemini translator with checks
+  translate/          One-time translator (Gemini) and the checks every translation must pass
+  desk/               The fact-check desk: checks, second look, statistics
+  site/               The public newspaper-style site
   report/             HTML report (inline SVG) and CSV
 src/main/resources/templates/en/
                       English paragraph templates, fact sentences, frames, prompt
 src/test/java/btl/    Unit tests (JUnit 5)
 data/names/           Names, parties and places per script, with spelling variants (for review)
-data/translations/    One-time Gemini translations, each marked "needs human review"
+data/translations/    Machine translations (Hindi and Hinglish by Claude), each marked "needs human review"
 data/docs/            Generated documents + ground-truth manifests
 results/              Live output (git-ignored)
 snapshot/             The only results committed to git; used by `replay`
@@ -229,8 +261,9 @@ snapshot/             The only results committed to git; used by `replay`
 
 1. Skeleton, Maven wrapper, config, mock model, README. **(done)**
 2. English document generator, grader, oracle check, unit tests. **(done)**
-3. Gemini client, `dry-run`, `demo`, English `pilot`. **(done; pilot needs your key)**
-4. One-time translation command with validation. **(done; needs your key, about 2 days of free quota)**
+3. Gemini client, `dry-run`, `demo`, English `pilot`. **(done; the pilot needs a key)**
+4. One-time translation command with validation. **(done; Hindi and Hinglish translated, Marathi and Gujarati to do)**
 5. OpenAI-compatible (Groq), Ollama and Claude clients. **(done)**
 6. Prompt-injection copies at 16K with canary INJ-7731. **(done)**
-7. Resumable full run, report, CSV, snapshot and replay. **(done; the run itself needs your keys)**
+7. Resumable full run, report, CSV, snapshot and replay. **(done)**
+8. Local open models, the fact-check desk, and the public site. **(done)**
