@@ -84,8 +84,7 @@ final class Newspaper {
                         ? "found it every time: " + num(present.n()) + " out of " + num(present.n())
                         : "got it wrong only " + pct(present.rate()) + " of the time").append(". When it was <em>not</em> in the document, and the right reply was simply ")
                 .append("\u201cit\u2019s not here\u201d, the AI got it wrong ").append(pct(missing.rate()))
-                .append(" of the time").append(!compare ? "" : always ? ", and every model did it"
-                        : ", and some models did it far more than others").append(".</p>");
+                .append(" of the time.").append(compare && !always ? mostly(clean, missing) : "").append("</p>");
         h.append("<p>The invented answers are hard to spot, because they often come with a real sentence copied from ")
                 .append("the document. The sentence is genuine. It just answers a different question.</p>");
         if (compare) {
@@ -105,6 +104,18 @@ final class Newspaper {
         figure(h, num(all.n()), "answers graded, none by an AI judge");
         figure(h, "\u20b90", "spent: free models, free tools");
         return h.append("</dl>").toString();
+    }
+
+    /** Says so when one model made nearly all of the mistakes, so the average does not mislead. */
+    private String mostly(List<ResultRow> clean, Stats.Rate missing) {
+        for (String m : d.models) {
+            int own = SiteData.wrong(clean.stream().filter(r -> r.model().equals(m)).toList(),
+                    a -> a.kind() == QuestionKind.ABSENT).broken();
+            if (own >= 0.8 * missing.broken()) {
+                return " " + esc(Html.model(m)) + " made " + own + " of those " + missing.broken() + " mistakes.";
+            }
+        }
+        return " Some models did it far more than others.";
     }
 
     private static void figure(StringBuilder h, String value, String label) {
