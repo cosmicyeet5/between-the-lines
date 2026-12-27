@@ -37,6 +37,7 @@ h1,h2,h3{font-weight:600;line-height:1.12;text-wrap:balance}
 .byline{font:600 14px/1.4 var(--label);margin:20px 0 14px;color:var(--soft)}
 .cols{columns:2;column-gap:32px;column-rule:1px solid var(--rule)}
 .cols p+p{margin-top:12px}.cols p{break-inside:avoid}
+.cols .bars{break-inside:avoid;margin-top:18px}
 .proof{border-left:1px solid var(--rule);padding-left:28px;align-self:start}
 .proof-ask{display:grid;gap:4px;padding-bottom:14px;border-bottom:1px solid var(--ink);font-size:20px;line-height:1.35}
 .proof-ask span,.proofline span{font:600 13px/1.4 var(--label);color:var(--soft);margin-right:6px}
