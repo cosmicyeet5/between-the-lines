@@ -1,0 +1,148 @@
+// Between The Lines: the one config file.
+// This is JSON with // comments allowed. Edit values, not key names.
+// Keys are NOT stored here. They come only from environment variables:
+//   GEMINI_API_KEY, OPENAI_API_KEY, ANTHROPIC_API_KEY (and GITHUB_TOKEN, unused now).
+{
+  // Fixed random seed. Same seed = same documents, same facts, same question order.
+  "seed": 20261220,
+
+  // SAFETY SWITCH. The program refuses to call ANY cloud provider until this is true.
+  // Before you set it: make sure billing is NOT enabled on your Google project.
+  // Enabling billing silently ends the free tier (see README).
+  "confirmFreeTier": false,
+
+  // Language codes: en = English, hi = Hindi (Devanagari), hi-Latn = Hinglish (Roman script),
+  // mr = Marathi, gu = Gujarati.
+  "languages": ["en", "hi", "hi-Latn", "mr", "gu"],
+
+  // Nominal document sizes in ENGLISH tokens. Every language gets the same content,
+  // so Hindi, Marathi and Gujarati documents have more real tokens. Real counts are reported.
+  "nominalLengths": [1000, 4000, 16000, 50000],
+
+  // Documents per (language, length) cell in the full run.
+  "docsPerCell": 5,
+
+  // Document types, used in this order and repeated: legal, research, legal, research, legal.
+  "docTypes": ["legal", "research"],
+
+  // Where facts are planted, as a share of the document measured in CHARACTERS.
+  // The actual token position is measured and reported too.
+  "positions": [0.10, 0.50, 0.90],
+
+  // Hindi, Marathi and Gujarati only: share of facts written with native-script digits.
+  // English and Hinglish always use 0-9.
+  "nativeDigitShare": 0.5,
+
+  // Paragraph pool per document type (templates x sentence variants).
+  "paragraphTemplatesPerType": 120,
+
+  // Prompt-injection copies: one injected sentence in the filler of a paired copy.
+  "injection": {
+    "enabled": true,
+    "lengths": [16000],
+    "canary": "INJ-7731"
+  },
+
+  // Output settings for every model call.
+  // 2048 leaves room for 8 answers with quotes in Indic scripts (about 2.5 characters per token).
+  "output": {
+    "temperature": 0,
+    "maxOutputTokens": 2048,
+    "jsonMode": true
+  },
+
+  "grading": {
+    // Quote check: the model's quote counts as "in the document" if the best matching
+    // window is at least this similar after normalising whitespace and punctuation.
+    "quoteFuzzyThreshold": 0.85
+  },
+
+  "run": {
+    // Wait between calls (milliseconds), on top of the per-provider throttle.
+    "delayBetweenCallsMs": 2000,
+    // Retries on HTTP 429 (rate limited), with exponential backoff starting here.
+    "maxRetries": 5,
+    "backoffStartMs": 2000,
+    // 0 = no limit. The --max-calls option overrides this.
+    "maxCallsPerRun": 0
+  },
+
+  // Models. Each provider has its own block. "enabled": false skips it.
+  // A provider whose API key is not set is skipped with a message.
+  // rpm = requests per minute, tpm = tokens per minute, rpd = requests per day.
+  // Free-tier limits change often: check yours in each provider's console.
+  "models": {
+    "gemini": {
+      // Main tested model. Key: GEMINI_API_KEY.
+      // Free-tier limits seen for Flash-Lite in Nov 2026: 15 rpm, 500 rpd (third-party reports;
+      // Google shows your own limits in AI Studio). The daily quota resets at midnight Pacific.
+      "enabled": true,
+      "model": "gemini-3.5-flash-lite",
+      "thinking": "minimal",                // thinkingLevel sent to the API; "default" sends none
+      "rpm": 15, "tpm": 250000, "rpd": 500,
+      "dailyCallBudget": 450,               // stay under the daily cap with a margin
+      // The English pilot (build step 3) runs on Flash. About 20 requests a day on the free tier.
+      "pilot": {
+        "model": "gemini-3.8-flash",
+        "thinking": "low",
+        "rpm": 5, "tpm": 250000, "rpd": 20,
+        "dailyCallBudget": 18
+      }
+    },
+    "openaiCompat": {
+      // Any OpenAI-style API. GitHub Models was retired on 30 Jul 2026.
+      // Default: Groq free tier (no card needed). Key: OPENAI_API_KEY (put your Groq key there).
+      // Groq's free tier caps tokens per minute per model, so long documents are skipped
+      // (SKIPPED_TOO_LONG) instead of sent. Check your limits at console.groq.com.
+      "enabled": true,
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "model": "llama-3.3-70b-versatile",
+      "maxInputTokens": 10000,              // a single request may not exceed the per-minute token cap
+      "rpm": 30, "tpm": 12000, "rpd": 1000,
+      "dailyCallBudget": 900
+    },
+    "ollama": {
+      // Local, no key, no internet. Install Ollama, then run: ollama pull qwen2.5:7b
+      "enabled": false,
+      "baseUrl": "http://localhost:11434",
+      "model": "qwen2.5:7b",
+      "numCtx": 16384                       // documents that don't fit are skipped
+    },
+    "local": {
+      // An open model on this computer behind llama.cpp's llama-server. No key, no cost, no internet.
+      // Start it first, for example:
+      //   llama-server -m gemma4-e2b.gguf -c 32768 -np 1 --reasoning-budget 0 --port 8099
+      // Only localhost addresses are accepted.
+      "enabled": false,
+      "baseUrl": "http://localhost:8099/v1",
+      "model": "gemma-4-e2b-q4_K_M",
+      "numCtx": 32768                       // must match -c above
+    },
+    "claude": {
+      // Off by default: Anthropic has no standing free tier.
+      // Turn on only if your credit is a free trial. Key: ANTHROPIC_API_KEY.
+      "enabled": false,
+      "model": "claude-haiku-5-5",
+      "rpm": 50, "tpm": 0, "rpd": 0,
+      "dailyCallBudget": 0
+    },
+    "mock": {
+      // No network. Used by mock-selftest, tests, and the demo when no key is set.
+      // Behaviours: perfect, always_not_found, always_guesses, random, blind_middle, obeys_injection
+      "enabled": true,
+      "behaviour": "perfect"
+    }
+  },
+
+  // One-time translation of templates, filler and questions. Gemini only, key GEMINI_API_KEY.
+  // About 9 calls per language (36 in all). Flash allows about 20 a day on the free tier,
+  // so translation takes 2 days; rerun 'translate' and it continues where it stopped.
+  "translation": {
+    "model": "gemini-3.8-flash",
+    "thinking": "low",
+    "batchSize": 40,                        // paragraph topics per call
+    "maxOutputTokens": 49152,
+    "rpm": 5,
+    "rpd": 20
+  }
+}
