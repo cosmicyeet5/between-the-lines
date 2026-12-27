@@ -60,7 +60,16 @@ final class Newspaper {
         boolean invents = missing.rate() > present.rate();
         DeskStats s = d.desk(x -> true);
 
-        String headline = invents ? "When the answer isn\u2019t there, AI makes one up"
+        List<Html.Bar> perModel = new ArrayList<>();
+        for (String m : d.models) {
+            Stats.Rate r = d.wrongWhenMissing(m);
+            if (r.n() > 0) perModel.add(new Html.Bar(Html.model(m), r.rate(), of(r), false));
+        }
+        boolean compare = perModel.size() > 1;
+        // "makes one up" only while every model does it often; otherwise the headline says "can".
+        boolean always = perModel.stream().allMatch(b -> b.value() >= 0.2);
+
+        String headline = invents ? "When the answer isn\u2019t there, AI " + (always ? "makes one up" : "can make one up")
                 : "AI misses facts hidden in long documents";
         StringBuilder h = new StringBuilder("<section class=\"lead\" aria-labelledby=\"lead-h\"><div class=\"lead-text\">");
         h.append("<h1 class=\"lead-h\" id=\"lead-h\">").append(headline).append("</h1>");
@@ -75,15 +84,21 @@ final class Newspaper {
                         ? "found it every time: " + num(present.n()) + " out of " + num(present.n())
                         : "got it wrong only " + pct(present.rate()) + " of the time").append(". When it was <em>not</em> in the document, and the right reply was simply ")
                 .append("\u201cit\u2019s not here\u201d, the AI got it wrong ").append(pct(missing.rate()))
-                .append(" of the time.</p>");
+                .append(" of the time").append(!compare ? "" : always ? ", and every model did it"
+                        : ", and some models did it far more than others").append(".</p>");
         h.append("<p>The invented answers are hard to spot, because they often come with a real sentence copied from ")
                 .append("the document. The sentence is genuine. It just answers a different question.</p>");
+        if (compare) {
+            String pages = String.join(" and ", d.sharedLengths().stream().map(l -> Html.pages(l).replace(" pages", "")).toList());
+            h.append(bars("Wrong when the answer is missing", "Same " + pages + " page documents for each AI", perModel, false));
+        }
         h.append("</div></div>");
         h.append(proof());
         h.append("</section>");
 
         h.append("<dl class=\"figures\">");
-        figure(h, of(all), "answers were wrong before our check");
+        // Before and after must describe the same answers, so use the desk's own count when there is one.
+        figure(h, s.answers() > 0 ? num(s.wrongBefore()) + " of " + num(s.answers()) : of(all), "answers were wrong before our check");
         if (s.answers() > 0) {
             figure(h, s.shownWrong() + " of " + s.shown(), "answers shown were wrong after it");
         }
@@ -275,6 +290,11 @@ final class Newspaper {
         return Stats.pairedGap(a, b, 20260107L);
     }
 
+    private List<String> byModel(List<ResultRow> rows, QuestionKind kind) {
+        return d.models.stream().map(m -> cell(SiteData.wrong(rows.stream().filter(r -> r.model().equals(m)).toList(),
+                a -> a.kind() == kind))).toList();
+    }
+
     private static ResultRow perModel(ResultRow r) {
         return new ResultRow(r.key(), r.time(), r.provider(), r.model(), r.modelVersion(), r.model() + "/" + r.docId(),
                 r.docType(), r.language(), r.nominalTokens(), r.injected(), r.chars(), r.estimatedTokens(),
@@ -329,11 +349,11 @@ final class Newspaper {
         }
         h.append(t.html("A dash means that model has not been run at that length."));
 
-        t = new Html.Table("Wrong answers by kind of question", "Kind", List.of("Wrong"));
-        t.row("The fact is there", List.of(cell(SiteData.wrong(clean, a -> a.kind() == QuestionKind.FOUND))));
-        t.row("The fact is there, with a near-twin planted", List.of(cell(SiteData.wrong(clean, a -> a.kind() == QuestionKind.LOOKALIKE))));
-        t.row("The fact is not there", List.of(cell(SiteData.wrong(clean, a -> a.kind() == QuestionKind.ABSENT))));
-        h.append(t.html(null));
+        t = new Html.Table("Wrong answers by kind of question", "Kind", d.models.stream().map(Html::model).toList());
+        t.row("The fact is there", byModel(clean, QuestionKind.FOUND));
+        t.row("The fact is there, with a near-twin planted", byModel(clean, QuestionKind.LOOKALIKE));
+        t.row("The fact is not there", byModel(clean, QuestionKind.ABSENT));
+        h.append(t.html(d.models.size() > 1 ? "All lengths each model was tested on." : null));
 
         t = new Html.Table("What went wrong", "Mistake", List.of("Answers"));
         String[][] kinds = {{"GUESSED", "Made up an answer that is not in the document"}, {"CONFUSED", "Gave the near-twin instead"},

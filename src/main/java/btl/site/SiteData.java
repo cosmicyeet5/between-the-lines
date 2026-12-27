@@ -3,6 +3,7 @@ package btl.site;
 import btl.Main;
 import btl.core.Label;
 import btl.core.Question;
+import btl.core.QuestionKind;
 import btl.desk.DeskRow;
 import btl.desk.DeskRunner;
 import btl.desk.DeskStats;
@@ -114,6 +115,20 @@ final class SiteData {
     String widestModel() {
         return models.stream().max(Comparator.comparingInt((String m) -> lengths(m).size())
                 .thenComparingInt(m -> -models.indexOf(m))).orElse("");
+    }
+
+    /** Lengths every model has been tested on, so that models are compared on the same documents. */
+    List<Integer> sharedLengths() {
+        List<Integer> shared = new ArrayList<>(models.isEmpty() ? List.of() : lengths(models.get(0)));
+        for (String m : models) shared.retainAll(lengths(m));
+        return shared;
+    }
+
+    /** How often one model got a question wrong when the answer was missing, on the shared documents. */
+    Stats.Rate wrongWhenMissing(String model) {
+        List<Integer> shared = sharedLengths();
+        return wrong(clean(r -> r.model().equals(model) && shared.contains(r.nominalTokens())),
+                a -> a.kind() == QuestionKind.ABSENT);
     }
 
     // ================================================================ counting
