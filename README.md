@@ -215,6 +215,14 @@ the document is never treated as "not found". The desk matches key words, so it 
 a question uses the document's own words; a very different wording is held back for a person.
 `node src/test/js/desk-parity.js` checks that the copy on the website gives the same verdicts.
 
+### A question we got wrong
+
+In `d01k-1-research`, the hidden fact is a data retention period of 49 days, but a filler line says forms
+are kept "for as long as the ethics committee requires". The question asks about the time after the study
+ends, so a careful reader could answer it differently or say "not found". We found this by reading the
+wrong answers. The marks are unchanged: those answers still count as wrong. Changing the document now
+would mean testing every model again.
+
 ### What is logged for every call
 
 `results\results.jsonl` has one line per call: the full raw reply, finish reason, input, output

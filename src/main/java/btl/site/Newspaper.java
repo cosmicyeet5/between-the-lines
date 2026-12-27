@@ -310,7 +310,9 @@ final class Newspaper {
                 + "<li>Our questions use the same key words as the documents. With looser wording, the desk will hold back "
                 + "more good answers.</li>"
                 + "<li>The desk\u2019s settings were chosen on English documents only, then left alone for Hindi, Hinglish and "
-                + "the other models.</li></ul></section>";
+                + "the other models.</li>"
+                + "<li>One question, on how long a study keeps its data, was not fair enough: another line in that document "
+                + "points to a different answer. We still count those answers as wrong.</li></ul></section>";
     }
 
     // ================================================================ the numbers
