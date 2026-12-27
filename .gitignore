@@ -2,8 +2,8 @@
 target/
 
 # Live results and caches. The ONLY results folder allowed in git is snapshot/.
-results/
-cache/
+/results/
+/cache/
 data/cache/
 
 # Secrets: API keys must only ever live in environment variables.
@@ -18,4 +18,4 @@ data/cache/
 .DS_Store
 Thumbs.db
 .ui-kits/
-site/
+/site/
