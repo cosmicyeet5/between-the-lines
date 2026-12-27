@@ -1,0 +1,405 @@
+{
+  "_status": "NEEDS HUMAN REVIEW (machine translation by Claude)",
+  "attributes": [
+    {
+      "id": "R_GRANT",
+      "type": "AMOUNT",
+      "label": "total grant",
+      "sentences": [
+        "Study ke liye mila total grant {value} tha.",
+        "Study ko {value} ka total grant mila."
+      ],
+      "question": "Study ke liye mila total grant kitna tha?"
+    },
+    {
+      "id": "R_PAYMENT",
+      "type": "AMOUNT",
+      "label": "travel reimbursement",
+      "sentences": [
+        "Bhag lene wale har parivar ko di gai travel reimbursement {value} thi.",
+        "Bhag lene wale har parivar ko {value} ki travel reimbursement mili."
+      ],
+      "question": "Bhag lene wale har parivar ko kitni travel reimbursement mili?"
+    },
+    {
+      "id": "R_EQUIP",
+      "type": "AMOUNT",
+      "label": "equipment budget",
+      "sentences": [
+        "Study ka equipment budget {value} tha.",
+        "Study ke liye {value} ka equipment budget rakha gaya."
+      ],
+      "question": "Study ka equipment budget kitna tha?"
+    },
+    {
+      "id": "R_PRINTING",
+      "type": "AMOUNT",
+      "label": "printing budget",
+      "sentences": [
+        "Guide ka printing budget {value} tha.",
+        "Guide banane mein {value} ka printing budget laga."
+      ],
+      "question": "Guide ka printing budget kitna tha?"
+    },
+    {
+      "id": "R_LAB",
+      "type": "AMOUNT",
+      "label": "lab budget",
+      "sentences": [
+        "Samples ki janch ka lab budget {value} tha.",
+        "Samples ki janch ke liye {value} ka lab budget kam mein laya gaya."
+      ],
+      "question": "Samples ki janch ka lab budget kitna tha?"
+    },
+    {
+      "id": "R_PUBFEE",
+      "type": "AMOUNT",
+      "label": "publication fee",
+      "sentences": [
+        "Muft padhi ja sakne wali journal ka publication fee {value} tha.",
+        "Muft padhi ja sakne wali journal ko {value} ka publication fee diya gaya."
+      ],
+      "question": "Publication fee kitna tha?"
+    },
+    {
+      "id": "R_ETHICS",
+      "type": "DATE",
+      "label": "ethics approval date",
+      "sentences": [
+        "Protocol ki ethics approval date {value} thi.",
+        "Protocol ke liye {value} ko ethics approval date darj hui."
+      ],
+      "question": "Protocol ki ethics approval date kya thi?"
+    },
+    {
+      "id": "R_RECRUIT",
+      "type": "DATE",
+      "label": "recruitment start date",
+      "sentences": [
+        "Recruitment start date {value} thi.",
+        "Field teams ne recruitment start date, {value}, se parivaron ko jodna shuru kiya."
+      ],
+      "question": "Recruitment start date kya thi?"
+    },
+    {
+      "id": "R_DATAEND",
+      "type": "DATE",
+      "label": "data collection end date",
+      "sentences": [
+        "Data collection end date {value} thi.",
+        "Field work data collection end date, {value}, ko ruk gaya."
+      ],
+      "question": "Data collection end date kya thi?"
+    },
+    {
+      "id": "R_FOLLOWUPDATE",
+      "type": "DATE",
+      "label": "final follow-up date",
+      "sentences": [
+        "Sabhi parivaron ki final follow-up date {value} thi.",
+        "Sabhi parivaron se aakhiri bar final follow-up date, {value}, ko mila gaya."
+      ],
+      "question": "Final follow-up date kya thi?"
+    },
+    {
+      "id": "R_SUBMIT",
+      "type": "DATE",
+      "label": "report submit karne ki date",
+      "sentences": [
+        "Paisa dene wali sanstha ko report submit karne ki date {value} thi.",
+        "Report paisa dene wali sanstha ko report submit karne ki date, {value}, par bheji gai."
+      ],
+      "question": "Report submit karne ki date kya thi?"
+    },
+    {
+      "id": "R_LOCK",
+      "type": "DATE",
+      "label": "database lock date",
+      "sentences": [
+        "Database lock date {value} thi.",
+        "Database lock date {value} ke bad koi badlav nahi hone diya gaya."
+      ],
+      "question": "Database lock date kya thi?"
+    },
+    {
+      "id": "R_DURATION",
+      "type": "DURATION",
+      "label": "study ki kul avdhi",
+      "sentences": [
+        "Study ki kul avdhi {value} thi.",
+        "Study chala aur study ki kul avdhi {value} rahi."
+      ],
+      "question": "Study ki kul avdhi kitni thi?"
+    },
+    {
+      "id": "R_FOLLOWUP",
+      "type": "DURATION",
+      "label": "follow-up period",
+      "sentences": [
+        "Har parivar ki follow-up period {value} thi.",
+        "Har parivar par {value} ki follow-up period tak nazar rakhi gai."
+      ],
+      "question": "Har parivar ki follow-up period kitni thi?"
+    },
+    {
+      "id": "R_INTERVENTION",
+      "type": "DURATION",
+      "label": "intervention period",
+      "sentences": [
+        "Chune hue wards mein intervention period {value} thi.",
+        "Guide {value} ki intervention period mein pahunchai gai."
+      ],
+      "question": "Intervention period kitni thi?"
+    },
+    {
+      "id": "R_TRAINING",
+      "type": "DURATION",
+      "label": "interviewer training period",
+      "sentences": [
+        "Field work se pahle interviewer training period {value} thi.",
+        "Field work {value} ki interviewer training period ke bad shuru hua."
+      ],
+      "question": "Interviewer training period kitni thi?"
+    },
+    {
+      "id": "R_RETENTION",
+      "type": "DURATION",
+      "label": "data rakhne ki avdhi",
+      "sentences": [
+        "Study samapt hone ke bad data rakhne ki avdhi {value} hai.",
+        "Record {value} ki data rakhne ki avdhi tak rakhe jayenge."
+      ],
+      "question": "Study samapt hone ke bad data rakhne ki avdhi kitni hai?"
+    },
+    {
+      "id": "R_PILOT",
+      "type": "DURATION",
+      "label": "pilot phase",
+      "sentences": [
+        "Pados ke ward mein pilot phase {value} chala.",
+        "Sadhnon ko {value} ke pilot phase mein parkha gaya."
+      ],
+      "question": "Pilot phase kitne samay chala?"
+    },
+    {
+      "id": "R_PI",
+      "type": "NAME",
+      "label": "principal investigator",
+      "sentences": [
+        "Study ke principal investigator {value} hain.",
+        "Study ka netritva principal investigator, {value}, ne kiya."
+      ],
+      "question": "Study ke principal investigator kaun hain?"
+    },
+    {
+      "id": "R_STAT",
+      "type": "NAME",
+      "label": "lead statistician",
+      "sentences": [
+        "Analysis ke lead statistician {value} hain.",
+        "Analysis ki dekhrekh lead statistician, {value}, ne ki."
+      ],
+      "question": "Analysis ke lead statistician kaun hain?"
+    },
+    {
+      "id": "R_CHAIR",
+      "type": "NAME",
+      "label": "monitoring group ke chairperson",
+      "sentences": [
+        "Study ke monitoring group ke chairperson {value} hain.",
+        "Swatantra group ka netritva monitoring group ke chairperson, {value}, ne kiya."
+      ],
+      "question": "Monitoring group ke chairperson kaun hain?"
+    },
+    {
+      "id": "R_COORD",
+      "type": "NAME",
+      "label": "field coordinator",
+      "sentences": [
+        "Study ke field coordinator {value} hain.",
+        "Maidan ka roz ka kam field coordinator, {value}, ne sambhala."
+      ],
+      "question": "Study ke field coordinator kaun hain?"
+    },
+    {
+      "id": "R_REVIEWER",
+      "type": "NAME",
+      "label": "external reviewer",
+      "sentences": [
+        "Is report ke external reviewer {value} hain.",
+        "Is report ko external reviewer, {value}, ne jancha."
+      ],
+      "question": "Report ke external reviewer kaun hain?"
+    },
+    {
+      "id": "R_S_EXCLUSION",
+      "type": "CLAUSE_NUMBER",
+      "label": "exclusion criteria",
+      "sentences": [
+        "Exclusion criteria section {value} mein diye gaye hain.",
+        "Section {value} mein exclusion criteria hain."
+      ],
+      "question": "Kis section mein exclusion criteria hain?"
+    },
+    {
+      "id": "R_S_CONSENT",
+      "type": "CLAUSE_NUMBER",
+      "label": "consent process",
+      "sentences": [
+        "Consent process section {value} mein batai gai hai.",
+        "Section {value} consent process batata hai."
+      ],
+      "question": "Kaun sa section consent process batata hai?"
+    },
+    {
+      "id": "R_S_MISSING",
+      "type": "CLAUSE_NUMBER",
+      "label": "chhute data ke niyam",
+      "sentences": [
+        "Chhute data ke niyam section {value} mein diye gaye hain.",
+        "Section {value} mein chhute data ke niyam hain."
+      ],
+      "question": "Kis section mein chhute data ke niyam hain?"
+    },
+    {
+      "id": "R_S_ADVERSE",
+      "type": "CLAUSE_NUMBER",
+      "label": "adverse event reporting",
+      "sentences": [
+        "Adverse event reporting ka tarika section {value} mein bataya gaya hai.",
+        "Section {value} mein adverse event reporting ka tarika hai."
+      ],
+      "question": "Kaun sa section adverse event reporting ke bare mein batata hai?"
+    },
+    {
+      "id": "R_S_PRIMARY",
+      "type": "CLAUSE_NUMBER",
+      "label": "main outcome ki paribhasha",
+      "sentences": [
+        "Main outcome ki paribhasha section {value} mein di gai hai.",
+        "Section {value} mein main outcome ki paribhasha hai."
+      ],
+      "question": "Kis section mein main outcome ki paribhasha hai?"
+    },
+    {
+      "id": "R_S_SAMPLING",
+      "type": "CLAUSE_NUMBER",
+      "label": "sampling ka tarika",
+      "sentences": [
+        "Sampling ka tarika section {value} mein samjhai gai hai.",
+        "Section {value} sampling ka tarika samjhata hai."
+      ],
+      "question": "Kaun sa section sampling ka tarika samjhata hai?"
+    },
+    {
+      "id": "R_RESPONSE",
+      "type": "PERCENTAGE",
+      "label": "response rate",
+      "sentences": [
+        "Gharelu survey ki response rate {value} thi.",
+        "Gharelu survey mein {value} ki response rate mili."
+      ],
+      "question": "Gharelu survey ki response rate kitni thi?"
+    },
+    {
+      "id": "R_DROPOUT",
+      "type": "PERCENTAGE",
+      "label": "dropout rate",
+      "sentences": [
+        "Pahle survey aur follow-up ke bich dropout rate {value} thi.",
+        "Pahle survey aur follow-up ke bich {value} ki dropout rate rahi."
+      ],
+      "question": "Pahle survey aur follow-up ke bich dropout rate kitni thi?"
+    },
+    {
+      "id": "R_WOMEN",
+      "type": "PERCENTAGE",
+      "label": "mahila uttardataon ka hissa",
+      "sentences": [
+        "Survey mein mahila uttardataon ka hissa {value} tha.",
+        "Survey mein shamil sabhi logon mein mahila uttardataon ka hissa {value} raha."
+      ],
+      "question": "Survey mein mahila uttardataon ka hissa kitna tha?"
+    },
+    {
+      "id": "R_ADHERENCE",
+      "type": "PERCENTAGE",
+      "label": "daure pure hone ki dar",
+      "sentences": [
+        "Ghar ke tay dauron mein daure pure hone ki dar {value} thi.",
+        "Ghar ke tay dauron ne {value} ki daure pure hone ki dar hasil ki."
+      ],
+      "question": "Ghar ke tay dauron mein daure pure hone ki dar kitni thi?"
+    },
+    {
+      "id": "R_IMPROVE",
+      "type": "PERCENTAGE",
+      "label": "uchit ilaj lene mein badhat",
+      "sentences": [
+        "Guide group mein uchit ilaj lene mein badhat {value} thi.",
+        "Guide group ne {value} ki uchit ilaj lene mein badhat dikhai."
+      ],
+      "question": "Guide group mein uchit ilaj lene mein badhat kitni thi?"
+    },
+    {
+      "id": "R_MISSINGSHARE",
+      "type": "PERCENTAGE",
+      "label": "adhure form ka hissa",
+      "sentences": [
+        "Data safai ke bad adhure form ka hissa {value} tha.",
+        "Data saf karne par adhure form ka hissa {value} nikla."
+      ],
+      "question": "Data safai ke bad adhure form ka hissa kitna tha?"
+    },
+    {
+      "id": "R_ENROLLED",
+      "type": "SAMPLE_SIZE",
+      "label": "namankit parivar",
+      "sentences": [
+        "Study mein namankit parivar {value} the.",
+        "Kul milakar {value} namankit parivar study mein shamil the."
+      ],
+      "question": "Study mein kitne namankit parivar the?"
+    },
+    {
+      "id": "R_CONTROL",
+      "type": "SAMPLE_SIZE",
+      "label": "comparison group",
+      "sentences": [
+        "Comparison group mein {value} parivar the.",
+        "Kul {value} parivaron se comparison group bana."
+      ],
+      "question": "Comparison group mein kitne parivar the?"
+    },
+    {
+      "id": "R_SURVEYS",
+      "type": "SAMPLE_SIZE",
+      "label": "puri ki gai questionnaires",
+      "sentences": [
+        "Puri ki gai questionnaires kul {value} thin.",
+        "Field teams ne {value} puri ki gai questionnaires jutain."
+      ],
+      "question": "Kul kitni puri ki gai questionnaires jutai gain?"
+    },
+    {
+      "id": "R_SCREENED",
+      "type": "SAMPLE_SIZE",
+      "label": "janche gaye record",
+      "sentences": [
+        "Sahitya khoj ke dauran janche gaye record {value} the.",
+        "Sahitya khoj mein reviewers ke janche gaye record ki sankhya {value} rahi."
+      ],
+      "question": "Sahitya khoj ke dauran kitne janche gaye record the?"
+    },
+    {
+      "id": "R_SAMPLES",
+      "type": "SAMPLE_SIZE",
+      "label": "janche gaye samples",
+      "sentences": [
+        "Laboratory mein janche gaye samples {value} the.",
+        "Laboratory ne bataya ki janche gaye samples kul {value} the."
+      ],
+      "question": "Laboratory mein kitne janche gaye samples the?"
+    }
+  ]
+}

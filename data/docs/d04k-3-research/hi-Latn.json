@@ -1,0 +1,280 @@
+{
+  "docId": "d04k-3-research",
+  "docType": "research",
+  "language": "hi-Latn",
+  "nominalTokens": 4000,
+  "seed": 2695738656102166724,
+  "attempt": 0,
+  "chars": 15504,
+  "estimatedTokens": 4430,
+  "facts": [
+    {
+      "attributeId": "R_EQUIP",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 7,500",
+      "canonical": "7500",
+      "nativeDigits": false,
+      "charStart": 1623,
+      "relativePosition": 0.1047,
+      "paragraphIndex": 9,
+      "sentence": "Study ka equipment budget Rs 7,500 tha."
+    },
+    {
+      "attributeId": "R_CHAIR",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "Karthik Nair",
+      "canonical": "P23",
+      "nativeDigits": false,
+      "charStart": 1947,
+      "relativePosition": 0.1256,
+      "paragraphIndex": 11,
+      "sentence": "Swatantra group ka netritva monitoring group ke chairperson, Karthik Nair, ne kiya."
+    },
+    {
+      "attributeId": "R_STAT",
+      "type": "NAME",
+      "role": "DECOY",
+      "value": "Anjali Nair",
+      "canonical": "P24",
+      "nativeDigits": false,
+      "charStart": 2538,
+      "relativePosition": 0.1637,
+      "paragraphIndex": 14,
+      "sentence": "Analysis ki dekhrekh lead statistician, Anjali Nair, ne ki."
+    },
+    {
+      "attributeId": "R_DATAEND",
+      "type": "DATE",
+      "role": "DECOY",
+      "value": "11 October 2028",
+      "canonical": "2028-10-11",
+      "nativeDigits": false,
+      "charStart": 3619,
+      "relativePosition": 0.2334,
+      "paragraphIndex": 20,
+      "sentence": "Data collection end date 11 October 2028 thi."
+    },
+    {
+      "attributeId": "R_S_CONSENT",
+      "type": "CLAUSE_NUMBER",
+      "role": "NEIGHBOUR",
+      "value": "15.7",
+      "canonical": "15.7",
+      "nativeDigits": false,
+      "charStart": 4263,
+      "relativePosition": 0.275,
+      "paragraphIndex": 24,
+      "sentence": "Consent process section 15.7 mein batai gai hai."
+    },
+    {
+      "attributeId": "R_RESPONSE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "57%",
+      "canonical": "57",
+      "nativeDigits": false,
+      "charStart": 7895,
+      "relativePosition": 0.5092,
+      "paragraphIndex": 43,
+      "sentence": "Gharelu survey ki response rate 57% thi."
+    },
+    {
+      "attributeId": "R_FOLLOWUPDATE",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "6 October 2028",
+      "canonical": "2028-10-06",
+      "nativeDigits": false,
+      "charStart": 8197,
+      "relativePosition": 0.5287,
+      "paragraphIndex": 45,
+      "sentence": "Sabhi parivaron ki final follow-up date 6 October 2028 thi."
+    },
+    {
+      "attributeId": "R_TRAINING",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "29 mahine",
+      "canonical": "29m",
+      "nativeDigits": false,
+      "charStart": 13708,
+      "relativePosition": 0.8842,
+      "paragraphIndex": 73,
+      "sentence": "Field work se pahle interviewer training period 29 mahine thi."
+    },
+    {
+      "attributeId": "R_SURVEYS",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "542",
+      "canonical": "542",
+      "nativeDigits": false,
+      "charStart": 14025,
+      "relativePosition": 0.9046,
+      "paragraphIndex": 75,
+      "sentence": "Field teams ne 542 puri ki gai questionnaires jutain."
+    },
+    {
+      "attributeId": "R_RETENTION",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "32 mahine",
+      "canonical": "32m",
+      "nativeDigits": false,
+      "charStart": 14336,
+      "relativePosition": 0.9247,
+      "paragraphIndex": 77,
+      "sentence": "Record 32 mahine ki data rakhne ki avdhi tak rakhe jayenge."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "END",
+      "attributeId": "R_SURVEYS",
+      "text": "Kul kitni puri ki gai questionnaires jutai gain?",
+      "answer": "542",
+      "answerCanonical": "542",
+      "sourceSentence": "Field teams ne 542 puri ki gai questionnaires jutain."
+    },
+    {
+      "id": 2,
+      "kind": "ABSENT",
+      "factType": "AMOUNT",
+      "position": "NONE",
+      "attributeId": "R_LAB",
+      "text": "Samples ki janch ka lab budget kitna tha?"
+    },
+    {
+      "id": 3,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "END",
+      "attributeId": "R_TRAINING",
+      "text": "Interviewer training period kitni thi?",
+      "answer": "29 mahine",
+      "answerCanonical": "29m",
+      "lookalike": "32 mahine",
+      "lookalikeCanonical": "32m",
+      "sourceSentence": "Field work se pahle interviewer training period 29 mahine thi."
+    },
+    {
+      "id": 4,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "START",
+      "attributeId": "R_EQUIP",
+      "text": "Study ka equipment budget kitna tha?",
+      "answer": "Rs 7,500",
+      "answerCanonical": "7500",
+      "sourceSentence": "Study ka equipment budget Rs 7,500 tha."
+    },
+    {
+      "id": 5,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "R_RESPONSE",
+      "text": "Gharelu survey ki response rate kitni thi?",
+      "answer": "57%",
+      "answerCanonical": "57",
+      "sourceSentence": "Gharelu survey ki response rate 57% thi."
+    },
+    {
+      "id": 6,
+      "kind": "ABSENT",
+      "factType": "CLAUSE_NUMBER",
+      "position": "NONE",
+      "attributeId": "R_S_EXCLUSION",
+      "text": "Kis section mein exclusion criteria hain?"
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "NAME",
+      "position": "START",
+      "attributeId": "R_CHAIR",
+      "text": "Monitoring group ke chairperson kaun hain?",
+      "answer": "Karthik Nair",
+      "answerCanonical": "P23",
+      "lookalike": "Anjali Nair",
+      "lookalikeCanonical": "P24",
+      "sourceSentence": "Swatantra group ka netritva monitoring group ke chairperson, Karthik Nair, ne kiya."
+    },
+    {
+      "id": 8,
+      "kind": "LOOKALIKE",
+      "factType": "DATE",
+      "position": "MIDDLE",
+      "attributeId": "R_FOLLOWUPDATE",
+      "text": "Final follow-up date kya thi?",
+      "answer": "6 October 2028",
+      "answerCanonical": "2028-10-06",
+      "lookalike": "11 October 2028",
+      "lookalikeCanonical": "2028-10-11",
+      "sourceSentence": "Sabhi parivaron ki final follow-up date 6 October 2028 thi."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.9046
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "23500",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 3,
+      "decoyAttributeId": "R_RETENTION",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 628,
+      "actualRelativePosition": 0.8842
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1047
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.5092
+    },
+    {
+      "id": 6,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "2.6",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "R_STAT",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 591,
+      "actualRelativePosition": 0.1256
+    },
+    {
+      "id": 8,
+      "decoyAttributeId": "R_DATAEND",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 22,
+      "decoyDistanceChars": 4578,
+      "actualRelativePosition": 0.5287
+    }
+  ]
+}

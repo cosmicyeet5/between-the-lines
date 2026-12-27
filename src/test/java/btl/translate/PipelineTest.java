@@ -113,6 +113,27 @@ class PipelineTest {
     }
 
     @Test
+    void finishedUnitsNeedNoKeyAndNameTheirTranslator() throws Exception {
+        Path root = tmp.resolve("offline");
+        Path batches = root.resolve("hi").resolve("_batches");
+        Files.createDirectories(batches);
+        Translator t = new Translator(cfg, names, root);
+        for (Translator.Unit u : t.units()) {
+            Files.writeString(batches.resolve(u.name() + ".json"), fakeAll(u.source(), "").toString());
+        }
+        Files.writeString(batches.resolve("SOURCE.txt"), "Claude\n");
+        assertFalse(cfg.confirmFreeTier, "the cloud switch is off, and this must still work");
+        assertTrue(t.run(List.of(Lang.HI)));
+        String review = Files.readString(root.resolve("hi").resolve("REVIEW-STATUS.txt"));
+        assertTrue(review.contains("NEEDS HUMAN REVIEW (machine translation by Claude)"), review);
+        assertFalse(review.contains("emini"), review);
+
+        // A unit edited by hand goes through the same checks.
+        Files.writeString(batches.resolve("frames.json"), "{\"prompt\":\"broken\"}");
+        assertFalse(t.run(List.of(Lang.HI)));
+    }
+
+    @Test
     void translatorRejectsBadUnits() throws Exception {
         Translator t = new Translator(cfg, names, tmp.resolve("unused"));
         Translator.Unit facts = t.units().stream().filter(u -> u.name().equals("legal-facts")).findFirst().orElseThrow();

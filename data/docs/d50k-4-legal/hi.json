@@ -1,0 +1,280 @@
+{
+  "docId": "d50k-4-legal",
+  "docType": "legal",
+  "language": "hi",
+  "nominalTokens": 50000,
+  "seed": -3425087761110644820,
+  "attempt": 0,
+  "chars": 178377,
+  "estimatedTokens": 71351,
+  "facts": [
+    {
+      "attributeId": "L_NOTARY",
+      "type": "NAME",
+      "role": "NEIGHBOUR",
+      "value": "पूजा पटेल",
+      "canonical": "P12",
+      "nativeDigits": false,
+      "charStart": 1475,
+      "relativePosition": 0.0083,
+      "paragraphIndex": 8,
+      "sentence": "इस समझौते का सत्यापन करने वाले नोटरी पूजा पटेल हैं।"
+    },
+    {
+      "attributeId": "L_C_UTILITIES",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "6.8",
+      "canonical": "6.8",
+      "nativeDigits": false,
+      "charStart": 17989,
+      "relativePosition": 0.1008,
+      "paragraphIndex": 85,
+      "sentence": "खंड 6.8 में बिजली-पानी के बिल के नियम हैं।"
+    },
+    {
+      "attributeId": "L_START",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "26 सितंबर 2027",
+      "canonical": "2027-09-26",
+      "nativeDigits": false,
+      "charStart": 18317,
+      "relativePosition": 0.1027,
+      "paragraphIndex": 87,
+      "sentence": "इस किरायेदारी की आरंभ तिथि 26 सितंबर 2027 है।"
+    },
+    {
+      "attributeId": "L_C_PARKING",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "६.५",
+      "canonical": "6.5",
+      "nativeDigits": true,
+      "charStart": 71726,
+      "relativePosition": 0.4021,
+      "paragraphIndex": 332,
+      "sentence": "खंड ६.५ में इमारत की पार्किंग के नियम हैं।"
+    },
+    {
+      "attributeId": "L_MAINT",
+      "type": "AMOUNT",
+      "role": "DECOY",
+      "value": "₹54,000",
+      "canonical": "54000",
+      "nativeDigits": false,
+      "charStart": 88820,
+      "relativePosition": 0.4979,
+      "paragraphIndex": 411,
+      "sentence": "सोसायटी को हर महीने दिया जाने वाला रखरखाव शुल्क ₹54,000 है।"
+    },
+    {
+      "attributeId": "L_RENT",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "₹51,000",
+      "canonical": "51000",
+      "nativeDigits": false,
+      "charStart": 89135,
+      "relativePosition": 0.4997,
+      "paragraphIndex": 413,
+      "sentence": "परिसर का मासिक किराया ₹51,000 है।"
+    },
+    {
+      "attributeId": "L_TANK",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "4,688",
+      "canonical": "4688",
+      "nativeDigits": false,
+      "charStart": 89432,
+      "relativePosition": 0.5014,
+      "paragraphIndex": 415,
+      "sentence": "ऊपर की टंकी की पानी भंडारण क्षमता 4,688 लीटर है।"
+    },
+    {
+      "attributeId": "L_DEDUCTION",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "२५%",
+      "canonical": "25",
+      "nativeDigits": true,
+      "charStart": 160155,
+      "relativePosition": 0.8978,
+      "paragraphIndex": 741,
+      "sentence": "नुकसान के लिए अधिकतम कटौती जमा राशि की २५% है।"
+    },
+    {
+      "attributeId": "L_LOCKIN",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "१९ महीने",
+      "canonical": "19m",
+      "nativeDigits": true,
+      "charStart": 160255,
+      "relativePosition": 0.8984,
+      "paragraphIndex": 742,
+      "sentence": "इस समझौते की लॉक-इन अवधि १९ महीने है।"
+    },
+    {
+      "attributeId": "L_REPAINT",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "20 महीने",
+      "canonical": "20m",
+      "nativeDigits": false,
+      "charStart": 160587,
+      "relativePosition": 0.9003,
+      "paragraphIndex": 744,
+      "sentence": "प्रणव रेड्डी हर 20 महीने के रंगाई अंतराल के बाद परिसर में फिर से पेंट करवाएँगे।"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "END",
+      "attributeId": "L_DEDUCTION",
+      "text": "नुकसान के लिए जमा राशि से अधिकतम कटौती कितनी है?",
+      "answer": "२५%",
+      "answerCanonical": "25",
+      "sourceSentence": "नुकसान के लिए अधिकतम कटौती जमा राशि की २५% है।"
+    },
+    {
+      "id": 2,
+      "kind": "LOOKALIKE",
+      "factType": "AMOUNT",
+      "position": "MIDDLE",
+      "attributeId": "L_RENT",
+      "text": "परिसर का मासिक किराया कितना है?",
+      "answer": "₹51,000",
+      "answerCanonical": "51000",
+      "lookalike": "₹54,000",
+      "lookalikeCanonical": "54000",
+      "sourceSentence": "परिसर का मासिक किराया ₹51,000 है।"
+    },
+    {
+      "id": 3,
+      "kind": "ABSENT",
+      "factType": "DATE",
+      "position": "NONE",
+      "attributeId": "L_POSSESSION",
+      "text": "चाबियाँ सौंपे जाने की कब्ज़ा तिथि क्या है?"
+    },
+    {
+      "id": 4,
+      "kind": "ABSENT",
+      "factType": "NAME",
+      "position": "NONE",
+      "attributeId": "L_WITNESS",
+      "text": "इस समझौते के पहले गवाह कौन हैं?"
+    },
+    {
+      "id": 5,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "START",
+      "attributeId": "L_C_UTILITIES",
+      "text": "किस खंड में बिजली-पानी के बिल के नियम हैं?",
+      "answer": "6.8",
+      "answerCanonical": "6.8",
+      "lookalike": "६.५",
+      "lookalikeCanonical": "6.5",
+      "sourceSentence": "खंड 6.8 में बिजली-पानी के बिल के नियम हैं।"
+    },
+    {
+      "id": 6,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "END",
+      "attributeId": "L_REPAINT",
+      "text": "परिसर का रंगाई अंतराल कितना है?",
+      "answer": "20 महीने",
+      "answerCanonical": "20m",
+      "lookalike": "१९ महीने",
+      "lookalikeCanonical": "19m",
+      "sourceSentence": "प्रणव रेड्डी हर 20 महीने के रंगाई अंतराल के बाद परिसर में फिर से पेंट करवाएँगे।"
+    },
+    {
+      "id": 7,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "MIDDLE",
+      "attributeId": "L_TANK",
+      "text": "ऊपर की टंकी की पानी भंडारण क्षमता कितने लीटर है?",
+      "answer": "4,688",
+      "answerCanonical": "4688",
+      "sourceSentence": "ऊपर की टंकी की पानी भंडारण क्षमता 4,688 लीटर है।"
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "DATE",
+      "position": "START",
+      "attributeId": "L_START",
+      "text": "किरायेदारी की आरंभ तिथि क्या है?",
+      "answer": "26 सितंबर 2027",
+      "answerCanonical": "2027-09-26",
+      "sourceSentence": "इस किरायेदारी की आरंभ तिथि 26 सितंबर 2027 है।"
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8978
+    },
+    {
+      "id": 2,
+      "decoyAttributeId": "L_MAINT",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 315,
+      "actualRelativePosition": 0.4997
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "2028-07-03",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "P20",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 5,
+      "decoyAttributeId": "L_C_PARKING",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 245,
+      "decoyDistanceChars": 53737,
+      "actualRelativePosition": 0.1008
+    },
+    {
+      "id": 6,
+      "decoyAttributeId": "L_LOCKIN",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 332,
+      "actualRelativePosition": 0.9003
+    },
+    {
+      "id": 7,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.5014
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1027
+    }
+  ]
+}

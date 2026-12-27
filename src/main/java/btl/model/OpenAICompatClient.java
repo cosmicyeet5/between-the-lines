@@ -7,6 +7,7 @@ import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
+import java.time.Duration;
 import java.util.Map;
 
 /**
@@ -56,10 +57,22 @@ public class OpenAICompatClient implements ModelClient {
         body.addProperty("temperature", temperature);
         body.addProperty("max_tokens", maxOutputTokens);
         body.addProperty("stream", false);
+        addExtras(body);
 
-        Http.Result r = Http.postJson(baseUrl + "/chat/completions", Map.of("Authorization", "Bearer " + apiKey),
-                gson.toJson(body));
+        Http.Result r = Http.postJson(baseUrl + "/chat/completions", headers(), gson.toJson(body), timeout());
         return parse(r);
+    }
+
+    /** Hook for subclasses: extra fields in the request body. */
+    void addExtras(JsonObject body) {
+    }
+
+    Duration timeout() {
+        return Http.TIMEOUT;
+    }
+
+    Map<String, String> headers() {
+        return Map.of("Authorization", "Bearer " + apiKey);
     }
 
     ModelResponse parse(Http.Result r) {
@@ -68,6 +81,7 @@ public class OpenAICompatClient implements ModelClient {
         boolean billing = lower.contains("insufficient_quota") || lower.contains("billing") || lower.contains("credit")
                 || lower.contains("payment") || r.status() == 402;
         if (r.status() == 413 || lower.contains("context_length_exceeded") || lower.contains("request too large")
+                || lower.contains("exceed_context_size")
                 || lower.contains("reduce the length") || lower.contains("maximum context length")) {
             return ModelResponse.infra(Label.SKIPPED_TOO_LONG, "HTTP " + r.status() + ": " + Http.excerpt(r.body()),
                     r.latencyMs(), false);

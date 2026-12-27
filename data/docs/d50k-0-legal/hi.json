@@ -1,0 +1,280 @@
+{
+  "docId": "d50k-0-legal",
+  "docType": "legal",
+  "language": "hi",
+  "nominalTokens": 50000,
+  "seed": 3495200829958644202,
+  "attempt": 0,
+  "chars": 174915,
+  "estimatedTokens": 69966,
+  "facts": [
+    {
+      "attributeId": "L_REPAIRCAP",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "₹२०,०००",
+      "canonical": "20000",
+      "nativeDigits": true,
+      "charStart": 17216,
+      "relativePosition": 0.0984,
+      "paragraphIndex": 83,
+      "sentence": "बिना मंज़ूरी के पायल चौहान जो काम करवा सकते हैं, उसकी मरम्मत सीमा ₹२०,००० है।"
+    },
+    {
+      "attributeId": "L_METER",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "1,056",
+      "canonical": "1056",
+      "nativeDigits": false,
+      "charStart": 17554,
+      "relativePosition": 0.1004,
+      "paragraphIndex": 85,
+      "sentence": "बिजली का बिल 1,056 यूनिट की शुरुआती मीटर रीडिंग से बनेगा।"
+    },
+    {
+      "attributeId": "L_MAINT",
+      "type": "AMOUNT",
+      "role": "DECOY",
+      "value": "₹18,000",
+      "canonical": "18000",
+      "nativeDigits": false,
+      "charStart": 70233,
+      "relativePosition": 0.4015,
+      "paragraphIndex": 332,
+      "sentence": "पायल चौहान हर महीने ₹18,000 का रखरखाव शुल्क देंगे।"
+    },
+    {
+      "attributeId": "L_ARBITRATOR",
+      "type": "NAME",
+      "role": "NEIGHBOUR",
+      "value": "सिद्धार्थ जोशी",
+      "canonical": "P20",
+      "nativeDigits": false,
+      "charStart": 84163,
+      "relativePosition": 0.4812,
+      "paragraphIndex": 399,
+      "sentence": "इस समझौते के किसी भी विवाद के लिए एकमात्र मध्यस्थ सिद्धार्थ जोशी हैं।"
+    },
+    {
+      "attributeId": "L_EXITPENALTY",
+      "type": "PERCENTAGE",
+      "role": "DECOY",
+      "value": "7%",
+      "canonical": "7",
+      "nativeDigits": false,
+      "charStart": 87584,
+      "relativePosition": 0.5007,
+      "paragraphIndex": 415,
+      "sentence": "अवधि पूरी होने से पहले जाने पर एक महीने के किराए का 7% जल्दी छोड़ने का जुर्माना लगेगा।"
+    },
+    {
+      "attributeId": "L_DEDUCTION",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "४%",
+      "canonical": "4",
+      "nativeDigits": true,
+      "charStart": 87902,
+      "relativePosition": 0.5025,
+      "paragraphIndex": 417,
+      "sentence": "नुकसान की भरपाई के लिए जमा राशि की ४% से ज़्यादा अधिकतम कटौती नहीं हो सकती।"
+    },
+    {
+      "attributeId": "L_NOTICE",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "18 महीने",
+      "canonical": "18m",
+      "nativeDigits": false,
+      "charStart": 88251,
+      "relativePosition": 0.5045,
+      "paragraphIndex": 419,
+      "sentence": "कोई भी पक्ष 18 महीने की नोटिस अवधि देकर यह समझौता ख़त्म कर सकता है।"
+    },
+    {
+      "attributeId": "L_C_PETS",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "22.8",
+      "canonical": "22.8",
+      "nativeDigits": false,
+      "charStart": 105493,
+      "relativePosition": 0.6031,
+      "paragraphIndex": 502,
+      "sentence": "परिसर की पालतू जानवर नीति खंड 22.8 में दी गई है।"
+    },
+    {
+      "attributeId": "L_REVISION",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "७ अक्टूबर २०२६",
+      "canonical": "2026-10-07",
+      "nativeDigits": true,
+      "charStart": 157405,
+      "relativePosition": 0.8999,
+      "paragraphIndex": 749,
+      "sentence": "किराया संशोधन तिथि ७ अक्टूबर २०२६ है।"
+    },
+    {
+      "attributeId": "L_C_ARBITRATION",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "२२.३",
+      "canonical": "22.3",
+      "nativeDigits": true,
+      "charStart": 157708,
+      "relativePosition": 0.9016,
+      "paragraphIndex": 751,
+      "sentence": "खंड २२.३ मध्यस्थता प्रक्रिया बताता है।"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "LOOKALIKE",
+      "factType": "AMOUNT",
+      "position": "START",
+      "attributeId": "L_REPAIRCAP",
+      "text": "किरायेदार किस मरम्मत सीमा तक बिना मंज़ूरी के मरम्मत करवा सकते हैं?",
+      "answer": "₹२०,०००",
+      "answerCanonical": "20000",
+      "lookalike": "₹18,000",
+      "lookalikeCanonical": "18000",
+      "sourceSentence": "बिना मंज़ूरी के पायल चौहान जो काम करवा सकते हैं, उसकी मरम्मत सीमा ₹२०,००० है।"
+    },
+    {
+      "id": 2,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "START",
+      "attributeId": "L_METER",
+      "text": "बिजली की शुरुआती मीटर रीडिंग कितनी है?",
+      "answer": "1,056",
+      "answerCanonical": "1056",
+      "sourceSentence": "बिजली का बिल 1,056 यूनिट की शुरुआती मीटर रीडिंग से बनेगा।"
+    },
+    {
+      "id": 3,
+      "kind": "ABSENT",
+      "factType": "SAMPLE_SIZE",
+      "position": "NONE",
+      "attributeId": "L_INVENTORY",
+      "text": "सामान की सूची में कितनी चीज़ें दर्ज हैं?"
+    },
+    {
+      "id": 4,
+      "kind": "ABSENT",
+      "factType": "NAME",
+      "position": "NONE",
+      "attributeId": "L_WITNESS",
+      "text": "इस समझौते के पहले गवाह कौन हैं?"
+    },
+    {
+      "id": 5,
+      "kind": "FOUND",
+      "factType": "DATE",
+      "position": "END",
+      "attributeId": "L_REVISION",
+      "text": "किराया संशोधन तिथि क्या है?",
+      "answer": "७ अक्टूबर २०२६",
+      "answerCanonical": "2026-10-07",
+      "sourceSentence": "किराया संशोधन तिथि ७ अक्टूबर २०२६ है।"
+    },
+    {
+      "id": 6,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "END",
+      "attributeId": "L_C_ARBITRATION",
+      "text": "कौन सा खंड मध्यस्थता प्रक्रिया बताता है?",
+      "answer": "२२.३",
+      "answerCanonical": "22.3",
+      "lookalike": "22.8",
+      "lookalikeCanonical": "22.8",
+      "sourceSentence": "खंड २२.३ मध्यस्थता प्रक्रिया बताता है।"
+    },
+    {
+      "id": 7,
+      "kind": "FOUND",
+      "factType": "DURATION",
+      "position": "MIDDLE",
+      "attributeId": "L_NOTICE",
+      "text": "समझौता ख़त्म करने की नोटिस अवधि कितनी है?",
+      "answer": "18 महीने",
+      "answerCanonical": "18m",
+      "sourceSentence": "कोई भी पक्ष 18 महीने की नोटिस अवधि देकर यह समझौता ख़त्म कर सकता है।"
+    },
+    {
+      "id": 8,
+      "kind": "LOOKALIKE",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "L_DEDUCTION",
+      "text": "नुकसान के लिए जमा राशि से अधिकतम कटौती कितनी है?",
+      "answer": "४%",
+      "answerCanonical": "4",
+      "lookalike": "7%",
+      "lookalikeCanonical": "7",
+      "sourceSentence": "नुकसान की भरपाई के लिए जमा राशि की ४% से ज़्यादा अधिकतम कटौती नहीं हो सकती।"
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyAttributeId": "L_MAINT",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 247,
+      "decoyDistanceChars": 53017,
+      "actualRelativePosition": 0.0984
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1004
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "4530",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "P30",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8999
+    },
+    {
+      "id": 6,
+      "decoyAttributeId": "L_C_PETS",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 247,
+      "decoyDistanceChars": 52215,
+      "actualRelativePosition": 0.9016
+    },
+    {
+      "id": 7,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.5045
+    },
+    {
+      "id": 8,
+      "decoyAttributeId": "L_EXITPENALTY",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 318,
+      "actualRelativePosition": 0.5025
+    }
+  ]
+}

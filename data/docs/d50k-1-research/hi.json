@@ -1,0 +1,280 @@
+{
+  "docId": "d50k-1-research",
+  "docType": "research",
+  "language": "hi",
+  "nominalTokens": 50000,
+  "seed": -7701471737708225252,
+  "attempt": 0,
+  "chars": 176201,
+  "estimatedTokens": 70480,
+  "facts": [
+    {
+      "attributeId": "R_STAT",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "कुणाल शाह",
+      "canonical": "P14",
+      "nativeDigits": true,
+      "charStart": 17420,
+      "relativePosition": 0.0989,
+      "paragraphIndex": 98,
+      "sentence": "विश्लेषण की देखरेख प्रमुख सांख्यिकीविद, कुणाल शाह, ने की।"
+    },
+    {
+      "attributeId": "R_GRANT",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "₹५६,०००",
+      "canonical": "56000",
+      "nativeDigits": true,
+      "charStart": 17747,
+      "relativePosition": 0.1007,
+      "paragraphIndex": 100,
+      "sentence": "अध्ययन को ₹५६,००० का कुल अनुदान मिला।"
+    },
+    {
+      "attributeId": "R_REVIEWER",
+      "type": "NAME",
+      "role": "DECOY",
+      "value": "रिया शाह",
+      "canonical": "P13",
+      "nativeDigits": true,
+      "charStart": 70443,
+      "relativePosition": 0.3998,
+      "paragraphIndex": 388,
+      "sentence": "इस रिपोर्ट के बाहरी समीक्षक रिया शाह हैं।"
+    },
+    {
+      "attributeId": "R_SCREENED",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "1,975",
+      "canonical": "1975",
+      "nativeDigits": false,
+      "charStart": 88002,
+      "relativePosition": 0.4994,
+      "paragraphIndex": 484,
+      "sentence": "साहित्य खोज के दौरान जाँचे गए रिकॉर्ड 1,975 थे।"
+    },
+    {
+      "attributeId": "R_IMPROVE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "५६%",
+      "canonical": "56",
+      "nativeDigits": true,
+      "charStart": 88266,
+      "relativePosition": 0.5009,
+      "paragraphIndex": 486,
+      "sentence": "गाइड समूह ने ५६% की उचित इलाज लेने में बढ़त दिखाई।"
+    },
+    {
+      "attributeId": "R_S_SAMPLING",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "19.4",
+      "canonical": "19.4",
+      "nativeDigits": false,
+      "charStart": 105390,
+      "relativePosition": 0.5981,
+      "paragraphIndex": 581,
+      "sentence": "अनुभाग 19.4 नमूना चुनने की विधि समझाता है।"
+    },
+    {
+      "attributeId": "R_FOLLOWUPDATE",
+      "type": "DATE",
+      "role": "NEIGHBOUR",
+      "value": "17 जनवरी 2028",
+      "canonical": "2028-01-17",
+      "nativeDigits": false,
+      "charStart": 138599,
+      "relativePosition": 0.7866,
+      "paragraphIndex": 764,
+      "sentence": "सभी परिवारों से आख़िरी बार अंतिम फ़ॉलो-अप तिथि, 17 जनवरी 2028, को मिला गया।"
+    },
+    {
+      "attributeId": "R_SURVEYS",
+      "type": "SAMPLE_SIZE",
+      "role": "DECOY",
+      "value": "१,७९५",
+      "canonical": "1795",
+      "nativeDigits": true,
+      "charStart": 140789,
+      "relativePosition": 0.799,
+      "paragraphIndex": 776,
+      "sentence": "पूरी की गई प्रश्नावलियाँ कुल १,७९५ थीं।"
+    },
+    {
+      "attributeId": "R_S_CONSENT",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "१९.३",
+      "canonical": "19.3",
+      "nativeDigits": true,
+      "charStart": 158160,
+      "relativePosition": 0.8976,
+      "paragraphIndex": 872,
+      "sentence": "अनुभाग १९.३ सहमति प्रक्रिया बताता है।"
+    },
+    {
+      "attributeId": "R_INTERVENTION",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "९ सप्ताह",
+      "canonical": "63d",
+      "nativeDigits": true,
+      "charStart": 158420,
+      "relativePosition": 0.8991,
+      "paragraphIndex": 874,
+      "sentence": "गाइड ९ सप्ताह की हस्तक्षेप अवधि में पहुँचाई गई।"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "END",
+      "attributeId": "R_S_CONSENT",
+      "text": "कौन सा अनुभाग सहमति प्रक्रिया बताता है?",
+      "answer": "१९.३",
+      "answerCanonical": "19.3",
+      "lookalike": "19.4",
+      "lookalikeCanonical": "19.4",
+      "sourceSentence": "अनुभाग १९.३ सहमति प्रक्रिया बताता है।"
+    },
+    {
+      "id": 2,
+      "kind": "FOUND",
+      "factType": "DURATION",
+      "position": "END",
+      "attributeId": "R_INTERVENTION",
+      "text": "हस्तक्षेप अवधि कितनी थी?",
+      "answer": "९ सप्ताह",
+      "answerCanonical": "63d",
+      "sourceSentence": "गाइड ९ सप्ताह की हस्तक्षेप अवधि में पहुँचाई गई।"
+    },
+    {
+      "id": 3,
+      "kind": "ABSENT",
+      "factType": "DATE",
+      "position": "NONE",
+      "attributeId": "R_LOCK",
+      "text": "डेटाबेस लॉक तिथि क्या थी?"
+    },
+    {
+      "id": 4,
+      "kind": "ABSENT",
+      "factType": "AMOUNT",
+      "position": "NONE",
+      "attributeId": "R_PAYMENT",
+      "text": "भाग लेने वाले हर परिवार को कितनी यात्रा प्रतिपूर्ति मिली?"
+    },
+    {
+      "id": 5,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "R_IMPROVE",
+      "text": "गाइड समूह में उचित इलाज लेने में बढ़त कितनी थी?",
+      "answer": "५६%",
+      "answerCanonical": "56",
+      "sourceSentence": "गाइड समूह ने ५६% की उचित इलाज लेने में बढ़त दिखाई।"
+    },
+    {
+      "id": 6,
+      "kind": "LOOKALIKE",
+      "factType": "SAMPLE_SIZE",
+      "position": "MIDDLE",
+      "attributeId": "R_SCREENED",
+      "text": "साहित्य खोज के दौरान कितने जाँचे गए रिकॉर्ड थे?",
+      "answer": "1,975",
+      "answerCanonical": "1975",
+      "lookalike": "१,७९५",
+      "lookalikeCanonical": "1795",
+      "sourceSentence": "साहित्य खोज के दौरान जाँचे गए रिकॉर्ड 1,975 थे।"
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "NAME",
+      "position": "START",
+      "attributeId": "R_STAT",
+      "text": "विश्लेषण के प्रमुख सांख्यिकीविद कौन हैं?",
+      "answer": "कुणाल शाह",
+      "answerCanonical": "P14",
+      "lookalike": "रिया शाह",
+      "lookalikeCanonical": "P13",
+      "sourceSentence": "विश्लेषण की देखरेख प्रमुख सांख्यिकीविद, कुणाल शाह, ने की।"
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "START",
+      "attributeId": "R_GRANT",
+      "text": "अध्ययन के लिए मिला कुल अनुदान कितना था?",
+      "answer": "₹५६,०००",
+      "answerCanonical": "56000",
+      "sourceSentence": "अध्ययन को ₹५६,००० का कुल अनुदान मिला।"
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyAttributeId": "R_S_SAMPLING",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 288,
+      "decoyDistanceChars": 52770,
+      "actualRelativePosition": 0.8976
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8991
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "2028-09-08",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "72000",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.5009
+    },
+    {
+      "id": 6,
+      "decoyAttributeId": "R_SURVEYS",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 288,
+      "decoyDistanceChars": 52787,
+      "actualRelativePosition": 0.4994
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "R_REVIEWER",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 288,
+      "decoyDistanceChars": 53023,
+      "actualRelativePosition": 0.0989
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1007
+    }
+  ]
+}

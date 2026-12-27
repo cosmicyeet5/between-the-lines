@@ -1,0 +1,280 @@
+{
+  "docId": "d16k-2-legal",
+  "docType": "legal",
+  "language": "hi",
+  "nominalTokens": 16000,
+  "seed": -3385901703594961450,
+  "attempt": 0,
+  "chars": 56864,
+  "estimatedTokens": 22746,
+  "facts": [
+    {
+      "attributeId": "L_C_PETS",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "19.2",
+      "canonical": "19.2",
+      "nativeDigits": false,
+      "charStart": 5903,
+      "relativePosition": 0.1038,
+      "paragraphIndex": 29,
+      "sentence": "खंड 19.2 में परिसर की पालतू जानवर नीति है।"
+    },
+    {
+      "attributeId": "L_START",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "४ नवंबर २०२६",
+      "canonical": "2026-11-04",
+      "nativeDigits": true,
+      "charStart": 6197,
+      "relativePosition": 0.109,
+      "paragraphIndex": 31,
+      "sentence": "इस किरायेदारी की आरंभ तिथि ४ नवंबर २०२६ है।"
+    },
+    {
+      "attributeId": "L_C_UTILITIES",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "19.1",
+      "canonical": "19.1",
+      "nativeDigits": false,
+      "charStart": 6508,
+      "relativePosition": 0.1144,
+      "paragraphIndex": 33,
+      "sentence": "बिजली-पानी के बिल के नियम खंड 19.1 में दिए गए हैं।"
+    },
+    {
+      "attributeId": "L_REPAIRCAP",
+      "type": "AMOUNT",
+      "role": "NEIGHBOUR",
+      "value": "₹२६,५००",
+      "canonical": "26500",
+      "nativeDigits": true,
+      "charStart": 26779,
+      "relativePosition": 0.4709,
+      "paragraphIndex": 129,
+      "sentence": "कुणाल शाह बिना मंज़ूरी के ₹२६,५०० की मरम्मत सीमा तक मरम्मत करवा सकते हैं।"
+    },
+    {
+      "attributeId": "L_INTEREST",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "३२%",
+      "canonical": "32",
+      "nativeDigits": true,
+      "charStart": 28343,
+      "relativePosition": 0.4984,
+      "paragraphIndex": 137,
+      "sentence": "बकाया रकम पर विलंब ब्याज दर ३२% सालाना है।"
+    },
+    {
+      "attributeId": "L_ARBITRATOR",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "स्नेहा कुलकर्णी",
+      "canonical": "P07",
+      "nativeDigits": true,
+      "charStart": 28643,
+      "relativePosition": 0.5037,
+      "paragraphIndex": 139,
+      "sentence": "कोई भी विवाद एकमात्र मध्यस्थ, स्नेहा कुलकर्णी, को भेजा जाएगा।"
+    },
+    {
+      "attributeId": "L_TERM",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "30 महीने",
+      "canonical": "30m",
+      "nativeDigits": false,
+      "charStart": 33978,
+      "relativePosition": 0.5975,
+      "paragraphIndex": 165,
+      "sentence": "पक्षों ने समझौते की अवधि 30 महीने तय की है।"
+    },
+    {
+      "attributeId": "L_AGENT",
+      "type": "NAME",
+      "role": "DECOY",
+      "value": "गौरी कुलकर्णी",
+      "canonical": "P09",
+      "nativeDigits": true,
+      "charStart": 45614,
+      "relativePosition": 0.8022,
+      "paragraphIndex": 220,
+      "sentence": "यह किरायेदारी प्रॉपर्टी एजेंट, गौरी कुलकर्णी, ने तय कराई।"
+    },
+    {
+      "attributeId": "L_GRACE",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "33 महीने",
+      "canonical": "33m",
+      "nativeDigits": false,
+      "charStart": 51063,
+      "relativePosition": 0.898,
+      "paragraphIndex": 246,
+      "sentence": "33 महीने की छूट अवधि के भीतर दिए गए किराए पर जुर्माना नहीं लगता।"
+    },
+    {
+      "attributeId": "L_FLATS",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "666",
+      "canonical": "666",
+      "nativeDigits": false,
+      "charStart": 51402,
+      "relativePosition": 0.9039,
+      "paragraphIndex": 248,
+      "sentence": "सोसायटी रजिस्टर के अनुसार सोसायटी में फ्लैट कुल 666 हैं।"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "ABSENT",
+      "factType": "AMOUNT",
+      "position": "NONE",
+      "attributeId": "L_RENT",
+      "text": "परिसर का मासिक किराया कितना है?"
+    },
+    {
+      "id": 2,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "START",
+      "attributeId": "L_C_PETS",
+      "text": "किस खंड में पालतू जानवर नीति है?",
+      "answer": "19.2",
+      "answerCanonical": "19.2",
+      "lookalike": "19.1",
+      "lookalikeCanonical": "19.1",
+      "sourceSentence": "खंड 19.2 में परिसर की पालतू जानवर नीति है।"
+    },
+    {
+      "id": 3,
+      "kind": "LOOKALIKE",
+      "factType": "NAME",
+      "position": "MIDDLE",
+      "attributeId": "L_ARBITRATOR",
+      "text": "विवादों के लिए एकमात्र मध्यस्थ कौन हैं?",
+      "answer": "स्नेहा कुलकर्णी",
+      "answerCanonical": "P07",
+      "lookalike": "गौरी कुलकर्णी",
+      "lookalikeCanonical": "P09",
+      "sourceSentence": "कोई भी विवाद एकमात्र मध्यस्थ, स्नेहा कुलकर्णी, को भेजा जाएगा।"
+    },
+    {
+      "id": 4,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "END",
+      "attributeId": "L_FLATS",
+      "text": "सोसायटी में फ्लैट कितने हैं?",
+      "answer": "666",
+      "answerCanonical": "666",
+      "sourceSentence": "सोसायटी रजिस्टर के अनुसार सोसायटी में फ्लैट कुल 666 हैं।"
+    },
+    {
+      "id": 5,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "END",
+      "attributeId": "L_GRACE",
+      "text": "बिना जुर्माने के किराया देने की छूट अवधि कितनी है?",
+      "answer": "33 महीने",
+      "answerCanonical": "33m",
+      "lookalike": "30 महीने",
+      "lookalikeCanonical": "30m",
+      "sourceSentence": "33 महीने की छूट अवधि के भीतर दिए गए किराए पर जुर्माना नहीं लगता।"
+    },
+    {
+      "id": 6,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "L_INTEREST",
+      "text": "बकाया रकम पर विलंब ब्याज दर कितनी है?",
+      "answer": "३२%",
+      "answerCanonical": "32",
+      "sourceSentence": "बकाया रकम पर विलंब ब्याज दर ३२% सालाना है।"
+    },
+    {
+      "id": 7,
+      "kind": "ABSENT",
+      "factType": "DATE",
+      "position": "NONE",
+      "attributeId": "L_REVISION",
+      "text": "किराया संशोधन तिथि क्या है?"
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "DATE",
+      "position": "START",
+      "attributeId": "L_START",
+      "text": "किरायेदारी की आरंभ तिथि क्या है?",
+      "answer": "४ नवंबर २०२६",
+      "answerCanonical": "2026-11-04",
+      "sourceSentence": "इस किरायेदारी की आरंभ तिथि ४ नवंबर २०२६ है।"
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "64000",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 2,
+      "decoyAttributeId": "L_C_UTILITIES",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 605,
+      "actualRelativePosition": 0.1038
+    },
+    {
+      "id": 3,
+      "decoyAttributeId": "L_AGENT",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 79,
+      "decoyDistanceChars": 16971,
+      "actualRelativePosition": 0.5037
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.9039
+    },
+    {
+      "id": 5,
+      "decoyAttributeId": "L_TERM",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 79,
+      "decoyDistanceChars": 17085,
+      "actualRelativePosition": 0.898
+    },
+    {
+      "id": 6,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.4984
+    },
+    {
+      "id": 7,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "2028-05-06",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.109
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import btl.config.Config;
 import btl.config.MockBehaviour;
 import btl.model.ClaudeClient;
 import btl.model.GeminiClient;
+import btl.model.LocalServerClient;
 import btl.model.MockModelClient;
 import btl.model.ModelClient;
 import btl.model.OllamaClient;
@@ -76,6 +77,11 @@ public final class Targets {
         if (!pilot && ((all && ol.enabled) || only.contains("ollama"))) {
             out.add(new Target(new OllamaClient(ol.baseUrl, ol.model, o.temperature, o.maxOutputTokens,
                     ol.numCtx > 0 ? ol.numCtx : 16384, cfg.seed, o.jsonMode), ol.rpm, ol.tpm, ol.rpd, ol.dailyCallBudget));
+        }
+        Config.Provider lo = cfg.models.local;
+        if (!pilot && ((all && lo.enabled) || only.contains("local"))) {
+            out.add(new Target(new LocalServerClient(lo.baseUrl, lo.model, o.temperature, o.maxOutputTokens,
+                    lo.numCtx > 0 ? lo.numCtx : 32768, cfg.seed), lo.rpm, lo.tpm, lo.rpd, lo.dailyCallBudget));
         }
         Config.Provider cl = cfg.models.claude;
         if (!pilot && ((all && cl.enabled) || only.contains("claude"))) {

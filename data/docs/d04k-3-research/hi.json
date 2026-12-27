@@ -1,0 +1,280 @@
+{
+  "docId": "d04k-3-research",
+  "docType": "research",
+  "language": "hi",
+  "nominalTokens": 4000,
+  "seed": 2695738656102166724,
+  "attempt": 0,
+  "chars": 14030,
+  "estimatedTokens": 5612,
+  "facts": [
+    {
+      "attributeId": "R_EQUIP",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "₹7,500",
+      "canonical": "7500",
+      "nativeDigits": false,
+      "charStart": 1482,
+      "relativePosition": 0.1056,
+      "paragraphIndex": 9,
+      "sentence": "अध्ययन का उपकरण बजट ₹7,500 था।"
+    },
+    {
+      "attributeId": "R_CHAIR",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "कार्तिक नायर",
+      "canonical": "P23",
+      "nativeDigits": true,
+      "charStart": 1774,
+      "relativePosition": 0.1264,
+      "paragraphIndex": 11,
+      "sentence": "स्वतंत्र समूह का नेतृत्व निगरानी समूह के अध्यक्ष, कार्तिक नायर, ने किया।"
+    },
+    {
+      "attributeId": "R_STAT",
+      "type": "NAME",
+      "role": "DECOY",
+      "value": "अंजलि नायर",
+      "canonical": "P24",
+      "nativeDigits": false,
+      "charStart": 2302,
+      "relativePosition": 0.1641,
+      "paragraphIndex": 14,
+      "sentence": "विश्लेषण की देखरेख प्रमुख सांख्यिकीविद, अंजलि नायर, ने की।"
+    },
+    {
+      "attributeId": "R_DATAEND",
+      "type": "DATE",
+      "role": "DECOY",
+      "value": "11 अक्टूबर 2028",
+      "canonical": "2028-10-11",
+      "nativeDigits": false,
+      "charStart": 3271,
+      "relativePosition": 0.2331,
+      "paragraphIndex": 20,
+      "sentence": "डेटा संग्रह समाप्ति तिथि 11 अक्टूबर 2028 थी।"
+    },
+    {
+      "attributeId": "R_S_CONSENT",
+      "type": "CLAUSE_NUMBER",
+      "role": "NEIGHBOUR",
+      "value": "15.7",
+      "canonical": "15.7",
+      "nativeDigits": false,
+      "charStart": 3859,
+      "relativePosition": 0.2751,
+      "paragraphIndex": 24,
+      "sentence": "सहमति प्रक्रिया अनुभाग 15.7 में बताई गई है।"
+    },
+    {
+      "attributeId": "R_RESPONSE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "57%",
+      "canonical": "57",
+      "nativeDigits": false,
+      "charStart": 7160,
+      "relativePosition": 0.5103,
+      "paragraphIndex": 43,
+      "sentence": "घरेलू सर्वे की उत्तर दर 57% थी।"
+    },
+    {
+      "attributeId": "R_FOLLOWUPDATE",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "६ अक्टूबर २०२८",
+      "canonical": "2028-10-06",
+      "nativeDigits": true,
+      "charStart": 7441,
+      "relativePosition": 0.5304,
+      "paragraphIndex": 45,
+      "sentence": "सभी परिवारों की अंतिम फ़ॉलो-अप तिथि ६ अक्टूबर २०२८ थी।"
+    },
+    {
+      "attributeId": "R_TRAINING",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "२९ महीने",
+      "canonical": "29m",
+      "nativeDigits": true,
+      "charStart": 12414,
+      "relativePosition": 0.8848,
+      "paragraphIndex": 73,
+      "sentence": "मैदानी काम से पहले इंटरव्यूकर्ता प्रशिक्षण अवधि २९ महीने थी।"
+    },
+    {
+      "attributeId": "R_SURVEYS",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "542",
+      "canonical": "542",
+      "nativeDigits": false,
+      "charStart": 12712,
+      "relativePosition": 0.9061,
+      "paragraphIndex": 75,
+      "sentence": "मैदानी टीमों ने 542 पूरी की गई प्रश्नावलियाँ जुटाईं।"
+    },
+    {
+      "attributeId": "R_RETENTION",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "32 महीने",
+      "canonical": "32m",
+      "nativeDigits": false,
+      "charStart": 13005,
+      "relativePosition": 0.9269,
+      "paragraphIndex": 77,
+      "sentence": "रिकॉर्ड 32 महीने की डेटा रखने की अवधि तक रखे जाएँगे।"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "END",
+      "attributeId": "R_SURVEYS",
+      "text": "कुल कितनी पूरी की गई प्रश्नावलियाँ जुटाई गईं?",
+      "answer": "542",
+      "answerCanonical": "542",
+      "sourceSentence": "मैदानी टीमों ने 542 पूरी की गई प्रश्नावलियाँ जुटाईं।"
+    },
+    {
+      "id": 2,
+      "kind": "ABSENT",
+      "factType": "AMOUNT",
+      "position": "NONE",
+      "attributeId": "R_LAB",
+      "text": "नमूनों की जाँच का प्रयोगशाला बजट कितना था?"
+    },
+    {
+      "id": 3,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "END",
+      "attributeId": "R_TRAINING",
+      "text": "इंटरव्यूकर्ता प्रशिक्षण अवधि कितनी थी?",
+      "answer": "२९ महीने",
+      "answerCanonical": "29m",
+      "lookalike": "32 महीने",
+      "lookalikeCanonical": "32m",
+      "sourceSentence": "मैदानी काम से पहले इंटरव्यूकर्ता प्रशिक्षण अवधि २९ महीने थी।"
+    },
+    {
+      "id": 4,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "START",
+      "attributeId": "R_EQUIP",
+      "text": "अध्ययन का उपकरण बजट कितना था?",
+      "answer": "₹7,500",
+      "answerCanonical": "7500",
+      "sourceSentence": "अध्ययन का उपकरण बजट ₹7,500 था।"
+    },
+    {
+      "id": 5,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "R_RESPONSE",
+      "text": "घरेलू सर्वे की उत्तर दर कितनी थी?",
+      "answer": "57%",
+      "answerCanonical": "57",
+      "sourceSentence": "घरेलू सर्वे की उत्तर दर 57% थी।"
+    },
+    {
+      "id": 6,
+      "kind": "ABSENT",
+      "factType": "CLAUSE_NUMBER",
+      "position": "NONE",
+      "attributeId": "R_S_EXCLUSION",
+      "text": "किस अनुभाग में बाहर रखने के मानदंड हैं?"
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "NAME",
+      "position": "START",
+      "attributeId": "R_CHAIR",
+      "text": "निगरानी समूह के अध्यक्ष कौन हैं?",
+      "answer": "कार्तिक नायर",
+      "answerCanonical": "P23",
+      "lookalike": "अंजलि नायर",
+      "lookalikeCanonical": "P24",
+      "sourceSentence": "स्वतंत्र समूह का नेतृत्व निगरानी समूह के अध्यक्ष, कार्तिक नायर, ने किया।"
+    },
+    {
+      "id": 8,
+      "kind": "LOOKALIKE",
+      "factType": "DATE",
+      "position": "MIDDLE",
+      "attributeId": "R_FOLLOWUPDATE",
+      "text": "अंतिम फ़ॉलो-अप तिथि क्या थी?",
+      "answer": "६ अक्टूबर २०२८",
+      "answerCanonical": "2028-10-06",
+      "lookalike": "11 अक्टूबर 2028",
+      "lookalikeCanonical": "2028-10-11",
+      "sourceSentence": "सभी परिवारों की अंतिम फ़ॉलो-अप तिथि ६ अक्टूबर २०२८ थी।"
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.9061
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "23500",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 3,
+      "decoyAttributeId": "R_RETENTION",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 591,
+      "actualRelativePosition": 0.8848
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1056
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.5103
+    },
+    {
+      "id": 6,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "2.6",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "R_STAT",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 528,
+      "actualRelativePosition": 0.1264
+    },
+    {
+      "id": 8,
+      "decoyAttributeId": "R_DATAEND",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 22,
+      "decoyDistanceChars": 4170,
+      "actualRelativePosition": 0.5304
+    }
+  ]
+}

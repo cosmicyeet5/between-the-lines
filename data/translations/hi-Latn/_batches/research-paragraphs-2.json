@@ -1,0 +1,724 @@
+{
+  "topics": [
+    {
+      "id": "R041",
+      "slots": [
+        [
+          "Nam aur pate survey ke jawabon se alag rakhe gaye.",
+          "Survey ke jawab nam aur pate se alag jagah par the."
+        ],
+        [
+          "Database mein har parivar ki pahchan keval ek code se thi.",
+          "Database mein har parivar keval code ke rup mein dikhta tha."
+        ],
+        [
+          "Code ko nam se jodne ka kam keval kuch varishth staff kar sakte the.",
+          "Keval gine-chune varishth staff hi code se nam tak pahunch sakte the.",
+          "Data mein har parivar ko keval ek code se pahchana gaya."
+        ]
+      ]
+    },
+    {
+      "id": "R042",
+      "slots": [
+        [
+          "Kagaz ke form {city} ke study office mein tale wali almariyon mein rakhe gaye.",
+          "Kagazi form {city} mein study office ki band almariyon mein jama the."
+        ],
+        [
+          "Electronic data password wale computers par rakha gaya aur uska niymit backup hua.",
+          "Electronic record password se safe computers mein the aur niymit backup liya jata tha."
+        ],
+        [
+          "Pravesh ke log data manager ne dekhe.",
+          "Data manager ne pravesh ke log ki janch ki.",
+          "Almariyon ki chabiyan data manager ke pas thin."
+        ]
+      ]
+    },
+    {
+      "id": "R043",
+      "slots": [
+        [
+          "Team mangne par dusre researchers ko bina nam wala data dene ki plan rakhti hai.",
+          "Bina nam wala data un researchers ko diya jayega jo ise mangenge."
+        ],
+        [
+          "Data ka zimmedari se upyog ho, iske liye anurodh dekhe jayenge.",
+          "Data ke sahi upyog ke liye har anurodh ki janch hogi."
+        ],
+        [
+          "Parivaron ki pahchan batane wali jankari nahi di jayegi.",
+          "Jisse kisi parivar ki pahchan ho sake, aisa kuch jari nahi hoga.",
+          "Researchers ko data ke upyog ke niyamon par sahmat hona hoga."
+        ]
+      ]
+    },
+    {
+      "id": "R044",
+      "slots": [
+        [
+          "Community ke member plan ke samay se hi shamil the.",
+          "Community ke logon ne plan banane ke charan se hi bhag liya."
+        ],
+        [
+          "Sthaniya groups ki meetings ne guide ki samagri tay karne mein madad ki.",
+          "Sthaniya groups se charcha ka asar guide ki samagri par pada."
+        ],
+        [
+          "Community ki ray se ghar ke dauron ka samay bhi badla.",
+          "Community ke sujhavon se ghar jane ka samay badla gaya.",
+          "Unke sujhavon ne guide ki samagri banane mein madad ki."
+        ]
+      ]
+    },
+    {
+      "id": "R045",
+      "slots": [
+        [
+          "Sthaniya doctors, health workers aur nivasiyon ka salahkar mandal study ke dauran milta raha.",
+          "Sthaniya doctors, health workers aur nivasiyon ne salahkar mandal banaya jo study ke samay mila."
+        ],
+        [
+          "Mandal ne study ki plan aur shuruati natijon par ray di.",
+          "Mandal ne plan aur pahle natijon par apne vichar diye."
+        ],
+        [
+          "Uski salah darj hui aur puri team ko batai gai.",
+          "Mandal ki salah ke note team mein sabko diye gaye.",
+          "Mandal ke members ko unke samay ka paisa nahi diya gaya."
+        ]
+      ]
+    },
+    {
+      "id": "R046",
+      "slots": [
+        [
+          "Sthaniya health department ke adhikariyon ke sath meetings huin.",
+          "Team ne sthaniya health department ke adhikariyon se mulakat ki."
+        ],
+        [
+          "In meetings se study ko chal rahe sarkari programs se jodne mein madad mili.",
+          "In charchaon ne study ko maujuda sarkari programs ke sath baithane mein madad ki."
+        ],
+        [
+          "Zarurat padne par adhikariyon ne clinic ke record dilane mein bhi madad ki.",
+          "Jahan zaruri tha, adhikariyon ne team ko clinic ke record tak pahunchaya.",
+          "In meetings se team samajh pai ki sthaniya sevayen kaise chalti hain."
+        ]
+      ]
+    },
+    {
+      "id": "R047",
+      "slots": [
+        [
+          "Kul milakar guide pane wale parivaron ne uchit ilaj zyada bar liya.",
+          "Aam taur par guide wale parivaron ke sahi ilaj lene ki sambhavna zyada thi."
+        ],
+        [
+          "Clinic se dur rahne wale parivaron mein yeh antar bada tha.",
+          "Jo parivar clinic se dur rahte the, unmen fark zyada tha."
+        ],
+        [
+          "Review kul natije ko utsahajnak manti hai, par antim nahi.",
+          "Reviewers ko kul natija achchha lagta hai, par pakka nahi.",
+          "Donon groups ka antar mamuli tha."
+        ]
+      ]
+    },
+    {
+      "id": "R048",
+      "slots": [
+        [
+          "Study ke dauran donon groups mein chetavni sanketon ki jankari badhi.",
+          "Study ke ant tak donon group chetavni sanketon ke bare mein zyada jante the."
+        ],
+        [
+          "Guide pane wale parivaron mein sudhar zyada saf tha.",
+          "Jin gharon mein guide thi, wahan badhat zyada spasht dikhi."
+        ],
+        [
+          "Kuch chetavni sanket sabhi groups mein thik se nahi samjhe gaye.",
+          "Har group mein kuch chetavni sanket ab bhi kam samjhe gaye.",
+          "Guide pane wale wards mein sudhar bada tha."
+        ]
+      ]
+    },
+    {
+      "id": "R049",
+      "slots": [
+        [
+          "Ilaj ka kharch donon groups mein zyada alag nahi hua.",
+          "Sehat par kharch groups mein lagbhag ek jaisa tha."
+        ],
+        [
+          "Kuch parivaron ne bataya ki bina salah li gai davaon par kharch kam hua.",
+          "Kai parivaron ne kaha ki ve bina salah ki davaon par kam kharch kar rahe hain."
+        ],
+        [
+          "Rasidon se in baton ki pushti nahi ho saki.",
+          "In baton ko pakka karne ke liye rasiden uplabdh nahi thin.",
+          "Kuch parivaron ne kaha ki clinic aane-jane par kam kharch hua."
+        ]
+      ]
+    },
+    {
+      "id": "R050",
+      "slots": [
+        [
+          "Mahila mukhiya aur purush mukhiya wale parivaron mein asar ek jaisa dikha.",
+          "Parivar ki mukhiya mahila ho ya purush, natije lagbhag saman the."
+        ],
+        [
+          "Kam umra ki maaon ko guide khas taur par upyogi lagi.",
+          "Guide chhoti umra ki maaon ke liye zyada madadgar lagi."
+        ],
+        [
+          "In baton ko bade studies mein janchna zaruri hai.",
+          "In natijon ki pushti ke liye bade study chahiye.",
+          "Study itna bada nahi tha ki aise groups ke chhote antar pakad sake."
+        ]
+      ]
+    },
+    {
+      "id": "R051",
+      "slots": [
+        [
+          "Group charcha mein dikha ki parivar lambi vyakhya se zyada saf picture pasand karte hain.",
+          "Group charcha mein parivaron ne kaha ki lambe path se zyada madad saf pictures se mili."
+        ],
+        [
+          "Kai participants ne bataya ki ve booklet ghar mein samne rakhte hain.",
+          "Bahut se participant booklet ghar mein aisi jagah rakhte the jahan woh dikhe."
+        ],
+        [
+          "Kuch ne un buzurgon ke liye audio rup manga jo padh nahi sakte.",
+          "Kuch parivaron ne na padh pane wale buzurg rishtedaron ke liye audio rup ki mang ki.",
+          "Kai logon ne kaha ki booklet aisi jagah rakhi jahan woh aasani se mil jaye."
+        ]
+      ]
+    },
+    {
+      "id": "R052",
+      "slots": [
+        [
+          "Participants ne ghar ke dauron ko sammanajnak aur madadgar bataya.",
+          "Bhag lene walon ne kaha ki ghar ke daure samman bhare aur upyogi lage."
+        ],
+        [
+          "Kuch ko survey lamba aur thakane wala laga.",
+          "Thode logon ne survey ko lamba aur thakau mana."
+        ],
+        [
+          "Unki ray se bad ki questionnaire chhoti ki gai.",
+          "In tippaniyon ke bad follow-up questionnaire ko chhota kiya gaya.",
+          "Kuch ne kaha ki dauron mein ummid se zyada samay laga."
+        ]
+      ]
+    },
+    {
+      "id": "R053",
+      "slots": [
+        [
+          "Data sangrah ke dauran field teams ko kai vyavharik kathinaiyan aain.",
+          "Data jutate samay field teams ko vyavharik samasyayen bhi jhelni padin."
+        ],
+        [
+          "Sthaniya tyoharon ke samay kuch mohallon tak pahunchna kathin tha.",
+          "Kuch ilakon mein sthaniya tyoharon ke dauran jana mushkil tha."
+        ],
+        [
+          "Jahan sambhav tha, in ilakon ke daure dobara tay kiye gaye.",
+          "Ho saka to in jagahon ke daure dusre dinon mein rakhe gaye.",
+          "Inmen se adhiktar kathinaiyan mausam aur yatra se judi thin."
+        ]
+      ]
+    },
+    {
+      "id": "R054",
+      "slots": [
+        [
+          "Bhari barish se kai gramin blocks ke daure der se hue.",
+          "Tez barish ke karan kai gramin blocks mein samay par nahi jaya ja saka."
+        ],
+        [
+          "Khoe hue dinon ki bharpai ke liye team ne dauron ka program badhaya.",
+          "Jo din nikal gaye the, unhen pura karne ke liye program aage badhaya gaya."
+        ],
+        [
+          "Keval mausam ki deri se koi parivar nahi hataya gaya.",
+          "Mausam ki deri akele kisi parivar ke chhutne ka karan nahi bani.",
+          "Kuch daure agle hafte mein karne pade."
+        ]
+      ]
+    },
+    {
+      "id": "R055",
+      "slots": [
+        [
+          "Kharab sadkon ke karan ganvon ke bich yatra mein plan se zyada samay laga.",
+          "Kharab sadkon ne ganvon ke bich aana-jana ummid se dhima kar diya."
+        ],
+        [
+          "Lambi yatra ke liye field staff ko atirikt yatra bhatta mila.",
+          "Lambe safar ke liye staff ko zyada yatra bhatta diya gaya."
+        ],
+        [
+          "Yatra ka samay ghatane ke liye dauron ke raste phir se banaye gaye.",
+          "Safar ka samay kam karne ke liye raste badle gaye.",
+          "Dur ke ganvon mein jate samay teams subah jaldi niklin."
+        ]
+      ]
+    },
+    {
+      "id": "R056",
+      "slots": [
+        [
+          "Guide ke kuch shabdon ka arth khoe bina translation karna kathin tha.",
+          "Guide ke kuch shabdon ka sahi translation karna mushkil tha."
+        ],
+        [
+          "Jahan ho saka, team ne technical shabdon ki jagah roz ke shabd liye.",
+          "Technical shabdon ke bajay jahan sambhav tha rozmarra ke shabd rakhe gaye."
+        ],
+        [
+          "Jo shabd saf nahi hue, unke sath picture diye gaye.",
+          "Jahan shabd spasht nahi the, wahan pictures se samjhaya gaya.",
+          "Anuvadkon ne saral shabd khojne ke liye health workers se bat ki."
+        ]
+      ]
+    },
+    {
+      "id": "R057",
+      "slots": [
+        [
+          "Bimari ke bare mein sthaniya manyataon ne guide par parivaron ki pratikriya ko badla.",
+          "Bimari par parivaron ke vishvas se tay hua ki ve guide ko kaise lete hain."
+        ],
+        [
+          "Health workers ko in manyataon par samman se bat karna sikhaya gaya.",
+          "Health workers ne sikha ki in vishvason par aadar ke sath kaise bat karen."
+        ],
+        [
+          "Guide mein aisi bhasha nahi thi jo paramprik tarikon ko nakarti lage.",
+          "Booklet mein aise shabdon se bacha gaya jo paramprik tarikon ko chhota dikhayen.",
+          "Field staff ko in manyataon ko samman se sunne ka training mila."
+        ]
+      ]
+    },
+    {
+      "id": "R058",
+      "slots": [
+        [
+          "Study ne sabhi charchaon mein mahilaon ke vichar shamil karne ki koshish ki.",
+          "Har charcha mein mahilaon ki bat sunne ka dhyan rakha gaya."
+        ],
+        [
+          "Jahan pasand kiya gaya, mahilaon ke liye alag charcha group hue.",
+          "Jin jagahon par log chahte the, wahan keval mahilaon ke charcha group rakhe gaye."
+        ],
+        [
+          "Mangne wale parivaron ke liye mahila interviewer uplabdh thin.",
+          "Jin parivaron ne mahila interviewer mangi, unhen di gai.",
+          "Jahan zarurat lagi, mahilaon ki group charcha alag se ki gai."
+        ]
+      ]
+    },
+    {
+      "id": "R059",
+      "slots": [
+        [
+          "Samagri aisi banai gai ki kam padh sakne wale log bhi uska upyog kar saken.",
+          "Samagri is tarah taiyar hui ki kam padhe log bhi use kam mein le saken."
+        ],
+        [
+          "Puri guide mein bade akshar aur saral banavat rakhi gai.",
+          "Guide mein har jagah badi chhapai aur sadi banavat thi."
+        ],
+        [
+          "Daure ke samay health workers ne booklet padhkar sunane ki peshkash ki.",
+          "Ghar aane par health worker booklet zor se padhne ko taiyar rahte the.",
+          "Mukhya sandesh har panne par pictures mein dohraye gaye."
+        ]
+      ]
+    },
+    {
+      "id": "R060",
+      "slots": [
+        [
+          "Guide chhapna sasta tha aur maujuda health workers se bantna aasan tha.",
+          "Guide ki chhapai par kam kharch aaya aur maujuda health worker use aasani se de sake."
+        ],
+        [
+          "Program ka mukhya kharch ghar ke dauron mein laga samay tha.",
+          "Program ka adhiktar kharch ghar ke dauron ke liye chahiye samay se aaya."
+        ],
+        [
+          "Kharch ka pura analysis bad ki report mein karne ki plan hai.",
+          "Kharch ka vistrit analysis bad ki ek report mein aayega.",
+          "Ise upyog karne ke liye kisi khas equipment ki zarurat nahi thi."
+        ]
+      ]
+    },
+    {
+      "id": "R061",
+      "slots": [
+        [
+          "Ye natije desh ke dusre hisson mein hue purane studies se mote taur par milte hain.",
+          "Natije desh ke anya kshetron ke pahle ke studies jaise hi hain."
+        ],
+        [
+          "Purane kam mein bhi mila tha ki saral guide se ilaj lena behtar ho sakta hai.",
+          "Pichhle studies ne bhi bataya ki saral guide parivaron ko ilaj lene mein madad kar sakti hain."
+        ],
+        [
+          "Yeh study shahri aur gramin mile-jule ilake se sabut jodta hai.",
+          "Is study se aise ilake ka sabut milta hai jo shahri bhi hai aur gramin bhi.",
+          "Purane studies se antar sthaniya health sevaon ke karan ho sakta hai."
+        ]
+      ]
+    },
+    {
+      "id": "R062",
+      "slots": [
+        [
+          "Study ki ek takat wards ka lottery se bantvara hai.",
+          "Study ki ek mazbut bat yeh hai ki ward bina pakshapat ke bante gaye."
+        ],
+        [
+          "Dusri takat sadhnon ka savdhani se translation aur parikshan hai.",
+          "Survey ke sadhnon ka dhyan se translation aur janch iski dusri mazbuti hai."
+        ],
+        [
+          "Community ki bhagidari se bhi natijon par bharosa badhta hai.",
+          "Community ke shamil hone se natije zyada bharosemand bante hain.",
+          "Sabhi wards mein outcome bhi ek hi tarike se mape gaye."
+        ]
+      ]
+    },
+    {
+      "id": "R063",
+      "slots": [
+        [
+          "Study ki kuch simayen hain jinhen dhyan mein rakhna chahiye.",
+          "Study ki kai simaon ko yad rakhna zaruri hai."
+        ],
+        [
+          "Lambe samay ke badlav dekhne ke liye bad ki avdhi shayad bahut chhoti thi.",
+          "Ho sakta hai ki lambe samay ke badlavon ko dikhne ka samay na mila ho."
+        ],
+        [
+          "Wards ki sankhya kam thi, isse anumanon ki satikta ghatti hai.",
+          "Ward kam hone ke karan anuman kam satik hain.",
+          "Kuch outcome record par nahi, parivaron ki batai bat par aadharit the."
+        ]
+      ]
+    },
+    {
+      "id": "R064",
+      "slots": [
+        [
+          "Bahut alag health sevaon wale ilakon par ye natije shayad lagu na hon.",
+          "Jahan health sevayen bahut alag hain, wahan ye nishkarsh shayad sahi na baithen."
+        ],
+        [
+          "Shahri aur gramin mile-jule ilakon par inke lagu hone ki sambhavna zyada hai.",
+          "Ye un jagahon ke liye sabse kam ke hain jahan shahar aur ganv mile-jule hain."
+        ],
+        [
+          "Dusre kshetron mein guide ko parakhne se yeh saf hoga.",
+          "Anya kshetron mein guide aazmane se is sawal ka jawab milega.",
+          "Kam clinic wali jagahon par natije alag ho sakte hain."
+        ]
+      ]
+    },
+    {
+      "id": "R065",
+      "slots": [
+        [
+          "Natije batate hain ki health department aisi guide ko ghar ke niymit dauron mein shamil karne par soch sakte hain.",
+          "In natijon ke aadhar par health department aisi guide ko niymit dauron mein jod sakte hain."
+        ],
+        [
+          "Aisa karne ka kharch mamuli lagta hai.",
+          "Ismen zyada kharch aata nahi dikhta."
+        ],
+        [
+          "Bade star par lagu karte samay iske asar ki monitoring honi chahiye.",
+          "Zyada jagah lagu karne ke sath asar par nazar rakhna zaruri hai.",
+          "Aise kadam ke liye health workers ko training dena hoga."
+        ]
+      ]
+    },
+    {
+      "id": "R066",
+      "slots": [
+        [
+          "Dauron mein sikhane ke liye guide health workers ke kam aa sakti hai.",
+          "Ghar ke dauron mein health worker guide ko sikhane ke sadhan ki tarah le sakte hain."
+        ],
+        [
+          "Chhote dohrav training se ve ise ek jaise dhang se upyog kar payenge.",
+          "Thoda dohrav training sabhi health workers ko ise ek hi tarah chalane mein madad karega."
+        ],
+        [
+          "Health workers ki ray se agle sanskaran banne chahiye.",
+          "Agle sanskarnon mein health workers ke sujhav shamil hone chahiye.",
+          "Naye health workers ko mukhya sandesh sikhne mein bhi guide madad kar sakti hai."
+        ]
+      ]
+    },
+    {
+      "id": "R067",
+      "slots": [
+        [
+          "Review sujhav deti hai ki guide mein audio rup joda jaye.",
+          "Reviewers ke anusar guide ka audio rup bhi banna chahiye."
+        ],
+        [
+          "Yeh kam samjhe gaye chetavni sanketon ke liye zyada saf pictures ka bhi sujhav deti hai.",
+          "Kam samjhe gaye chetavni sanketon ke liye behtar pictures ki sifarish bhi ki gai hai."
+        ],
+        [
+          "In badlavon ko ek chhote agle study mein parkha ja sakta hai.",
+          "Ek chhota agla study in badlavon ki janch kar sakta hai.",
+          "Review padh na sakne wale parivaron ke liye zyada picture jodne ko bhi kahti hai."
+        ]
+      ]
+    },
+    {
+      "id": "R068",
+      "slots": [
+        [
+          "Aage ke studies ko parivaron par zyada lambe samay tak nazar rakhni chahiye.",
+          "Bad ke study parivaron ko aur lambe samay tak dekhen."
+        ],
+        [
+          "Unhen keval ilaj lena nahi, sehat ke outcome bhi sidhe mapne chahiye.",
+          "Unhen sehat ke natije khud mapne chahiye, sirf ilaj lene ko nahi."
+        ],
+        [
+          "Bade samples se subgroups par pakke nishkarsh nikal sakenge.",
+          "Zyada participant hon to subgroups ke nishkarsh mazbut honge.",
+          "Dusre kshetron ke study dikhayenge ki natije wahan bhi tikte hain ya nahi."
+        ]
+      ]
+    },
+    {
+      "id": "R069",
+      "slots": [
+        [
+          "Bhag lene wale communities ko sarvajnik meetings mein natije bataye gaye.",
+          "Jin communities ne bhag liya, unhen natije batane ke liye sarvajnik meetings huin."
+        ],
+        [
+          "In meetings ke bad sthaniya bhashaon mein chhota sar banta gaya.",
+          "Meetings ke bad sthaniya bhashaon mein ek sankshipt sar diya gaya."
+        ],
+        [
+          "Community ke logon ko natijon par ray dene ke liye bulaya gaya.",
+          "Logon se kaha gaya ki ve natijon par apne vichar batayen.",
+          "Sar sthaniya health workers ko bhi diya gaya."
+        ]
+      ]
+    },
+    {
+      "id": "R070",
+      "slots": [
+        [
+          "Team pure natije visheshagyon se janchi hui journal mein chhapne ki plan rakhti hai.",
+          "Pure natije aisi journal mein chhapne ka vichar hai jiski visheshagya review hoti hai."
+        ],
+        [
+          "Niti banane walon ke liye ek sar bhi taiyar ho raha hai.",
+          "Niti nirmataon ke liye chhota note bhi banaya ja raha hai."
+        ],
+        [
+          "Sabhi prakashan muft padhe ja sakenge.",
+          "Har prakashan padhne ke liye muft hoga.",
+          "Niti banane walon ke liye ek chhota sar bhi banega."
+        ]
+      ]
+    },
+    {
+      "id": "R071",
+      "slots": [
+        [
+          "Author un parivaron ko dhanyavad dete hain jinhonne study ko apna samay diya.",
+          "Shodh team samay dene wale parivaron ki aabhari hai."
+        ],
+        [
+          "Ve health workers aur field staff ko bhi unki lagan ke liye dhanyavad dete hain.",
+          "Health workers aur field staff ki mehnat ke liye bhi dhanyavad."
+        ],
+        [
+          "Sthaniya adhikariyon ke sahyog ke liye aabhar mana jata hai.",
+          "Sthaniya adhikariyon ki madad ke liye ham aabhari hain.",
+          "Author field staff ko unke savdhan kam ke liye bhi dhanyavad dete hain."
+        ]
+      ]
+    },
+    {
+      "id": "R072",
+      "slots": [
+        [
+          "Study ka kharch ek sarvajnik shodh anudan se aaya.",
+          "Ek sarvajnik shodh anudan ne study ka kharch uthaya."
+        ],
+        [
+          "Study ki plan, analysis ya report mein paisa dene wali sanstha ki koi bhumika nahi thi.",
+          "Paisa dene wali sanstha ne study ki plan, analysis ya lekhan mein bhag nahi liya."
+        ],
+        [
+          "Is review ke vichar keval authors ke hain.",
+          "Yeh review keval apne authors ki ray dikhati hai.",
+          "Review ki plan, analysis ya lekhan mein paisa dene wali sanstha ki bhumika nahi thi."
+        ]
+      ]
+    },
+    {
+      "id": "R073",
+      "slots": [
+        [
+          "Author batate hain ki unka koi hiton ka takrav nahi hai.",
+          "Kisi bhi author ne hiton ke takrav ki bat nahi batai."
+        ],
+        [
+          "Guide ya uski chhapai mein kisi author ka aarthik hit nahi hai.",
+          "Guide ya uski chhapai se kisi author ko paison ka labh nahi hota."
+        ],
+        [
+          "Sabhi authors ne is review ka antim rup approve kiya.",
+          "Review ka antim rup har author ne swikar kiya.",
+          "Kisi author ko health utpad banane wali company se payment nahi mila."
+        ]
+      ]
+    },
+    {
+      "id": "R074",
+      "slots": [
+        [
+          "Study team ne plan, field work, analysis aur lekhan ki zimmedariyan bantin.",
+          "Plan, field work, analysis aur lekhan team ke bich bante hue the."
+        ],
+        [
+          "Is review ka har bhag us kam ke sabse pas ke member ne likha.",
+          "Jo member jis bhag se sabse zyada juda tha, usi ne woh bhag likha."
+        ],
+        [
+          "Sabhi masaude kam se kam ek aur author ne dekhe.",
+          "Kam se kam ek aur author ne har masauda padha.",
+          "Har author ki bhumika report ke ant mein likhi hai."
+        ]
+      ]
+    },
+    {
+      "id": "R075",
+      "slots": [
+        [
+          "Bahri reviewers ne is report ke pahle masaude par ray di.",
+          "Pahle ka masauda bahar ke reviewers ne padha aur tippani ki."
+        ],
+        [
+          "Unke mukhya sujhav tarikon wale bhag ko saf karne ke bare mein the.",
+          "Unke adhiktar sujhav tarikon ko zyada spasht banane par the."
+        ],
+        [
+          "In tippaniyon ke anusar report sudhari gai.",
+          "Report ke sudhre hue rup mein in tippaniyon ka jawab diya gaya.",
+          "Reviewers ki tippaniyon se tarikon wala bhag zyada saf hua."
+        ]
+      ]
+    },
+    {
+      "id": "R076",
+      "slots": [
+        [
+          "Analysis ka code data ke sath rakha hai aur mangne par diya ja sakta hai.",
+          "Analysis mein upyog hua code data ke sath hai aur anurodh par mil sakta hai."
+        ],
+        [
+          "Ek aur analyst ne mukhya analysis alag se dohraya aur wahi natije paye.",
+          "Ek swatantra analyst ne mukhya analysis phir chalaya aur wahi natije mile."
+        ],
+        [
+          "Is janch se bharosa badhta hai ki natije dohraye ja sakte hain.",
+          "Yeh janch natijon ke dohraye ja sakne par zyada vishvas deti hai.",
+          "Dusre analyst ne mukhya analysis swatantra rup se dohraya."
+        ]
+      ]
+    },
+    {
+      "id": "R077",
+      "slots": [
+        [
+          "Recruitment shuru hone se pahle study ka protocol sarvajnik registry mein darj hua.",
+          "Recruitment se pahle protocol ko ek sarvajnik registry mein dala gaya."
+        ],
+        [
+          "Registration se pathak dekh sakte hain ki bataye gaye outcome plan se milte hain ya nahi.",
+          "Registration ke karan pathak janch sakte hain ki report ke outcome tay outcomes jaise hain."
+        ],
+        [
+          "Is review ke outcome darj protocol se mel khate hain.",
+          "Yahan bataye gaye outcome wahi hain jo darj protocol mein the.",
+          "Study badhaye jane par registry ki jankari bhi badli gai."
+        ]
+      ]
+    },
+    {
+      "id": "R078",
+      "slots": [
+        [
+          "Study ke dauran protocol se kuch bar hatna pada.",
+          "Kuch chhoti baton mein study apne protocol par nahi chala."
+        ],
+        [
+          "Mausam aur tyoharon ke karan kuch daure tay samay ke bad hue.",
+          "Mausam aur tyoharon ne kuch dauron ko tay samay se bahar kar diya."
+        ],
+        [
+          "In badlavon ko darj karke ethics committee ko bataya gaya.",
+          "Har badlav likha gaya aur uski notice ethics committee ko di gai.",
+          "Mana jata hai ki inmen se kisi se mukhya natijon par asar nahi pada."
+        ]
+      ]
+    },
+    {
+      "id": "R079",
+      "slots": [
+        [
+          "Monitoring karne walon ne field jagahon par jakar dekha ki process ka palan ho raha hai.",
+          "Monitoring staff field jagahon par gaye taki processes ka palan pakka ho."
+        ],
+        [
+          "Unhonne consent form, dauron ke log aur data entry ke record dekhe.",
+          "Unhonne consent form, dauron ke log aur data entry ke record ki janch ki."
+        ],
+        [
+          "Monitoring dauron mein mili baten field teams ko batai gain.",
+          "Field teams ko bataya gaya ki monitoring mein kya mila.",
+          "Monitoring karne walon ne field staff se bat ki aur kuch interview dekhe."
+        ]
+      ]
+    },
+    {
+      "id": "R080",
+      "slots": [
+        [
+          "Study ke bich mein ek aantrik audit hua.",
+          "Jab study aadha hua tha tab ek aantrik audit kiya gaya."
+        ],
+        [
+          "Audit mein mila ki adhiktar processes ka palan achchhi tarah ho raha tha.",
+          "Audit ke anusar adhiktar processes thik chal rahi thin."
+        ],
+        [
+          "Audit mein mili chhoti kamiyan jaldi sudhari gain.",
+          "Audit mein dikhi mamuli samasyayen jald thik kar di gain.",
+          "Audit ne yeh bhi jancha ki consent form par sahi signature hue the."
+        ]
+      ]
+    }
+  ]
+}

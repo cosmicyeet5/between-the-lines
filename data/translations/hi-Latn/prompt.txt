@@ -1,0 +1,15 @@
+Niche diya document padhen aur keval document ke aadhar par sawalon ke jawab den.
+
+Niyam:
+- Keval ek JSON array mein jawab den. Uske pahle ya bad mein kuch na likhen.
+- Har sawal ke liye ek object is rup mein likhen: {"id": <sawal ka number>, "answer": "<jawab>", "quote": "<document ka wahi pura vakya jismen jawab hai>"}
+- Jawab ko thik vaise hi likhen jaise woh document mein likha hai.
+- Agar document mein jawab nahi hai, to answer mein NOT_FOUND likhen aur quote khali chhod den.
+
+Document:
+<<<
+{document}
+>>>
+
+Sawal:
+{questions}

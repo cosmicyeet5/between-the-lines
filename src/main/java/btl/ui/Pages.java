@@ -221,12 +221,14 @@ final class Pages {
 
     static String fullRunOptions(Config cfg) {
         StringBuilder h = new StringBuilder("<fieldset class=\"opts\"><legend>Models</legend>");
-        String[][] providers = {{"gemini", "Gemini"}, {"openaiCompat", "Groq"}, {"ollama", "Ollama"}, {"claude", "Claude"}};
+        String[][] providers = {{"gemini", "Gemini"}, {"openaiCompat", "Groq"}, {"ollama", "Ollama"},
+                {"local", "Local server"}, {"claude", "Claude"}};
         for (String[] p : providers) {
             boolean on = cfg != null && switch (p[0]) {
                 case "gemini" -> cfg.models.gemini.enabled;
                 case "openaiCompat" -> cfg.models.openaiCompat.enabled;
                 case "ollama" -> cfg.models.ollama.enabled;
+                case "local" -> cfg.models.local.enabled;
                 default -> cfg.models.claude.enabled;
             };
             h.append("<label class=\"check\"><input type=\"checkbox\" name=\"providers\" value=\"").append(p[0])
@@ -264,6 +266,7 @@ final class Pages {
             h.append(kv("Groq key", key("OPENAI_API_KEY", s.cfg.models.openaiCompat.enabled)));
             h.append(kv("Claude key", key("ANTHROPIC_API_KEY", s.cfg.models.claude.enabled)));
             h.append(kv("Ollama", s.cfg.models.ollama.enabled ? ok("On") : "<span class=\"muted\">Off in config</span>"));
+            h.append(kv("Local server", s.cfg.models.local.enabled ? ok("On") : "<span class=\"muted\">Off in config</span>"));
         }
         h.append("</dl>");
         try {

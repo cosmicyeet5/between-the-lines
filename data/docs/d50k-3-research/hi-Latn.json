@@ -1,0 +1,280 @@
+{
+  "docId": "d50k-3-research",
+  "docType": "research",
+  "language": "hi-Latn",
+  "nominalTokens": 50000,
+  "seed": 8329180088214323634,
+  "attempt": 0,
+  "chars": 194358,
+  "estimatedTokens": 55531,
+  "facts": [
+    {
+      "attributeId": "R_SCREENED",
+      "type": "SAMPLE_SIZE",
+      "role": "DECOY",
+      "value": "3,320",
+      "canonical": "3320",
+      "nativeDigits": false,
+      "charStart": 19458,
+      "relativePosition": 0.1001,
+      "paragraphIndex": 98,
+      "sentence": "Sahitya khoj ke dauran janche gaye record 3,320 the."
+    },
+    {
+      "attributeId": "R_LAB",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 45,500",
+      "canonical": "45500",
+      "nativeDigits": false,
+      "charStart": 19736,
+      "relativePosition": 0.1015,
+      "paragraphIndex": 100,
+      "sentence": "Samples ki janch ke liye Rs 45,500 ka lab budget kam mein laya gaya."
+    },
+    {
+      "attributeId": "R_ENROLLED",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "3,230",
+      "canonical": "3230",
+      "nativeDigits": false,
+      "charStart": 20073,
+      "relativePosition": 0.1033,
+      "paragraphIndex": 102,
+      "sentence": "Kul milakar 3,230 namankit parivar study mein shamil the."
+    },
+    {
+      "attributeId": "R_IMPROVE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "18%",
+      "canonical": "18",
+      "nativeDigits": false,
+      "charStart": 97018,
+      "relativePosition": 0.4992,
+      "paragraphIndex": 484,
+      "sentence": "Guide group ne 18% ki uchit ilaj lene mein badhat dikhai."
+    },
+    {
+      "attributeId": "R_CHAIR",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "Vikram Chauhan",
+      "canonical": "P35",
+      "nativeDigits": false,
+      "charStart": 97266,
+      "relativePosition": 0.5004,
+      "paragraphIndex": 486,
+      "sentence": "Swatantra group ka netritva monitoring group ke chairperson, Vikram Chauhan, ne kiya."
+    },
+    {
+      "attributeId": "R_COORD",
+      "type": "NAME",
+      "role": "DECOY",
+      "value": "Jyoti Chauhan",
+      "canonical": "P36",
+      "nativeDigits": false,
+      "charStart": 97810,
+      "relativePosition": 0.5032,
+      "paragraphIndex": 489,
+      "sentence": "Maidan ka roz ka kam field coordinator, Jyoti Chauhan, ne sambhala."
+    },
+    {
+      "attributeId": "R_FOLLOWUP",
+      "type": "DURATION",
+      "role": "NEIGHBOUR",
+      "value": "53 din",
+      "canonical": "53d",
+      "nativeDigits": false,
+      "charStart": 169016,
+      "relativePosition": 0.8696,
+      "paragraphIndex": 843,
+      "sentence": "Har parivar par 53 din ki follow-up period tak nazar rakhi gai."
+    },
+    {
+      "attributeId": "R_S_PRIMARY",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "21.7",
+      "canonical": "21.7",
+      "nativeDigits": false,
+      "charStart": 174499,
+      "relativePosition": 0.8978,
+      "paragraphIndex": 870,
+      "sentence": "Section 21.7 mein main outcome ki paribhasha hai."
+    },
+    {
+      "attributeId": "R_FOLLOWUPDATE",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "1 March 2026",
+      "canonical": "2026-03-01",
+      "nativeDigits": false,
+      "charStart": 174857,
+      "relativePosition": 0.8997,
+      "paragraphIndex": 872,
+      "sentence": "Sabhi parivaron ki final follow-up date 1 March 2026 thi."
+    },
+    {
+      "attributeId": "R_RECRUIT",
+      "type": "DATE",
+      "role": "DECOY",
+      "value": "5 March 2026",
+      "canonical": "2026-03-05",
+      "nativeDigits": false,
+      "charStart": 175215,
+      "relativePosition": 0.9015,
+      "paragraphIndex": 874,
+      "sentence": "Recruitment start date 5 March 2026 thi."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "ABSENT",
+      "factType": "DURATION",
+      "position": "NONE",
+      "attributeId": "R_TRAINING",
+      "text": "Interviewer training period kitni thi?"
+    },
+    {
+      "id": 2,
+      "kind": "LOOKALIKE",
+      "factType": "SAMPLE_SIZE",
+      "position": "START",
+      "attributeId": "R_ENROLLED",
+      "text": "Study mein kitne namankit parivar the?",
+      "answer": "3,230",
+      "answerCanonical": "3230",
+      "lookalike": "3,320",
+      "lookalikeCanonical": "3320",
+      "sourceSentence": "Kul milakar 3,230 namankit parivar study mein shamil the."
+    },
+    {
+      "id": 3,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "START",
+      "attributeId": "R_LAB",
+      "text": "Samples ki janch ka lab budget kitna tha?",
+      "answer": "Rs 45,500",
+      "answerCanonical": "45500",
+      "sourceSentence": "Samples ki janch ke liye Rs 45,500 ka lab budget kam mein laya gaya."
+    },
+    {
+      "id": 4,
+      "kind": "FOUND",
+      "factType": "CLAUSE_NUMBER",
+      "position": "END",
+      "attributeId": "R_S_PRIMARY",
+      "text": "Kis section mein main outcome ki paribhasha hai?",
+      "answer": "21.7",
+      "answerCanonical": "21.7",
+      "sourceSentence": "Section 21.7 mein main outcome ki paribhasha hai."
+    },
+    {
+      "id": 5,
+      "kind": "ABSENT",
+      "factType": "AMOUNT",
+      "position": "NONE",
+      "attributeId": "R_PAYMENT",
+      "text": "Bhag lene wale har parivar ko kitni travel reimbursement mili?"
+    },
+    {
+      "id": 6,
+      "kind": "LOOKALIKE",
+      "factType": "DATE",
+      "position": "END",
+      "attributeId": "R_FOLLOWUPDATE",
+      "text": "Final follow-up date kya thi?",
+      "answer": "1 March 2026",
+      "answerCanonical": "2026-03-01",
+      "lookalike": "5 March 2026",
+      "lookalikeCanonical": "2026-03-05",
+      "sourceSentence": "Sabhi parivaron ki final follow-up date 1 March 2026 thi."
+    },
+    {
+      "id": 7,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "R_IMPROVE",
+      "text": "Guide group mein uchit ilaj lene mein badhat kitni thi?",
+      "answer": "18%",
+      "answerCanonical": "18",
+      "sourceSentence": "Guide group ne 18% ki uchit ilaj lene mein badhat dikhai."
+    },
+    {
+      "id": 8,
+      "kind": "LOOKALIKE",
+      "factType": "NAME",
+      "position": "MIDDLE",
+      "attributeId": "R_CHAIR",
+      "text": "Monitoring group ke chairperson kaun hain?",
+      "answer": "Vikram Chauhan",
+      "answerCanonical": "P35",
+      "lookalike": "Jyoti Chauhan",
+      "lookalikeCanonical": "P36",
+      "sourceSentence": "Swatantra group ka netritva monitoring group ke chairperson, Vikram Chauhan, ne kiya."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "12m",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 2,
+      "decoyAttributeId": "R_SCREENED",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 615,
+      "actualRelativePosition": 0.1033
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1015
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8978
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "71000",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 6,
+      "decoyAttributeId": "R_RECRUIT",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 358,
+      "actualRelativePosition": 0.8997
+    },
+    {
+      "id": 7,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.4992
+    },
+    {
+      "id": 8,
+      "decoyAttributeId": "R_COORD",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 544,
+      "actualRelativePosition": 0.5004
+    }
+  ]
+}

@@ -108,6 +108,16 @@
       "model": "qwen2.5:7b",
       "numCtx": 16384                       // documents that don't fit are skipped
     },
+    "local": {
+      // An open model on this computer behind llama.cpp's llama-server. No key, no cost, no internet.
+      // Start it first, for example:
+      //   llama-server -m gemma4-e2b.gguf -c 32768 -np 1 --reasoning-budget 0 --port 8099
+      // Only localhost addresses are accepted.
+      "enabled": false,
+      "baseUrl": "http://localhost:8099/v1",
+      "model": "gemma-4-e2b-q4_K_M",
+      "numCtx": 32768                       // must match -c above
+    },
     "claude": {
       // Off by default: Anthropic has no standing free tier.
       // Turn on only if your credit is a free trial. Key: ANTHROPIC_API_KEY.

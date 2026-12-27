@@ -1,0 +1,280 @@
+{
+  "docId": "d50k-4-legal",
+  "docType": "legal",
+  "language": "hi-Latn",
+  "nominalTokens": 50000,
+  "seed": -3425087761110644820,
+  "attempt": 0,
+  "chars": 197897,
+  "estimatedTokens": 56542,
+  "facts": [
+    {
+      "attributeId": "L_NOTARY",
+      "type": "NAME",
+      "role": "NEIGHBOUR",
+      "value": "Pooja Patel",
+      "canonical": "P12",
+      "nativeDigits": false,
+      "charStart": 1649,
+      "relativePosition": 0.0083,
+      "paragraphIndex": 8,
+      "sentence": "Is agreement ka verification karne wale notary Pooja Patel hain."
+    },
+    {
+      "attributeId": "L_C_UTILITIES",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "6.8",
+      "canonical": "6.8",
+      "nativeDigits": false,
+      "charStart": 20019,
+      "relativePosition": 0.1012,
+      "paragraphIndex": 85,
+      "sentence": "Clause 6.8 mein bijli-pani ke bill ke niyam hain."
+    },
+    {
+      "attributeId": "L_START",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "26 September 2027",
+      "canonical": "2027-09-26",
+      "nativeDigits": false,
+      "charStart": 20392,
+      "relativePosition": 0.103,
+      "paragraphIndex": 87,
+      "sentence": "Is tenancy ki start date 26 September 2027 hai."
+    },
+    {
+      "attributeId": "L_C_PARKING",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "6.5",
+      "canonical": "6.5",
+      "nativeDigits": false,
+      "charStart": 79547,
+      "relativePosition": 0.402,
+      "paragraphIndex": 332,
+      "sentence": "Clause 6.5 mein building ki parking ke niyam hain."
+    },
+    {
+      "attributeId": "L_MAINT",
+      "type": "AMOUNT",
+      "role": "DECOY",
+      "value": "Rs 54,000",
+      "canonical": "54000",
+      "nativeDigits": false,
+      "charStart": 98458,
+      "relativePosition": 0.4975,
+      "paragraphIndex": 411,
+      "sentence": "Society ko har mahine diya jane wala maintenance charge Rs 54,000 hai."
+    },
+    {
+      "attributeId": "L_RENT",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 51,000",
+      "canonical": "51000",
+      "nativeDigits": false,
+      "charStart": 98821,
+      "relativePosition": 0.4994,
+      "paragraphIndex": 413,
+      "sentence": "Premises ka monthly rent Rs 51,000 hai."
+    },
+    {
+      "attributeId": "L_TANK",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "4,688",
+      "canonical": "4688",
+      "nativeDigits": false,
+      "charStart": 99153,
+      "relativePosition": 0.501,
+      "paragraphIndex": 415,
+      "sentence": "Upar ki tanki ki water storage capacity 4,688 litre hai."
+    },
+    {
+      "attributeId": "L_DEDUCTION",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "25%",
+      "canonical": "25",
+      "nativeDigits": false,
+      "charStart": 177663,
+      "relativePosition": 0.8978,
+      "paragraphIndex": 741,
+      "sentence": "Nuksan ke liye maximum deduction security deposit ki 25% hai."
+    },
+    {
+      "attributeId": "L_LOCKIN",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "19 mahine",
+      "canonical": "19m",
+      "nativeDigits": false,
+      "charStart": 177788,
+      "relativePosition": 0.8984,
+      "paragraphIndex": 742,
+      "sentence": "Is agreement ki lock-in period 19 mahine hai."
+    },
+    {
+      "attributeId": "L_REPAINT",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "20 mahine",
+      "canonical": "20m",
+      "nativeDigits": false,
+      "charStart": 178149,
+      "relativePosition": 0.9002,
+      "paragraphIndex": 744,
+      "sentence": "Pranav Reddy har 20 mahine ke repainting interval ke bad premises mein phir se paint karvayenge."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "END",
+      "attributeId": "L_DEDUCTION",
+      "text": "Nuksan ke liye security deposit se maximum deduction kitni hai?",
+      "answer": "25%",
+      "answerCanonical": "25",
+      "sourceSentence": "Nuksan ke liye maximum deduction security deposit ki 25% hai."
+    },
+    {
+      "id": 2,
+      "kind": "LOOKALIKE",
+      "factType": "AMOUNT",
+      "position": "MIDDLE",
+      "attributeId": "L_RENT",
+      "text": "Premises ka monthly rent kitna hai?",
+      "answer": "Rs 51,000",
+      "answerCanonical": "51000",
+      "lookalike": "Rs 54,000",
+      "lookalikeCanonical": "54000",
+      "sourceSentence": "Premises ka monthly rent Rs 51,000 hai."
+    },
+    {
+      "id": 3,
+      "kind": "ABSENT",
+      "factType": "DATE",
+      "position": "NONE",
+      "attributeId": "L_POSSESSION",
+      "text": "Chabiyan saumpe jane ki possession date kya hai?"
+    },
+    {
+      "id": 4,
+      "kind": "ABSENT",
+      "factType": "NAME",
+      "position": "NONE",
+      "attributeId": "L_WITNESS",
+      "text": "Is agreement ke pahle gavah kaun hain?"
+    },
+    {
+      "id": 5,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "START",
+      "attributeId": "L_C_UTILITIES",
+      "text": "Kis clause mein bijli-pani ke bill ke niyam hain?",
+      "answer": "6.8",
+      "answerCanonical": "6.8",
+      "lookalike": "6.5",
+      "lookalikeCanonical": "6.5",
+      "sourceSentence": "Clause 6.8 mein bijli-pani ke bill ke niyam hain."
+    },
+    {
+      "id": 6,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "END",
+      "attributeId": "L_REPAINT",
+      "text": "Premises ka repainting interval kitna hai?",
+      "answer": "20 mahine",
+      "answerCanonical": "20m",
+      "lookalike": "19 mahine",
+      "lookalikeCanonical": "19m",
+      "sourceSentence": "Pranav Reddy har 20 mahine ke repainting interval ke bad premises mein phir se paint karvayenge."
+    },
+    {
+      "id": 7,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "MIDDLE",
+      "attributeId": "L_TANK",
+      "text": "Upar ki tanki ki water storage capacity kitne litre hai?",
+      "answer": "4,688",
+      "answerCanonical": "4688",
+      "sourceSentence": "Upar ki tanki ki water storage capacity 4,688 litre hai."
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "DATE",
+      "position": "START",
+      "attributeId": "L_START",
+      "text": "Tenancy ki start date kya hai?",
+      "answer": "26 September 2027",
+      "answerCanonical": "2027-09-26",
+      "sourceSentence": "Is tenancy ki start date 26 September 2027 hai."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8978
+    },
+    {
+      "id": 2,
+      "decoyAttributeId": "L_MAINT",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 363,
+      "actualRelativePosition": 0.4994
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "2028-07-03",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "P20",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 5,
+      "decoyAttributeId": "L_C_PARKING",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 245,
+      "decoyDistanceChars": 59528,
+      "actualRelativePosition": 0.1012
+    },
+    {
+      "id": 6,
+      "decoyAttributeId": "L_LOCKIN",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 361,
+      "actualRelativePosition": 0.9002
+    },
+    {
+      "id": 7,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.501
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.103
+    }
+  ]
+}

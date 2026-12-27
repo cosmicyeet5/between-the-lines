@@ -1,0 +1,280 @@
+{
+  "docId": "d01k-3-research",
+  "docType": "research",
+  "language": "hi-Latn",
+  "nominalTokens": 1000,
+  "seed": 7151389358296290096,
+  "attempt": 0,
+  "chars": 3925,
+  "estimatedTokens": 1121,
+  "facts": [
+    {
+      "attributeId": "R_INTERVENTION",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "23 mahine",
+      "canonical": "23m",
+      "nativeDigits": false,
+      "charStart": 114,
+      "relativePosition": 0.029,
+      "paragraphIndex": 2,
+      "sentence": "Chune hue wards mein intervention period 23 mahine thi."
+    },
+    {
+      "attributeId": "R_CONTROL",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "2,041",
+      "canonical": "2041",
+      "nativeDigits": false,
+      "charStart": 415,
+      "relativePosition": 0.1057,
+      "paragraphIndex": 4,
+      "sentence": "Kul 2,041 parivaron se comparison group bana."
+    },
+    {
+      "attributeId": "R_RETENTION",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "20 mahine",
+      "canonical": "20m",
+      "nativeDigits": false,
+      "charStart": 1124,
+      "relativePosition": 0.2864,
+      "paragraphIndex": 8,
+      "sentence": "Record 20 mahine ki data rakhne ki avdhi tak rakhe jayenge."
+    },
+    {
+      "attributeId": "R_STAT",
+      "type": "NAME",
+      "role": "DECOY",
+      "value": "Karthik Nair",
+      "canonical": "P23",
+      "nativeDigits": false,
+      "charStart": 1431,
+      "relativePosition": 0.3646,
+      "paragraphIndex": 10,
+      "sentence": "Analysis ke lead statistician Karthik Nair hain."
+    },
+    {
+      "attributeId": "R_COORD",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "Divya Nair",
+      "canonical": "P22",
+      "nativeDigits": false,
+      "charStart": 1722,
+      "relativePosition": 0.4387,
+      "paragraphIndex": 12,
+      "sentence": "Maidan ka roz ka kam field coordinator, Divya Nair, ne sambhala."
+    },
+    {
+      "attributeId": "R_MISSINGSHARE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "49%",
+      "canonical": "49",
+      "nativeDigits": false,
+      "charStart": 1997,
+      "relativePosition": 0.5088,
+      "paragraphIndex": 14,
+      "sentence": "Data safai ke bad adhure form ka hissa 49% tha."
+    },
+    {
+      "attributeId": "R_GRANT",
+      "type": "AMOUNT",
+      "role": "DECOY",
+      "value": "Rs 57,500",
+      "canonical": "57500",
+      "nativeDigits": false,
+      "charStart": 2094,
+      "relativePosition": 0.5335,
+      "paragraphIndex": 15,
+      "sentence": "Study ko Rs 57,500 ka total grant mila."
+    },
+    {
+      "attributeId": "R_EQUIP",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 59,500",
+      "canonical": "59500",
+      "nativeDigits": false,
+      "charStart": 2970,
+      "relativePosition": 0.7567,
+      "paragraphIndex": 20,
+      "sentence": "Study ka equipment budget Rs 59,500 tha."
+    },
+    {
+      "attributeId": "R_S_EXCLUSION",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "21.7",
+      "canonical": "21.7",
+      "nativeDigits": false,
+      "charStart": 3327,
+      "relativePosition": 0.8476,
+      "paragraphIndex": 22,
+      "sentence": "Section 21.7 mein exclusion criteria hain."
+    },
+    {
+      "attributeId": "R_ETHICS",
+      "type": "DATE",
+      "role": "NEIGHBOUR",
+      "value": "3 February 2028",
+      "canonical": "2028-02-03",
+      "nativeDigits": false,
+      "charStart": 3423,
+      "relativePosition": 0.8721,
+      "paragraphIndex": 23,
+      "sentence": "Protocol ke liye 3 February 2028 ko ethics approval date darj hui."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "ABSENT",
+      "factType": "DATE",
+      "position": "NONE",
+      "attributeId": "R_FOLLOWUPDATE",
+      "text": "Final follow-up date kya thi?"
+    },
+    {
+      "id": 2,
+      "kind": "LOOKALIKE",
+      "factType": "AMOUNT",
+      "position": "END",
+      "attributeId": "R_EQUIP",
+      "text": "Study ka equipment budget kitna tha?",
+      "answer": "Rs 59,500",
+      "answerCanonical": "59500",
+      "lookalike": "Rs 57,500",
+      "lookalikeCanonical": "57500",
+      "sourceSentence": "Study ka equipment budget Rs 59,500 tha."
+    },
+    {
+      "id": 3,
+      "kind": "FOUND",
+      "factType": "CLAUSE_NUMBER",
+      "position": "END",
+      "attributeId": "R_S_EXCLUSION",
+      "text": "Kis section mein exclusion criteria hain?",
+      "answer": "21.7",
+      "answerCanonical": "21.7",
+      "sourceSentence": "Section 21.7 mein exclusion criteria hain."
+    },
+    {
+      "id": 4,
+      "kind": "LOOKALIKE",
+      "factType": "NAME",
+      "position": "MIDDLE",
+      "attributeId": "R_COORD",
+      "text": "Study ke field coordinator kaun hain?",
+      "answer": "Divya Nair",
+      "answerCanonical": "P22",
+      "lookalike": "Karthik Nair",
+      "lookalikeCanonical": "P23",
+      "sourceSentence": "Maidan ka roz ka kam field coordinator, Divya Nair, ne sambhala."
+    },
+    {
+      "id": 5,
+      "kind": "ABSENT",
+      "factType": "SAMPLE_SIZE",
+      "position": "NONE",
+      "attributeId": "R_ENROLLED",
+      "text": "Study mein kitne namankit parivar the?"
+    },
+    {
+      "id": 6,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "START",
+      "attributeId": "R_INTERVENTION",
+      "text": "Intervention period kitni thi?",
+      "answer": "23 mahine",
+      "answerCanonical": "23m",
+      "lookalike": "20 mahine",
+      "lookalikeCanonical": "20m",
+      "sourceSentence": "Chune hue wards mein intervention period 23 mahine thi."
+    },
+    {
+      "id": 7,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "R_MISSINGSHARE",
+      "text": "Data safai ke bad adhure form ka hissa kitna tha?",
+      "answer": "49%",
+      "answerCanonical": "49",
+      "sourceSentence": "Data safai ke bad adhure form ka hissa 49% tha."
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "START",
+      "attributeId": "R_CONTROL",
+      "text": "Comparison group mein kitne parivar the?",
+      "answer": "2,041",
+      "answerCanonical": "2041",
+      "sourceSentence": "Kul 2,041 parivaron se comparison group bana."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "2027-11-07",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 2,
+      "decoyAttributeId": "R_GRANT",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 4,
+      "decoyDistanceChars": 876,
+      "actualRelativePosition": 0.7567
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8476
+    },
+    {
+      "id": 4,
+      "decoyAttributeId": "R_STAT",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 291,
+      "actualRelativePosition": 0.4387
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "2358",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 6,
+      "decoyAttributeId": "R_RETENTION",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 4,
+      "decoyDistanceChars": 1010,
+      "actualRelativePosition": 0.029
+    },
+    {
+      "id": 7,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.5088
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1057
+    }
+  ]
+}

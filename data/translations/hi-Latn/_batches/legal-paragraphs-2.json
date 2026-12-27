@@ -1,0 +1,724 @@
+{
+  "topics": [
+    {
+      "id": "L041",
+      "slots": [
+        [
+          "Rasoi gas ke cylinder hon to unhen havadar jagah par sidha khada rakhna hoga.",
+          "Premises mein rakha koi bhi gas cylinder khuli hava wali jagah par sidha khada hona chahiye."
+        ],
+        [
+          "Atirikt cylinder sone ke kamre mein ya bijli ke point ke pas nahi rakhne chahiye.",
+          "Atirikt cylinder sone ke kamre mein ya switch aur socket ke pas nahi rakha ja sakta."
+        ],
+        [
+          "Regulator aur pipe ki ghisavat niymit rup se janchni chahiye.",
+          "{tenant} ko samay-samay par gas pipe aur regulator mein darar ya ghisavat dekhni chahiye.",
+          "Atirikt cylinder sone ke kamron ke andar nahi rakhe jayenge."
+        ]
+      ]
+    },
+    {
+      "id": "L042",
+      "slots": [
+        [
+          "{landlord} emergency mein phone karne ke liye {tenant} ko ek number denge.",
+          "{tenant} ko emergency ke liye {landlord} ka sampark number diya jayega."
+        ],
+        [
+          "Society office aur security desk ke number pas mein rakhne chahiye.",
+          "Society office aur gate ke number aasani se milne wali jagah par rakhna samajhdari hai."
+        ],
+        [
+          "Emergency sampark ki jankari badle to {tenant} iski notice {landlord} ko denge.",
+          "{tenant} ke emergency sampark mein koi bhi badlav {landlord} ko batana chahiye.",
+          "Yeh number puri tenancy ke dauran sahi rakha jayega."
+        ]
+      ]
+    },
+    {
+      "id": "L043",
+      "slots": [
+        [
+          "{landlord} building ka aag aur prakritik aapda se insurance banaye rakhenge.",
+          "Aag aur prakritik aapdaon ke liye structure ka insurance karana {landlord} ka kartavya hai."
+        ],
+        [
+          "{landlord} ke insurance mein {tenant} ka niji saman shamil nahi hai.",
+          "{tenant} ki niji property {landlord} ke building insurance mein nahi aati."
+        ],
+        [
+          "Insurance dave ki naubat lane wali kisi bhi ghatna ki notice har party dusre ko turant dega.",
+          "Jin ghatnaon se insurance dava ban sakta hai, unki notice dusre party ko jaldi deni chahiye.",
+          "{landlord} ke liye hue insurance mein {tenant} ke niji saman ki security nahi hai."
+        ]
+      ]
+    },
+    {
+      "id": "L044",
+      "slots": [
+        [
+          "{tenant} ko uchit notice dene ke bad {landlord} inspection ke liye premises mein aa sakte hain.",
+          "Uchit notice ke bad {landlord} premises dekhne ke liye aa sakte hain."
+        ],
+        [
+          "Jahan tak ho sake, aane ka samay {tenant} ki suvidha se tay hoga.",
+          "Inspection ka samay jahan tak sambhav ho aisa rakha jaye jo {tenant} ko thik lage."
+        ],
+        [
+          "Aag ya bade risav jaisi emergency mein bina notice ke pravesh kiya ja sakta hai.",
+          "Aag ya gambhir risav jaisi emergency mein {landlord} pahle bataye bina andar aa sakte hain.",
+          "Inspection uchit samay par hi kiye jayenge."
+        ]
+      ]
+    },
+    {
+      "id": "L045",
+      "slots": [
+        [
+          "Inspection ka matlab premises ki halat dekhna hai, {tenant} ko pareshan karna nahi.",
+          "Inspection ka uddeshya premises ki halat janchna hai, kisi ko asuvidha dena nahi."
+        ],
+        [
+          "Inspection ke samay {landlord} ke sath repair karne wala vyakti aa sakta hai.",
+          "Inspection mein plumber, electrician ya repair karne wala koi aur vyakti sath aa sakta hai."
+        ],
+        [
+          "Inspection mein mili kisi bhi samasya par bat hogi aur use writing mein darj kiya jayega.",
+          "Inspection mein dikhi samasyaon par charcha karke unhen likh lena chahiye.",
+          "{tenant} kisi bhi inspection ke samay maujud rah sakte hain."
+        ]
+      ]
+    },
+    {
+      "id": "L046",
+      "slots": [
+        [
+          "Is agreement ke tahat koi bhi notice writing mein hogi.",
+          "Is agreement ke anusar di jane wali har notice likhi hui honi chahiye."
+        ],
+        [
+          "Notice hath se, registered dak se ya email se di ja sakti hai.",
+          "Notice khud jakar di ja sakti hai, registered dak se bheji ja sakti hai ya email ki ja sakti hai."
+        ],
+        [
+          "Email se bheji notice tab pahunchi mani jayegi jab woh dusre party ke inbox mein aa jaye.",
+          "Email ki gai notice pane wale ke inbox mein pahunchte hi di hui mani jati hai.",
+          "Maukhik sandesh written notice ki jagah nahi lete."
+        ]
+      ]
+    },
+    {
+      "id": "L047",
+      "slots": [
+        [
+          "{tenant} ke liye notices premises ke pate par bheji ja sakti hain.",
+          "{tenant} ko notice bhejne ka pata premises ka pata hi hai."
+        ],
+        [
+          "{landlord} ke liye notices is agreement ki shuruat mein likhe pate par bheji jayengi.",
+          "{landlord} ko notices is agreement ke aarambh mein diye pate par milengi."
+        ],
+        [
+          "Koi bhi party dusre ko writing mein batakar notice ka pata badal sakta hai.",
+          "Ek party dusre party ko likhkar apna notice wala pata badal sakta hai.",
+          "{landlord} ko notices is agreement mein dikhaye pate par bheji ja sakti hain."
+        ]
+      ]
+    },
+    {
+      "id": "L048",
+      "slots": [
+        [
+          "Yeh agreement angrezi mein taiyar hua hai aur donon parties ko unki samajh ki bhasha mein samjhaya gaya hai.",
+          "Yeh agreement angrezi mein likha hai aur donon parties ko aisi bhasha mein samjhaya gaya hai jo ve jante hain."
+        ],
+        [
+          "Agar translation banaya jaye to antar hone par angrezi wala rup hi manya hoga.",
+          "Jahan translation ki copy angrezi path se alag ho, wahan angrezi path mana jayega."
+        ],
+        [
+          "Donon party pushti karte hain ki unhonne signature se pahle sharten samajh li hain.",
+          "Party pushti karte hain ki signature karne se pahle unhonne har shart samjhi.",
+          "{tenant} ko dekhne ke liye is agreement ki ek copy mil gai hai."
+        ]
+      ]
+    },
+    {
+      "id": "L049",
+      "slots": [
+        [
+          "Yeh agreement bharat ke kanunon ke adhin hoga.",
+          "Is agreement par bharat ke kanun lagu hote hain."
+        ],
+        [
+          "Isse uthne wale kisi bhi vivad par {city} ki adalaton ka adhikar kshetra hoga.",
+          "{city} ki adalaten is agreement se nikle kisi bhi vivad ki sunvai karengi."
+        ],
+        [
+          "Is agreement ki koi bat kisi party ko kanun se mila adhikar nahi chhinti.",
+          "Yeh agreement kanun ke tahat kisi party ka koi adhikar nahi hatata.",
+          "Is agreement se uthe mamlon par {city} ki adalaton ka adhikar kshetra hoga."
+        ]
+      ]
+    },
+    {
+      "id": "L050",
+      "slots": [
+        [
+          "Party kisi bhi ashamti ko pahle aapas mein achchhi niyat se bat karke suljhane ki koshish karenge.",
+          "Kisi bhi ashamti par pahle parties ke bich khulkar aur imandari se bat honi chahiye."
+        ],
+        [
+          "Ashamti turant batani chahiye aur use badhne nahi dena chahiye.",
+          "Samasyayen badhne ke liye chhodne ke bajay jaldi uthani chahiye."
+        ],
+        [
+          "Ashamti suljhane ki batchit sammanajnak aur niji rakhi jayegi.",
+          "Ashamti niptane ki batchit shisht aur confidential rahni chahiye.",
+          "Har party dusre ki chintaon ka jawab uchit samay mein dega."
+        ]
+      ]
+    },
+    {
+      "id": "L051",
+      "slots": [
+        [
+          "Agar batchit se ashamti na suljhe to party adalat jane se pahle mediation kar sakte hain.",
+          "Batchit viphal ho to party adalti mamle se pahle mediation par sahmat ho sakte hain."
+        ],
+        [
+          "Mediator ek nishpaksh vyakti hoga jo donon parties ko swikar ho.",
+          "Donon parties ko mediator ko nishpaksh vyakti ke rup mein manna hoga."
+        ],
+        [
+          "Party kuch aur tay na karen to mediation ka kharch barabar banta jayega.",
+          "Alag consent na ho to party mediation ka kharch aadha-aadha denge.",
+          "Mediator ko parties ki aapsi consent se chuna jayega."
+        ]
+      ]
+    },
+    {
+      "id": "L052",
+      "slots": [
+        [
+          "Koi bhi party apne niyantran se bahar ki ghatnaon se hui deri ke liye zimmedar nahi hai.",
+          "Jin ghatnaon ko party rok nahi sakta, unse hui deri ka dosh us par nahi aayega."
+        ],
+        [
+          "Aisi ghatnaon mein badh, bhukamp, mahamari aur sarkari aadesh shamil hain.",
+          "Is tarah ki ghatnayen badh, bhukamp, mahamari aur sarkar ke aadesh hain."
+        ],
+        [
+          "Prabhavit party jitni jaldi ho sake dusre ko batayega.",
+          "Aisi ghatna se prabhavit party ko dusre party ko jald se jald batana hoga.",
+          "Aisi ghatnaon mein badh, bhukamp aur sarkar ke aadesh aate hain."
+        ]
+      ]
+    },
+    {
+      "id": "L053",
+      "slots": [
+        [
+          "Agar prakritik aapda se premises rahne layak na rahe to party agle kadmon par bat karenge.",
+          "Prakritik aapda se premises mein rahna asambhav ho jaye to party milkar tay karenge ki aage kya ho."
+        ],
+        [
+          "Jitne samay premises ka upyog na ho sake, utne samay ka rent consent se roka ja sakta hai.",
+          "Jab tak premises mein raha na ja sake, party rent rokne par sahmat ho sakte hain."
+        ],
+        [
+          "Agar uchit samay mein premises ki repair na ho sake to koi bhi party agreement samapt kar sakta hai.",
+          "Uchit samay mein repair puri na ho paye to koi bhi party agreement khatm kar sakta hai.",
+          "Jis samay premises mein raha na ja sake, us samay ka rent dey nahi hoga."
+        ]
+      ]
+    },
+    {
+      "id": "L054",
+      "slots": [
+        [
+          "Bijli company ki or se hui bijli katauti {landlord} ke niyantran se bahar hai.",
+          "Aapurti company ki bijli katauti par {landlord} ka koi niyantran nahi hai."
+        ],
+        [
+          "Jahan society backup generator chalati hai, uska upyog society ke niyamon se hoga.",
+          "Society ke chalaye kisi bhi backup generator ka upyog uske niyamon ke anusar hota hai."
+        ],
+        [
+          "{tenant} ko nazuk electronic equipment ko sahi surge protector se bachana chahiye.",
+          "{tenant} ke liye samajhdari hai ki nazuk electronic chizon ke liye surge protector lagayen.",
+          "Aapurti mein voltage badalne se kharab hue equipment ke liye {landlord} zimmedar nahi honge."
+        ]
+      ]
+    },
+    {
+      "id": "L055",
+      "slots": [
+        [
+          "{landlord} pushti karte hain ki unki jankari ke anusar building ka structure safe hai.",
+          "{landlord} ki jankari mein building ka structure mazbut hai."
+        ],
+        [
+          "{tenant} darar, jhukav ya structure ki kamzori ke dusre nishan usi samay batayenge.",
+          "Dararen, jhukti chhat ya kamzori ke dusre nishan turant batane honge."
+        ],
+        [
+          "{landlord} structure ki batai gai kisi bhi chinta ki janch yogya engineer se karvayenge.",
+          "Structure ki kisi bhi chinta ki janch ke liye {landlord} yogya engineer ko bulayenge.",
+          "{landlord} ko pata koi bhi asurakshit halat {tenant} se chhipai nahi gai hai."
+        ]
+      ]
+    },
+    {
+      "id": "L056",
+      "slots": [
+        [
+          "Divaron ya chhat se silan aur risav ki repair {landlord} karvayenge.",
+          "Silan wali divaren aur tapakti chhat thik karane ki zimmedari {landlord} ki hai."
+        ],
+        [
+          "{tenant} silan ke nishan jaldi batayenge taki nuksan na phaile.",
+          "Silan ke shuruati nishan jaldi batane chahiye taki nuksan badhe nahi."
+        ],
+        [
+          "Risav se kharab hua saman shamil nahi hai, jab tak batane ke bad {landlord} ne laparvahi na ki ho.",
+          "Risav se kharab saman ke liye {landlord} zimmedar nahi hain, jab tak notice ke bad risav ko andekha na kiya gaya ho.",
+          "{tenant} silan ke nishan dikhte hi batayenge."
+        ]
+      ]
+    },
+    {
+      "id": "L057",
+      "slots": [
+        [
+          "Monsoon se pahle {landlord} chhat aur naliyon ki janch karvayenge.",
+          "Barish shuru hone se pahle {landlord} naliyon aur chhat ki janch ka intezaam karenge."
+        ],
+        [
+          "{tenant} balcony ki naliyan patton aur mitti se saf rakhenge.",
+          "Balcony ki nikasi ko patton aur mitti se saf rakhna {tenant} ka kam hai."
+        ],
+        [
+          "Tez barish mein khidkiyan band rakhni chahiye taki pani premises mein na aaye.",
+          "Bhari barish ke samay khidkiyan band hon taki pani andar na aa sake.",
+          "{tenant} monsoon ke dauran kisi bhi risav ki notice turant denge."
+        ]
+      ]
+    },
+    {
+      "id": "L058",
+      "slots": [
+        [
+          "Nikasi ki lines mein tel, plastic ya dusra thos kachra nahi dala jayega.",
+          "Tel, plastic aur thos kachra naliyon mein nahi bahana chahiye."
+        ],
+        [
+          "Sajha hisson ki band naliyan society ki zimmedari hain.",
+          "Sajha nikasi lines ki rukavat society dekhti hai."
+        ],
+        [
+          "Zarurat padne par {tenant} nikasi ki repair ke liye premises mein pravesh denge.",
+          "Nikasi ki repair zaruri ho to {tenant} mazduron ko andar aane denge.",
+          "Rasoi ke sink mein khane ka kachra rokne wali jali lagi honi chahiye."
+        ]
+      ]
+    },
+    {
+      "id": "L059",
+      "slots": [
+        [
+          "Maidan ke ped-paudhon ka rakharkhav society karti hai.",
+          "Maidan mein lage pedon aur paudhon ki dekhbhal society ke pas hai."
+        ],
+        [
+          "{tenant} maidan ka koi ped nahi katenge aur na use nuksan pahunchayenge.",
+          "Maidan ka koi bhi ped {tenant} dwara kata ya kharab nahi kiya ja sakta."
+        ],
+        [
+          "{tenant} ke gamle is tarah rakhe jayen ki pani se farsh kharab na ho.",
+          "Gamle tray par rakhne chahiye taki paudhon ka pani farsh ko nuksan na de.",
+          "{tenant} maidan ka koi ped katenge ya hatayenge nahi."
+        ]
+      ]
+    },
+    {
+      "id": "L060",
+      "slots": [
+        [
+          "{tenant} premises ke bahar board ya vigyapan nahi lagayenge.",
+          "Premises ki bahri divar par board aur vigyapan nahi lagaye ja sakte."
+        ],
+        [
+          "Mukhya darvaze par ek sadi nam patti ki permission hai.",
+          "Mukhya darvaze ke pas sadi nam patti lagai ja sakti hai."
+        ],
+        [
+          "Tyohar ki sajavat kuch samay ke liye lagai ja sakti hai agar divaren kharab na hon.",
+          "Tyohar ki asthayi sajavat chal sakti hai agar divaron ko nuksan na ho.",
+          "Mukhya darvaze par samanya aakar ki nam patti lagai ja sakti hai."
+        ]
+      ]
+    },
+    {
+      "id": "L061",
+      "slots": [
+        [
+          "{tenant} bina {landlord} ki written consent ke premises ya uska koi hissa kisi aur ko rent par nahi denge.",
+          "Pura ya aanshik premises aage rent par dene ke liye {landlord} ki written permission chahiye."
+        ],
+        [
+          "Paying guest ko kamre dena bhi iske liye aage rent par dena mana jayega.",
+          "Paying guest rakhna is agreement mein aage rent par dena mana jata hai."
+        ],
+        [
+          "Consent ke bina aage rent par dena gambhir violation mana jayega.",
+          "Bina consent ke aage rent par dena is agreement ka gambhir violation hoga.",
+          "Paying guest ka thode samay rukna bhi aage rent par dena mana jata hai."
+        ]
+      ]
+    },
+    {
+      "id": "L062",
+      "slots": [
+        [
+          "{tenant} yeh agreement kisi dusre vyakti ke nam nahi kar sakte.",
+          "Yeh agreement {tenant} dwara kisi aur ko nahi saumpa ja sakta."
+        ],
+        [
+          "{landlord} premises kisi ko saump sakte hain, par is agreement mein {tenant} ke adhikar bane rahenge.",
+          "Agar {landlord} premises kisi aur ke nam karen to is agreement mein {tenant} ke adhikar jari rahenge."
+        ],
+        [
+          "Naya malik tenancy samapt hone tak iski sharton se bandha rahega.",
+          "Kisi bhi naye malik ko tenancy khatm hone tak iski sharten manni hongi.",
+          "{landlord} rent pane ka adhikar {tenant} ko written notice dekar hi kisi aur ko de sakte hain."
+        ]
+      ]
+    },
+    {
+      "id": "L063",
+      "slots": [
+        [
+          "Agar {landlord} premises bechne ka faisla karen to {tenant} ko writing mein bataya jayega.",
+          "{tenant} ko written notice milegi agar {landlord} premises bechne ki plan banayen."
+        ],
+        [
+          "Notice ke bad {tenant} kharidaron ko uchit samay par premises dekhne denge.",
+          "Notice milne par {tenant} sambhavit kharidaron ko uchit samay par premises dikhayenge."
+        ],
+        [
+          "Party kuch aur tay na karen to bikri se yeh tenancy samapt nahi hoti.",
+          "Alag consent na ho to bikri ke bad bhi tenancy jari rahti hai.",
+          "Sambhavit kharidaron ke aane ka samay {tenant} ki suvidha se tay hoga."
+        ]
+      ]
+    },
+    {
+      "id": "L064",
+      "slots": [
+        [
+          "{landlord} pushti karte hain ki premises par aisa koi kanuni dava nahi hai jo is tenancy par asar dale.",
+          "{landlord} batate hain ki is tenancy mein badha dalne wala koi kanuni dava maujud nahi hai."
+        ],
+        [
+          "Agar premises girvi hai to {landlord} karz ki kisten samay par chukate rahenge.",
+          "Premises girvi ho to {landlord} bank se tay sharton ke anusar karz chukate rahenge."
+        ],
+        [
+          "{landlord} ke kisi bhi karz ke liye {tenant} zimmedar nahi honge.",
+          "{tenant} par {landlord} ke liye hue kisi karz ki koi zimmedari nahi hai.",
+          "Bad mein aisa koi dava uthe to {landlord} iski jankari {tenant} ko dete rahenge."
+        ]
+      ]
+    },
+    {
+      "id": "L065",
+      "slots": [
+        [
+          "{tenant} sthaniya adhikariyon ki mangi hui police janch mein sahyog karenge.",
+          "{tenant} sthaniya police ki tenant verification process puri karne par sahmat hain."
+        ],
+        [
+          "{landlord} adhikariyon ke tay samay mein verification form jama karenge.",
+          "Verification form {landlord} ki or se adhikariyon ke diye samay ke bhitar jama hoga."
+        ],
+        [
+          "Verification ke liye diye pahchan patron ki copies keval usi kam mein lai jayengi.",
+          "Verification ke liye diye pahchan patra kisi aur kam mein nahi laye ja sakte.",
+          "{landlord} verification ke liye zaruri jankari sthaniya police thane mein jama karenge."
+        ]
+      ]
+    },
+    {
+      "id": "L066",
+      "slots": [
+        [
+          "{tenant} ne pahchan ka proof aur hal ki tasvir {landlord} ko de di hai.",
+          "{tenant} ki tasvir aur pahchan ka proof {landlord} ko diya ja chuka hai."
+        ],
+        [
+          "{landlord} ye document safe rakhenge aur dusron ko nahi denge.",
+          "Ye document {landlord} ke pas safe rahenge aur dusron ko nahi dikhaye jayenge."
+        ],
+        [
+          "Zarurat na rahne par document lauta diye jayenge ya nasht kar diye jayenge.",
+          "Jab documents ki zarurat na rahe to unhen lautaya ya safe dhang se nasht kiya jayega.",
+          "Ye document {landlord} ke pas safe rakhe jayenge."
+        ]
+      ]
+    },
+    {
+      "id": "L067",
+      "slots": [
+        [
+          "{landlord} tenancy ke dauran {tenant} ki privacy ka samman karenge.",
+          "{tenant} ko puri tenancy mein premises ke andar privacy ka adhikar hai."
+        ],
+        [
+          "{landlord} emergency ko chhodkar bina notice ke premises mein nahi aayenge.",
+          "Emergency na ho to {landlord} bina bataye andar nahi aayenge."
+        ],
+        [
+          "{tenant} ki niji jankari bina consent ke kisi tisre ko nahi di jayegi.",
+          "Consent ke bina {tenant} ke bare mein jankari dusron ko nahi di jayegi.",
+          "{landlord} aisi chabi nahi rakhenge jisse {tenant} ki jankari ke bina pravesh ho sake."
+        ]
+      ]
+    },
+    {
+      "id": "L068",
+      "slots": [
+        [
+          "Donon party is agreement ki paison se judi sharten confidential rakhenge.",
+          "Is agreement ki paison wali sharten donon parties ko niji rakhni hain."
+        ],
+        [
+          "Kanun ki mang par ya peshevar salahkaron ko jankari di ja sakti hai.",
+          "Kanun kahe to ya kanuni aur kar salahkaron ke sath jankari bantne ki permission hai."
+        ],
+        [
+          "Confidentiality ka yeh kartavya tenancy samapt hone ke bad bhi jari rahta hai.",
+          "Sharten niji rakhne ki zimmedari tenancy khatm hone par bhi bani rahti hai.",
+          "Koi bhi party apne kanuni ya vittiya salahkar ko sharten bata sakta hai."
+        ]
+      ]
+    },
+    {
+      "id": "L069",
+      "slots": [
+        [
+          "Tenancy ki shuruat mein party sabhi mitron ki reading likhenge.",
+          "Tenancy shuru hote samay donon party sabhi sevaon ke meter ki reading darj karenge."
+        ],
+        [
+          "Tenancy shuru hone se pahle ke samay ka kharch {landlord} ka rahega.",
+          "{tenant} ke aane se pahle ki sevaon ka koi bhi kharch {landlord} ko dena hoga."
+        ],
+        [
+          "Tenancy ke ant mein aakhiri reading sath milkar li jayegi.",
+          "Tenancy samapt hone par meter ki antim reading milkar li jayegi.",
+          "Reading pravesh ke samay ki checklist mein likhi jayegi."
+        ]
+      ]
+    },
+    {
+      "id": "L070",
+      "slots": [
+        [
+          "{landlord} ke pas rakhi security deposit par {tenant} ko byaj nahi milta, jab tak alag consent na ho.",
+          "Party kuch aur tay na karen to security deposit par koi byaj dey nahi hai."
+        ],
+        [
+          "{landlord} ki written consent ke bina security deposit rent mein nahi jodi ja sakti.",
+          "{tenant} rent ki jagah security deposit ka upyog nahi kar sakte, jab tak {landlord} writing mein sahmat na hon."
+        ],
+        [
+          "Security deposit se katauti ka karan bills ke sath writing mein bataya jayega.",
+          "Security deposit se ki gai har katauti writing mein samjhani hogi aur uske bill dene honge.",
+          "Donon parties ki consent ke bina security deposit ko aakhiri mahine ka rent nahi mana jayega."
+        ]
+      ]
+    },
+    {
+      "id": "L071",
+      "slots": [
+        [
+          "Security deposit {tenant} ke khate mein bank transfer se lautai jayegi.",
+          "Security deposit ki wapsi bank transfer se {tenant} ke khate mein hogi."
+        ],
+        [
+          "Premises chhodne se pahle {tenant} bank ki sahi jankari denge.",
+          "Ghar chhodne se pahle {tenant} ko bank ki sahi jankari {landlord} ko de deni chahiye."
+        ],
+        [
+          "Galat jankari se wapsi mein hui deri ka dosh {landlord} par nahi hoga.",
+          "Bank ki galat jankari se hui deri mein {landlord} ki galti nahi mani jayegi.",
+          "Wapsi ke sath katautiyon ka vivran bhi diya jayega."
+        ]
+      ]
+    },
+    {
+      "id": "L072",
+      "slots": [
+        [
+          "{landlord} premises ko saf aur rahne layak halat mein saumpenge.",
+          "Premises saf aur rahne yogya halat mein saumpa jayega."
+        ],
+        [
+          "Saumpte samay sabhi fitting, nal, light aur pankhe chalu halat mein honge.",
+          "Saumpne ke samay har nal, light, pankha aur fitting kam karni chahiye."
+        ],
+        [
+          "Saumpte samay dikhi har kharabi list mein likhi jayegi aur {landlord} use thik karvayenge.",
+          "Saumpne ke samay mili kamiyan likhi jayengi aur {landlord} unhen thik karayenge.",
+          "Saumpte samay sabhi equipment chalu halat mein honge."
+        ]
+      ]
+    },
+    {
+      "id": "L073",
+      "slots": [
+        [
+          "Har kamre ki halat batane wali pravesh checklist par donon party signature karenge.",
+          "Donon party pravesh ke samay ki aisi checklist par signature karenge jismen har kamre ki halat likhi ho."
+        ],
+        [
+          "Record ke liye checklist ke sath tasviren lagai ja sakti hain.",
+          "Halat ke sabut ke rup mein checklist mein tasviren jodi ja sakti hain."
+        ],
+        [
+          "Tenancy ke ant mein premises ki halat isi checklist se milai jayegi.",
+          "Ant mein premises ki janch ke samay yahi checklist aadhar banegi.",
+          "Tasviren record ke rup mein checklist ke sath lag sakti hain."
+        ]
+      ]
+    },
+    {
+      "id": "L074",
+      "slots": [
+        [
+          "Premises chhodne se pahle {tenant} ko {landlord} ke sath sanyukt inspection karana hoga.",
+          "Ghar chhodne se pahle {tenant} sanyukt inspection ke liye {landlord} se kahenge."
+        ],
+        [
+          "Premises ki halat pravesh ke samay ki checklist se milai jayegi.",
+          "Is inspection mein premises ki tulna pravesh ke samay ki checklist se hoti hai."
+        ],
+        [
+          "Mile hue nuksan ko darj karne wale note par donon party signature karenge.",
+          "Jo bhi nuksan mile, use ek note mein likhkar donon party signature karenge.",
+          "Inspection chabiyan lautane se pahle hoga."
+        ]
+      ]
+    },
+    {
+      "id": "L075",
+      "slots": [
+        [
+          "Samanya upyog se hui tut-phut ko nuksan nahi gina jata.",
+          "Roz ke upyog se aane wali samanya ghisavat nuksan mein shamil nahi hai."
+        ],
+        [
+          "Paint ka phika padna, farsh par halki kharonch aur fitting ka dhila hona samanya ghisavat ke example hain.",
+          "Phika paint, farsh ki chhoti kharonchen aur dhili fitting samanya ghisavat mani jati hain."
+        ],
+        [
+          "Tuta kanch, jali hui satahen aur gayab saman samanya ghisavat nahi hain.",
+          "Tuta kanch, jalne ke nishan aur gayab chizen samanya ghisavat mein nahi aatin.",
+          "Paint ka phika hona aur halke nishan samanya ghisavat mane jate hain."
+        ]
+      ]
+    },
+    {
+      "id": "L076",
+      "slots": [
+        [
+          "Tenancy samapt hone par {tenant} premises saf chhodenge.",
+          "Ghar chhodte samay {tenant} ko premises saf halat mein chhodna hoga."
+        ],
+        [
+          "Peshevar safai ki zarurat ho to uska uchit kharch security deposit se kata ja sakta hai.",
+          "Zarurat hone par peshevar safai ka uchit kharch security deposit se liya ja sakta hai."
+        ],
+        [
+          "Chabiyan lautane se pahle sara kuda aur bekar saman hatana hoga.",
+          "Chabiyan wapas dene se pahle kuda aur anchaha saman saf kar dena chahiye.",
+          "Chhodne se pahle farsh, bathroom aur rasoi saf ki jayegi."
+        ]
+      ]
+    },
+    {
+      "id": "L077",
+      "slots": [
+        [
+          "Premises chhodte samay {tenant} apna aage ka pata denge.",
+          "Jane se pahle {tenant} apna naya pata {landlord} ko denge."
+        ],
+        [
+          "Tenancy ke bad {tenant} ke liye aane wale patra aage bheje jayenge ya sambhalkar rakhe jayenge.",
+          "{tenant} ke liye bad mein aane wali dak aage bheji jayegi ya le jane ke liye rakhi jayegi."
+        ],
+        [
+          "{landlord} un patron ko nahi kholenge jo {tenant} ke nam par hon.",
+          "{tenant} ke nam aaye patra {landlord} ki or se nahi khole jayenge.",
+          "Tenancy samapt hone ke bad mile patra uchit samay tak rakhe jayenge."
+        ]
+      ]
+    },
+    {
+      "id": "L078",
+      "slots": [
+        [
+          "Tenancy ke bad chhuta hua saman written notice ke bad chhoda hua mana ja sakta hai.",
+          "Tenancy ke bad premises mein rah gaya saman notice dene par chhoda hua mana ja sakta hai."
+        ],
+        [
+          "{landlord} aisa saman le jane ka uchit mauka {tenant} ko denge.",
+          "{tenant} ko pichhe chhuti chizen le jane ka uchit avsar milega."
+        ],
+        [
+          "Chhode hue saman ko hatane ka uchit kharch {tenant} se liya ja sakta hai.",
+          "Chhoda hua saman saf karane ka paisa {tenant} se vasula ja sakta hai.",
+          "Aisa saman hatane se pahle {landlord} ko {tenant} se sampark karne ki uchit koshish karni hogi."
+        ]
+      ]
+    },
+    {
+      "id": "L079",
+      "slots": [
+        [
+          "Agar koi party kisi shart ko turant lagu na kare to bad mein lagu karne ka uska adhikar khatm nahi hota.",
+          "Kisi shart ko lagu karne mein deri ka matlab yeh nahi ki uska adhikar chhod diya gaya."
+        ],
+        [
+          "Kisi violation ki chhut tabhi manya hai jab woh writing mein ho.",
+          "Koi party violation ko keval likhkar hi maf kar sakta hai."
+        ],
+        [
+          "Ek violation maf karne se bad ka koi violation maf nahi hota.",
+          "Ek bar maf karne ka matlab yeh nahi ki aage ke violation bhi maf hain.",
+          "Koi bhi chhut keval writing mein dene par manya hogi."
+        ]
+      ]
+    },
+    {
+      "id": "L080",
+      "slots": [
+        [
+          "Agar is agreement ki koi shart amanya pai jaye to baki sharten lagu rahengi.",
+          "Koi shart amanya thahrai jaye to bhi baki agreement chalta rahega."
+        ],
+        [
+          "Amanya shart ki jagah aisi manya shart aayegi jo mul uddeshya ke sabse pas ho.",
+          "Amanya shart ko uske uddeshya ke jitna ho sake pas ki manya shart se badla jayega."
+        ],
+        [
+          "Party aisi nai shart tay karne mein achchhi niyat se sahyog karenge.",
+          "Donon party nai shart par sahmat hone ke liye achchhi niyat se sath kam karenge.",
+          "Aisi shart ki jagah uske uddeshya ke sabse pas ki manya shart rakhi jayegi."
+        ]
+      ]
+    }
+  ]
+}

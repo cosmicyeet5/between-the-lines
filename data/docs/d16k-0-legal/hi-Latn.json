@@ -1,0 +1,280 @@
+{
+  "docId": "d16k-0-legal",
+  "docType": "legal",
+  "language": "hi-Latn",
+  "nominalTokens": 16000,
+  "seed": -7988305374202026210,
+  "attempt": 0,
+  "chars": 63689,
+  "estimatedTokens": 18197,
+  "facts": [
+    {
+      "attributeId": "L_INVENTORY",
+      "type": "SAMPLE_SIZE",
+      "role": "DECOY",
+      "value": "7,138",
+      "canonical": "7138",
+      "nativeDigits": false,
+      "charStart": 5741,
+      "relativePosition": 0.0901,
+      "paragraphIndex": 25,
+      "sentence": "Kul 7,138 chizen saman ki list mein darj hain."
+    },
+    {
+      "attributeId": "L_C_TERMINATION",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "20.3",
+      "canonical": "20.3",
+      "nativeDigits": false,
+      "charStart": 6088,
+      "relativePosition": 0.0956,
+      "paragraphIndex": 27,
+      "sentence": "Clause 20.3 mein termination ke niyam hain."
+    },
+    {
+      "attributeId": "L_FLATS",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "1,738",
+      "canonical": "1738",
+      "nativeDigits": false,
+      "charStart": 6395,
+      "relativePosition": 0.1004,
+      "paragraphIndex": 29,
+      "sentence": "Society mein flat ki sankhya 1,738 hai."
+    },
+    {
+      "attributeId": "L_WITNESS",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "Payal Chauhan",
+      "canonical": "P34",
+      "nativeDigits": false,
+      "charStart": 31420,
+      "relativePosition": 0.4933,
+      "paragraphIndex": 132,
+      "sentence": "Is agreement ke pahle gavah Payal Chauhan hain."
+    },
+    {
+      "attributeId": "L_TAXSHARE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "10%",
+      "canonical": "10",
+      "nativeDigits": false,
+      "charStart": 31789,
+      "relativePosition": 0.4991,
+      "paragraphIndex": 134,
+      "sentence": "Siddharth Joshi ko 10% property tax ka hissa uthana hoga."
+    },
+    {
+      "attributeId": "L_EXITPENALTY",
+      "type": "PERCENTAGE",
+      "role": "DECOY",
+      "value": "9%",
+      "canonical": "9",
+      "nativeDigits": false,
+      "charStart": 32155,
+      "relativePosition": 0.5049,
+      "paragraphIndex": 136,
+      "sentence": "Jaldi chhodne ka jurmana ek mahine ke rent ka 9% hai."
+    },
+    {
+      "attributeId": "L_REFUND",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "12 mahine",
+      "canonical": "12m",
+      "nativeDigits": false,
+      "charStart": 38235,
+      "relativePosition": 0.6003,
+      "paragraphIndex": 161,
+      "sentence": "Tenancy samapt hone ke bad security deposit lautane ki refund period 12 mahine hai."
+    },
+    {
+      "attributeId": "L_BROKER",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 16,500",
+      "canonical": "16500",
+      "nativeDigits": false,
+      "charStart": 56764,
+      "relativePosition": 0.8913,
+      "paragraphIndex": 238,
+      "sentence": "Yeh tenancy tay karane ke liye ek bar diya gaya brokerage fee Rs 16,500 hai."
+    },
+    {
+      "attributeId": "L_LOCKIN",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "14 mahine",
+      "canonical": "14m",
+      "nativeDigits": false,
+      "charStart": 57150,
+      "relativePosition": 0.8973,
+      "paragraphIndex": 240,
+      "sentence": "Koi bhi party 14 mahine ki lock-in period ke dauran yeh agreement khatm nahi kar sakta."
+    },
+    {
+      "attributeId": "L_END",
+      "type": "DATE",
+      "role": "NEIGHBOUR",
+      "value": "3 March 2027",
+      "canonical": "2027-03-03",
+      "nativeDigits": false,
+      "charStart": 62722,
+      "relativePosition": 0.9848,
+      "paragraphIndex": 263,
+      "sentence": "Yeh tenancy apni end date, 3 March 2027, ko khatm hogi."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "LOOKALIKE",
+      "factType": "SAMPLE_SIZE",
+      "position": "START",
+      "attributeId": "L_FLATS",
+      "text": "Society mein flat kitne hain?",
+      "answer": "1,738",
+      "answerCanonical": "1738",
+      "lookalike": "7,138",
+      "lookalikeCanonical": "7138",
+      "sourceSentence": "Society mein flat ki sankhya 1,738 hai."
+    },
+    {
+      "id": 2,
+      "kind": "FOUND",
+      "factType": "CLAUSE_NUMBER",
+      "position": "START",
+      "attributeId": "L_C_TERMINATION",
+      "text": "Kis clause mein termination ke niyam hain?",
+      "answer": "20.3",
+      "answerCanonical": "20.3",
+      "sourceSentence": "Clause 20.3 mein termination ke niyam hain."
+    },
+    {
+      "id": 3,
+      "kind": "ABSENT",
+      "factType": "DATE",
+      "position": "NONE",
+      "attributeId": "L_START",
+      "text": "Tenancy ki start date kya hai?"
+    },
+    {
+      "id": 4,
+      "kind": "FOUND",
+      "factType": "NAME",
+      "position": "MIDDLE",
+      "attributeId": "L_WITNESS",
+      "text": "Is agreement ke pahle gavah kaun hain?",
+      "answer": "Payal Chauhan",
+      "answerCanonical": "P34",
+      "sourceSentence": "Is agreement ke pahle gavah Payal Chauhan hain."
+    },
+    {
+      "id": 5,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "END",
+      "attributeId": "L_LOCKIN",
+      "text": "Lock-in period kitni hai?",
+      "answer": "14 mahine",
+      "answerCanonical": "14m",
+      "lookalike": "12 mahine",
+      "lookalikeCanonical": "12m",
+      "sourceSentence": "Koi bhi party 14 mahine ki lock-in period ke dauran yeh agreement khatm nahi kar sakta."
+    },
+    {
+      "id": 6,
+      "kind": "ABSENT",
+      "factType": "CLAUSE_NUMBER",
+      "position": "NONE",
+      "attributeId": "L_C_UTILITIES",
+      "text": "Kis clause mein bijli-pani ke bill ke niyam hain?"
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "L_TAXSHARE",
+      "text": "Tenant property tax ka hissa kitna dete hain?",
+      "answer": "10%",
+      "answerCanonical": "10",
+      "lookalike": "9%",
+      "lookalikeCanonical": "9",
+      "sourceSentence": "Siddharth Joshi ko 10% property tax ka hissa uthana hoga."
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "END",
+      "attributeId": "L_BROKER",
+      "text": "Brokerage fee kitna tha?",
+      "answer": "Rs 16,500",
+      "answerCanonical": "16500",
+      "sourceSentence": "Yeh tenancy tay karane ke liye ek bar diya gaya brokerage fee Rs 16,500 hai."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyAttributeId": "L_INVENTORY",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 654,
+      "actualRelativePosition": 0.1004
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.0956
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "2028-08-15",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.4933
+    },
+    {
+      "id": 5,
+      "decoyAttributeId": "L_REFUND",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 77,
+      "decoyDistanceChars": 18915,
+      "actualRelativePosition": 0.8973
+    },
+    {
+      "id": 6,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "17.3",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "L_EXITPENALTY",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 366,
+      "actualRelativePosition": 0.4991
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8913
+    }
+  ]
+}

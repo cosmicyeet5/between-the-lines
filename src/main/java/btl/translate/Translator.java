@@ -49,10 +49,30 @@ import java.util.regex.Pattern;
  * When every unit of a language exists, the final files are written, the pack is
  * validated, and every document of the config is generated in English + that language
  * and checked by the oracle. Every file is marked NEEDS HUMAN REVIEW.
+ *
+ * Units can also come from another translator: put them in _batches/ with a SOURCE.txt that
+ * names it. They go through exactly the same checks, and no key or network is needed.
  */
 public class Translator {
 
-    public static final String STATUS = "NEEDS HUMAN REVIEW (machine translation by Gemini)";
+    /** Optional file in _batches/ naming who translated the units, when it was not the configured Gemini model. */
+    static final String SOURCE_FILE = "SOURCE.txt";
+
+    /** The review note written into every translated file. */
+    public static String status(String translator) {
+        return "NEEDS HUMAN REVIEW (machine translation by " + translator + ")";
+    }
+
+    /** Who translated a language: the name in SOURCE.txt, or the Gemini model from the config. */
+    public static String source(Path root, Lang lang, String configured) {
+        Path f = root.resolve(lang.code).resolve("_batches").resolve(SOURCE_FILE);
+        try {
+            if (Files.exists(f)) return Files.readString(f, StandardCharsets.UTF_8).strip();
+        } catch (IOException e) {
+            // fall through to the configured model
+        }
+        return configured;
+    }
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     private static final Gson LINE = new GsonBuilder().disableHtmlEscaping().create();
@@ -350,6 +370,12 @@ public class Translator {
      * Returns true when every language is complete and validated.
      */
     public boolean run(List<Lang> langs) throws IOException, InterruptedException {
+        List<Lang> ready = langs.stream().filter(this::allUnitsPresent).toList();
+        boolean readyOk = true;
+        for (Lang lang : ready) readyOk &= recheck(lang);
+        langs = langs.stream().filter(l -> !ready.contains(l)).toList();
+        if (langs.isEmpty()) return readyOk;
+
         CloudGuard.check(cfg, "gemini (translation)");
         String key = btl.run.Targets.env("GEMINI_API_KEY");
         if (key == null) throw new Config.ConfigException("GEMINI_API_KEY is not set. See README, step 4.");
@@ -361,7 +387,7 @@ public class Translator {
         String usageKey = "gemini/" + cfg.translation.model;
         List<Unit> units = units();
 
-        boolean allDone = true;
+        boolean allDone = readyOk;
         for (Lang lang : langs) {
             Path batches = root.resolve(lang.code).resolve("_batches");
             Files.createDirectories(batches);
@@ -417,6 +443,31 @@ public class Translator {
         return allDone;
     }
 
+    private boolean allUnitsPresent(Lang lang) {
+        Path batches = root.resolve(lang.code).resolve("_batches");
+        return units().stream().allMatch(u -> Files.exists(batches.resolve(u.name() + ".json")));
+    }
+
+    /** Checks every unit already on disk, builds the pack and runs the oracle. No key, no network. */
+    boolean recheck(Lang lang) throws IOException {
+        Path batches = root.resolve(lang.code).resolve("_batches");
+        List<Unit> units = units();
+        System.out.println("\n== " + lang.code + ": all " + units.size() + " units are on disk (translated by "
+                + source(root, lang, cfg.translation.model) + "), checking them");
+        boolean ok = true;
+        for (Unit u : units) {
+            JsonObject t = parseObject(Files.readString(batches.resolve(u.name() + ".json"), StandardCharsets.UTF_8));
+            List<String> problems = t == null ? List.of("not a JSON object") : check(lang, u, t);
+            if (problems.isEmpty()) continue;
+            ok = false;
+            System.out.println("  " + u.name() + ": " + problems.size() + " problem(s)");
+            problems.stream().limit(10).forEach(p -> System.out.println("    - " + p));
+        }
+        if (!ok) return false;
+        assemble(lang, units);
+        return verify(lang);
+    }
+
     private ModelResponse callWithRetry(GeminiClient gemini, Throttle throttle, Usage usage, String usageKey,
                                         String prompt) throws IOException, InterruptedException {
         ModelResponse r = null;
@@ -454,6 +505,8 @@ public class Translator {
     void assemble(Lang lang, List<Unit> units) throws IOException {
         Path dir = root.resolve(lang.code);
         Path batches = dir.resolve("_batches");
+        String translator = source(root, lang, cfg.translation.model);
+        String status = status(translator);
         Map<String, JsonObject> got = new LinkedHashMap<>();
         for (Unit u : units) {
             got.put(u.name(), JsonParser.parseString(Files.readString(batches.resolve(u.name() + ".json"),
@@ -473,7 +526,7 @@ public class Translator {
             Files.writeString(dir.resolve(type + "-paragraphs.jsonl"), jsonl.toString(), StandardCharsets.UTF_8);
 
             JsonObject facts = new JsonObject();
-            facts.addProperty("_status", STATUS);
+            facts.addProperty("_status", status);
             JsonArray attrs = new JsonArray();
             for (JsonElement e : got.get(type + "-facts").getAsJsonArray("attributes")) {
                 JsonObject d = e.getAsJsonObject();
@@ -491,7 +544,7 @@ public class Translator {
 
             JsonObject frame = got.get("frames").getAsJsonObject(type + "_frame").deepCopy();
             JsonObject out = new JsonObject();
-            out.addProperty("_status", STATUS);
+            out.addProperty("_status", status);
             frame.entrySet().forEach(e -> out.add(e.getKey(), e.getValue()));
             Files.writeString(dir.resolve(type + "-frame.json"), GSON.toJson(out) + "\n", StandardCharsets.UTF_8);
         }
@@ -499,8 +552,8 @@ public class Translator {
                 StandardCharsets.UTF_8);
         Files.writeString(dir.resolve("injection.txt"), got.get("frames").get("injection").getAsString().strip() + "\n",
                 StandardCharsets.UTF_8);
-        Files.writeString(dir.resolve("REVIEW-STATUS.txt"), STATUS + "\n"
-                + "Translated once with " + cfg.translation.model + ". A fluent reader should check every file here.\n"
+        Files.writeString(dir.resolve("REVIEW-STATUS.txt"), status + "\n"
+                + "Translated once with " + translator + ". A fluent reader should check every file here.\n"
                 + "After editing, run: run.bat generate   (it re-checks every rule and the oracle)\n",
                 StandardCharsets.UTF_8);
     }

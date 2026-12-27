@@ -1,0 +1,280 @@
+{
+  "docId": "d16k-3-research",
+  "docType": "research",
+  "language": "hi-Latn",
+  "nominalTokens": 16000,
+  "seed": -8501071490346397213,
+  "attempt": 0,
+  "chars": 61953,
+  "estimatedTokens": 17701,
+  "facts": [
+    {
+      "attributeId": "R_DATAEND",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "2 July 2028",
+      "canonical": "2028-07-02",
+      "nativeDigits": false,
+      "charStart": 6116,
+      "relativePosition": 0.0987,
+      "paragraphIndex": 31,
+      "sentence": "Field work data collection end date, 2 July 2028, ko ruk gaya."
+    },
+    {
+      "attributeId": "R_IMPROVE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "29%",
+      "canonical": "29",
+      "nativeDigits": false,
+      "charStart": 6395,
+      "relativePosition": 0.1032,
+      "paragraphIndex": 33,
+      "sentence": "Guide group mein uchit ilaj lene mein badhat 29% thi."
+    },
+    {
+      "attributeId": "R_SUBMIT",
+      "type": "DATE",
+      "role": "DECOY",
+      "value": "6 July 2028",
+      "canonical": "2028-07-06",
+      "nativeDigits": false,
+      "charStart": 6490,
+      "relativePosition": 0.1048,
+      "paragraphIndex": 34,
+      "sentence": "Report paisa dene wali sanstha ko report submit karne ki date, 6 July 2028, par bheji gai."
+    },
+    {
+      "attributeId": "R_S_CONSENT",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "13.5",
+      "canonical": "13.5",
+      "nativeDigits": false,
+      "charStart": 30806,
+      "relativePosition": 0.4972,
+      "paragraphIndex": 156,
+      "sentence": "Consent process section 13.5 mein batai gai hai."
+    },
+    {
+      "attributeId": "R_SCREENED",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "3,173",
+      "canonical": "3173",
+      "nativeDigits": false,
+      "charStart": 31126,
+      "relativePosition": 0.5024,
+      "paragraphIndex": 158,
+      "sentence": "Sahitya khoj mein reviewers ke janche gaye record ki sankhya 3,173 rahi."
+    },
+    {
+      "attributeId": "R_S_ADVERSE",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "13.1",
+      "canonical": "13.1",
+      "nativeDigits": false,
+      "charStart": 31458,
+      "relativePosition": 0.5078,
+      "paragraphIndex": 160,
+      "sentence": "Section 13.1 mein adverse event reporting ka tarika hai."
+    },
+    {
+      "attributeId": "R_RETENTION",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "55 din",
+      "canonical": "55d",
+      "nativeDigits": false,
+      "charStart": 37095,
+      "relativePosition": 0.5988,
+      "paragraphIndex": 189,
+      "sentence": "Study samapt hone ke bad data rakhne ki avdhi 55 din hai."
+    },
+    {
+      "attributeId": "R_PI",
+      "type": "NAME",
+      "role": "NEIGHBOUR",
+      "value": "Isha Mehta",
+      "canonical": "P16",
+      "nativeDigits": false,
+      "charStart": 37419,
+      "relativePosition": 0.604,
+      "paragraphIndex": 191,
+      "sentence": "Study ke principal investigator Isha Mehta hain."
+    },
+    {
+      "attributeId": "R_FOLLOWUP",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "58 din",
+      "canonical": "58d",
+      "nativeDigits": false,
+      "charStart": 55693,
+      "relativePosition": 0.899,
+      "paragraphIndex": 282,
+      "sentence": "Har parivar par 58 din ki follow-up period tak nazar rakhi gai."
+    },
+    {
+      "attributeId": "R_PRINTING",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 87,000",
+      "canonical": "87000",
+      "nativeDigits": false,
+      "charStart": 55981,
+      "relativePosition": 0.9036,
+      "paragraphIndex": 284,
+      "sentence": "Guide ka printing budget Rs 87,000 tha."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "ABSENT",
+      "factType": "PERCENTAGE",
+      "position": "NONE",
+      "attributeId": "R_DROPOUT",
+      "text": "Pahle survey aur follow-up ke bich dropout rate kitni thi?"
+    },
+    {
+      "id": 2,
+      "kind": "LOOKALIKE",
+      "factType": "DATE",
+      "position": "START",
+      "attributeId": "R_DATAEND",
+      "text": "Data collection end date kya thi?",
+      "answer": "2 July 2028",
+      "answerCanonical": "2028-07-02",
+      "lookalike": "6 July 2028",
+      "lookalikeCanonical": "2028-07-06",
+      "sourceSentence": "Field work data collection end date, 2 July 2028, ko ruk gaya."
+    },
+    {
+      "id": 3,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "END",
+      "attributeId": "R_PRINTING",
+      "text": "Guide ka printing budget kitna tha?",
+      "answer": "Rs 87,000",
+      "answerCanonical": "87000",
+      "sourceSentence": "Guide ka printing budget Rs 87,000 tha."
+    },
+    {
+      "id": 4,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "MIDDLE",
+      "attributeId": "R_S_CONSENT",
+      "text": "Kaun sa section consent process batata hai?",
+      "answer": "13.5",
+      "answerCanonical": "13.5",
+      "lookalike": "13.1",
+      "lookalikeCanonical": "13.1",
+      "sourceSentence": "Consent process section 13.5 mein batai gai hai."
+    },
+    {
+      "id": 5,
+      "kind": "ABSENT",
+      "factType": "NAME",
+      "position": "NONE",
+      "attributeId": "R_REVIEWER",
+      "text": "Report ke external reviewer kaun hain?"
+    },
+    {
+      "id": 6,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "START",
+      "attributeId": "R_IMPROVE",
+      "text": "Guide group mein uchit ilaj lene mein badhat kitni thi?",
+      "answer": "29%",
+      "answerCanonical": "29",
+      "sourceSentence": "Guide group mein uchit ilaj lene mein badhat 29% thi."
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "END",
+      "attributeId": "R_FOLLOWUP",
+      "text": "Har parivar ki follow-up period kitni thi?",
+      "answer": "58 din",
+      "answerCanonical": "58d",
+      "lookalike": "55 din",
+      "lookalikeCanonical": "55d",
+      "sourceSentence": "Har parivar par 58 din ki follow-up period tak nazar rakhi gai."
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "MIDDLE",
+      "attributeId": "R_SCREENED",
+      "text": "Sahitya khoj ke dauran kitne janche gaye record the?",
+      "answer": "3,173",
+      "answerCanonical": "3173",
+      "sourceSentence": "Sahitya khoj mein reviewers ke janche gaye record ki sankhya 3,173 rahi."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "4",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 2,
+      "decoyAttributeId": "R_SUBMIT",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 374,
+      "actualRelativePosition": 0.0987
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.9036
+    },
+    {
+      "id": 4,
+      "decoyAttributeId": "R_S_ADVERSE",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 652,
+      "actualRelativePosition": 0.4972
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "P33",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 6,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1032
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "R_RETENTION",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 91,
+      "decoyDistanceChars": 18598,
+      "actualRelativePosition": 0.899
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.5024
+    }
+  ]
+}

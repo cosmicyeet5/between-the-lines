@@ -1,0 +1,280 @@
+{
+  "docId": "d01k-2-legal",
+  "docType": "legal",
+  "language": "hi",
+  "nominalTokens": 1000,
+  "seed": -1377993094504331291,
+  "attempt": 0,
+  "chars": 3850,
+  "estimatedTokens": 1540,
+  "facts": [
+    {
+      "attributeId": "L_GRACE",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "१२ महीने",
+      "canonical": "12m",
+      "nativeDigits": true,
+      "charStart": 308,
+      "relativePosition": 0.08,
+      "paragraphIndex": 3,
+      "sentence": "बिना जुर्माने के किराया देने की छूट अवधि १२ महीने है।"
+    },
+    {
+      "attributeId": "L_MAINT",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "₹६,०००",
+      "canonical": "6000",
+      "nativeDigits": true,
+      "charStart": 648,
+      "relativePosition": 0.1683,
+      "paragraphIndex": 5,
+      "sentence": "गौरी कुलकर्णी हर महीने ₹६,००० का रखरखाव शुल्क देंगे।"
+    },
+    {
+      "attributeId": "L_LOCKIN",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "13 महीने",
+      "canonical": "13m",
+      "nativeDigits": false,
+      "charStart": 1386,
+      "relativePosition": 0.36,
+      "paragraphIndex": 9,
+      "sentence": "कोई भी पक्ष 13 महीने की लॉक-इन अवधि के दौरान यह समझौता ख़त्म नहीं कर सकता।"
+    },
+    {
+      "attributeId": "L_INCREASE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "५१%",
+      "canonical": "51",
+      "nativeDigits": true,
+      "charStart": 1702,
+      "relativePosition": 0.4421,
+      "paragraphIndex": 11,
+      "sentence": "हर साल किराया ५१% की वार्षिक किराया वृद्धि से बढ़ेगा।"
+    },
+    {
+      "attributeId": "L_RENEWAL",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "7 सितंबर 2027",
+      "canonical": "2027-09-07",
+      "nativeDigits": false,
+      "charStart": 2028,
+      "relativePosition": 0.5268,
+      "paragraphIndex": 13,
+      "sentence": "नवीनीकरण की सूचना दूसरे पक्ष तक नवीनीकरण की अंतिम तिथि 7 सितंबर 2027 तक पहुँचनी चाहिए।"
+    },
+    {
+      "attributeId": "L_TANK",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "2,151",
+      "canonical": "2151",
+      "nativeDigits": false,
+      "charStart": 3087,
+      "relativePosition": 0.8018,
+      "paragraphIndex": 18,
+      "sentence": "ऊपर की टंकी में 2,151 लीटर की पानी भंडारण क्षमता है।"
+    },
+    {
+      "attributeId": "L_START",
+      "type": "DATE",
+      "role": "DECOY",
+      "value": "5 सितंबर 2027",
+      "canonical": "2027-09-05",
+      "nativeDigits": false,
+      "charStart": 3206,
+      "relativePosition": 0.8327,
+      "paragraphIndex": 19,
+      "sentence": "इस किरायेदारी की आरंभ तिथि 5 सितंबर 2027 है।"
+    },
+    {
+      "attributeId": "L_C_SUBLET",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "७.५",
+      "canonical": "7.5",
+      "nativeDigits": true,
+      "charStart": 3296,
+      "relativePosition": 0.8561,
+      "paragraphIndex": 20,
+      "sentence": "उप-किराये के नियम खंड ७.५ में दिए गए हैं।"
+    },
+    {
+      "attributeId": "L_NOTARY",
+      "type": "NAME",
+      "role": "NEIGHBOUR",
+      "value": "हरिणी रेड्डी",
+      "canonical": "P27",
+      "nativeDigits": true,
+      "charStart": 3386,
+      "relativePosition": 0.8795,
+      "paragraphIndex": 21,
+      "sentence": "इस समझौते का सत्यापन इसका सत्यापन करने वाले नोटरी, हरिणी रेड्डी, ने किया।"
+    },
+    {
+      "attributeId": "L_C_TERMINATION",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "७.९",
+      "canonical": "7.9",
+      "nativeDigits": true,
+      "charStart": 3765,
+      "relativePosition": 0.9779,
+      "paragraphIndex": 23,
+      "sentence": "समाप्ति के नियम खंड ७.९ में दिए गए हैं।"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "START",
+      "attributeId": "L_GRACE",
+      "text": "बिना जुर्माने के किराया देने की छूट अवधि कितनी है?",
+      "answer": "१२ महीने",
+      "answerCanonical": "12m",
+      "lookalike": "13 महीने",
+      "lookalikeCanonical": "13m",
+      "sourceSentence": "बिना जुर्माने के किराया देने की छूट अवधि १२ महीने है।"
+    },
+    {
+      "id": 2,
+      "kind": "LOOKALIKE",
+      "factType": "DATE",
+      "position": "MIDDLE",
+      "attributeId": "L_RENEWAL",
+      "text": "लिखित सूचना देने के लिए नवीनीकरण की अंतिम तिथि क्या है?",
+      "answer": "7 सितंबर 2027",
+      "answerCanonical": "2027-09-07",
+      "lookalike": "5 सितंबर 2027",
+      "lookalikeCanonical": "2027-09-05",
+      "sourceSentence": "नवीनीकरण की सूचना दूसरे पक्ष तक नवीनीकरण की अंतिम तिथि 7 सितंबर 2027 तक पहुँचनी चाहिए।"
+    },
+    {
+      "id": 3,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "L_INCREASE",
+      "text": "वार्षिक किराया वृद्धि कितनी है?",
+      "answer": "५१%",
+      "answerCanonical": "51",
+      "sourceSentence": "हर साल किराया ५१% की वार्षिक किराया वृद्धि से बढ़ेगा।"
+    },
+    {
+      "id": 4,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "END",
+      "attributeId": "L_C_TERMINATION",
+      "text": "किस खंड में समाप्ति के नियम हैं?",
+      "answer": "७.९",
+      "answerCanonical": "7.9",
+      "lookalike": "७.५",
+      "lookalikeCanonical": "7.5",
+      "sourceSentence": "समाप्ति के नियम खंड ७.९ में दिए गए हैं।"
+    },
+    {
+      "id": 5,
+      "kind": "ABSENT",
+      "factType": "AMOUNT",
+      "position": "NONE",
+      "attributeId": "L_DEPOSIT",
+      "text": "जमा राशि कितनी है?"
+    },
+    {
+      "id": 6,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "START",
+      "attributeId": "L_MAINT",
+      "text": "हर महीने का रखरखाव शुल्क कितना है?",
+      "answer": "₹६,०००",
+      "answerCanonical": "6000",
+      "sourceSentence": "गौरी कुलकर्णी हर महीने ₹६,००० का रखरखाव शुल्क देंगे।"
+    },
+    {
+      "id": 7,
+      "kind": "ABSENT",
+      "factType": "NAME",
+      "position": "NONE",
+      "attributeId": "L_WITNESS",
+      "text": "इस समझौते के पहले गवाह कौन हैं?"
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "END",
+      "attributeId": "L_TANK",
+      "text": "ऊपर की टंकी की पानी भंडारण क्षमता कितने लीटर है?",
+      "answer": "2,151",
+      "answerCanonical": "2151",
+      "sourceSentence": "ऊपर की टंकी में 2,151 लीटर की पानी भंडारण क्षमता है।"
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyAttributeId": "L_LOCKIN",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 4,
+      "decoyDistanceChars": 1078,
+      "actualRelativePosition": 0.08
+    },
+    {
+      "id": 2,
+      "decoyAttributeId": "L_START",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 4,
+      "decoyDistanceChars": 1178,
+      "actualRelativePosition": 0.5268
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.4421
+    },
+    {
+      "id": 4,
+      "decoyAttributeId": "L_C_SUBLET",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 469,
+      "actualRelativePosition": 0.9779
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "61000",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 6,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1683
+    },
+    {
+      "id": 7,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "P13",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8018
+    }
+  ]
+}

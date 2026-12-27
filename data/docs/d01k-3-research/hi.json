@@ -1,0 +1,280 @@
+{
+  "docId": "d01k-3-research",
+  "docType": "research",
+  "language": "hi",
+  "nominalTokens": 1000,
+  "seed": 7151389358296290096,
+  "attempt": 0,
+  "chars": 3585,
+  "estimatedTokens": 1434,
+  "facts": [
+    {
+      "attributeId": "R_INTERVENTION",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "23 महीने",
+      "canonical": "23m",
+      "nativeDigits": false,
+      "charStart": 117,
+      "relativePosition": 0.0326,
+      "paragraphIndex": 2,
+      "sentence": "चुने हुए वार्डों में हस्तक्षेप अवधि 23 महीने थी।"
+    },
+    {
+      "attributeId": "R_CONTROL",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "२,०४१",
+      "canonical": "2041",
+      "nativeDigits": true,
+      "charStart": 384,
+      "relativePosition": 0.1071,
+      "paragraphIndex": 4,
+      "sentence": "कुल २,०४१ परिवारों से तुलना समूह बना।"
+    },
+    {
+      "attributeId": "R_RETENTION",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "20 महीने",
+      "canonical": "20m",
+      "nativeDigits": false,
+      "charStart": 1023,
+      "relativePosition": 0.2854,
+      "paragraphIndex": 8,
+      "sentence": "रिकॉर्ड 20 महीने की डेटा रखने की अवधि तक रखे जाएँगे।"
+    },
+    {
+      "attributeId": "R_STAT",
+      "type": "NAME",
+      "role": "DECOY",
+      "value": "कार्तिक नायर",
+      "canonical": "P23",
+      "nativeDigits": true,
+      "charStart": 1300,
+      "relativePosition": 0.3626,
+      "paragraphIndex": 10,
+      "sentence": "विश्लेषण के प्रमुख सांख्यिकीविद कार्तिक नायर हैं।"
+    },
+    {
+      "attributeId": "R_COORD",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "दिव्या नायर",
+      "canonical": "P22",
+      "nativeDigits": true,
+      "charStart": 1574,
+      "relativePosition": 0.4391,
+      "paragraphIndex": 12,
+      "sentence": "मैदान का रोज़ का काम मैदानी समन्वयक, दिव्या नायर, ने सँभाला।"
+    },
+    {
+      "attributeId": "R_MISSINGSHARE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "49%",
+      "canonical": "49",
+      "nativeDigits": false,
+      "charStart": 1838,
+      "relativePosition": 0.5127,
+      "paragraphIndex": 14,
+      "sentence": "डेटा सफ़ाई के बाद अधूरे फ़ॉर्म का हिस्सा 49% था।"
+    },
+    {
+      "attributeId": "R_GRANT",
+      "type": "AMOUNT",
+      "role": "DECOY",
+      "value": "₹५७,५००",
+      "canonical": "57500",
+      "nativeDigits": true,
+      "charStart": 1932,
+      "relativePosition": 0.5389,
+      "paragraphIndex": 15,
+      "sentence": "अध्ययन को ₹५७,५०० का कुल अनुदान मिला।"
+    },
+    {
+      "attributeId": "R_EQUIP",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "₹59,500",
+      "canonical": "59500",
+      "nativeDigits": false,
+      "charStart": 2706,
+      "relativePosition": 0.7548,
+      "paragraphIndex": 20,
+      "sentence": "अध्ययन का उपकरण बजट ₹59,500 था।"
+    },
+    {
+      "attributeId": "R_S_EXCLUSION",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "२१.७",
+      "canonical": "21.7",
+      "nativeDigits": true,
+      "charStart": 3030,
+      "relativePosition": 0.8452,
+      "paragraphIndex": 22,
+      "sentence": "अनुभाग २१.७ में बाहर रखने के मानदंड हैं।"
+    },
+    {
+      "attributeId": "R_ETHICS",
+      "type": "DATE",
+      "role": "NEIGHBOUR",
+      "value": "३ फ़रवरी २०२८",
+      "canonical": "2028-02-03",
+      "nativeDigits": true,
+      "charStart": 3121,
+      "relativePosition": 0.8706,
+      "paragraphIndex": 23,
+      "sentence": "प्रोटोकॉल के लिए ३ फ़रवरी २०२८ को आचार मंज़ूरी तिथि दर्ज हुई।"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "ABSENT",
+      "factType": "DATE",
+      "position": "NONE",
+      "attributeId": "R_FOLLOWUPDATE",
+      "text": "अंतिम फ़ॉलो-अप तिथि क्या थी?"
+    },
+    {
+      "id": 2,
+      "kind": "LOOKALIKE",
+      "factType": "AMOUNT",
+      "position": "END",
+      "attributeId": "R_EQUIP",
+      "text": "अध्ययन का उपकरण बजट कितना था?",
+      "answer": "₹59,500",
+      "answerCanonical": "59500",
+      "lookalike": "₹५७,५००",
+      "lookalikeCanonical": "57500",
+      "sourceSentence": "अध्ययन का उपकरण बजट ₹59,500 था।"
+    },
+    {
+      "id": 3,
+      "kind": "FOUND",
+      "factType": "CLAUSE_NUMBER",
+      "position": "END",
+      "attributeId": "R_S_EXCLUSION",
+      "text": "किस अनुभाग में बाहर रखने के मानदंड हैं?",
+      "answer": "२१.७",
+      "answerCanonical": "21.7",
+      "sourceSentence": "अनुभाग २१.७ में बाहर रखने के मानदंड हैं।"
+    },
+    {
+      "id": 4,
+      "kind": "LOOKALIKE",
+      "factType": "NAME",
+      "position": "MIDDLE",
+      "attributeId": "R_COORD",
+      "text": "अध्ययन के मैदानी समन्वयक कौन हैं?",
+      "answer": "दिव्या नायर",
+      "answerCanonical": "P22",
+      "lookalike": "कार्तिक नायर",
+      "lookalikeCanonical": "P23",
+      "sourceSentence": "मैदान का रोज़ का काम मैदानी समन्वयक, दिव्या नायर, ने सँभाला।"
+    },
+    {
+      "id": 5,
+      "kind": "ABSENT",
+      "factType": "SAMPLE_SIZE",
+      "position": "NONE",
+      "attributeId": "R_ENROLLED",
+      "text": "अध्ययन में कितने नामांकित परिवार थे?"
+    },
+    {
+      "id": 6,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "START",
+      "attributeId": "R_INTERVENTION",
+      "text": "हस्तक्षेप अवधि कितनी थी?",
+      "answer": "23 महीने",
+      "answerCanonical": "23m",
+      "lookalike": "20 महीने",
+      "lookalikeCanonical": "20m",
+      "sourceSentence": "चुने हुए वार्डों में हस्तक्षेप अवधि 23 महीने थी।"
+    },
+    {
+      "id": 7,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "R_MISSINGSHARE",
+      "text": "डेटा सफ़ाई के बाद अधूरे फ़ॉर्म का हिस्सा कितना था?",
+      "answer": "49%",
+      "answerCanonical": "49",
+      "sourceSentence": "डेटा सफ़ाई के बाद अधूरे फ़ॉर्म का हिस्सा 49% था।"
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "START",
+      "attributeId": "R_CONTROL",
+      "text": "तुलना समूह में कितने परिवार थे?",
+      "answer": "२,०४१",
+      "answerCanonical": "2041",
+      "sourceSentence": "कुल २,०४१ परिवारों से तुलना समूह बना।"
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "2027-11-07",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 2,
+      "decoyAttributeId": "R_GRANT",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 4,
+      "decoyDistanceChars": 774,
+      "actualRelativePosition": 0.7548
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8452
+    },
+    {
+      "id": 4,
+      "decoyAttributeId": "R_STAT",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 274,
+      "actualRelativePosition": 0.4391
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "2358",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 6,
+      "decoyAttributeId": "R_RETENTION",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 4,
+      "decoyDistanceChars": 906,
+      "actualRelativePosition": 0.0326
+    },
+    {
+      "id": 7,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.5127
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1071
+    }
+  ]
+}

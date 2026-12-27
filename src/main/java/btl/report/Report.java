@@ -6,7 +6,9 @@ import btl.core.Position;
 import btl.core.QuestionKind;
 import btl.gen.Renderer;
 import btl.grade.GradedAnswer;
+import btl.lang.Lang;
 import btl.run.ResultRow;
+import btl.translate.Translator;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -30,6 +32,7 @@ import java.util.stream.Collectors;
  */
 public class Report {
 
+    private static final Path TRANSLATIONS = Path.of("data", "translations");
     static final List<String> LANG_ORDER = List.of("en", "hi", "hi-Latn", "mr", "gu");
     static final Map<String, String> LANG_NAME = Map.of("en", "English", "hi", "Hindi", "hi-Latn", "Hinglish",
             "mr", "Marathi", "gu", "Gujarati");
@@ -141,10 +144,22 @@ public class Report {
     private void disclosures(StringBuilder h) {
         h.append("<h2>Read this first</h2>\n<ul class=\"small\">");
         h.append("<li>All documents, names, places and numbers are synthetic. No real people, cases or documents.</li>");
-        h.append("<li>Hindi, Hinglish, Marathi and Gujarati templates were machine-translated once by Gemini (")
-                .append(esc(cfg.translation.model)).append(") and are marked <b>needs human review</b>. "
-                        + "The translator and the tested Gemini model come from the same family, which may favour "
-                        + "Gemini on translated text.</li>");
+        Map<String, List<String>> translators = new LinkedHashMap<>();
+        for (String l : present(rows.stream().map(ResultRow::language).collect(Collectors.toSet()))) {
+            if (l.equals("en")) continue;
+            translators.computeIfAbsent(Translator.source(TRANSLATIONS, Lang.fromCode(l), cfg.translation.model),
+                    k -> new ArrayList<>()).add(LANG_NAME.get(l));
+        }
+        translators.forEach((who, langs) -> {
+            h.append("<li>").append(esc(String.join(" and ", langs))).append(" templates were machine-translated once by ")
+                    .append(esc(who)).append(", checked by code, and are marked <b>needs human review</b>.");
+            String family = who.toLowerCase().split("[^a-z]")[0];
+            if (rows.stream().anyMatch(r -> (r.provider() + " " + r.model()).toLowerCase().contains(family))) {
+                h.append(" The translator and a tested model come from the same family, which may favour that model on "
+                        + "translated text.");
+            }
+            h.append("</li>");
+        });
         h.append("<li>Nominal lengths are in English tokens (estimated at 4 characters per token). The same content "
                 + "in Indic scripts takes more tokens; measured counts are in the token table.</li>");
         h.append("<li>Temperature 0 and a fixed output limit (").append(cfg.output.maxOutputTokens)

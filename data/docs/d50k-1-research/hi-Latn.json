@@ -1,0 +1,280 @@
+{
+  "docId": "d50k-1-research",
+  "docType": "research",
+  "language": "hi-Latn",
+  "nominalTokens": 50000,
+  "seed": -7701471737708225252,
+  "attempt": 0,
+  "chars": 194472,
+  "estimatedTokens": 55563,
+  "facts": [
+    {
+      "attributeId": "R_STAT",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "Kunal Shah",
+      "canonical": "P14",
+      "nativeDigits": false,
+      "charStart": 19184,
+      "relativePosition": 0.0986,
+      "paragraphIndex": 98,
+      "sentence": "Analysis ki dekhrekh lead statistician, Kunal Shah, ne ki."
+    },
+    {
+      "attributeId": "R_GRANT",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 56,000",
+      "canonical": "56000",
+      "nativeDigits": false,
+      "charStart": 19549,
+      "relativePosition": 0.1005,
+      "paragraphIndex": 100,
+      "sentence": "Study ko Rs 56,000 ka total grant mila."
+    },
+    {
+      "attributeId": "R_REVIEWER",
+      "type": "NAME",
+      "role": "DECOY",
+      "value": "Riya Shah",
+      "canonical": "P13",
+      "nativeDigits": false,
+      "charStart": 77567,
+      "relativePosition": 0.3989,
+      "paragraphIndex": 388,
+      "sentence": "Is report ke external reviewer Riya Shah hain."
+    },
+    {
+      "attributeId": "R_SCREENED",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "1,975",
+      "canonical": "1975",
+      "nativeDigits": false,
+      "charStart": 96951,
+      "relativePosition": 0.4985,
+      "paragraphIndex": 484,
+      "sentence": "Sahitya khoj ke dauran janche gaye record 1,975 the."
+    },
+    {
+      "attributeId": "R_IMPROVE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "56%",
+      "canonical": "56",
+      "nativeDigits": false,
+      "charStart": 97233,
+      "relativePosition": 0.5,
+      "paragraphIndex": 486,
+      "sentence": "Guide group ne 56% ki uchit ilaj lene mein badhat dikhai."
+    },
+    {
+      "attributeId": "R_S_SAMPLING",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "19.4",
+      "canonical": "19.4",
+      "nativeDigits": false,
+      "charStart": 116220,
+      "relativePosition": 0.5976,
+      "paragraphIndex": 581,
+      "sentence": "Section 19.4 sampling ka tarika samjhata hai."
+    },
+    {
+      "attributeId": "R_FOLLOWUPDATE",
+      "type": "DATE",
+      "role": "NEIGHBOUR",
+      "value": "17 January 2028",
+      "canonical": "2028-01-17",
+      "nativeDigits": false,
+      "charStart": 152969,
+      "relativePosition": 0.7866,
+      "paragraphIndex": 764,
+      "sentence": "Sabhi parivaron se aakhiri bar final follow-up date, 17 January 2028, ko mila gaya."
+    },
+    {
+      "attributeId": "R_SURVEYS",
+      "type": "SAMPLE_SIZE",
+      "role": "DECOY",
+      "value": "1,795",
+      "canonical": "1795",
+      "nativeDigits": false,
+      "charStart": 155318,
+      "relativePosition": 0.7987,
+      "paragraphIndex": 776,
+      "sentence": "Puri ki gai questionnaires kul 1,795 thin."
+    },
+    {
+      "attributeId": "R_S_CONSENT",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "19.3",
+      "canonical": "19.3",
+      "nativeDigits": false,
+      "charStart": 174593,
+      "relativePosition": 0.8978,
+      "paragraphIndex": 872,
+      "sentence": "Section 19.3 consent process batata hai."
+    },
+    {
+      "attributeId": "R_INTERVENTION",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "9 hafte",
+      "canonical": "63d",
+      "nativeDigits": false,
+      "charStart": 174871,
+      "relativePosition": 0.8992,
+      "paragraphIndex": 874,
+      "sentence": "Guide 9 hafte ki intervention period mein pahunchai gai."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "END",
+      "attributeId": "R_S_CONSENT",
+      "text": "Kaun sa section consent process batata hai?",
+      "answer": "19.3",
+      "answerCanonical": "19.3",
+      "lookalike": "19.4",
+      "lookalikeCanonical": "19.4",
+      "sourceSentence": "Section 19.3 consent process batata hai."
+    },
+    {
+      "id": 2,
+      "kind": "FOUND",
+      "factType": "DURATION",
+      "position": "END",
+      "attributeId": "R_INTERVENTION",
+      "text": "Intervention period kitni thi?",
+      "answer": "9 hafte",
+      "answerCanonical": "63d",
+      "sourceSentence": "Guide 9 hafte ki intervention period mein pahunchai gai."
+    },
+    {
+      "id": 3,
+      "kind": "ABSENT",
+      "factType": "DATE",
+      "position": "NONE",
+      "attributeId": "R_LOCK",
+      "text": "Database lock date kya thi?"
+    },
+    {
+      "id": 4,
+      "kind": "ABSENT",
+      "factType": "AMOUNT",
+      "position": "NONE",
+      "attributeId": "R_PAYMENT",
+      "text": "Bhag lene wale har parivar ko kitni travel reimbursement mili?"
+    },
+    {
+      "id": 5,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "R_IMPROVE",
+      "text": "Guide group mein uchit ilaj lene mein badhat kitni thi?",
+      "answer": "56%",
+      "answerCanonical": "56",
+      "sourceSentence": "Guide group ne 56% ki uchit ilaj lene mein badhat dikhai."
+    },
+    {
+      "id": 6,
+      "kind": "LOOKALIKE",
+      "factType": "SAMPLE_SIZE",
+      "position": "MIDDLE",
+      "attributeId": "R_SCREENED",
+      "text": "Sahitya khoj ke dauran kitne janche gaye record the?",
+      "answer": "1,975",
+      "answerCanonical": "1975",
+      "lookalike": "1,795",
+      "lookalikeCanonical": "1795",
+      "sourceSentence": "Sahitya khoj ke dauran janche gaye record 1,975 the."
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "NAME",
+      "position": "START",
+      "attributeId": "R_STAT",
+      "text": "Analysis ke lead statistician kaun hain?",
+      "answer": "Kunal Shah",
+      "answerCanonical": "P14",
+      "lookalike": "Riya Shah",
+      "lookalikeCanonical": "P13",
+      "sourceSentence": "Analysis ki dekhrekh lead statistician, Kunal Shah, ne ki."
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "START",
+      "attributeId": "R_GRANT",
+      "text": "Study ke liye mila total grant kitna tha?",
+      "answer": "Rs 56,000",
+      "answerCanonical": "56000",
+      "sourceSentence": "Study ko Rs 56,000 ka total grant mila."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyAttributeId": "R_S_SAMPLING",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 288,
+      "decoyDistanceChars": 58373,
+      "actualRelativePosition": 0.8978
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8992
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "2028-09-08",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "72000",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.5
+    },
+    {
+      "id": 6,
+      "decoyAttributeId": "R_SURVEYS",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 288,
+      "decoyDistanceChars": 58367,
+      "actualRelativePosition": 0.4985
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "R_REVIEWER",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 288,
+      "decoyDistanceChars": 58383,
+      "actualRelativePosition": 0.0986
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1005
+    }
+  ]
+}

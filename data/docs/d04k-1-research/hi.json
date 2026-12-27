@@ -1,0 +1,280 @@
+{
+  "docId": "d04k-1-research",
+  "docType": "research",
+  "language": "hi",
+  "nominalTokens": 4000,
+  "seed": -6766541537611307602,
+  "attempt": 0,
+  "chars": 14269,
+  "estimatedTokens": 5708,
+  "facts": [
+    {
+      "attributeId": "R_PRINTING",
+      "type": "AMOUNT",
+      "role": "DECOY",
+      "value": "₹90,000",
+      "canonical": "90000",
+      "nativeDigits": false,
+      "charStart": 1021,
+      "relativePosition": 0.0716,
+      "paragraphIndex": 7,
+      "sentence": "गाइड बनाने में ₹90,000 का छपाई बजट लगा।"
+    },
+    {
+      "attributeId": "R_PUBFEE",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "₹89,000",
+      "canonical": "89000",
+      "nativeDigits": false,
+      "charStart": 1518,
+      "relativePosition": 0.1064,
+      "paragraphIndex": 10,
+      "sentence": "मुफ़्त पढ़ी जा सकने वाली पत्रिका का प्रकाशन शुल्क ₹89,000 था।"
+    },
+    {
+      "attributeId": "R_REVIEWER",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "निखिल पटेल",
+      "canonical": "P11",
+      "nativeDigits": false,
+      "charStart": 1786,
+      "relativePosition": 0.1252,
+      "paragraphIndex": 12,
+      "sentence": "इस रिपोर्ट के बाहरी समीक्षक निखिल पटेल हैं।"
+    },
+    {
+      "attributeId": "R_S_CONSENT",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "13.6",
+      "canonical": "13.6",
+      "nativeDigits": false,
+      "charStart": 2904,
+      "relativePosition": 0.2035,
+      "paragraphIndex": 19,
+      "sentence": "अनुभाग 13.6 सहमति प्रक्रिया बताता है।"
+    },
+    {
+      "attributeId": "R_LOCK",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "8 अगस्त 2026",
+      "canonical": "2026-08-08",
+      "nativeDigits": false,
+      "charStart": 6823,
+      "relativePosition": 0.4782,
+      "paragraphIndex": 41,
+      "sentence": "डेटाबेस लॉक तिथि 8 अगस्त 2026 थी।"
+    },
+    {
+      "attributeId": "R_S_EXCLUSION",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "13.8",
+      "canonical": "13.8",
+      "nativeDigits": false,
+      "charStart": 7069,
+      "relativePosition": 0.4954,
+      "paragraphIndex": 43,
+      "sentence": "बाहर रखने के मानदंड अनुभाग 13.8 में दिए गए हैं।"
+    },
+    {
+      "attributeId": "R_DROPOUT",
+      "type": "PERCENTAGE",
+      "role": "DECOY",
+      "value": "३८%",
+      "canonical": "38",
+      "nativeDigits": true,
+      "charStart": 12235,
+      "relativePosition": 0.8575,
+      "paragraphIndex": 71,
+      "sentence": "पहले सर्वे और फ़ॉलो-अप के बीच छोड़ने की दर ३८% थी।"
+    },
+    {
+      "attributeId": "R_SURVEYS",
+      "type": "SAMPLE_SIZE",
+      "role": "NEIGHBOUR",
+      "value": "३,६२०",
+      "canonical": "3620",
+      "nativeDigits": true,
+      "charStart": 12327,
+      "relativePosition": 0.8639,
+      "paragraphIndex": 72,
+      "sentence": "पूरी की गई प्रश्नावलियाँ कुल ३,६२० थीं।"
+    },
+    {
+      "attributeId": "R_INTERVENTION",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "22 महीने",
+      "canonical": "22m",
+      "nativeDigits": false,
+      "charStart": 12584,
+      "relativePosition": 0.8819,
+      "paragraphIndex": 74,
+      "sentence": "गाइड 22 महीने की हस्तक्षेप अवधि में पहुँचाई गई।"
+    },
+    {
+      "attributeId": "R_ADHERENCE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "३५%",
+      "canonical": "35",
+      "nativeDigits": true,
+      "charStart": 12892,
+      "relativePosition": 0.9035,
+      "paragraphIndex": 76,
+      "sentence": "घर के तय दौरों ने ३५% की दौरे पूरे होने की दर हासिल की।"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "ABSENT",
+      "factType": "SAMPLE_SIZE",
+      "position": "NONE",
+      "attributeId": "R_CONTROL",
+      "text": "तुलना समूह में कितने परिवार थे?"
+    },
+    {
+      "id": 2,
+      "kind": "FOUND",
+      "factType": "DATE",
+      "position": "MIDDLE",
+      "attributeId": "R_LOCK",
+      "text": "डेटाबेस लॉक तिथि क्या थी?",
+      "answer": "8 अगस्त 2026",
+      "answerCanonical": "2026-08-08",
+      "sourceSentence": "डेटाबेस लॉक तिथि 8 अगस्त 2026 थी।"
+    },
+    {
+      "id": 3,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "MIDDLE",
+      "attributeId": "R_S_EXCLUSION",
+      "text": "किस अनुभाग में बाहर रखने के मानदंड हैं?",
+      "answer": "13.8",
+      "answerCanonical": "13.8",
+      "lookalike": "13.6",
+      "lookalikeCanonical": "13.6",
+      "sourceSentence": "बाहर रखने के मानदंड अनुभाग 13.8 में दिए गए हैं।"
+    },
+    {
+      "id": 4,
+      "kind": "FOUND",
+      "factType": "DURATION",
+      "position": "END",
+      "attributeId": "R_INTERVENTION",
+      "text": "हस्तक्षेप अवधि कितनी थी?",
+      "answer": "22 महीने",
+      "answerCanonical": "22m",
+      "sourceSentence": "गाइड 22 महीने की हस्तक्षेप अवधि में पहुँचाई गई।"
+    },
+    {
+      "id": 5,
+      "kind": "LOOKALIKE",
+      "factType": "AMOUNT",
+      "position": "START",
+      "attributeId": "R_PUBFEE",
+      "text": "प्रकाशन शुल्क कितना था?",
+      "answer": "₹89,000",
+      "answerCanonical": "89000",
+      "lookalike": "₹90,000",
+      "lookalikeCanonical": "90000",
+      "sourceSentence": "मुफ़्त पढ़ी जा सकने वाली पत्रिका का प्रकाशन शुल्क ₹89,000 था।"
+    },
+    {
+      "id": 6,
+      "kind": "FOUND",
+      "factType": "NAME",
+      "position": "START",
+      "attributeId": "R_REVIEWER",
+      "text": "रिपोर्ट के बाहरी समीक्षक कौन हैं?",
+      "answer": "निखिल पटेल",
+      "answerCanonical": "P11",
+      "sourceSentence": "इस रिपोर्ट के बाहरी समीक्षक निखिल पटेल हैं।"
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "PERCENTAGE",
+      "position": "END",
+      "attributeId": "R_ADHERENCE",
+      "text": "घर के तय दौरों में दौरे पूरे होने की दर कितनी थी?",
+      "answer": "३५%",
+      "answerCanonical": "35",
+      "lookalike": "३८%",
+      "lookalikeCanonical": "38",
+      "sourceSentence": "घर के तय दौरों ने ३५% की दौरे पूरे होने की दर हासिल की।"
+    },
+    {
+      "id": 8,
+      "kind": "ABSENT",
+      "factType": "NAME",
+      "position": "NONE",
+      "attributeId": "R_PI",
+      "text": "अध्ययन के मुख्य शोधकर्ता कौन हैं?"
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "1623",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.4782
+    },
+    {
+      "id": 3,
+      "decoyAttributeId": "R_S_CONSENT",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 22,
+      "decoyDistanceChars": 4165,
+      "actualRelativePosition": 0.4954
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8819
+    },
+    {
+      "id": 5,
+      "decoyAttributeId": "R_PRINTING",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 497,
+      "actualRelativePosition": 0.1064
+    },
+    {
+      "id": 6,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1252
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "R_DROPOUT",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 657,
+      "actualRelativePosition": 0.9035
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "P21",
+      "actualRelativePosition": -1.0
+    }
+  ]
+}

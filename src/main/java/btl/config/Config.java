@@ -100,6 +100,8 @@ public class Config {
         public Provider gemini = new Provider();
         public Provider openaiCompat = new Provider();
         public Provider ollama = new Provider();
+        /** llama.cpp or another OpenAI-style server on this computer. */
+        public Provider local = new Provider();
         public Provider claude = new Provider();
         public Mock mock = new Mock();
     }
@@ -196,7 +198,7 @@ public class Config {
         return p;
     }
 
-    /** Names of enabled cloud providers (everything except mock and local Ollama). */
+    /** Names of enabled cloud providers (everything except mock and the local ones). */
     public List<String> enabledCloudProviders() {
         List<String> out = new ArrayList<>();
         for (Map.Entry<String, Provider> e : Map.of(

@@ -1,0 +1,3 @@
+NEEDS HUMAN REVIEW (machine translation by Claude)
+Translated once with Claude. A fluent reader should check every file here.
+After editing, run: run.bat generate   (it re-checks every rule and the oracle)

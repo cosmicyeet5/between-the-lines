@@ -1,0 +1,280 @@
+{
+  "docId": "d04k-2-legal",
+  "docType": "legal",
+  "language": "hi",
+  "nominalTokens": 4000,
+  "seed": 6830559612214853288,
+  "attempt": 0,
+  "chars": 14407,
+  "estimatedTokens": 5763,
+  "facts": [
+    {
+      "attributeId": "L_FLATS",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "3,644",
+      "canonical": "3644",
+      "nativeDigits": false,
+      "charStart": 1363,
+      "relativePosition": 0.0946,
+      "paragraphIndex": 8,
+      "sentence": "सोसायटी रजिस्टर के अनुसार सोसायटी में फ्लैट कुल 3,644 हैं।"
+    },
+    {
+      "attributeId": "L_RENT",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "₹६७,०००",
+      "canonical": "67000",
+      "nativeDigits": true,
+      "charStart": 1678,
+      "relativePosition": 0.1165,
+      "paragraphIndex": 10,
+      "sentence": "परिसर का मासिक किराया ₹६७,००० है।"
+    },
+    {
+      "attributeId": "L_MANAGER",
+      "type": "NAME",
+      "role": "NEIGHBOUR",
+      "value": "निधि गुप्ता",
+      "canonical": "P31",
+      "nativeDigits": false,
+      "charStart": 2271,
+      "relativePosition": 0.1576,
+      "paragraphIndex": 13,
+      "sentence": "रोज़ के अनुरोध संपत्ति प्रबंधक, निधि गुप्ता, को भेजे जाएँगे।"
+    },
+    {
+      "attributeId": "L_TANK",
+      "type": "SAMPLE_SIZE",
+      "role": "DECOY",
+      "value": "३,३१७",
+      "canonical": "3317",
+      "nativeDigits": true,
+      "charStart": 5885,
+      "relativePosition": 0.4085,
+      "paragraphIndex": 30,
+      "sentence": "ऊपर की टंकी में ३,३१७ लीटर की पानी भंडारण क्षमता है।"
+    },
+    {
+      "attributeId": "L_TAXSHARE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "५३%",
+      "canonical": "53",
+      "nativeDigits": true,
+      "charStart": 6879,
+      "relativePosition": 0.4775,
+      "paragraphIndex": 35,
+      "sentence": "रिया शाह को ५३% संपत्ति कर का हिस्सा उठाना होगा।"
+    },
+    {
+      "attributeId": "L_POSSESSION",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "२६ अक्टूबर २०२७",
+      "canonical": "2027-10-26",
+      "nativeDigits": true,
+      "charStart": 7228,
+      "relativePosition": 0.5017,
+      "paragraphIndex": 37,
+      "sentence": "चाबियाँ सौंपे जाने वाली कब्ज़ा तिथि २६ अक्टूबर २०२७ है।"
+    },
+    {
+      "attributeId": "L_END",
+      "type": "DATE",
+      "role": "DECOY",
+      "value": "28 अक्टूबर 2027",
+      "canonical": "2027-10-28",
+      "nativeDigits": false,
+      "charStart": 7755,
+      "relativePosition": 0.5383,
+      "paragraphIndex": 40,
+      "sentence": "इस किरायेदारी की समाप्ति तिथि 28 अक्टूबर 2027 है।"
+    },
+    {
+      "attributeId": "L_NOTICE",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "6 सप्ताह",
+      "canonical": "42d",
+      "nativeDigits": false,
+      "charStart": 8899,
+      "relativePosition": 0.6177,
+      "paragraphIndex": 46,
+      "sentence": "कोई भी पक्ष 6 सप्ताह की नोटिस अवधि देकर यह समझौता ख़त्म कर सकता है।"
+    },
+    {
+      "attributeId": "L_C_SUBLET",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "14.6",
+      "canonical": "14.6",
+      "nativeDigits": false,
+      "charStart": 12773,
+      "relativePosition": 0.8866,
+      "paragraphIndex": 65,
+      "sentence": "खंड 14.6 में उप-किराये के नियम हैं।"
+    },
+    {
+      "attributeId": "L_GRACE",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "3 सप्ताह",
+      "canonical": "21d",
+      "nativeDigits": false,
+      "charStart": 13040,
+      "relativePosition": 0.9051,
+      "paragraphIndex": 67,
+      "sentence": "3 सप्ताह की छूट अवधि के भीतर दिए गए किराए पर जुर्माना नहीं लगता।"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "LOOKALIKE",
+      "factType": "SAMPLE_SIZE",
+      "position": "START",
+      "attributeId": "L_FLATS",
+      "text": "सोसायटी में फ्लैट कितने हैं?",
+      "answer": "3,644",
+      "answerCanonical": "3644",
+      "lookalike": "३,३१७",
+      "lookalikeCanonical": "3317",
+      "sourceSentence": "सोसायटी रजिस्टर के अनुसार सोसायटी में फ्लैट कुल 3,644 हैं।"
+    },
+    {
+      "id": 2,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "START",
+      "attributeId": "L_RENT",
+      "text": "परिसर का मासिक किराया कितना है?",
+      "answer": "₹६७,०००",
+      "answerCanonical": "67000",
+      "sourceSentence": "परिसर का मासिक किराया ₹६७,००० है।"
+    },
+    {
+      "id": 3,
+      "kind": "LOOKALIKE",
+      "factType": "DATE",
+      "position": "MIDDLE",
+      "attributeId": "L_POSSESSION",
+      "text": "चाबियाँ सौंपे जाने की कब्ज़ा तिथि क्या है?",
+      "answer": "२६ अक्टूबर २०२७",
+      "answerCanonical": "2027-10-26",
+      "lookalike": "28 अक्टूबर 2027",
+      "lookalikeCanonical": "2027-10-28",
+      "sourceSentence": "चाबियाँ सौंपे जाने वाली कब्ज़ा तिथि २६ अक्टूबर २०२७ है।"
+    },
+    {
+      "id": 4,
+      "kind": "ABSENT",
+      "factType": "AMOUNT",
+      "position": "NONE",
+      "attributeId": "L_DEPOSIT",
+      "text": "जमा राशि कितनी है?"
+    },
+    {
+      "id": 5,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "L_TAXSHARE",
+      "text": "किरायेदार संपत्ति कर का हिस्सा कितना देते हैं?",
+      "answer": "५३%",
+      "answerCanonical": "53",
+      "sourceSentence": "रिया शाह को ५३% संपत्ति कर का हिस्सा उठाना होगा।"
+    },
+    {
+      "id": 6,
+      "kind": "ABSENT",
+      "factType": "NAME",
+      "position": "NONE",
+      "attributeId": "L_WITNESS",
+      "text": "इस समझौते के पहले गवाह कौन हैं?"
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "END",
+      "attributeId": "L_GRACE",
+      "text": "बिना जुर्माने के किराया देने की छूट अवधि कितनी है?",
+      "answer": "3 सप्ताह",
+      "answerCanonical": "21d",
+      "lookalike": "6 सप्ताह",
+      "lookalikeCanonical": "42d",
+      "sourceSentence": "3 सप्ताह की छूट अवधि के भीतर दिए गए किराए पर जुर्माना नहीं लगता।"
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "CLAUSE_NUMBER",
+      "position": "END",
+      "attributeId": "L_C_SUBLET",
+      "text": "किस खंड में उप-किराये के नियम हैं?",
+      "answer": "14.6",
+      "answerCanonical": "14.6",
+      "sourceSentence": "खंड 14.6 में उप-किराये के नियम हैं।"
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyAttributeId": "L_TANK",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 19,
+      "decoyDistanceChars": 4522,
+      "actualRelativePosition": 0.0946
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1165
+    },
+    {
+      "id": 3,
+      "decoyAttributeId": "L_END",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 527,
+      "actualRelativePosition": 0.5017
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "19000",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.4775
+    },
+    {
+      "id": 6,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "P19",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "L_NOTICE",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 19,
+      "decoyDistanceChars": 4141,
+      "actualRelativePosition": 0.9051
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8866
+    }
+  ]
+}

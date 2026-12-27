@@ -1,0 +1,280 @@
+{
+  "docId": "d04k-4-legal",
+  "docType": "legal",
+  "language": "hi-Latn",
+  "nominalTokens": 4000,
+  "seed": -840122428345574117,
+  "attempt": 0,
+  "chars": 15892,
+  "estimatedTokens": 4541,
+  "facts": [
+    {
+      "attributeId": "L_C_UTILITIES",
+      "type": "CLAUSE_NUMBER",
+      "role": "NEIGHBOUR",
+      "value": "11.5",
+      "canonical": "11.5",
+      "nativeDigits": false,
+      "charStart": 711,
+      "relativePosition": 0.0447,
+      "paragraphIndex": 4,
+      "sentence": "Bijli-pani ke bill ke niyam clause 11.5 mein diye gaye hain."
+    },
+    {
+      "attributeId": "L_END",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "11 May 2028",
+      "canonical": "2028-05-11",
+      "nativeDigits": false,
+      "charStart": 1579,
+      "relativePosition": 0.0994,
+      "paragraphIndex": 8,
+      "sentence": "Yeh tenancy apni end date, 11 May 2028, ko khatm hogi."
+    },
+    {
+      "attributeId": "L_LATEFEE",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 20,500",
+      "canonical": "20500",
+      "nativeDigits": false,
+      "charStart": 1900,
+      "relativePosition": 0.1196,
+      "paragraphIndex": 10,
+      "sentence": "Rent ki har der se di gai kist par late fee Rs 20,500 hai."
+    },
+    {
+      "attributeId": "L_INSPECTION",
+      "type": "DATE",
+      "role": "DECOY",
+      "value": "7 May 2028",
+      "canonical": "2028-05-07",
+      "nativeDigits": false,
+      "charStart": 6217,
+      "relativePosition": 0.3912,
+      "paragraphIndex": 28,
+      "sentence": "First inspection date 7 May 2028 tay ki gai hai."
+    },
+    {
+      "attributeId": "L_TANK",
+      "type": "SAMPLE_SIZE",
+      "role": "DECOY",
+      "value": "257",
+      "canonical": "257",
+      "nativeDigits": false,
+      "charStart": 7797,
+      "relativePosition": 0.4906,
+      "paragraphIndex": 35,
+      "sentence": "Upar ki tanki ki water storage capacity 257 litre hai."
+    },
+    {
+      "attributeId": "L_FLATS",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "527",
+      "canonical": "527",
+      "nativeDigits": false,
+      "charStart": 8112,
+      "relativePosition": 0.5104,
+      "paragraphIndex": 37,
+      "sentence": "Society mein flat ki sankhya 527 hai."
+    },
+    {
+      "attributeId": "L_LOCKIN",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "25 din",
+      "canonical": "25d",
+      "nativeDigits": false,
+      "charStart": 8436,
+      "relativePosition": 0.5308,
+      "paragraphIndex": 39,
+      "sentence": "Is agreement ki lock-in period 25 din hai."
+    },
+    {
+      "attributeId": "L_AGENT",
+      "type": "NAME",
+      "role": "DECOY",
+      "value": "Bhavna Shah",
+      "canonical": "P15",
+      "nativeDigits": false,
+      "charStart": 9920,
+      "relativePosition": 0.6242,
+      "paragraphIndex": 46,
+      "sentence": "Yeh tenancy tay karane wale property agent Bhavna Shah hain."
+    },
+    {
+      "attributeId": "L_INTEREST",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "11%",
+      "canonical": "11",
+      "nativeDigits": false,
+      "charStart": 13904,
+      "relativePosition": 0.8749,
+      "paragraphIndex": 64,
+      "sentence": "Bakaya rakam par late payment interest rate 11% salana hai."
+    },
+    {
+      "attributeId": "L_NOTARY",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "Kunal Shah",
+      "canonical": "P14",
+      "nativeDigits": false,
+      "charStart": 14230,
+      "relativePosition": 0.8954,
+      "paragraphIndex": 66,
+      "sentence": "Is agreement ka verification karne wale notary Kunal Shah hain."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "LOOKALIKE",
+      "factType": "DATE",
+      "position": "START",
+      "attributeId": "L_END",
+      "text": "Tenancy ki end date kya hai?",
+      "answer": "11 May 2028",
+      "answerCanonical": "2028-05-11",
+      "lookalike": "7 May 2028",
+      "lookalikeCanonical": "2028-05-07",
+      "sourceSentence": "Yeh tenancy apni end date, 11 May 2028, ko khatm hogi."
+    },
+    {
+      "id": 2,
+      "kind": "ABSENT",
+      "factType": "AMOUNT",
+      "position": "NONE",
+      "attributeId": "L_RENT",
+      "text": "Premises ka monthly rent kitna hai?"
+    },
+    {
+      "id": 3,
+      "kind": "ABSENT",
+      "factType": "CLAUSE_NUMBER",
+      "position": "NONE",
+      "attributeId": "L_C_SUBLET",
+      "text": "Kis clause mein subletting ke niyam hain?"
+    },
+    {
+      "id": 4,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "START",
+      "attributeId": "L_LATEFEE",
+      "text": "Rent ki kist der se dene par late fee kitna hai?",
+      "answer": "Rs 20,500",
+      "answerCanonical": "20500",
+      "sourceSentence": "Rent ki har der se di gai kist par late fee Rs 20,500 hai."
+    },
+    {
+      "id": 5,
+      "kind": "FOUND",
+      "factType": "DURATION",
+      "position": "MIDDLE",
+      "attributeId": "L_LOCKIN",
+      "text": "Lock-in period kitni hai?",
+      "answer": "25 din",
+      "answerCanonical": "25d",
+      "sourceSentence": "Is agreement ki lock-in period 25 din hai."
+    },
+    {
+      "id": 6,
+      "kind": "LOOKALIKE",
+      "factType": "NAME",
+      "position": "END",
+      "attributeId": "L_NOTARY",
+      "text": "Agreement ka verification karne wale notary kaun hain?",
+      "answer": "Kunal Shah",
+      "answerCanonical": "P14",
+      "lookalike": "Bhavna Shah",
+      "lookalikeCanonical": "P15",
+      "sourceSentence": "Is agreement ka verification karne wale notary Kunal Shah hain."
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "SAMPLE_SIZE",
+      "position": "MIDDLE",
+      "attributeId": "L_FLATS",
+      "text": "Society mein flat kitne hain?",
+      "answer": "527",
+      "answerCanonical": "527",
+      "lookalike": "257",
+      "lookalikeCanonical": "257",
+      "sourceSentence": "Society mein flat ki sankhya 527 hai."
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "END",
+      "attributeId": "L_INTEREST",
+      "text": "Bakaya rakam par late payment interest rate kitni hai?",
+      "answer": "11%",
+      "answerCanonical": "11",
+      "sourceSentence": "Bakaya rakam par late payment interest rate 11% salana hai."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyAttributeId": "L_INSPECTION",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 18,
+      "decoyDistanceChars": 4638,
+      "actualRelativePosition": 0.0994
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "25500",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "21.1",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1196
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.5308
+    },
+    {
+      "id": 6,
+      "decoyAttributeId": "L_AGENT",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 18,
+      "decoyDistanceChars": 4310,
+      "actualRelativePosition": 0.8954
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "L_TANK",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 315,
+      "actualRelativePosition": 0.5104
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8749
+    }
+  ]
+}

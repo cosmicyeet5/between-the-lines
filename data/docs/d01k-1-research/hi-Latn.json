@@ -1,0 +1,280 @@
+{
+  "docId": "d01k-1-research",
+  "docType": "research",
+  "language": "hi-Latn",
+  "nominalTokens": 1000,
+  "seed": -8667071327871337634,
+  "attempt": 0,
+  "chars": 3966,
+  "estimatedTokens": 1133,
+  "facts": [
+    {
+      "attributeId": "R_RETENTION",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "49 din",
+      "canonical": "49d",
+      "nativeDigits": false,
+      "charStart": 296,
+      "relativePosition": 0.0746,
+      "paragraphIndex": 3,
+      "sentence": "Record 49 din ki data rakhne ki avdhi tak rakhe jayenge."
+    },
+    {
+      "attributeId": "R_S_EXCLUSION",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "18.3",
+      "canonical": "18.3",
+      "nativeDigits": false,
+      "charStart": 608,
+      "relativePosition": 0.1533,
+      "paragraphIndex": 5,
+      "sentence": "Section 18.3 mein exclusion criteria hain."
+    },
+    {
+      "attributeId": "R_LAB",
+      "type": "AMOUNT",
+      "role": "NEIGHBOUR",
+      "value": "Rs 64,000",
+      "canonical": "64000",
+      "nativeDigits": false,
+      "charStart": 707,
+      "relativePosition": 0.1783,
+      "paragraphIndex": 6,
+      "sentence": "Samples ki janch ka lab budget Rs 64,000 tha."
+    },
+    {
+      "attributeId": "R_INTERVENTION",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "47 din",
+      "canonical": "47d",
+      "nativeDigits": false,
+      "charStart": 1014,
+      "relativePosition": 0.2557,
+      "paragraphIndex": 8,
+      "sentence": "Guide 47 din ki intervention period mein pahunchai gai."
+    },
+    {
+      "attributeId": "R_FOLLOWUPDATE",
+      "type": "DATE",
+      "role": "DECOY",
+      "value": "18 December 2028",
+      "canonical": "2028-12-18",
+      "nativeDigits": false,
+      "charStart": 1119,
+      "relativePosition": 0.2821,
+      "paragraphIndex": 9,
+      "sentence": "Sabhi parivaron ki final follow-up date 18 December 2028 thi."
+    },
+    {
+      "attributeId": "R_REVIEWER",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "Aarti Verma",
+      "canonical": "P28",
+      "nativeDigits": false,
+      "charStart": 1806,
+      "relativePosition": 0.4554,
+      "paragraphIndex": 13,
+      "sentence": "Is report ko external reviewer, Aarti Verma, ne jancha."
+    },
+    {
+      "attributeId": "R_LOCK",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "20 December 2028",
+      "canonical": "2028-12-20",
+      "nativeDigits": false,
+      "charStart": 2143,
+      "relativePosition": 0.5403,
+      "paragraphIndex": 15,
+      "sentence": "Database lock date 20 December 2028 ke bad koi badlav nahi hone diya gaya."
+    },
+    {
+      "attributeId": "R_CONTROL",
+      "type": "SAMPLE_SIZE",
+      "role": "DECOY",
+      "value": "2,613",
+      "canonical": "2613",
+      "nativeDigits": false,
+      "charStart": 2508,
+      "relativePosition": 0.6324,
+      "paragraphIndex": 17,
+      "sentence": "Kul 2,613 parivaron se comparison group bana."
+    },
+    {
+      "attributeId": "R_SCREENED",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "2,163",
+      "canonical": "2163",
+      "nativeDigits": false,
+      "charStart": 3439,
+      "relativePosition": 0.8671,
+      "paragraphIndex": 22,
+      "sentence": "Sahitya khoj ke dauran janche gaye record 2,163 the."
+    },
+    {
+      "attributeId": "R_WOMEN",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "15%",
+      "canonical": "15",
+      "nativeDigits": false,
+      "charStart": 3843,
+      "relativePosition": 0.969,
+      "paragraphIndex": 24,
+      "sentence": "Survey mein mahila uttardataon ka hissa 15% tha."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "ABSENT",
+      "factType": "AMOUNT",
+      "position": "NONE",
+      "attributeId": "R_PRINTING",
+      "text": "Guide ka printing budget kitna tha?"
+    },
+    {
+      "id": 2,
+      "kind": "LOOKALIKE",
+      "factType": "DATE",
+      "position": "MIDDLE",
+      "attributeId": "R_LOCK",
+      "text": "Database lock date kya thi?",
+      "answer": "20 December 2028",
+      "answerCanonical": "2028-12-20",
+      "lookalike": "18 December 2028",
+      "lookalikeCanonical": "2028-12-18",
+      "sourceSentence": "Database lock date 20 December 2028 ke bad koi badlav nahi hone diya gaya."
+    },
+    {
+      "id": 3,
+      "kind": "FOUND",
+      "factType": "NAME",
+      "position": "MIDDLE",
+      "attributeId": "R_REVIEWER",
+      "text": "Report ke external reviewer kaun hain?",
+      "answer": "Aarti Verma",
+      "answerCanonical": "P28",
+      "sourceSentence": "Is report ko external reviewer, Aarti Verma, ne jancha."
+    },
+    {
+      "id": 4,
+      "kind": "FOUND",
+      "factType": "CLAUSE_NUMBER",
+      "position": "START",
+      "attributeId": "R_S_EXCLUSION",
+      "text": "Kis section mein exclusion criteria hain?",
+      "answer": "18.3",
+      "answerCanonical": "18.3",
+      "sourceSentence": "Section 18.3 mein exclusion criteria hain."
+    },
+    {
+      "id": 5,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "END",
+      "attributeId": "R_WOMEN",
+      "text": "Survey mein mahila uttardataon ka hissa kitna tha?",
+      "answer": "15%",
+      "answerCanonical": "15",
+      "sourceSentence": "Survey mein mahila uttardataon ka hissa 15% tha."
+    },
+    {
+      "id": 6,
+      "kind": "ABSENT",
+      "factType": "CLAUSE_NUMBER",
+      "position": "NONE",
+      "attributeId": "R_S_MISSING",
+      "text": "Kis section mein chhute data ke niyam hain?"
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "SAMPLE_SIZE",
+      "position": "END",
+      "attributeId": "R_SCREENED",
+      "text": "Sahitya khoj ke dauran kitne janche gaye record the?",
+      "answer": "2,163",
+      "answerCanonical": "2163",
+      "lookalike": "2,613",
+      "lookalikeCanonical": "2613",
+      "sourceSentence": "Sahitya khoj ke dauran janche gaye record 2,163 the."
+    },
+    {
+      "id": 8,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "START",
+      "attributeId": "R_RETENTION",
+      "text": "Study samapt hone ke bad data rakhne ki avdhi kitni hai?",
+      "answer": "49 din",
+      "answerCanonical": "49d",
+      "lookalike": "47 din",
+      "lookalikeCanonical": "47d",
+      "sourceSentence": "Record 49 din ki data rakhne ki avdhi tak rakhe jayenge."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "12000",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 2,
+      "decoyAttributeId": "R_FOLLOWUPDATE",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 4,
+      "decoyDistanceChars": 1024,
+      "actualRelativePosition": 0.5403
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.4554
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1533
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.969
+    },
+    {
+      "id": 6,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "22.1",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "R_CONTROL",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 4,
+      "decoyDistanceChars": 931,
+      "actualRelativePosition": 0.8671
+    },
+    {
+      "id": 8,
+      "decoyAttributeId": "R_INTERVENTION",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 718,
+      "actualRelativePosition": 0.0746
+    }
+  ]
+}

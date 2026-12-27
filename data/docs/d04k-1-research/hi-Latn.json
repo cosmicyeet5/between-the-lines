@@ -1,0 +1,280 @@
+{
+  "docId": "d04k-1-research",
+  "docType": "research",
+  "language": "hi-Latn",
+  "nominalTokens": 4000,
+  "seed": -6766541537611307602,
+  "attempt": 0,
+  "chars": 15711,
+  "estimatedTokens": 4489,
+  "facts": [
+    {
+      "attributeId": "R_PRINTING",
+      "type": "AMOUNT",
+      "role": "DECOY",
+      "value": "Rs 90,000",
+      "canonical": "90000",
+      "nativeDigits": false,
+      "charStart": 1125,
+      "relativePosition": 0.0716,
+      "paragraphIndex": 7,
+      "sentence": "Guide banane mein Rs 90,000 ka printing budget laga."
+    },
+    {
+      "attributeId": "R_PUBFEE",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 89,000",
+      "canonical": "89000",
+      "nativeDigits": false,
+      "charStart": 1667,
+      "relativePosition": 0.1061,
+      "paragraphIndex": 10,
+      "sentence": "Muft padhi ja sakne wali journal ka publication fee Rs 89,000 tha."
+    },
+    {
+      "attributeId": "R_REVIEWER",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "Nikhil Patel",
+      "canonical": "P11",
+      "nativeDigits": false,
+      "charStart": 1956,
+      "relativePosition": 0.1245,
+      "paragraphIndex": 12,
+      "sentence": "Is report ke external reviewer Nikhil Patel hain."
+    },
+    {
+      "attributeId": "R_S_CONSENT",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "13.6",
+      "canonical": "13.6",
+      "nativeDigits": false,
+      "charStart": 3219,
+      "relativePosition": 0.2049,
+      "paragraphIndex": 19,
+      "sentence": "Section 13.6 consent process batata hai."
+    },
+    {
+      "attributeId": "R_LOCK",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "8 August 2026",
+      "canonical": "2026-08-08",
+      "nativeDigits": false,
+      "charStart": 7506,
+      "relativePosition": 0.4778,
+      "paragraphIndex": 41,
+      "sentence": "Database lock date 8 August 2026 thi."
+    },
+    {
+      "attributeId": "R_S_EXCLUSION",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "13.8",
+      "canonical": "13.8",
+      "nativeDigits": false,
+      "charStart": 7768,
+      "relativePosition": 0.4944,
+      "paragraphIndex": 43,
+      "sentence": "Exclusion criteria section 13.8 mein diye gaye hain."
+    },
+    {
+      "attributeId": "R_DROPOUT",
+      "type": "PERCENTAGE",
+      "role": "DECOY",
+      "value": "38%",
+      "canonical": "38",
+      "nativeDigits": false,
+      "charStart": 13456,
+      "relativePosition": 0.8565,
+      "paragraphIndex": 71,
+      "sentence": "Pahle survey aur follow-up ke bich dropout rate 38% thi."
+    },
+    {
+      "attributeId": "R_SURVEYS",
+      "type": "SAMPLE_SIZE",
+      "role": "NEIGHBOUR",
+      "value": "3,620",
+      "canonical": "3620",
+      "nativeDigits": false,
+      "charStart": 13565,
+      "relativePosition": 0.8634,
+      "paragraphIndex": 72,
+      "sentence": "Puri ki gai questionnaires kul 3,620 thin."
+    },
+    {
+      "attributeId": "R_INTERVENTION",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "22 mahine",
+      "canonical": "22m",
+      "nativeDigits": false,
+      "charStart": 13850,
+      "relativePosition": 0.8815,
+      "paragraphIndex": 74,
+      "sentence": "Guide 22 mahine ki intervention period mein pahunchai gai."
+    },
+    {
+      "attributeId": "R_ADHERENCE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "35%",
+      "canonical": "35",
+      "nativeDigits": false,
+      "charStart": 14176,
+      "relativePosition": 0.9023,
+      "paragraphIndex": 76,
+      "sentence": "Ghar ke tay dauron ne 35% ki daure pure hone ki dar hasil ki."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "ABSENT",
+      "factType": "SAMPLE_SIZE",
+      "position": "NONE",
+      "attributeId": "R_CONTROL",
+      "text": "Comparison group mein kitne parivar the?"
+    },
+    {
+      "id": 2,
+      "kind": "FOUND",
+      "factType": "DATE",
+      "position": "MIDDLE",
+      "attributeId": "R_LOCK",
+      "text": "Database lock date kya thi?",
+      "answer": "8 August 2026",
+      "answerCanonical": "2026-08-08",
+      "sourceSentence": "Database lock date 8 August 2026 thi."
+    },
+    {
+      "id": 3,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "MIDDLE",
+      "attributeId": "R_S_EXCLUSION",
+      "text": "Kis section mein exclusion criteria hain?",
+      "answer": "13.8",
+      "answerCanonical": "13.8",
+      "lookalike": "13.6",
+      "lookalikeCanonical": "13.6",
+      "sourceSentence": "Exclusion criteria section 13.8 mein diye gaye hain."
+    },
+    {
+      "id": 4,
+      "kind": "FOUND",
+      "factType": "DURATION",
+      "position": "END",
+      "attributeId": "R_INTERVENTION",
+      "text": "Intervention period kitni thi?",
+      "answer": "22 mahine",
+      "answerCanonical": "22m",
+      "sourceSentence": "Guide 22 mahine ki intervention period mein pahunchai gai."
+    },
+    {
+      "id": 5,
+      "kind": "LOOKALIKE",
+      "factType": "AMOUNT",
+      "position": "START",
+      "attributeId": "R_PUBFEE",
+      "text": "Publication fee kitna tha?",
+      "answer": "Rs 89,000",
+      "answerCanonical": "89000",
+      "lookalike": "Rs 90,000",
+      "lookalikeCanonical": "90000",
+      "sourceSentence": "Muft padhi ja sakne wali journal ka publication fee Rs 89,000 tha."
+    },
+    {
+      "id": 6,
+      "kind": "FOUND",
+      "factType": "NAME",
+      "position": "START",
+      "attributeId": "R_REVIEWER",
+      "text": "Report ke external reviewer kaun hain?",
+      "answer": "Nikhil Patel",
+      "answerCanonical": "P11",
+      "sourceSentence": "Is report ke external reviewer Nikhil Patel hain."
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "PERCENTAGE",
+      "position": "END",
+      "attributeId": "R_ADHERENCE",
+      "text": "Ghar ke tay dauron mein daure pure hone ki dar kitni thi?",
+      "answer": "35%",
+      "answerCanonical": "35",
+      "lookalike": "38%",
+      "lookalikeCanonical": "38",
+      "sourceSentence": "Ghar ke tay dauron ne 35% ki daure pure hone ki dar hasil ki."
+    },
+    {
+      "id": 8,
+      "kind": "ABSENT",
+      "factType": "NAME",
+      "position": "NONE",
+      "attributeId": "R_PI",
+      "text": "Study ke principal investigator kaun hain?"
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "1623",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.4778
+    },
+    {
+      "id": 3,
+      "decoyAttributeId": "R_S_CONSENT",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 22,
+      "decoyDistanceChars": 4549,
+      "actualRelativePosition": 0.4944
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8815
+    },
+    {
+      "id": 5,
+      "decoyAttributeId": "R_PRINTING",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 542,
+      "actualRelativePosition": 0.1061
+    },
+    {
+      "id": 6,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1245
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "R_DROPOUT",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 720,
+      "actualRelativePosition": 0.9023
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "P21",
+      "actualRelativePosition": -1.0
+    }
+  ]
+}

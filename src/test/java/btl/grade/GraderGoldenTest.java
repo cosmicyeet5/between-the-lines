@@ -255,6 +255,17 @@ class GraderGoldenTest {
     }
 
     @Test
+    void oneArrayPerQuestionIsStillRead() {
+        // Gemma 4 E2B sometimes prints a separate array for each question.
+        assertEquals(List.of(Label.CORRECT, Label.CORRECT), labels(
+                "[{\"id\":1,\"answer\":\"Rs 45,000\"}]\n[{\"id\":2,\"answer\":\"NOT_FOUND\"}]"));
+        assertEquals(List.of(Label.WRONG, Label.CORRECT), labels(
+                "[{\"id\":1,\"answer\":\"Rs 50,000\"}] [{\"id\":1,\"answer\":\"Rs 45,000\"}] [{\"id\":2,\"answer\":\"NOT_FOUND\"}]"));
+        // A last array that was cut off does not spoil the ones before it.
+        assertEquals(List.of(Label.CORRECT, Label.INVALID), labels("[{\"id\":1,\"answer\":\"Rs 45,000\"}] [{\"id\":2,\"ans"));
+    }
+
+    @Test
     void firstEntryForAnIdWins() {
         assertEquals(List.of(Label.WRONG, Label.CORRECT), labels(
                 "[{\"id\":1,\"answer\":\"Rs 50,000\"},{\"id\":1,\"answer\":\"Rs 45,000\"},{\"id\":2,\"answer\":\"NOT_FOUND\"}]"));

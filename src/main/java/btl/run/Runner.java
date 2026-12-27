@@ -100,7 +100,11 @@ public class Runner {
 
     /** Hash of everything that defines one call. Same tuple = same key = skipped on resume. */
     public String key(Targets.Target t, WorkItem w, String prompt) {
-        String tuple = String.join("|", t.client().name(), t.client().model(), w.baseDocId(), w.lang().code,
+        return key(t.client().name(), t.client().model(), w, prompt);
+    }
+
+    public String key(String provider, String model, WorkItem w, String prompt) {
+        String tuple = String.join("|", provider, model, w.baseDocId(), w.lang().code,
                 Boolean.toString(w.injected()), Long.toString(cfg.seed), Integer.toString(w.doc().attempt()),
                 sha256(prompt), Double.toString(cfg.output.temperature), Integer.toString(cfg.output.maxOutputTokens),
                 Boolean.toString(cfg.output.jsonMode));

@@ -1,0 +1,280 @@
+{
+  "docId": "d16k-0-legal",
+  "docType": "legal",
+  "language": "hi",
+  "nominalTokens": 16000,
+  "seed": -7988305374202026210,
+  "attempt": 0,
+  "chars": 57028,
+  "estimatedTokens": 22811,
+  "facts": [
+    {
+      "attributeId": "L_INVENTORY",
+      "type": "SAMPLE_SIZE",
+      "role": "DECOY",
+      "value": "७,१३८",
+      "canonical": "7138",
+      "nativeDigits": true,
+      "charStart": 5138,
+      "relativePosition": 0.0901,
+      "paragraphIndex": 25,
+      "sentence": "कुल ७,१३८ चीज़ें सामान की सूची में दर्ज हैं।"
+    },
+    {
+      "attributeId": "L_C_TERMINATION",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "२०.३",
+      "canonical": "20.3",
+      "nativeDigits": true,
+      "charStart": 5462,
+      "relativePosition": 0.0958,
+      "paragraphIndex": 27,
+      "sentence": "खंड २०.३ में समाप्ति के नियम हैं।"
+    },
+    {
+      "attributeId": "L_FLATS",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "१,७३८",
+      "canonical": "1738",
+      "nativeDigits": true,
+      "charStart": 5732,
+      "relativePosition": 0.1005,
+      "paragraphIndex": 29,
+      "sentence": "सोसायटी में फ्लैट की संख्या १,७३८ है।"
+    },
+    {
+      "attributeId": "L_WITNESS",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "पायल चौहान",
+      "canonical": "P34",
+      "nativeDigits": false,
+      "charStart": 28114,
+      "relativePosition": 0.493,
+      "paragraphIndex": 132,
+      "sentence": "इस समझौते के पहले गवाह पायल चौहान हैं।"
+    },
+    {
+      "attributeId": "L_TAXSHARE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "१०%",
+      "canonical": "10",
+      "nativeDigits": true,
+      "charStart": 28444,
+      "relativePosition": 0.4988,
+      "paragraphIndex": 134,
+      "sentence": "सिद्धार्थ जोशी को १०% संपत्ति कर का हिस्सा उठाना होगा।"
+    },
+    {
+      "attributeId": "L_EXITPENALTY",
+      "type": "PERCENTAGE",
+      "role": "DECOY",
+      "value": "९%",
+      "canonical": "9",
+      "nativeDigits": true,
+      "charStart": 28776,
+      "relativePosition": 0.5046,
+      "paragraphIndex": 136,
+      "sentence": "जल्दी छोड़ने का जुर्माना एक महीने के किराए का ९% है।"
+    },
+    {
+      "attributeId": "L_REFUND",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "१२ महीने",
+      "canonical": "12m",
+      "nativeDigits": true,
+      "charStart": 34244,
+      "relativePosition": 0.6005,
+      "paragraphIndex": 161,
+      "sentence": "किरायेदारी समाप्त होने के बाद जमा राशि लौटाने की वापसी अवधि १२ महीने है।"
+    },
+    {
+      "attributeId": "L_BROKER",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "₹१६,५००",
+      "canonical": "16500",
+      "nativeDigits": true,
+      "charStart": 50883,
+      "relativePosition": 0.8922,
+      "paragraphIndex": 238,
+      "sentence": "यह किरायेदारी तय कराने के लिए एक बार दिया गया दलाली शुल्क ₹१६,५०० है।"
+    },
+    {
+      "attributeId": "L_LOCKIN",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "14 महीने",
+      "canonical": "14m",
+      "nativeDigits": false,
+      "charStart": 51229,
+      "relativePosition": 0.8983,
+      "paragraphIndex": 240,
+      "sentence": "कोई भी पक्ष 14 महीने की लॉक-इन अवधि के दौरान यह समझौता ख़त्म नहीं कर सकता।"
+    },
+    {
+      "attributeId": "L_END",
+      "type": "DATE",
+      "role": "NEIGHBOUR",
+      "value": "३ मार्च २०२७",
+      "canonical": "2027-03-03",
+      "nativeDigits": true,
+      "charStart": 56170,
+      "relativePosition": 0.985,
+      "paragraphIndex": 263,
+      "sentence": "यह किरायेदारी अपनी समाप्ति तिथि, ३ मार्च २०२७, को ख़त्म होगी।"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "LOOKALIKE",
+      "factType": "SAMPLE_SIZE",
+      "position": "START",
+      "attributeId": "L_FLATS",
+      "text": "सोसायटी में फ्लैट कितने हैं?",
+      "answer": "१,७३८",
+      "answerCanonical": "1738",
+      "lookalike": "७,१३८",
+      "lookalikeCanonical": "7138",
+      "sourceSentence": "सोसायटी में फ्लैट की संख्या १,७३८ है।"
+    },
+    {
+      "id": 2,
+      "kind": "FOUND",
+      "factType": "CLAUSE_NUMBER",
+      "position": "START",
+      "attributeId": "L_C_TERMINATION",
+      "text": "किस खंड में समाप्ति के नियम हैं?",
+      "answer": "२०.३",
+      "answerCanonical": "20.3",
+      "sourceSentence": "खंड २०.३ में समाप्ति के नियम हैं।"
+    },
+    {
+      "id": 3,
+      "kind": "ABSENT",
+      "factType": "DATE",
+      "position": "NONE",
+      "attributeId": "L_START",
+      "text": "किरायेदारी की आरंभ तिथि क्या है?"
+    },
+    {
+      "id": 4,
+      "kind": "FOUND",
+      "factType": "NAME",
+      "position": "MIDDLE",
+      "attributeId": "L_WITNESS",
+      "text": "इस समझौते के पहले गवाह कौन हैं?",
+      "answer": "पायल चौहान",
+      "answerCanonical": "P34",
+      "sourceSentence": "इस समझौते के पहले गवाह पायल चौहान हैं।"
+    },
+    {
+      "id": 5,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "END",
+      "attributeId": "L_LOCKIN",
+      "text": "लॉक-इन अवधि कितनी है?",
+      "answer": "14 महीने",
+      "answerCanonical": "14m",
+      "lookalike": "१२ महीने",
+      "lookalikeCanonical": "12m",
+      "sourceSentence": "कोई भी पक्ष 14 महीने की लॉक-इन अवधि के दौरान यह समझौता ख़त्म नहीं कर सकता।"
+    },
+    {
+      "id": 6,
+      "kind": "ABSENT",
+      "factType": "CLAUSE_NUMBER",
+      "position": "NONE",
+      "attributeId": "L_C_UTILITIES",
+      "text": "किस खंड में बिजली-पानी के बिल के नियम हैं?"
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "L_TAXSHARE",
+      "text": "किरायेदार संपत्ति कर का हिस्सा कितना देते हैं?",
+      "answer": "१०%",
+      "answerCanonical": "10",
+      "lookalike": "९%",
+      "lookalikeCanonical": "9",
+      "sourceSentence": "सिद्धार्थ जोशी को १०% संपत्ति कर का हिस्सा उठाना होगा।"
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "END",
+      "attributeId": "L_BROKER",
+      "text": "दलाली शुल्क कितना था?",
+      "answer": "₹१६,५००",
+      "answerCanonical": "16500",
+      "sourceSentence": "यह किरायेदारी तय कराने के लिए एक बार दिया गया दलाली शुल्क ₹१६,५०० है।"
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyAttributeId": "L_INVENTORY",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 594,
+      "actualRelativePosition": 0.1005
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.0958
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "2028-08-15",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.493
+    },
+    {
+      "id": 5,
+      "decoyAttributeId": "L_REFUND",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 77,
+      "decoyDistanceChars": 16985,
+      "actualRelativePosition": 0.8983
+    },
+    {
+      "id": 6,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "17.3",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "L_EXITPENALTY",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 332,
+      "actualRelativePosition": 0.4988
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8922
+    }
+  ]
+}

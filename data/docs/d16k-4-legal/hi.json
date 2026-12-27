@@ -1,0 +1,280 @@
+{
+  "docId": "d16k-4-legal",
+  "docType": "legal",
+  "language": "hi",
+  "nominalTokens": 16000,
+  "seed": -1821673395235659219,
+  "attempt": 0,
+  "chars": 57540,
+  "estimatedTokens": 23016,
+  "facts": [
+    {
+      "attributeId": "L_NOTICE",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "२१ महीने",
+      "canonical": "21m",
+      "nativeDigits": true,
+      "charStart": 5653,
+      "relativePosition": 0.0982,
+      "paragraphIndex": 27,
+      "sentence": "यह समझौता ख़त्म करने की नोटिस अवधि २१ महीने है।"
+    },
+    {
+      "attributeId": "L_REPAIRCAP",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "₹४४,५००",
+      "canonical": "44500",
+      "nativeDigits": true,
+      "charStart": 5949,
+      "relativePosition": 0.1034,
+      "paragraphIndex": 29,
+      "sentence": "बिना मंज़ूरी के काव्या अय्यर जो काम करवा सकते हैं, उसकी मरम्मत सीमा ₹४४,५०० है।"
+    },
+    {
+      "attributeId": "L_REPAINT",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "२३ महीने",
+      "canonical": "23m",
+      "nativeDigits": true,
+      "charStart": 6074,
+      "relativePosition": 0.1056,
+      "paragraphIndex": 30,
+      "sentence": "ज्योति चौहान हर २३ महीने के रंगाई अंतराल के बाद परिसर में फिर से पेंट करवाएँगे।"
+    },
+    {
+      "attributeId": "L_REPAIRSHARE",
+      "type": "PERCENTAGE",
+      "role": "NEIGHBOUR",
+      "value": "17%",
+      "canonical": "17",
+      "nativeDigits": false,
+      "charStart": 7859,
+      "relativePosition": 0.1366,
+      "paragraphIndex": 38,
+      "sentence": "बड़ी मरम्मत में किरायेदार का हिस्सा खर्च का 17% है।"
+    },
+    {
+      "attributeId": "L_RENEWAL",
+      "type": "DATE",
+      "role": "DECOY",
+      "value": "24 नवंबर 2027",
+      "canonical": "2027-11-24",
+      "nativeDigits": false,
+      "charStart": 28118,
+      "relativePosition": 0.4887,
+      "paragraphIndex": 134,
+      "sentence": "नवीनीकरण की सूचना दूसरे पक्ष तक नवीनीकरण की अंतिम तिथि 24 नवंबर 2027 तक पहुँचनी चाहिए।"
+    },
+    {
+      "attributeId": "L_MANAGER",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "तन्वी जोशी",
+      "canonical": "P19",
+      "nativeDigits": true,
+      "charStart": 28454,
+      "relativePosition": 0.4945,
+      "paragraphIndex": 136,
+      "sentence": "रोज़ के अनुरोध संपत्ति प्रबंधक, तन्वी जोशी, को भेजे जाएँगे।"
+    },
+    {
+      "attributeId": "L_START",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "23 नवंबर 2027",
+      "canonical": "2027-11-23",
+      "nativeDigits": false,
+      "charStart": 28781,
+      "relativePosition": 0.5002,
+      "paragraphIndex": 138,
+      "sentence": "इस किरायेदारी के लिए 23 नवंबर 2027 को आरंभ तिथि माना गया है।"
+    },
+    {
+      "attributeId": "L_C_PARKING",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "13.4",
+      "canonical": "13.4",
+      "nativeDigits": false,
+      "charStart": 34453,
+      "relativePosition": 0.5988,
+      "paragraphIndex": 165,
+      "sentence": "इमारत की पार्किंग के नियम खंड 13.4 में दिए गए हैं।"
+    },
+    {
+      "attributeId": "L_AREA",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "4,622",
+      "canonical": "4622",
+      "nativeDigits": false,
+      "charStart": 51460,
+      "relativePosition": 0.8943,
+      "paragraphIndex": 244,
+      "sentence": "फ्लैट में 4,622 वर्ग फुट का कारपेट एरिया है।"
+    },
+    {
+      "attributeId": "L_C_TERMINATION",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "13.2",
+      "canonical": "13.2",
+      "nativeDigits": false,
+      "charStart": 51750,
+      "relativePosition": 0.8994,
+      "paragraphIndex": 246,
+      "sentence": "खंड 13.2 में समाप्ति के नियम हैं।"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "START",
+      "attributeId": "L_REPAIRCAP",
+      "text": "किरायेदार किस मरम्मत सीमा तक बिना मंज़ूरी के मरम्मत करवा सकते हैं?",
+      "answer": "₹४४,५००",
+      "answerCanonical": "44500",
+      "sourceSentence": "बिना मंज़ूरी के काव्या अय्यर जो काम करवा सकते हैं, उसकी मरम्मत सीमा ₹४४,५०० है।"
+    },
+    {
+      "id": 2,
+      "kind": "ABSENT",
+      "factType": "AMOUNT",
+      "position": "NONE",
+      "attributeId": "L_LATEFEE",
+      "text": "किराए की किस्त देर से देने पर विलंब शुल्क कितना है?"
+    },
+    {
+      "id": 3,
+      "kind": "FOUND",
+      "factType": "NAME",
+      "position": "MIDDLE",
+      "attributeId": "L_MANAGER",
+      "text": "इमारत के संपत्ति प्रबंधक कौन हैं?",
+      "answer": "तन्वी जोशी",
+      "answerCanonical": "P19",
+      "sourceSentence": "रोज़ के अनुरोध संपत्ति प्रबंधक, तन्वी जोशी, को भेजे जाएँगे।"
+    },
+    {
+      "id": 4,
+      "kind": "ABSENT",
+      "factType": "PERCENTAGE",
+      "position": "NONE",
+      "attributeId": "L_DEDUCTION",
+      "text": "नुकसान के लिए जमा राशि से अधिकतम कटौती कितनी है?"
+    },
+    {
+      "id": 5,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "START",
+      "attributeId": "L_NOTICE",
+      "text": "समझौता ख़त्म करने की नोटिस अवधि कितनी है?",
+      "answer": "२१ महीने",
+      "answerCanonical": "21m",
+      "lookalike": "२३ महीने",
+      "lookalikeCanonical": "23m",
+      "sourceSentence": "यह समझौता ख़त्म करने की नोटिस अवधि २१ महीने है।"
+    },
+    {
+      "id": 6,
+      "kind": "LOOKALIKE",
+      "factType": "DATE",
+      "position": "MIDDLE",
+      "attributeId": "L_START",
+      "text": "किरायेदारी की आरंभ तिथि क्या है?",
+      "answer": "23 नवंबर 2027",
+      "answerCanonical": "2027-11-23",
+      "lookalike": "24 नवंबर 2027",
+      "lookalikeCanonical": "2027-11-24",
+      "sourceSentence": "इस किरायेदारी के लिए 23 नवंबर 2027 को आरंभ तिथि माना गया है।"
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "END",
+      "attributeId": "L_C_TERMINATION",
+      "text": "किस खंड में समाप्ति के नियम हैं?",
+      "answer": "13.2",
+      "answerCanonical": "13.2",
+      "lookalike": "13.4",
+      "lookalikeCanonical": "13.4",
+      "sourceSentence": "खंड 13.2 में समाप्ति के नियम हैं।"
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "END",
+      "attributeId": "L_AREA",
+      "text": "फ्लैट का कारपेट एरिया कितने वर्ग फुट है?",
+      "answer": "4,622",
+      "answerCanonical": "4622",
+      "sourceSentence": "फ्लैट में 4,622 वर्ग फुट का कारपेट एरिया है।"
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1034
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "74500",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.4945
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "22",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 5,
+      "decoyAttributeId": "L_REPAINT",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 421,
+      "actualRelativePosition": 0.0982
+    },
+    {
+      "id": 6,
+      "decoyAttributeId": "L_RENEWAL",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 663,
+      "actualRelativePosition": 0.5002
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "L_C_PARKING",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 79,
+      "decoyDistanceChars": 17297,
+      "actualRelativePosition": 0.8994
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8943
+    }
+  ]
+}

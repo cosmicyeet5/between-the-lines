@@ -169,6 +169,20 @@ class ClientsHttpTest {
     // ------------------------------------------------------------ Ollama
 
     @Test
+    void localServerSendsNoKeyAndStaysOnThisComputer() {
+        LocalServerClient c = new LocalServerClient(base + "/v1", "gemma", 0, 2048, 32768, 42);
+        assertFalse(c.isCloud());
+        reply = "{\"choices\":[{\"message\":{\"content\":\"[]\"},\"finish_reason\":\"stop\"}]}";
+        assertNull(c.call(req()).infraLabel());
+        assertNull(lastHeaders.get().get("Authorization"));
+        assertFalse(sent().getAsJsonObject("chat_template_kwargs").get("enable_thinking").getAsBoolean());
+        for (String url : List.of("https://api.openai.com/v1", "http://localhost.evil.com/v1", "http://10.0.0.5/v1",
+                "http://localhost@evil.com/v1", "not a url", "")) {
+            assertThrows(IllegalArgumentException.class, () -> new LocalServerClient(url, "m", 0, 1, 1, 1), url);
+        }
+    }
+
+    @Test
     void ollama() {
         OllamaClient c = new OllamaClient(base, "qwen2.5:7b", 0, 2048, 16384, 42, true);
         reply = "{\"model\":\"qwen2.5:7b\",\"message\":{\"role\":\"assistant\",\"content\":\"[]\"},\"done\":true,"

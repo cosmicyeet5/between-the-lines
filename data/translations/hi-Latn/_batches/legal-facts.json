@@ -1,0 +1,364 @@
+{
+  "attributes": [
+    {
+      "id": "L_RENT",
+      "label": "monthly rent",
+      "sentences": [
+        "Premises ka monthly rent {value} hai.",
+        "{tenant} ki or se {landlord} ko diya jane wala monthly rent {value} hoga."
+      ],
+      "question": "Premises ka monthly rent kitna hai?"
+    },
+    {
+      "id": "L_DEPOSIT",
+      "label": "security deposit",
+      "sentences": [
+        "Signature ke samay di gai security deposit {value} hai.",
+        "{landlord} ke pas tenancy ki avdhi ke liye {value} ki security deposit rahegi."
+      ],
+      "question": "Security deposit kitni hai?"
+    },
+    {
+      "id": "L_MAINT",
+      "label": "maintenance charge",
+      "sentences": [
+        "Society ko har mahine diya jane wala maintenance charge {value} hai.",
+        "{tenant} har mahine {value} ka maintenance charge denge."
+      ],
+      "question": "Har mahine ka maintenance charge kitna hai?"
+    },
+    {
+      "id": "L_LATEFEE",
+      "label": "late fee",
+      "sentences": [
+        "Rent ki har der se di gai kist par late fee {value} hai.",
+        "Der se di gai rent ki har kist par {value} ka late fee lagega."
+      ],
+      "question": "Rent ki kist der se dene par late fee kitna hai?"
+    },
+    {
+      "id": "L_BROKER",
+      "label": "brokerage fee",
+      "sentences": [
+        "Yeh tenancy tay karane ke liye ek bar diya gaya brokerage fee {value} hai.",
+        "Is tenancy ko tay karane ke liye {value} ka brokerage fee diya gaya."
+      ],
+      "question": "Brokerage fee kitna tha?"
+    },
+    {
+      "id": "L_REPAIRCAP",
+      "label": "repair limit",
+      "sentences": [
+        "Bina approval ke {tenant} jo kam karva sakte hain, uski repair limit {value} hai.",
+        "{tenant} bina approval ke {value} ki repair limit tak repair karva sakte hain."
+      ],
+      "question": "Tenant kis repair limit tak bina approval ke repair karva sakte hain?"
+    },
+    {
+      "id": "L_START",
+      "label": "start date",
+      "sentences": [
+        "Is tenancy ki start date {value} hai.",
+        "Is tenancy ke liye {value} ko start date mana gaya hai."
+      ],
+      "question": "Tenancy ki start date kya hai?"
+    },
+    {
+      "id": "L_END",
+      "label": "end date",
+      "sentences": [
+        "Is tenancy ki end date {value} hai.",
+        "Yeh tenancy apni end date, {value}, ko khatm hogi."
+      ],
+      "question": "Tenancy ki end date kya hai?"
+    },
+    {
+      "id": "L_POSSESSION",
+      "label": "possession date",
+      "sentences": [
+        "Chabiyan saumpe jane wali possession date {value} hai.",
+        "{landlord} possession date, {value}, ko chabiyan saumpenge."
+      ],
+      "question": "Chabiyan saumpe jane ki possession date kya hai?"
+    },
+    {
+      "id": "L_INSPECTION",
+      "label": "first inspection date",
+      "sentences": [
+        "First inspection date {value} tay ki gai hai.",
+        "{landlord} first inspection date, {value}, ko premises dekhenge."
+      ],
+      "question": "First inspection date kya hai?"
+    },
+    {
+      "id": "L_RENEWAL",
+      "label": "renewal ki last date",
+      "sentences": [
+        "Written notice dene ke liye renewal ki last date {value} hai.",
+        "Renewal ki notice dusre party tak renewal ki last date {value} tak pahunchni chahiye."
+      ],
+      "question": "Written notice dene ke liye renewal ki last date kya hai?"
+    },
+    {
+      "id": "L_REVISION",
+      "label": "rent revision date",
+      "sentences": [
+        "Rent revision date {value} hai.",
+        "Rent agli bar rent revision date, {value}, ko badlega."
+      ],
+      "question": "Rent revision date kya hai?"
+    },
+    {
+      "id": "L_LOCKIN",
+      "label": "lock-in period",
+      "sentences": [
+        "Is agreement ki lock-in period {value} hai.",
+        "Koi bhi party {value} ki lock-in period ke dauran yeh agreement khatm nahi kar sakta."
+      ],
+      "question": "Lock-in period kitni hai?"
+    },
+    {
+      "id": "L_NOTICE",
+      "label": "notice period",
+      "sentences": [
+        "Yeh agreement khatm karne ki notice period {value} hai.",
+        "Koi bhi party {value} ki notice period dekar yeh agreement khatm kar sakta hai."
+      ],
+      "question": "Agreement khatm karne ki notice period kitni hai?"
+    },
+    {
+      "id": "L_TERM",
+      "label": "agreement ki avdhi",
+      "sentences": [
+        "Agreement ki avdhi {value} hai.",
+        "Parties ne agreement ki avdhi {value} tay ki hai."
+      ],
+      "question": "Agreement ki avdhi kitni hai?"
+    },
+    {
+      "id": "L_GRACE",
+      "label": "grace period",
+      "sentences": [
+        "Bina jurmane ke rent dene ki grace period {value} hai.",
+        "{value} ki grace period ke bhitar diye gaye rent par jurmana nahi lagta."
+      ],
+      "question": "Bina jurmane ke rent dene ki grace period kitni hai?"
+    },
+    {
+      "id": "L_REFUND",
+      "label": "refund period",
+      "sentences": [
+        "Tenancy samapt hone ke bad security deposit lautane ki refund period {value} hai.",
+        "{landlord} ko {value} ki refund period mein security deposit lautani hogi."
+      ],
+      "question": "Security deposit kitni refund period mein lautani hogi?"
+    },
+    {
+      "id": "L_REPAINT",
+      "label": "repainting interval",
+      "sentences": [
+        "Premises ka repainting interval {value} hai.",
+        "{landlord} har {value} ke repainting interval ke bad premises mein phir se paint karvayenge."
+      ],
+      "question": "Premises ka repainting interval kitna hai?"
+    },
+    {
+      "id": "L_WITNESS",
+      "label": "pahle gavah",
+      "sentences": [
+        "Is agreement ke pahle gavah {value} hain.",
+        "Is agreement par pahle gavah, {value}, ke samne signature hue."
+      ],
+      "question": "Is agreement ke pahle gavah kaun hain?"
+    },
+    {
+      "id": "L_ARBITRATOR",
+      "label": "sole arbitrator",
+      "sentences": [
+        "Is agreement ke kisi bhi vivad ke liye sole arbitrator {value} hain.",
+        "Koi bhi vivad sole arbitrator, {value}, ko bheja jayega."
+      ],
+      "question": "Vivadon ke liye sole arbitrator kaun hain?"
+    },
+    {
+      "id": "L_MANAGER",
+      "label": "property manager",
+      "sentences": [
+        "Building ke property manager {value} hain.",
+        "Roz ke anurodh property manager, {value}, ko bheje jayenge."
+      ],
+      "question": "Building ke property manager kaun hain?"
+    },
+    {
+      "id": "L_NOTARY",
+      "label": "verification karne wale notary",
+      "sentences": [
+        "Is agreement ka verification karne wale notary {value} hain.",
+        "Is agreement ka verification iska verification karne wale notary, {value}, ne kiya."
+      ],
+      "question": "Agreement ka verification karne wale notary kaun hain?"
+    },
+    {
+      "id": "L_AGENT",
+      "label": "property agent",
+      "sentences": [
+        "Yeh tenancy tay karane wale property agent {value} hain.",
+        "Yeh tenancy property agent, {value}, ne tay karai."
+      ],
+      "question": "Tenancy tay karane wale property agent kaun hain?"
+    },
+    {
+      "id": "L_C_TERMINATION",
+      "label": "termination ke niyam",
+      "sentences": [
+        "Termination ke niyam clause {value} mein diye gaye hain.",
+        "Clause {value} mein termination ke niyam hain."
+      ],
+      "question": "Kis clause mein termination ke niyam hain?"
+    },
+    {
+      "id": "L_C_ARBITRATION",
+      "label": "arbitration process",
+      "sentences": [
+        "Arbitration process clause {value} mein di gai hai.",
+        "Clause {value} arbitration process batata hai."
+      ],
+      "question": "Kaun sa clause arbitration process batata hai?"
+    },
+    {
+      "id": "L_C_PETS",
+      "label": "pet policy",
+      "sentences": [
+        "Premises ki pet policy clause {value} mein di gai hai.",
+        "Clause {value} mein premises ki pet policy hai."
+      ],
+      "question": "Kis clause mein pet policy hai?"
+    },
+    {
+      "id": "L_C_SUBLET",
+      "label": "subletting ke niyam",
+      "sentences": [
+        "Subletting ke niyam clause {value} mein diye gaye hain.",
+        "Clause {value} mein subletting ke niyam hain."
+      ],
+      "question": "Kis clause mein subletting ke niyam hain?"
+    },
+    {
+      "id": "L_C_PARKING",
+      "label": "parking ke niyam",
+      "sentences": [
+        "Building ki parking ke niyam clause {value} mein diye gaye hain.",
+        "Clause {value} mein building ki parking ke niyam hain."
+      ],
+      "question": "Kis clause mein parking ke niyam hain?"
+    },
+    {
+      "id": "L_C_UTILITIES",
+      "label": "bijli-pani ke bill ke niyam",
+      "sentences": [
+        "Bijli-pani ke bill ke niyam clause {value} mein diye gaye hain.",
+        "Clause {value} mein bijli-pani ke bill ke niyam hain."
+      ],
+      "question": "Kis clause mein bijli-pani ke bill ke niyam hain?"
+    },
+    {
+      "id": "L_INCREASE",
+      "label": "annual rent increase",
+      "sentences": [
+        "Is agreement mein annual rent increase {value} hai.",
+        "Har sal rent {value} ki annual rent increase se badhega."
+      ],
+      "question": "Annual rent increase kitni hai?"
+    },
+    {
+      "id": "L_INTEREST",
+      "label": "late payment interest rate",
+      "sentences": [
+        "Bakaya rakam par late payment interest rate {value} salana hai.",
+        "Bakaya rakam par {value} salana ki late payment interest rate lagti hai."
+      ],
+      "question": "Bakaya rakam par late payment interest rate kitni hai?"
+    },
+    {
+      "id": "L_DEDUCTION",
+      "label": "maximum deduction",
+      "sentences": [
+        "Nuksan ke liye maximum deduction security deposit ki {value} hai.",
+        "Nuksan ki bharpai ke liye security deposit ki {value} se zyada maximum deduction nahi ho sakti."
+      ],
+      "question": "Nuksan ke liye security deposit se maximum deduction kitni hai?"
+    },
+    {
+      "id": "L_REPAIRSHARE",
+      "label": "badi repair mein tenant ka hissa",
+      "sentences": [
+        "Badi repair mein tenant ka hissa kharch ka {value} hai.",
+        "Parties ne badi repair mein tenant ka hissa kharch ka {value} tay kiya hai."
+      ],
+      "question": "Badi repair mein tenant ka hissa kitna hai?"
+    },
+    {
+      "id": "L_TAXSHARE",
+      "label": "property tax ka hissa",
+      "sentences": [
+        "{tenant} dwara diya jane wala property tax ka hissa {value} hai.",
+        "{tenant} ko {value} property tax ka hissa uthana hoga."
+      ],
+      "question": "Tenant property tax ka hissa kitna dete hain?"
+    },
+    {
+      "id": "L_EXITPENALTY",
+      "label": "jaldi chhodne ka jurmana",
+      "sentences": [
+        "Jaldi chhodne ka jurmana ek mahine ke rent ka {value} hai.",
+        "Avdhi puri hone se pahle jane par ek mahine ke rent ka {value} jaldi chhodne ka jurmana lagega."
+      ],
+      "question": "Jaldi chhodne ka jurmana kitna hai?"
+    },
+    {
+      "id": "L_AREA",
+      "label": "carpet area",
+      "sentences": [
+        "Flat ka carpet area {value} square feet hai.",
+        "Flat mein {value} square feet ka carpet area hai."
+      ],
+      "question": "Flat ka carpet area kitne square feet hai?"
+    },
+    {
+      "id": "L_INVENTORY",
+      "label": "saman ki list",
+      "sentences": [
+        "Is agreement ke sath lagi saman ki list mein {value} chizen darj hain.",
+        "Kul {value} chizen saman ki list mein darj hain."
+      ],
+      "question": "Saman ki list mein kitni chizen darj hain?"
+    },
+    {
+      "id": "L_FLATS",
+      "label": "society mein flat",
+      "sentences": [
+        "Society mein flat ki sankhya {value} hai.",
+        "Society register ke anusar society mein flat kul {value} hain."
+      ],
+      "question": "Society mein flat kitne hain?"
+    },
+    {
+      "id": "L_METER",
+      "label": "opening meter reading",
+      "sentences": [
+        "Bijli ki opening meter reading {value} unit hai.",
+        "Bijli ka bill {value} unit ki opening meter reading se banega."
+      ],
+      "question": "Bijli ki opening meter reading kitni hai?"
+    },
+    {
+      "id": "L_TANK",
+      "label": "water storage capacity",
+      "sentences": [
+        "Upar ki tanki ki water storage capacity {value} litre hai.",
+        "Upar ki tanki mein {value} litre ki water storage capacity hai."
+      ],
+      "question": "Upar ki tanki ki water storage capacity kitne litre hai?"
+    }
+  ]
+}

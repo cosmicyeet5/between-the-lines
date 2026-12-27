@@ -8,8 +8,10 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -57,6 +59,18 @@ public class ResultStore {
 
     public static List<ResultRow> loadList(Path file) throws IOException {
         return new ArrayList<>(load(file).values());
+    }
+
+    /** Replaces the whole file in one step, so a crash can never leave it half written. */
+    public void replaceAll(Collection<ResultRow> rows) throws IOException {
+        Path tmp = file.resolveSibling(file.getFileName() + ".tmp");
+        try (BufferedWriter w = Files.newBufferedWriter(tmp, StandardCharsets.UTF_8)) {
+            for (ResultRow r : rows) {
+                w.write(GSON.toJson(r));
+                w.write('\n');
+            }
+        }
+        Files.move(tmp, file, StandardCopyOption.REPLACE_EXISTING);
     }
 
     public void append(ResultRow row) throws IOException {

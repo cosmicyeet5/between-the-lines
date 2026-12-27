@@ -1,0 +1,280 @@
+{
+  "docId": "d50k-3-research",
+  "docType": "research",
+  "language": "hi",
+  "nominalTokens": 50000,
+  "seed": 8329180088214323634,
+  "attempt": 0,
+  "chars": 176371,
+  "estimatedTokens": 70548,
+  "facts": [
+    {
+      "attributeId": "R_SCREENED",
+      "type": "SAMPLE_SIZE",
+      "role": "DECOY",
+      "value": "3,320",
+      "canonical": "3320",
+      "nativeDigits": false,
+      "charStart": 17679,
+      "relativePosition": 0.1002,
+      "paragraphIndex": 98,
+      "sentence": "साहित्य खोज के दौरान जाँचे गए रिकॉर्ड 3,320 थे।"
+    },
+    {
+      "attributeId": "R_LAB",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "₹45,500",
+      "canonical": "45500",
+      "nativeDigits": false,
+      "charStart": 17929,
+      "relativePosition": 0.1017,
+      "paragraphIndex": 100,
+      "sentence": "नमूनों की जाँच के लिए ₹45,500 का प्रयोगशाला बजट काम में लाया गया।"
+    },
+    {
+      "attributeId": "R_ENROLLED",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "3,230",
+      "canonical": "3230",
+      "nativeDigits": false,
+      "charStart": 18232,
+      "relativePosition": 0.1034,
+      "paragraphIndex": 102,
+      "sentence": "कुल मिलाकर 3,230 नामांकित परिवार अध्ययन में शामिल थे।"
+    },
+    {
+      "attributeId": "R_IMPROVE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "१८%",
+      "canonical": "18",
+      "nativeDigits": true,
+      "charStart": 88051,
+      "relativePosition": 0.4992,
+      "paragraphIndex": 484,
+      "sentence": "गाइड समूह ने १८% की उचित इलाज लेने में बढ़त दिखाई।"
+    },
+    {
+      "attributeId": "R_CHAIR",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "विक्रम चौहान",
+      "canonical": "P35",
+      "nativeDigits": false,
+      "charStart": 88276,
+      "relativePosition": 0.5005,
+      "paragraphIndex": 486,
+      "sentence": "स्वतंत्र समूह का नेतृत्व निगरानी समूह के अध्यक्ष, विक्रम चौहान, ने किया।"
+    },
+    {
+      "attributeId": "R_COORD",
+      "type": "NAME",
+      "role": "DECOY",
+      "value": "ज्योति चौहान",
+      "canonical": "P36",
+      "nativeDigits": false,
+      "charStart": 88752,
+      "relativePosition": 0.5032,
+      "paragraphIndex": 489,
+      "sentence": "मैदान का रोज़ का काम मैदानी समन्वयक, ज्योति चौहान, ने सँभाला।"
+    },
+    {
+      "attributeId": "R_FOLLOWUP",
+      "type": "DURATION",
+      "role": "NEIGHBOUR",
+      "value": "53 दिन",
+      "canonical": "53d",
+      "nativeDigits": false,
+      "charStart": 153353,
+      "relativePosition": 0.8695,
+      "paragraphIndex": 843,
+      "sentence": "हर परिवार पर 53 दिन की फ़ॉलो-अप अवधि तक नज़र रखी गई।"
+    },
+    {
+      "attributeId": "R_S_PRIMARY",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "२१.७",
+      "canonical": "21.7",
+      "nativeDigits": true,
+      "charStart": 158370,
+      "relativePosition": 0.8979,
+      "paragraphIndex": 870,
+      "sentence": "अनुभाग २१.७ में मुख्य परिणाम की परिभाषा है।"
+    },
+    {
+      "attributeId": "R_FOLLOWUPDATE",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "1 मार्च 2026",
+      "canonical": "2026-03-01",
+      "nativeDigits": false,
+      "charStart": 158687,
+      "relativePosition": 0.8997,
+      "paragraphIndex": 872,
+      "sentence": "सभी परिवारों की अंतिम फ़ॉलो-अप तिथि 1 मार्च 2026 थी।"
+    },
+    {
+      "attributeId": "R_RECRUIT",
+      "type": "DATE",
+      "role": "DECOY",
+      "value": "5 मार्च 2026",
+      "canonical": "2026-03-05",
+      "nativeDigits": false,
+      "charStart": 159011,
+      "relativePosition": 0.9016,
+      "paragraphIndex": 874,
+      "sentence": "भर्ती आरंभ तिथि 5 मार्च 2026 थी।"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "ABSENT",
+      "factType": "DURATION",
+      "position": "NONE",
+      "attributeId": "R_TRAINING",
+      "text": "इंटरव्यूकर्ता प्रशिक्षण अवधि कितनी थी?"
+    },
+    {
+      "id": 2,
+      "kind": "LOOKALIKE",
+      "factType": "SAMPLE_SIZE",
+      "position": "START",
+      "attributeId": "R_ENROLLED",
+      "text": "अध्ययन में कितने नामांकित परिवार थे?",
+      "answer": "3,230",
+      "answerCanonical": "3230",
+      "lookalike": "3,320",
+      "lookalikeCanonical": "3320",
+      "sourceSentence": "कुल मिलाकर 3,230 नामांकित परिवार अध्ययन में शामिल थे।"
+    },
+    {
+      "id": 3,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "START",
+      "attributeId": "R_LAB",
+      "text": "नमूनों की जाँच का प्रयोगशाला बजट कितना था?",
+      "answer": "₹45,500",
+      "answerCanonical": "45500",
+      "sourceSentence": "नमूनों की जाँच के लिए ₹45,500 का प्रयोगशाला बजट काम में लाया गया।"
+    },
+    {
+      "id": 4,
+      "kind": "FOUND",
+      "factType": "CLAUSE_NUMBER",
+      "position": "END",
+      "attributeId": "R_S_PRIMARY",
+      "text": "किस अनुभाग में मुख्य परिणाम की परिभाषा है?",
+      "answer": "२१.७",
+      "answerCanonical": "21.7",
+      "sourceSentence": "अनुभाग २१.७ में मुख्य परिणाम की परिभाषा है।"
+    },
+    {
+      "id": 5,
+      "kind": "ABSENT",
+      "factType": "AMOUNT",
+      "position": "NONE",
+      "attributeId": "R_PAYMENT",
+      "text": "भाग लेने वाले हर परिवार को कितनी यात्रा प्रतिपूर्ति मिली?"
+    },
+    {
+      "id": 6,
+      "kind": "LOOKALIKE",
+      "factType": "DATE",
+      "position": "END",
+      "attributeId": "R_FOLLOWUPDATE",
+      "text": "अंतिम फ़ॉलो-अप तिथि क्या थी?",
+      "answer": "1 मार्च 2026",
+      "answerCanonical": "2026-03-01",
+      "lookalike": "5 मार्च 2026",
+      "lookalikeCanonical": "2026-03-05",
+      "sourceSentence": "सभी परिवारों की अंतिम फ़ॉलो-अप तिथि 1 मार्च 2026 थी।"
+    },
+    {
+      "id": 7,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "R_IMPROVE",
+      "text": "गाइड समूह में उचित इलाज लेने में बढ़त कितनी थी?",
+      "answer": "१८%",
+      "answerCanonical": "18",
+      "sourceSentence": "गाइड समूह ने १८% की उचित इलाज लेने में बढ़त दिखाई।"
+    },
+    {
+      "id": 8,
+      "kind": "LOOKALIKE",
+      "factType": "NAME",
+      "position": "MIDDLE",
+      "attributeId": "R_CHAIR",
+      "text": "निगरानी समूह के अध्यक्ष कौन हैं?",
+      "answer": "विक्रम चौहान",
+      "answerCanonical": "P35",
+      "lookalike": "ज्योति चौहान",
+      "lookalikeCanonical": "P36",
+      "sourceSentence": "स्वतंत्र समूह का नेतृत्व निगरानी समूह के अध्यक्ष, विक्रम चौहान, ने किया।"
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "12m",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 2,
+      "decoyAttributeId": "R_SCREENED",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 553,
+      "actualRelativePosition": 0.1034
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1017
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8979
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "71000",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 6,
+      "decoyAttributeId": "R_RECRUIT",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 324,
+      "actualRelativePosition": 0.8997
+    },
+    {
+      "id": 7,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.4992
+    },
+    {
+      "id": 8,
+      "decoyAttributeId": "R_COORD",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 476,
+      "actualRelativePosition": 0.5005
+    }
+  ]
+}

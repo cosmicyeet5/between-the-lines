@@ -1,0 +1,280 @@
+{
+  "docId": "d01k-1-research",
+  "docType": "research",
+  "language": "hi",
+  "nominalTokens": 1000,
+  "seed": -8667071327871337634,
+  "attempt": 0,
+  "chars": 3617,
+  "estimatedTokens": 1447,
+  "facts": [
+    {
+      "attributeId": "R_RETENTION",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "४९ दिन",
+      "canonical": "49d",
+      "nativeDigits": true,
+      "charStart": 272,
+      "relativePosition": 0.0752,
+      "paragraphIndex": 3,
+      "sentence": "रिकॉर्ड ४९ दिन की डेटा रखने की अवधि तक रखे जाएँगे।"
+    },
+    {
+      "attributeId": "R_S_EXCLUSION",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "१८.३",
+      "canonical": "18.3",
+      "nativeDigits": true,
+      "charStart": 545,
+      "relativePosition": 0.1507,
+      "paragraphIndex": 5,
+      "sentence": "अनुभाग १८.३ में बाहर रखने के मानदंड हैं।"
+    },
+    {
+      "attributeId": "R_LAB",
+      "type": "AMOUNT",
+      "role": "NEIGHBOUR",
+      "value": "₹६४,०००",
+      "canonical": "64000",
+      "nativeDigits": true,
+      "charStart": 632,
+      "relativePosition": 0.1747,
+      "paragraphIndex": 6,
+      "sentence": "नमूनों की जाँच का प्रयोगशाला बजट ₹६४,००० था।"
+    },
+    {
+      "attributeId": "R_INTERVENTION",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "47 दिन",
+      "canonical": "47d",
+      "nativeDigits": false,
+      "charStart": 902,
+      "relativePosition": 0.2494,
+      "paragraphIndex": 8,
+      "sentence": "गाइड 47 दिन की हस्तक्षेप अवधि में पहुँचाई गई।"
+    },
+    {
+      "attributeId": "R_FOLLOWUPDATE",
+      "type": "DATE",
+      "role": "DECOY",
+      "value": "१८ दिसंबर २०२८",
+      "canonical": "2028-12-18",
+      "nativeDigits": true,
+      "charStart": 993,
+      "relativePosition": 0.2745,
+      "paragraphIndex": 9,
+      "sentence": "सभी परिवारों की अंतिम फ़ॉलो-अप तिथि १८ दिसंबर २०२८ थी।"
+    },
+    {
+      "attributeId": "R_REVIEWER",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "आरती वर्मा",
+      "canonical": "P28",
+      "nativeDigits": true,
+      "charStart": 1617,
+      "relativePosition": 0.4471,
+      "paragraphIndex": 13,
+      "sentence": "इस रिपोर्ट को बाहरी समीक्षक, आरती वर्मा, ने जाँचा।"
+    },
+    {
+      "attributeId": "R_LOCK",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "20 दिसंबर 2028",
+      "canonical": "2028-12-20",
+      "nativeDigits": false,
+      "charStart": 1939,
+      "relativePosition": 0.5361,
+      "paragraphIndex": 15,
+      "sentence": "डेटाबेस लॉक तिथि 20 दिसंबर 2028 के बाद कोई बदलाव नहीं होने दिया गया।"
+    },
+    {
+      "attributeId": "R_CONTROL",
+      "type": "SAMPLE_SIZE",
+      "role": "DECOY",
+      "value": "2,613",
+      "canonical": "2613",
+      "nativeDigits": false,
+      "charStart": 2274,
+      "relativePosition": 0.6287,
+      "paragraphIndex": 17,
+      "sentence": "कुल 2,613 परिवारों से तुलना समूह बना।"
+    },
+    {
+      "attributeId": "R_SCREENED",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "2,163",
+      "canonical": "2163",
+      "nativeDigits": false,
+      "charStart": 3124,
+      "relativePosition": 0.8637,
+      "paragraphIndex": 22,
+      "sentence": "साहित्य खोज के दौरान जाँचे गए रिकॉर्ड 2,163 थे।"
+    },
+    {
+      "attributeId": "R_WOMEN",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "15%",
+      "canonical": "15",
+      "nativeDigits": false,
+      "charStart": 3502,
+      "relativePosition": 0.9682,
+      "paragraphIndex": 24,
+      "sentence": "सर्वे में महिला उत्तरदाताओं का हिस्सा 15% था।"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "ABSENT",
+      "factType": "AMOUNT",
+      "position": "NONE",
+      "attributeId": "R_PRINTING",
+      "text": "गाइड का छपाई बजट कितना था?"
+    },
+    {
+      "id": 2,
+      "kind": "LOOKALIKE",
+      "factType": "DATE",
+      "position": "MIDDLE",
+      "attributeId": "R_LOCK",
+      "text": "डेटाबेस लॉक तिथि क्या थी?",
+      "answer": "20 दिसंबर 2028",
+      "answerCanonical": "2028-12-20",
+      "lookalike": "१८ दिसंबर २०२८",
+      "lookalikeCanonical": "2028-12-18",
+      "sourceSentence": "डेटाबेस लॉक तिथि 20 दिसंबर 2028 के बाद कोई बदलाव नहीं होने दिया गया।"
+    },
+    {
+      "id": 3,
+      "kind": "FOUND",
+      "factType": "NAME",
+      "position": "MIDDLE",
+      "attributeId": "R_REVIEWER",
+      "text": "रिपोर्ट के बाहरी समीक्षक कौन हैं?",
+      "answer": "आरती वर्मा",
+      "answerCanonical": "P28",
+      "sourceSentence": "इस रिपोर्ट को बाहरी समीक्षक, आरती वर्मा, ने जाँचा।"
+    },
+    {
+      "id": 4,
+      "kind": "FOUND",
+      "factType": "CLAUSE_NUMBER",
+      "position": "START",
+      "attributeId": "R_S_EXCLUSION",
+      "text": "किस अनुभाग में बाहर रखने के मानदंड हैं?",
+      "answer": "१८.३",
+      "answerCanonical": "18.3",
+      "sourceSentence": "अनुभाग १८.३ में बाहर रखने के मानदंड हैं।"
+    },
+    {
+      "id": 5,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "END",
+      "attributeId": "R_WOMEN",
+      "text": "सर्वे में महिला उत्तरदाताओं का हिस्सा कितना था?",
+      "answer": "15%",
+      "answerCanonical": "15",
+      "sourceSentence": "सर्वे में महिला उत्तरदाताओं का हिस्सा 15% था।"
+    },
+    {
+      "id": 6,
+      "kind": "ABSENT",
+      "factType": "CLAUSE_NUMBER",
+      "position": "NONE",
+      "attributeId": "R_S_MISSING",
+      "text": "किस अनुभाग में छूटे डेटा के नियम हैं?"
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "SAMPLE_SIZE",
+      "position": "END",
+      "attributeId": "R_SCREENED",
+      "text": "साहित्य खोज के दौरान कितने जाँचे गए रिकॉर्ड थे?",
+      "answer": "2,163",
+      "answerCanonical": "2163",
+      "lookalike": "2,613",
+      "lookalikeCanonical": "2613",
+      "sourceSentence": "साहित्य खोज के दौरान जाँचे गए रिकॉर्ड 2,163 थे।"
+    },
+    {
+      "id": 8,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "START",
+      "attributeId": "R_RETENTION",
+      "text": "अध्ययन समाप्त होने के बाद डेटा रखने की अवधि कितनी है?",
+      "answer": "४९ दिन",
+      "answerCanonical": "49d",
+      "lookalike": "47 दिन",
+      "lookalikeCanonical": "47d",
+      "sourceSentence": "रिकॉर्ड ४९ दिन की डेटा रखने की अवधि तक रखे जाएँगे।"
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "12000",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 2,
+      "decoyAttributeId": "R_FOLLOWUPDATE",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 4,
+      "decoyDistanceChars": 946,
+      "actualRelativePosition": 0.5361
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.4471
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1507
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.9682
+    },
+    {
+      "id": 6,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "22.1",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "R_CONTROL",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 4,
+      "decoyDistanceChars": 850,
+      "actualRelativePosition": 0.8637
+    },
+    {
+      "id": 8,
+      "decoyAttributeId": "R_INTERVENTION",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 630,
+      "actualRelativePosition": 0.0752
+    }
+  ]
+}

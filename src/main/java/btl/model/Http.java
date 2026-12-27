@@ -35,8 +35,12 @@ final class Http {
     }
 
     static Result postJson(String url, Map<String, String> headers, String json) {
+        return postJson(url, headers, json, TIMEOUT);
+    }
+
+    static Result postJson(String url, Map<String, String> headers, String json, Duration timeout) {
         HttpRequest.Builder b = HttpRequest.newBuilder(URI.create(url))
-                .timeout(TIMEOUT)
+                .timeout(timeout)
                 .header("Content-Type", "application/json; charset=utf-8")
                 .POST(HttpRequest.BodyPublishers.ofString(json, StandardCharsets.UTF_8));
         headers.forEach(b::header);

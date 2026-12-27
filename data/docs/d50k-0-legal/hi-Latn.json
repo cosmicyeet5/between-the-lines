@@ -1,0 +1,280 @@
+{
+  "docId": "d50k-0-legal",
+  "docType": "legal",
+  "language": "hi-Latn",
+  "nominalTokens": 50000,
+  "seed": 3495200829958644202,
+  "attempt": 0,
+  "chars": 197841,
+  "estimatedTokens": 56526,
+  "facts": [
+    {
+      "attributeId": "L_REPAIRCAP",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 20,000",
+      "canonical": "20000",
+      "nativeDigits": false,
+      "charStart": 19464,
+      "relativePosition": 0.0984,
+      "paragraphIndex": 83,
+      "sentence": "Bina approval ke Payal Chauhan jo kam karva sakte hain, uski repair limit Rs 20,000 hai."
+    },
+    {
+      "attributeId": "L_METER",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "1,056",
+      "canonical": "1056",
+      "nativeDigits": false,
+      "charStart": 19841,
+      "relativePosition": 0.1003,
+      "paragraphIndex": 85,
+      "sentence": "Bijli ka bill 1,056 unit ki opening meter reading se banega."
+    },
+    {
+      "attributeId": "L_MAINT",
+      "type": "AMOUNT",
+      "role": "DECOY",
+      "value": "Rs 18,000",
+      "canonical": "18000",
+      "nativeDigits": false,
+      "charStart": 79318,
+      "relativePosition": 0.4009,
+      "paragraphIndex": 332,
+      "sentence": "Payal Chauhan har mahine Rs 18,000 ka maintenance charge denge."
+    },
+    {
+      "attributeId": "L_ARBITRATOR",
+      "type": "NAME",
+      "role": "NEIGHBOUR",
+      "value": "Siddharth Joshi",
+      "canonical": "P20",
+      "nativeDigits": false,
+      "charStart": 95108,
+      "relativePosition": 0.4807,
+      "paragraphIndex": 399,
+      "sentence": "Is agreement ke kisi bhi vivad ke liye sole arbitrator Siddharth Joshi hain."
+    },
+    {
+      "attributeId": "L_EXITPENALTY",
+      "type": "PERCENTAGE",
+      "role": "DECOY",
+      "value": "7%",
+      "canonical": "7",
+      "nativeDigits": false,
+      "charStart": 98980,
+      "relativePosition": 0.5003,
+      "paragraphIndex": 415,
+      "sentence": "Avdhi puri hone se pahle jane par ek mahine ke rent ka 7% jaldi chhodne ka jurmana lagega."
+    },
+    {
+      "attributeId": "L_DEDUCTION",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "4%",
+      "canonical": "4",
+      "nativeDigits": false,
+      "charStart": 99337,
+      "relativePosition": 0.5021,
+      "paragraphIndex": 417,
+      "sentence": "Nuksan ki bharpai ke liye security deposit ki 4% se zyada maximum deduction nahi ho sakti."
+    },
+    {
+      "attributeId": "L_NOTICE",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "18 mahine",
+      "canonical": "18m",
+      "nativeDigits": false,
+      "charStart": 99735,
+      "relativePosition": 0.5041,
+      "paragraphIndex": 419,
+      "sentence": "Koi bhi party 18 mahine ki notice period dekar yeh agreement khatm kar sakta hai."
+    },
+    {
+      "attributeId": "L_C_PETS",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "22.8",
+      "canonical": "22.8",
+      "nativeDigits": false,
+      "charStart": 119220,
+      "relativePosition": 0.6026,
+      "paragraphIndex": 502,
+      "sentence": "Premises ki pet policy clause 22.8 mein di gai hai."
+    },
+    {
+      "attributeId": "L_REVISION",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "7 October 2026",
+      "canonical": "2026-10-07",
+      "nativeDigits": false,
+      "charStart": 178040,
+      "relativePosition": 0.8999,
+      "paragraphIndex": 749,
+      "sentence": "Rent revision date 7 October 2026 hai."
+    },
+    {
+      "attributeId": "L_C_ARBITRATION",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "22.3",
+      "canonical": "22.3",
+      "nativeDigits": false,
+      "charStart": 178373,
+      "relativePosition": 0.9016,
+      "paragraphIndex": 751,
+      "sentence": "Clause 22.3 arbitration process batata hai."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "LOOKALIKE",
+      "factType": "AMOUNT",
+      "position": "START",
+      "attributeId": "L_REPAIRCAP",
+      "text": "Tenant kis repair limit tak bina approval ke repair karva sakte hain?",
+      "answer": "Rs 20,000",
+      "answerCanonical": "20000",
+      "lookalike": "Rs 18,000",
+      "lookalikeCanonical": "18000",
+      "sourceSentence": "Bina approval ke Payal Chauhan jo kam karva sakte hain, uski repair limit Rs 20,000 hai."
+    },
+    {
+      "id": 2,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "START",
+      "attributeId": "L_METER",
+      "text": "Bijli ki opening meter reading kitni hai?",
+      "answer": "1,056",
+      "answerCanonical": "1056",
+      "sourceSentence": "Bijli ka bill 1,056 unit ki opening meter reading se banega."
+    },
+    {
+      "id": 3,
+      "kind": "ABSENT",
+      "factType": "SAMPLE_SIZE",
+      "position": "NONE",
+      "attributeId": "L_INVENTORY",
+      "text": "Saman ki list mein kitni chizen darj hain?"
+    },
+    {
+      "id": 4,
+      "kind": "ABSENT",
+      "factType": "NAME",
+      "position": "NONE",
+      "attributeId": "L_WITNESS",
+      "text": "Is agreement ke pahle gavah kaun hain?"
+    },
+    {
+      "id": 5,
+      "kind": "FOUND",
+      "factType": "DATE",
+      "position": "END",
+      "attributeId": "L_REVISION",
+      "text": "Rent revision date kya hai?",
+      "answer": "7 October 2026",
+      "answerCanonical": "2026-10-07",
+      "sourceSentence": "Rent revision date 7 October 2026 hai."
+    },
+    {
+      "id": 6,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "END",
+      "attributeId": "L_C_ARBITRATION",
+      "text": "Kaun sa clause arbitration process batata hai?",
+      "answer": "22.3",
+      "answerCanonical": "22.3",
+      "lookalike": "22.8",
+      "lookalikeCanonical": "22.8",
+      "sourceSentence": "Clause 22.3 arbitration process batata hai."
+    },
+    {
+      "id": 7,
+      "kind": "FOUND",
+      "factType": "DURATION",
+      "position": "MIDDLE",
+      "attributeId": "L_NOTICE",
+      "text": "Agreement khatm karne ki notice period kitni hai?",
+      "answer": "18 mahine",
+      "answerCanonical": "18m",
+      "sourceSentence": "Koi bhi party 18 mahine ki notice period dekar yeh agreement khatm kar sakta hai."
+    },
+    {
+      "id": 8,
+      "kind": "LOOKALIKE",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "L_DEDUCTION",
+      "text": "Nuksan ke liye security deposit se maximum deduction kitni hai?",
+      "answer": "4%",
+      "answerCanonical": "4",
+      "lookalike": "7%",
+      "lookalikeCanonical": "7",
+      "sourceSentence": "Nuksan ki bharpai ke liye security deposit ki 4% se zyada maximum deduction nahi ho sakti."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyAttributeId": "L_MAINT",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 247,
+      "decoyDistanceChars": 59854,
+      "actualRelativePosition": 0.0984
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1003
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "4530",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "P30",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8999
+    },
+    {
+      "id": 6,
+      "decoyAttributeId": "L_C_PETS",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 247,
+      "decoyDistanceChars": 59153,
+      "actualRelativePosition": 0.9016
+    },
+    {
+      "id": 7,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.5041
+    },
+    {
+      "id": 8,
+      "decoyAttributeId": "L_EXITPENALTY",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 357,
+      "actualRelativePosition": 0.5021
+    }
+  ]
+}

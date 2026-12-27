@@ -1,0 +1,280 @@
+{
+  "docId": "d16k-2-legal",
+  "docType": "legal",
+  "language": "hi-Latn",
+  "nominalTokens": 16000,
+  "seed": -3385901703594961450,
+  "attempt": 0,
+  "chars": 63428,
+  "estimatedTokens": 18122,
+  "facts": [
+    {
+      "attributeId": "L_C_PETS",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "19.2",
+      "canonical": "19.2",
+      "nativeDigits": false,
+      "charStart": 6584,
+      "relativePosition": 0.1038,
+      "paragraphIndex": 29,
+      "sentence": "Clause 19.2 mein premises ki pet policy hai."
+    },
+    {
+      "attributeId": "L_START",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "4 November 2026",
+      "canonical": "2026-11-04",
+      "nativeDigits": false,
+      "charStart": 6908,
+      "relativePosition": 0.1089,
+      "paragraphIndex": 31,
+      "sentence": "Is tenancy ki start date 4 November 2026 hai."
+    },
+    {
+      "attributeId": "L_C_UTILITIES",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "19.1",
+      "canonical": "19.1",
+      "nativeDigits": false,
+      "charStart": 7244,
+      "relativePosition": 0.1142,
+      "paragraphIndex": 33,
+      "sentence": "Bijli-pani ke bill ke niyam clause 19.1 mein diye gaye hain."
+    },
+    {
+      "attributeId": "L_REPAIRCAP",
+      "type": "AMOUNT",
+      "role": "NEIGHBOUR",
+      "value": "Rs 26,500",
+      "canonical": "26500",
+      "nativeDigits": false,
+      "charStart": 29890,
+      "relativePosition": 0.4712,
+      "paragraphIndex": 129,
+      "sentence": "Kunal Shah bina approval ke Rs 26,500 ki repair limit tak repair karva sakte hain."
+    },
+    {
+      "attributeId": "L_INTEREST",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "32%",
+      "canonical": "32",
+      "nativeDigits": false,
+      "charStart": 31620,
+      "relativePosition": 0.4985,
+      "paragraphIndex": 137,
+      "sentence": "Bakaya rakam par late payment interest rate 32% salana hai."
+    },
+    {
+      "attributeId": "L_ARBITRATOR",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "Sneha Kulkarni",
+      "canonical": "P07",
+      "nativeDigits": false,
+      "charStart": 31985,
+      "relativePosition": 0.5043,
+      "paragraphIndex": 139,
+      "sentence": "Koi bhi vivad sole arbitrator, Sneha Kulkarni, ko bheja jayega."
+    },
+    {
+      "attributeId": "L_TERM",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "30 mahine",
+      "canonical": "30m",
+      "nativeDigits": false,
+      "charStart": 37915,
+      "relativePosition": 0.5978,
+      "paragraphIndex": 165,
+      "sentence": "Parties ne agreement ki avdhi 30 mahine tay ki hai."
+    },
+    {
+      "attributeId": "L_AGENT",
+      "type": "NAME",
+      "role": "DECOY",
+      "value": "Gauri Kulkarni",
+      "canonical": "P09",
+      "nativeDigits": false,
+      "charStart": 50957,
+      "relativePosition": 0.8034,
+      "paragraphIndex": 220,
+      "sentence": "Yeh tenancy property agent, Gauri Kulkarni, ne tay karai."
+    },
+    {
+      "attributeId": "L_GRACE",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "33 mahine",
+      "canonical": "33m",
+      "nativeDigits": false,
+      "charStart": 57034,
+      "relativePosition": 0.8992,
+      "paragraphIndex": 246,
+      "sentence": "33 mahine ki grace period ke bhitar diye gaye rent par jurmana nahi lagta."
+    },
+    {
+      "attributeId": "L_FLATS",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "666",
+      "canonical": "666",
+      "nativeDigits": false,
+      "charStart": 57417,
+      "relativePosition": 0.9052,
+      "paragraphIndex": 248,
+      "sentence": "Society register ke anusar society mein flat kul 666 hain."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "ABSENT",
+      "factType": "AMOUNT",
+      "position": "NONE",
+      "attributeId": "L_RENT",
+      "text": "Premises ka monthly rent kitna hai?"
+    },
+    {
+      "id": 2,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "START",
+      "attributeId": "L_C_PETS",
+      "text": "Kis clause mein pet policy hai?",
+      "answer": "19.2",
+      "answerCanonical": "19.2",
+      "lookalike": "19.1",
+      "lookalikeCanonical": "19.1",
+      "sourceSentence": "Clause 19.2 mein premises ki pet policy hai."
+    },
+    {
+      "id": 3,
+      "kind": "LOOKALIKE",
+      "factType": "NAME",
+      "position": "MIDDLE",
+      "attributeId": "L_ARBITRATOR",
+      "text": "Vivadon ke liye sole arbitrator kaun hain?",
+      "answer": "Sneha Kulkarni",
+      "answerCanonical": "P07",
+      "lookalike": "Gauri Kulkarni",
+      "lookalikeCanonical": "P09",
+      "sourceSentence": "Koi bhi vivad sole arbitrator, Sneha Kulkarni, ko bheja jayega."
+    },
+    {
+      "id": 4,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "END",
+      "attributeId": "L_FLATS",
+      "text": "Society mein flat kitne hain?",
+      "answer": "666",
+      "answerCanonical": "666",
+      "sourceSentence": "Society register ke anusar society mein flat kul 666 hain."
+    },
+    {
+      "id": 5,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "END",
+      "attributeId": "L_GRACE",
+      "text": "Bina jurmane ke rent dene ki grace period kitni hai?",
+      "answer": "33 mahine",
+      "answerCanonical": "33m",
+      "lookalike": "30 mahine",
+      "lookalikeCanonical": "30m",
+      "sourceSentence": "33 mahine ki grace period ke bhitar diye gaye rent par jurmana nahi lagta."
+    },
+    {
+      "id": 6,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "L_INTEREST",
+      "text": "Bakaya rakam par late payment interest rate kitni hai?",
+      "answer": "32%",
+      "answerCanonical": "32",
+      "sourceSentence": "Bakaya rakam par late payment interest rate 32% salana hai."
+    },
+    {
+      "id": 7,
+      "kind": "ABSENT",
+      "factType": "DATE",
+      "position": "NONE",
+      "attributeId": "L_REVISION",
+      "text": "Rent revision date kya hai?"
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "DATE",
+      "position": "START",
+      "attributeId": "L_START",
+      "text": "Tenancy ki start date kya hai?",
+      "answer": "4 November 2026",
+      "answerCanonical": "2026-11-04",
+      "sourceSentence": "Is tenancy ki start date 4 November 2026 hai."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "64000",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 2,
+      "decoyAttributeId": "L_C_UTILITIES",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 660,
+      "actualRelativePosition": 0.1038
+    },
+    {
+      "id": 3,
+      "decoyAttributeId": "L_AGENT",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 79,
+      "decoyDistanceChars": 18972,
+      "actualRelativePosition": 0.5043
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.9052
+    },
+    {
+      "id": 5,
+      "decoyAttributeId": "L_TERM",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 79,
+      "decoyDistanceChars": 19119,
+      "actualRelativePosition": 0.8992
+    },
+    {
+      "id": 6,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.4985
+    },
+    {
+      "id": 7,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "2028-05-06",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1089
+    }
+  ]
+}

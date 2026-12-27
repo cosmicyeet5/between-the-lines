@@ -1,0 +1,280 @@
+{
+  "docId": "d01k-2-legal",
+  "docType": "legal",
+  "language": "hi-Latn",
+  "nominalTokens": 1000,
+  "seed": -1377993094504331291,
+  "attempt": 0,
+  "chars": 4309,
+  "estimatedTokens": 1231,
+  "facts": [
+    {
+      "attributeId": "L_GRACE",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "12 mahine",
+      "canonical": "12m",
+      "nativeDigits": false,
+      "charStart": 334,
+      "relativePosition": 0.0775,
+      "paragraphIndex": 3,
+      "sentence": "Bina jurmane ke rent dene ki grace period 12 mahine hai."
+    },
+    {
+      "attributeId": "L_MAINT",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 6,000",
+      "canonical": "6000",
+      "nativeDigits": false,
+      "charStart": 703,
+      "relativePosition": 0.1631,
+      "paragraphIndex": 5,
+      "sentence": "Gauri Kulkarni har mahine Rs 6,000 ka maintenance charge denge."
+    },
+    {
+      "attributeId": "L_LOCKIN",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "13 mahine",
+      "canonical": "13m",
+      "nativeDigits": false,
+      "charStart": 1525,
+      "relativePosition": 0.3539,
+      "paragraphIndex": 9,
+      "sentence": "Koi bhi party 13 mahine ki lock-in period ke dauran yeh agreement khatm nahi kar sakta."
+    },
+    {
+      "attributeId": "L_INCREASE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "51%",
+      "canonical": "51",
+      "nativeDigits": false,
+      "charStart": 1889,
+      "relativePosition": 0.4384,
+      "paragraphIndex": 11,
+      "sentence": "Har sal rent 51% ki annual rent increase se badhega."
+    },
+    {
+      "attributeId": "L_RENEWAL",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "7 September 2027",
+      "canonical": "2027-09-07",
+      "nativeDigits": false,
+      "charStart": 2251,
+      "relativePosition": 0.5224,
+      "paragraphIndex": 13,
+      "sentence": "Renewal ki notice dusre party tak renewal ki last date 7 September 2027 tak pahunchni chahiye."
+    },
+    {
+      "attributeId": "L_TANK",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "2,151",
+      "canonical": "2151",
+      "nativeDigits": false,
+      "charStart": 3428,
+      "relativePosition": 0.7955,
+      "paragraphIndex": 18,
+      "sentence": "Upar ki tanki mein 2,151 litre ki water storage capacity hai."
+    },
+    {
+      "attributeId": "L_START",
+      "type": "DATE",
+      "role": "DECOY",
+      "value": "5 September 2027",
+      "canonical": "2027-09-05",
+      "nativeDigits": false,
+      "charStart": 3563,
+      "relativePosition": 0.8269,
+      "paragraphIndex": 19,
+      "sentence": "Is tenancy ki start date 5 September 2027 hai."
+    },
+    {
+      "attributeId": "L_C_SUBLET",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "7.5",
+      "canonical": "7.5",
+      "nativeDigits": false,
+      "charStart": 3660,
+      "relativePosition": 0.8494,
+      "paragraphIndex": 20,
+      "sentence": "Subletting ke niyam clause 7.5 mein diye gaye hain."
+    },
+    {
+      "attributeId": "L_NOTARY",
+      "type": "NAME",
+      "role": "NEIGHBOUR",
+      "value": "Harini Reddy",
+      "canonical": "P27",
+      "nativeDigits": false,
+      "charStart": 3768,
+      "relativePosition": 0.8744,
+      "paragraphIndex": 21,
+      "sentence": "Is agreement ka verification iska verification karne wale notary, Harini Reddy, ne kiya."
+    },
+    {
+      "attributeId": "L_C_TERMINATION",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "7.9",
+      "canonical": "7.9",
+      "nativeDigits": false,
+      "charStart": 4206,
+      "relativePosition": 0.9761,
+      "paragraphIndex": 23,
+      "sentence": "Termination ke niyam clause 7.9 mein diye gaye hain."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "START",
+      "attributeId": "L_GRACE",
+      "text": "Bina jurmane ke rent dene ki grace period kitni hai?",
+      "answer": "12 mahine",
+      "answerCanonical": "12m",
+      "lookalike": "13 mahine",
+      "lookalikeCanonical": "13m",
+      "sourceSentence": "Bina jurmane ke rent dene ki grace period 12 mahine hai."
+    },
+    {
+      "id": 2,
+      "kind": "LOOKALIKE",
+      "factType": "DATE",
+      "position": "MIDDLE",
+      "attributeId": "L_RENEWAL",
+      "text": "Written notice dene ke liye renewal ki last date kya hai?",
+      "answer": "7 September 2027",
+      "answerCanonical": "2027-09-07",
+      "lookalike": "5 September 2027",
+      "lookalikeCanonical": "2027-09-05",
+      "sourceSentence": "Renewal ki notice dusre party tak renewal ki last date 7 September 2027 tak pahunchni chahiye."
+    },
+    {
+      "id": 3,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "MIDDLE",
+      "attributeId": "L_INCREASE",
+      "text": "Annual rent increase kitni hai?",
+      "answer": "51%",
+      "answerCanonical": "51",
+      "sourceSentence": "Har sal rent 51% ki annual rent increase se badhega."
+    },
+    {
+      "id": 4,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "END",
+      "attributeId": "L_C_TERMINATION",
+      "text": "Kis clause mein termination ke niyam hain?",
+      "answer": "7.9",
+      "answerCanonical": "7.9",
+      "lookalike": "7.5",
+      "lookalikeCanonical": "7.5",
+      "sourceSentence": "Termination ke niyam clause 7.9 mein diye gaye hain."
+    },
+    {
+      "id": 5,
+      "kind": "ABSENT",
+      "factType": "AMOUNT",
+      "position": "NONE",
+      "attributeId": "L_DEPOSIT",
+      "text": "Security deposit kitni hai?"
+    },
+    {
+      "id": 6,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "START",
+      "attributeId": "L_MAINT",
+      "text": "Har mahine ka maintenance charge kitna hai?",
+      "answer": "Rs 6,000",
+      "answerCanonical": "6000",
+      "sourceSentence": "Gauri Kulkarni har mahine Rs 6,000 ka maintenance charge denge."
+    },
+    {
+      "id": 7,
+      "kind": "ABSENT",
+      "factType": "NAME",
+      "position": "NONE",
+      "attributeId": "L_WITNESS",
+      "text": "Is agreement ke pahle gavah kaun hain?"
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "END",
+      "attributeId": "L_TANK",
+      "text": "Upar ki tanki ki water storage capacity kitne litre hai?",
+      "answer": "2,151",
+      "answerCanonical": "2151",
+      "sourceSentence": "Upar ki tanki mein 2,151 litre ki water storage capacity hai."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyAttributeId": "L_LOCKIN",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 4,
+      "decoyDistanceChars": 1191,
+      "actualRelativePosition": 0.0775
+    },
+    {
+      "id": 2,
+      "decoyAttributeId": "L_START",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 4,
+      "decoyDistanceChars": 1312,
+      "actualRelativePosition": 0.5224
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.4384
+    },
+    {
+      "id": 4,
+      "decoyAttributeId": "L_C_SUBLET",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 546,
+      "actualRelativePosition": 0.9761
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "61000",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 6,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1631
+    },
+    {
+      "id": 7,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "P13",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.7955
+    }
+  ]
+}

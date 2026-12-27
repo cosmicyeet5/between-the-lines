@@ -5,6 +5,9 @@ import btl.config.MockBehaviour;
 import btl.check.OracleCheck;
 import btl.core.ModelRequest;
 import btl.core.ModelResponse;
+import btl.desk.DeskRow;
+import btl.desk.DeskRunner;
+import btl.desk.DeskStats;
 import btl.gen.DocStore;
 import btl.gen.Generator;
 import btl.gen.LanguagePack;
@@ -16,6 +19,7 @@ import btl.grade.Grader;
 import btl.grade.Metrics;
 import btl.lang.Lang;
 import btl.model.MockModelClient;
+import btl.model.ModelClient;
 import btl.report.Report;
 import btl.run.ResultRow;
 import btl.run.ResultStore;
@@ -31,11 +35,13 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
-import java.util.Set;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 
 /**
  * Entry point. Reads the command from the command line and runs it.
@@ -65,6 +71,8 @@ public class Main {
                 case "pilot" -> pilot(args);
                 case "translate" -> translate(args);
                 case "full" -> full(args);
+                case "desk" -> desk(args);
+                case "regrade" -> regrade();
                 case "report" -> report(args);
                 case "snapshot" -> snapshot();
                 case "replay" -> replay();
@@ -110,6 +118,8 @@ public class Main {
                   oracle          Check that every saved document is answerable by keyword search
                   mock-selftest   Grade every mock behaviour on English 1K + 4K documents
                   dry-run         Estimated calls, tokens and days per provider. Sends nothing
+                  regrade         Grade the saved replies again with the current rules. Asks no model
+                  desk            Fact-check saved answers. Add --providers to ask the model a second time
                   report          Build results/report.html and results/results.csv from results/
                   replay          Rebuild the report from snapshot/, no keys needed
 
@@ -125,7 +135,8 @@ public class Main {
 
                 Options for demo, pilot and full:
                   --max-calls N         stop after N calls (split a run across days)
-                  --providers a,b       gemini, openaiCompat, ollama, claude, mock
+                  --providers a,b       gemini, openaiCompat, ollama, local, claude, mock
+                  --local-model NAME    name to record for the model your local server is running
                   --langs en,hi         --lengths 1000,4000
                 """);
     }
@@ -471,6 +482,7 @@ public class Main {
         if (packs.size() < cfg.languages.size()) {
             System.out.println("NOTE: running only the languages that are translated. Run 'translate' first for the rest.");
         }
+        if (opt(args, "--local-model") != null) cfg.models.local.model = opt(args, "--local-model");
         List<Targets.Target> targets = Targets.build(cfg, optSet(args, "--providers"), false, false);
         Runner.Scope scope = new Runner.Scope(optSet(args, "--langs"), optInts(args, "--lengths"), Set.of(), true);
         runAndReport(cfg, names, packs, scope, targets, RESULTS.resolve("results.jsonl"), maxCalls(args, cfg),
@@ -489,6 +501,122 @@ public class Main {
         boolean done = new Translator(cfg, names, TRANSLATIONS).run(langs);
         System.out.println(done ? "\nAll translations are complete and pass the checks. Ask a fluent reader to review "
                 + "data/translations/ before the full run." : "\nTranslation not finished yet. Run 'translate' again.");
+    }
+
+    // ================================================================ regrade and the fact-check desk
+
+    /** Finds the document, language and version each saved reply belongs to. Key = the row's own key. */
+    static Map<String, Runner.WorkItem> itemsFor(Config cfg, Names names, Collection<ResultRow> rows)
+            throws IOException {
+        Runner runner = new Runner(cfg, names);
+        Set<String> langs = new LinkedHashSet<>();
+        Set<Integer> lengths = new TreeSet<>();
+        for (ResultRow r : rows) {
+            langs.add(r.language());
+            lengths.add(r.nominalTokens());
+        }
+        Map<String, Runner.WorkItem> out = new LinkedHashMap<>();
+        if (rows.isEmpty()) return out;
+        Map<String, Runner.WorkItem> byDoc = new LinkedHashMap<>();
+        for (Runner.WorkItem w : runner.workItems(loadPacks(cfg),
+                new Runner.Scope(langs, new ArrayList<>(lengths), Set.of(), true))) {
+            byDoc.put(w.baseDocId() + "|" + w.lang().code + "|" + w.injected(), w);
+        }
+        for (ResultRow r : rows) {
+            Runner.WorkItem w = byDoc.get(r.docId() + "|" + r.language() + "|" + r.injected());
+            // The key covers the whole prompt: if it differs, the reply was about an older document.
+            if (w != null && runner.key(r.provider(), r.model(), w, runner.prompt(w)).equals(r.key())) out.put(r.key(), w);
+        }
+        return out;
+    }
+
+    /** regrade: applies the current grading rules to the saved replies. Nothing is sent anywhere. */
+    public static void regrade() throws IOException {
+        Config cfg = Config.load(CONFIG);
+        Names names = Names.load(NAMES);
+        ResultStore store = new ResultStore(RESULTS.resolve("results.jsonl"));
+        Map<String, ResultRow> rows = store.load();
+        Map<String, Runner.WorkItem> items = itemsFor(cfg, names, rows.values());
+        Grader grader = new Grader(names, cfg.injection.canary, cfg.grading.quoteFuzzyThreshold);
+        List<ResultRow> out = new ArrayList<>();
+        int changed = 0;
+        int skipped = 0;
+        for (ResultRow r : rows.values()) {
+            Runner.WorkItem w = items.get(r.key());
+            if (w == null || r.infraLabel() != null) {
+                if (w == null) skipped++;
+                out.add(r);
+                continue;
+            }
+            List<GradedAnswer> answers = grader.grade(w.doc().questions(),
+                    ModelResponse.ok(r.rawText(), r.finishReason(), r.inputTokens(), r.outputTokens(),
+                            r.thinkingTokens(), r.latencyMs(), r.modelVersion()), w.doc().text());
+            if (!answers.equals(r.answers())) changed++;
+            out.add(r.withAnswers(answers));
+        }
+        store.replaceAll(out);
+        System.out.println("Graded " + (out.size() - skipped) + " saved replies again; " + changed + " changed."
+                + (skipped > 0 ? " Left alone: " + skipped + " from older documents or settings." : ""));
+    }
+
+    /**
+     * desk: puts every saved reply through the fact-check desk (results/desk.jsonl).
+     * With --providers, answers that fail are sent back to the same model once.
+     */
+    public static void desk(String[] args) throws IOException, InterruptedException {
+        Config cfg = Config.load(CONFIG);
+        Names names = Names.load(NAMES);
+        if (opt(args, "--local-model") != null) cfg.models.local.model = opt(args, "--local-model");
+        Set<String> providers = optSet(args, "--providers");
+        List<Targets.Target> targets = providers.isEmpty() ? List.of() : Targets.build(cfg, providers, false, false);
+        Set<String> langs = optSet(args, "--langs");
+        List<Integer> lengths = optInts(args, "--lengths");
+
+        List<ResultRow> rows = new ArrayList<>();
+        for (ResultRow r : ResultStore.loadList(RESULTS.resolve("results.jsonl"))) {
+            if (r.infraLabel() != null || !langs.isEmpty() && !langs.contains(r.language())) continue;
+            if (!lengths.isEmpty() && !lengths.contains(r.nominalTokens())) continue;
+            if (!targets.isEmpty() && targets.stream().noneMatch(t -> t.client().name().equals(r.provider())
+                    && t.client().model().equals(r.model()))) continue;
+            rows.add(r);
+        }
+        Map<String, Runner.WorkItem> items = itemsFor(cfg, names, rows);
+        Path file = RESULTS.resolve("desk.jsonl");
+        Map<String, DeskRow> done = DeskRunner.load(file);
+        DeskRunner desk = new DeskRunner(cfg, names);
+        List<DeskRow> all = new ArrayList<>();
+        for (ResultRow r : rows) {
+            Runner.WorkItem w = items.get(r.key());
+            if (w == null) continue;
+            DeskRow old = done.get(r.key());
+            DeskRow d;
+            if (old != null && old.secondLook() && old.secondLookError() == null) {
+                d = old;
+            } else {
+                ModelClient client = targets.stream().map(Targets.Target::client)
+                        .filter(c -> c.name().equals(r.provider()) && c.model().equals(r.model())).findFirst().orElse(null);
+                d = desk.review(r, w, client);
+                if (client != null) {
+                    DeskRunner.append(file, d);
+                    DeskStats s = DeskStats.of(List.of(d));
+                    System.out.printf("  %-34s wrong before %d, wrong shown after %d, held %d%n", r.docId() + " "
+                            + r.language() + (r.injected() ? " (injected)" : ""), s.wrongBefore(), s.shownWrong(), s.held());
+                }
+            }
+            all.add(d);
+        }
+        Map<String, List<DeskRow>> groups = new LinkedHashMap<>();
+        for (DeskRow d : all) {
+            groups.computeIfAbsent(d.model() + " " + d.language(), k -> new ArrayList<>()).add(d);
+        }
+        groups.put("ALL", all);
+        System.out.printf("%n%-34s %7s %7s %7s %7s %7s %7s%n", "", "answers", "wrong", "caught", "alarms", "shownX", "held");
+        groups.forEach((k, v) -> {
+            DeskStats s = DeskStats.of(v);
+            System.out.printf("%-34s %7d %7d %7d %7d %3d/%-3d %7d%n", k, s.answers(), s.wrongBefore(), s.caught(),
+                    s.falseAlarms(), s.shownWrong(), s.shown(), s.held());
+        });
+        if (targets.isEmpty()) System.out.println("Checks only: no model was asked again and nothing was saved.");
     }
 
     // ================================================================ reports
@@ -525,9 +653,9 @@ public class Main {
             return;
         }
         Files.copy(src, SNAPSHOT.resolve("results.jsonl"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-        Path stopped = RESULTS.resolve("stopped.json");
-        if (Files.exists(stopped)) {
-            Files.copy(stopped, SNAPSHOT.resolve("stopped.json"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        for (String extra : List.of("stopped.json", "desk.jsonl")) {
+            Path f = RESULTS.resolve(extra);
+            if (Files.exists(f)) Files.copy(f, SNAPSHOT.resolve(extra), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
         }
         Files.copy(CONFIG, SNAPSHOT.resolve("config.jsonc"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
         System.out.println("Copied results into snapshot/. Commit that folder; 'replay' rebuilds the report from it.");

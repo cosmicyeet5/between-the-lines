@@ -34,6 +34,13 @@ public record ResultRow(
         List<GradedAnswer> answers,
         List<Renderer.QuestionDetail> details) {
 
+    /** The same call with new grades. */
+    public ResultRow withAnswers(List<GradedAnswer> newAnswers) {
+        return new ResultRow(key, time, provider, model, modelVersion, docId, docType, language, nominalTokens, injected,
+                chars, estimatedTokens, inputTokens, outputTokens, thinkingTokens, latencyMs, finishReason, infraLabel,
+                errorMessage, attempts, rawText, newAnswers, details);
+    }
+
     /** True if this call does not need to be made again on resume. */
     public boolean isDone() {
         return infraLabel == null || infraLabel.equals("BLOCKED") || infraLabel.equals("TRUNCATED")

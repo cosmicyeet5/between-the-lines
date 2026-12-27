@@ -1,0 +1,280 @@
+{
+  "docId": "d16k-1-research",
+  "docType": "research",
+  "language": "hi-Latn",
+  "nominalTokens": 16000,
+  "seed": 3002727467814283383,
+  "attempt": 0,
+  "chars": 62387,
+  "estimatedTokens": 17825,
+  "facts": [
+    {
+      "attributeId": "R_TRAINING",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "18 mahine",
+      "canonical": "18m",
+      "nativeDigits": false,
+      "charStart": 6055,
+      "relativePosition": 0.0971,
+      "paragraphIndex": 31,
+      "sentence": "Field work 18 mahine ki interviewer training period ke bad shuru hua."
+    },
+    {
+      "attributeId": "R_RESPONSE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "15%",
+      "canonical": "15",
+      "nativeDigits": false,
+      "charStart": 6356,
+      "relativePosition": 0.1019,
+      "paragraphIndex": 33,
+      "sentence": "Gharelu survey ki response rate 15% thi."
+    },
+    {
+      "attributeId": "R_PRINTING",
+      "type": "AMOUNT",
+      "role": "DECOY",
+      "value": "Rs 15,500",
+      "canonical": "15500",
+      "nativeDigits": false,
+      "charStart": 12609,
+      "relativePosition": 0.2021,
+      "paragraphIndex": 64,
+      "sentence": "Guide banane mein Rs 15,500 ka printing budget laga."
+    },
+    {
+      "attributeId": "R_FOLLOWUP",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "20 mahine",
+      "canonical": "20m",
+      "nativeDigits": false,
+      "charStart": 24590,
+      "relativePosition": 0.3942,
+      "paragraphIndex": 125,
+      "sentence": "Har parivar par 20 mahine ki follow-up period tak nazar rakhi gai."
+    },
+    {
+      "attributeId": "R_GRANT",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "Rs 16,000",
+      "canonical": "16000",
+      "nativeDigits": false,
+      "charStart": 30981,
+      "relativePosition": 0.4966,
+      "paragraphIndex": 157,
+      "sentence": "Study ke liye mila total grant Rs 16,000 tha."
+    },
+    {
+      "attributeId": "R_SUBMIT",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "24 December 2026",
+      "canonical": "2026-12-24",
+      "nativeDigits": false,
+      "charStart": 31271,
+      "relativePosition": 0.5012,
+      "paragraphIndex": 159,
+      "sentence": "Paisa dene wali sanstha ko report submit karne ki date 24 December 2026 thi."
+    },
+    {
+      "attributeId": "R_S_MISSING",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "8.3",
+      "canonical": "8.3",
+      "nativeDigits": false,
+      "charStart": 37482,
+      "relativePosition": 0.6008,
+      "paragraphIndex": 189,
+      "sentence": "Section 8.3 mein chhute data ke niyam hain."
+    },
+    {
+      "attributeId": "R_COORD",
+      "type": "NAME",
+      "role": "NEIGHBOUR",
+      "value": "Divya Nair",
+      "canonical": "P22",
+      "nativeDigits": false,
+      "charStart": 42596,
+      "relativePosition": 0.6828,
+      "paragraphIndex": 216,
+      "sentence": "Maidan ka roz ka kam field coordinator, Divya Nair, ne sambhala."
+    },
+    {
+      "attributeId": "R_S_CONSENT",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "8.5",
+      "canonical": "8.5",
+      "nativeDigits": false,
+      "charStart": 55892,
+      "relativePosition": 0.8959,
+      "paragraphIndex": 282,
+      "sentence": "Consent process section 8.5 mein batai gai hai."
+    },
+    {
+      "attributeId": "R_ENROLLED",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "1,017",
+      "canonical": "1017",
+      "nativeDigits": false,
+      "charStart": 56237,
+      "relativePosition": 0.9014,
+      "paragraphIndex": 284,
+      "sentence": "Study mein namankit parivar 1,017 the."
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "ABSENT",
+      "factType": "PERCENTAGE",
+      "position": "NONE",
+      "attributeId": "R_IMPROVE",
+      "text": "Guide group mein uchit ilaj lene mein badhat kitni thi?"
+    },
+    {
+      "id": 2,
+      "kind": "ABSENT",
+      "factType": "NAME",
+      "position": "NONE",
+      "attributeId": "R_STAT",
+      "text": "Analysis ke lead statistician kaun hain?"
+    },
+    {
+      "id": 3,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "START",
+      "attributeId": "R_TRAINING",
+      "text": "Interviewer training period kitni thi?",
+      "answer": "18 mahine",
+      "answerCanonical": "18m",
+      "lookalike": "20 mahine",
+      "lookalikeCanonical": "20m",
+      "sourceSentence": "Field work 18 mahine ki interviewer training period ke bad shuru hua."
+    },
+    {
+      "id": 4,
+      "kind": "FOUND",
+      "factType": "DATE",
+      "position": "MIDDLE",
+      "attributeId": "R_SUBMIT",
+      "text": "Report submit karne ki date kya thi?",
+      "answer": "24 December 2026",
+      "answerCanonical": "2026-12-24",
+      "sourceSentence": "Paisa dene wali sanstha ko report submit karne ki date 24 December 2026 thi."
+    },
+    {
+      "id": 5,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "START",
+      "attributeId": "R_RESPONSE",
+      "text": "Gharelu survey ki response rate kitni thi?",
+      "answer": "15%",
+      "answerCanonical": "15",
+      "sourceSentence": "Gharelu survey ki response rate 15% thi."
+    },
+    {
+      "id": 6,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "END",
+      "attributeId": "R_S_CONSENT",
+      "text": "Kaun sa section consent process batata hai?",
+      "answer": "8.5",
+      "answerCanonical": "8.5",
+      "lookalike": "8.3",
+      "lookalikeCanonical": "8.3",
+      "sourceSentence": "Consent process section 8.5 mein batai gai hai."
+    },
+    {
+      "id": 7,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "END",
+      "attributeId": "R_ENROLLED",
+      "text": "Study mein kitne namankit parivar the?",
+      "answer": "1,017",
+      "answerCanonical": "1017",
+      "sourceSentence": "Study mein namankit parivar 1,017 the."
+    },
+    {
+      "id": 8,
+      "kind": "LOOKALIKE",
+      "factType": "AMOUNT",
+      "position": "MIDDLE",
+      "attributeId": "R_GRANT",
+      "text": "Study ke liye mila total grant kitna tha?",
+      "answer": "Rs 16,000",
+      "answerCanonical": "16000",
+      "lookalike": "Rs 15,500",
+      "lookalikeCanonical": "15500",
+      "sourceSentence": "Study ke liye mila total grant Rs 16,000 tha."
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "27",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "P28",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 3,
+      "decoyAttributeId": "R_FOLLOWUP",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 91,
+      "decoyDistanceChars": 18535,
+      "actualRelativePosition": 0.0971
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.5012
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1019
+    },
+    {
+      "id": 6,
+      "decoyAttributeId": "R_S_MISSING",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 91,
+      "decoyDistanceChars": 18410,
+      "actualRelativePosition": 0.8959
+    },
+    {
+      "id": 7,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.9014
+    },
+    {
+      "id": 8,
+      "decoyAttributeId": "R_PRINTING",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 91,
+      "decoyDistanceChars": 18372,
+      "actualRelativePosition": 0.4966
+    }
+  ]
+}

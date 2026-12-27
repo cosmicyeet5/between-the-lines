@@ -1,0 +1,280 @@
+{
+  "docId": "d16k-3-research",
+  "docType": "research",
+  "language": "hi",
+  "nominalTokens": 16000,
+  "seed": -8501071490346397213,
+  "attempt": 0,
+  "chars": 56172,
+  "estimatedTokens": 22469,
+  "facts": [
+    {
+      "attributeId": "R_DATAEND",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "२ जुलाई २०२८",
+      "canonical": "2028-07-02",
+      "nativeDigits": true,
+      "charStart": 5599,
+      "relativePosition": 0.0997,
+      "paragraphIndex": 31,
+      "sentence": "मैदानी काम डेटा संग्रह समाप्ति तिथि, २ जुलाई २०२८, को रुक गया।"
+    },
+    {
+      "attributeId": "R_IMPROVE",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "29%",
+      "canonical": "29",
+      "nativeDigits": false,
+      "charStart": 5861,
+      "relativePosition": 0.1043,
+      "paragraphIndex": 33,
+      "sentence": "गाइड समूह में उचित इलाज लेने में बढ़त 29% थी।"
+    },
+    {
+      "attributeId": "R_SUBMIT",
+      "type": "DATE",
+      "role": "DECOY",
+      "value": "6 जुलाई 2028",
+      "canonical": "2028-07-06",
+      "nativeDigits": false,
+      "charStart": 5948,
+      "relativePosition": 0.1059,
+      "paragraphIndex": 34,
+      "sentence": "रिपोर्ट पैसा देने वाली संस्था को रिपोर्ट जमा करने की तिथि, 6 जुलाई 2028, पर भेजी गई।"
+    },
+    {
+      "attributeId": "R_S_CONSENT",
+      "type": "CLAUSE_NUMBER",
+      "role": "TARGET",
+      "value": "१३.५",
+      "canonical": "13.5",
+      "nativeDigits": true,
+      "charStart": 27930,
+      "relativePosition": 0.4972,
+      "paragraphIndex": 156,
+      "sentence": "सहमति प्रक्रिया अनुभाग १३.५ में बताई गई है।"
+    },
+    {
+      "attributeId": "R_SCREENED",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "3,173",
+      "canonical": "3173",
+      "nativeDigits": false,
+      "charStart": 28208,
+      "relativePosition": 0.5022,
+      "paragraphIndex": 158,
+      "sentence": "साहित्य खोज में समीक्षकों के जाँचे गए रिकॉर्ड की संख्या 3,173 रही।"
+    },
+    {
+      "attributeId": "R_S_ADVERSE",
+      "type": "CLAUSE_NUMBER",
+      "role": "DECOY",
+      "value": "13.1",
+      "canonical": "13.1",
+      "nativeDigits": false,
+      "charStart": 28498,
+      "relativePosition": 0.5073,
+      "paragraphIndex": 160,
+      "sentence": "अनुभाग 13.1 में प्रतिकूल घटना रिपोर्टिंग का तरीका है।"
+    },
+    {
+      "attributeId": "R_RETENTION",
+      "type": "DURATION",
+      "role": "DECOY",
+      "value": "55 दिन",
+      "canonical": "55d",
+      "nativeDigits": false,
+      "charStart": 33597,
+      "relativePosition": 0.5981,
+      "paragraphIndex": 189,
+      "sentence": "अध्ययन समाप्त होने के बाद डेटा रखने की अवधि 55 दिन है।"
+    },
+    {
+      "attributeId": "R_PI",
+      "type": "NAME",
+      "role": "NEIGHBOUR",
+      "value": "ईशा मेहता",
+      "canonical": "P16",
+      "nativeDigits": false,
+      "charStart": 33914,
+      "relativePosition": 0.6038,
+      "paragraphIndex": 191,
+      "sentence": "अध्ययन के मुख्य शोधकर्ता ईशा मेहता हैं।"
+    },
+    {
+      "attributeId": "R_FOLLOWUP",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "५८ दिन",
+      "canonical": "58d",
+      "nativeDigits": true,
+      "charStart": 50500,
+      "relativePosition": 0.899,
+      "paragraphIndex": 282,
+      "sentence": "हर परिवार पर ५८ दिन की फ़ॉलो-अप अवधि तक नज़र रखी गई।"
+    },
+    {
+      "attributeId": "R_PRINTING",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "₹८७,०००",
+      "canonical": "87000",
+      "nativeDigits": true,
+      "charStart": 50754,
+      "relativePosition": 0.9035,
+      "paragraphIndex": 284,
+      "sentence": "गाइड का छपाई बजट ₹८७,००० था।"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "ABSENT",
+      "factType": "PERCENTAGE",
+      "position": "NONE",
+      "attributeId": "R_DROPOUT",
+      "text": "पहले सर्वे और फ़ॉलो-अप के बीच छोड़ने की दर कितनी थी?"
+    },
+    {
+      "id": 2,
+      "kind": "LOOKALIKE",
+      "factType": "DATE",
+      "position": "START",
+      "attributeId": "R_DATAEND",
+      "text": "डेटा संग्रह समाप्ति तिथि क्या थी?",
+      "answer": "२ जुलाई २०२८",
+      "answerCanonical": "2028-07-02",
+      "lookalike": "6 जुलाई 2028",
+      "lookalikeCanonical": "2028-07-06",
+      "sourceSentence": "मैदानी काम डेटा संग्रह समाप्ति तिथि, २ जुलाई २०२८, को रुक गया।"
+    },
+    {
+      "id": 3,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "END",
+      "attributeId": "R_PRINTING",
+      "text": "गाइड का छपाई बजट कितना था?",
+      "answer": "₹८७,०००",
+      "answerCanonical": "87000",
+      "sourceSentence": "गाइड का छपाई बजट ₹८७,००० था।"
+    },
+    {
+      "id": 4,
+      "kind": "LOOKALIKE",
+      "factType": "CLAUSE_NUMBER",
+      "position": "MIDDLE",
+      "attributeId": "R_S_CONSENT",
+      "text": "कौन सा अनुभाग सहमति प्रक्रिया बताता है?",
+      "answer": "१३.५",
+      "answerCanonical": "13.5",
+      "lookalike": "13.1",
+      "lookalikeCanonical": "13.1",
+      "sourceSentence": "सहमति प्रक्रिया अनुभाग १३.५ में बताई गई है।"
+    },
+    {
+      "id": 5,
+      "kind": "ABSENT",
+      "factType": "NAME",
+      "position": "NONE",
+      "attributeId": "R_REVIEWER",
+      "text": "रिपोर्ट के बाहरी समीक्षक कौन हैं?"
+    },
+    {
+      "id": 6,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "START",
+      "attributeId": "R_IMPROVE",
+      "text": "गाइड समूह में उचित इलाज लेने में बढ़त कितनी थी?",
+      "answer": "29%",
+      "answerCanonical": "29",
+      "sourceSentence": "गाइड समूह में उचित इलाज लेने में बढ़त 29% थी।"
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "DURATION",
+      "position": "END",
+      "attributeId": "R_FOLLOWUP",
+      "text": "हर परिवार की फ़ॉलो-अप अवधि कितनी थी?",
+      "answer": "५८ दिन",
+      "answerCanonical": "58d",
+      "lookalike": "55 दिन",
+      "lookalikeCanonical": "55d",
+      "sourceSentence": "हर परिवार पर ५८ दिन की फ़ॉलो-अप अवधि तक नज़र रखी गई।"
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "SAMPLE_SIZE",
+      "position": "MIDDLE",
+      "attributeId": "R_SCREENED",
+      "text": "साहित्य खोज के दौरान कितने जाँचे गए रिकॉर्ड थे?",
+      "answer": "3,173",
+      "answerCanonical": "3173",
+      "sourceSentence": "साहित्य खोज में समीक्षकों के जाँचे गए रिकॉर्ड की संख्या 3,173 रही।"
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "4",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 2,
+      "decoyAttributeId": "R_SUBMIT",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 349,
+      "actualRelativePosition": 0.0997
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.9035
+    },
+    {
+      "id": 4,
+      "decoyAttributeId": "R_S_ADVERSE",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 2,
+      "decoyDistanceChars": 568,
+      "actualRelativePosition": 0.4972
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "P33",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 6,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.1043
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "R_RETENTION",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 91,
+      "decoyDistanceChars": 16903,
+      "actualRelativePosition": 0.899
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.5022
+    }
+  ]
+}

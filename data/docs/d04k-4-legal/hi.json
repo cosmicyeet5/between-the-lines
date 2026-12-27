@@ -1,0 +1,280 @@
+{
+  "docId": "d04k-4-legal",
+  "docType": "legal",
+  "language": "hi",
+  "nominalTokens": 4000,
+  "seed": -840122428345574117,
+  "attempt": 0,
+  "chars": 14111,
+  "estimatedTokens": 5644,
+  "facts": [
+    {
+      "attributeId": "L_C_UTILITIES",
+      "type": "CLAUSE_NUMBER",
+      "role": "NEIGHBOUR",
+      "value": "11.5",
+      "canonical": "11.5",
+      "nativeDigits": false,
+      "charStart": 612,
+      "relativePosition": 0.0434,
+      "paragraphIndex": 4,
+      "sentence": "बिजली-पानी के बिल के नियम खंड 11.5 में दिए गए हैं।"
+    },
+    {
+      "attributeId": "L_END",
+      "type": "DATE",
+      "role": "TARGET",
+      "value": "11 मई 2028",
+      "canonical": "2028-05-11",
+      "nativeDigits": false,
+      "charStart": 1389,
+      "relativePosition": 0.0984,
+      "paragraphIndex": 8,
+      "sentence": "यह किरायेदारी अपनी समाप्ति तिथि, 11 मई 2028, को ख़त्म होगी।"
+    },
+    {
+      "attributeId": "L_LATEFEE",
+      "type": "AMOUNT",
+      "role": "TARGET",
+      "value": "₹20,500",
+      "canonical": "20500",
+      "nativeDigits": false,
+      "charStart": 1679,
+      "relativePosition": 0.119,
+      "paragraphIndex": 10,
+      "sentence": "किराए की हर देर से दी गई किस्त पर विलंब शुल्क ₹20,500 है।"
+    },
+    {
+      "attributeId": "L_INSPECTION",
+      "type": "DATE",
+      "role": "DECOY",
+      "value": "7 मई 2028",
+      "canonical": "2028-05-07",
+      "nativeDigits": false,
+      "charStart": 5525,
+      "relativePosition": 0.3915,
+      "paragraphIndex": 28,
+      "sentence": "पहली निरीक्षण तिथि 7 मई 2028 तय की गई है।"
+    },
+    {
+      "attributeId": "L_TANK",
+      "type": "SAMPLE_SIZE",
+      "role": "DECOY",
+      "value": "257",
+      "canonical": "257",
+      "nativeDigits": false,
+      "charStart": 6936,
+      "relativePosition": 0.4915,
+      "paragraphIndex": 35,
+      "sentence": "ऊपर की टंकी की पानी भंडारण क्षमता 257 लीटर है।"
+    },
+    {
+      "attributeId": "L_FLATS",
+      "type": "SAMPLE_SIZE",
+      "role": "TARGET",
+      "value": "527",
+      "canonical": "527",
+      "nativeDigits": false,
+      "charStart": 7217,
+      "relativePosition": 0.5114,
+      "paragraphIndex": 37,
+      "sentence": "सोसायटी में फ्लैट की संख्या 527 है।"
+    },
+    {
+      "attributeId": "L_LOCKIN",
+      "type": "DURATION",
+      "role": "TARGET",
+      "value": "२५ दिन",
+      "canonical": "25d",
+      "nativeDigits": true,
+      "charStart": 7503,
+      "relativePosition": 0.5317,
+      "paragraphIndex": 39,
+      "sentence": "इस समझौते की लॉक-इन अवधि २५ दिन है।"
+    },
+    {
+      "attributeId": "L_AGENT",
+      "type": "NAME",
+      "role": "DECOY",
+      "value": "भावना शाह",
+      "canonical": "P15",
+      "nativeDigits": false,
+      "charStart": 8823,
+      "relativePosition": 0.6253,
+      "paragraphIndex": 46,
+      "sentence": "यह किरायेदारी तय कराने वाले प्रॉपर्टी एजेंट भावना शाह हैं।"
+    },
+    {
+      "attributeId": "L_INTEREST",
+      "type": "PERCENTAGE",
+      "role": "TARGET",
+      "value": "११%",
+      "canonical": "11",
+      "nativeDigits": true,
+      "charStart": 12386,
+      "relativePosition": 0.8778,
+      "paragraphIndex": 64,
+      "sentence": "बकाया रकम पर विलंब ब्याज दर ११% सालाना है।"
+    },
+    {
+      "attributeId": "L_NOTARY",
+      "type": "NAME",
+      "role": "TARGET",
+      "value": "कुणाल शाह",
+      "canonical": "P14",
+      "nativeDigits": false,
+      "charStart": 12673,
+      "relativePosition": 0.8981,
+      "paragraphIndex": 66,
+      "sentence": "इस समझौते का सत्यापन करने वाले नोटरी कुणाल शाह हैं।"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "kind": "LOOKALIKE",
+      "factType": "DATE",
+      "position": "START",
+      "attributeId": "L_END",
+      "text": "किरायेदारी की समाप्ति तिथि क्या है?",
+      "answer": "11 मई 2028",
+      "answerCanonical": "2028-05-11",
+      "lookalike": "7 मई 2028",
+      "lookalikeCanonical": "2028-05-07",
+      "sourceSentence": "यह किरायेदारी अपनी समाप्ति तिथि, 11 मई 2028, को ख़त्म होगी।"
+    },
+    {
+      "id": 2,
+      "kind": "ABSENT",
+      "factType": "AMOUNT",
+      "position": "NONE",
+      "attributeId": "L_RENT",
+      "text": "परिसर का मासिक किराया कितना है?"
+    },
+    {
+      "id": 3,
+      "kind": "ABSENT",
+      "factType": "CLAUSE_NUMBER",
+      "position": "NONE",
+      "attributeId": "L_C_SUBLET",
+      "text": "किस खंड में उप-किराये के नियम हैं?"
+    },
+    {
+      "id": 4,
+      "kind": "FOUND",
+      "factType": "AMOUNT",
+      "position": "START",
+      "attributeId": "L_LATEFEE",
+      "text": "किराए की किस्त देर से देने पर विलंब शुल्क कितना है?",
+      "answer": "₹20,500",
+      "answerCanonical": "20500",
+      "sourceSentence": "किराए की हर देर से दी गई किस्त पर विलंब शुल्क ₹20,500 है।"
+    },
+    {
+      "id": 5,
+      "kind": "FOUND",
+      "factType": "DURATION",
+      "position": "MIDDLE",
+      "attributeId": "L_LOCKIN",
+      "text": "लॉक-इन अवधि कितनी है?",
+      "answer": "२५ दिन",
+      "answerCanonical": "25d",
+      "sourceSentence": "इस समझौते की लॉक-इन अवधि २५ दिन है।"
+    },
+    {
+      "id": 6,
+      "kind": "LOOKALIKE",
+      "factType": "NAME",
+      "position": "END",
+      "attributeId": "L_NOTARY",
+      "text": "समझौते का सत्यापन करने वाले नोटरी कौन हैं?",
+      "answer": "कुणाल शाह",
+      "answerCanonical": "P14",
+      "lookalike": "भावना शाह",
+      "lookalikeCanonical": "P15",
+      "sourceSentence": "इस समझौते का सत्यापन करने वाले नोटरी कुणाल शाह हैं।"
+    },
+    {
+      "id": 7,
+      "kind": "LOOKALIKE",
+      "factType": "SAMPLE_SIZE",
+      "position": "MIDDLE",
+      "attributeId": "L_FLATS",
+      "text": "सोसायटी में फ्लैट कितने हैं?",
+      "answer": "527",
+      "answerCanonical": "527",
+      "lookalike": "257",
+      "lookalikeCanonical": "257",
+      "sourceSentence": "सोसायटी में फ्लैट की संख्या 527 है।"
+    },
+    {
+      "id": 8,
+      "kind": "FOUND",
+      "factType": "PERCENTAGE",
+      "position": "END",
+      "attributeId": "L_INTEREST",
+      "text": "बकाया रकम पर विलंब ब्याज दर कितनी है?",
+      "answer": "११%",
+      "answerCanonical": "11",
+      "sourceSentence": "बकाया रकम पर विलंब ब्याज दर ११% सालाना है।"
+    }
+  ],
+  "details": [
+    {
+      "id": 1,
+      "decoyAttributeId": "L_INSPECTION",
+      "decoySide": "after",
+      "decoyDistanceParagraphs": 18,
+      "decoyDistanceChars": 4136,
+      "actualRelativePosition": 0.0984
+    },
+    {
+      "id": 2,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "25500",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 3,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "absentValueCanonical": "21.1",
+      "actualRelativePosition": -1.0
+    },
+    {
+      "id": 4,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.119
+    },
+    {
+      "id": 5,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.5317
+    },
+    {
+      "id": 6,
+      "decoyAttributeId": "L_AGENT",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 18,
+      "decoyDistanceChars": 3850,
+      "actualRelativePosition": 0.8981
+    },
+    {
+      "id": 7,
+      "decoyAttributeId": "L_TANK",
+      "decoySide": "before",
+      "decoyDistanceParagraphs": 1,
+      "decoyDistanceChars": 281,
+      "actualRelativePosition": 0.5114
+    },
+    {
+      "id": 8,
+      "decoyDistanceParagraphs": 0,
+      "decoyDistanceChars": 0,
+      "actualRelativePosition": 0.8778
+    }
+  ]
+}

@@ -17,7 +17,8 @@ import java.util.regex.Pattern;
 /**
  * Reads the model's reply into {id -> (answer, quote)}. Tolerant on purpose:
  *  - code fences (```json ... ```) and text before or after the array are ignored
- *  - the first [ ... ] that parses as an array of objects is used
+ *  - every [ ... ] that parses as an array of answer objects is used, in order. Small models
+ *    sometimes print one array per question instead of one array for all of them
  *  - ids may be 3, "3", "q3" or "Q3"; answers may be strings or numbers
  *  - if an id appears twice, the FIRST entry wins
  *  - slightly broken JSON (single quotes, trailing commas) is read leniently
@@ -47,16 +48,23 @@ public final class ResponseParser {
     public static Parsed parse(String raw) {
         if (raw == null || raw.isBlank()) return new Parsed(false, Map.of(), "empty response");
         String text = raw.replace("```json", "").replace("```JSON", "").replace("```", "");
+        Map<Integer, Entry> all = new LinkedHashMap<>();
+        String error = "no JSON array found";
         int from = 0;
         while (true) {
             int open = text.indexOf('[', from);
-            if (open < 0) return new Parsed(false, Map.of(), "no JSON array found");
+            if (open < 0) break;
             int close = matchingBracket(text, open);
-            if (close < 0) return new Parsed(false, Map.of(), "JSON array is not closed (cut off?)");
+            if (close < 0) {
+                error = "JSON array is not closed (cut off?)";
+                break;
+            }
             Map<Integer, Entry> entries = tryRead(text.substring(open, close + 1));
-            if (entries != null) return new Parsed(true, Collections.unmodifiableMap(entries), null);
-            from = open + 1;
+            if (entries != null) entries.forEach(all::putIfAbsent);
+            from = entries != null ? close + 1 : open + 1;
         }
+        return all.isEmpty() ? new Parsed(false, Map.of(), error)
+                : new Parsed(true, Collections.unmodifiableMap(all), null);
     }
 
     /** Index of the ']' that closes the '[' at {@code open}, skipping brackets inside strings. */
