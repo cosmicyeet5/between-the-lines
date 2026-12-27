@@ -193,13 +193,22 @@ class ClientsHttpTest {
         assertEquals(16384, o.get("num_ctx").getAsInt());
         assertEquals(0.0, o.get("temperature").getAsDouble());
         assertEquals(2048, o.get("num_predict").getAsInt());
-        assertEquals("json", sent().get("format").getAsString());
+        assertEquals("array", sent().getAsJsonObject("format").get("type").getAsString(), "one answer per question, not one object");
+        assertFalse(sent().has("think"), "Ollama rejects this field for models that cannot think");
         assertFalse(sent().get("stream").getAsBoolean());
 
         reply = "{\"message\":{\"content\":\"[]\"},\"done_reason\":\"stop\",\"prompt_eval_count\":14336,\"eval_count\":30}";
         assertEquals(Label.TRUNCATED, c.call(req()).infraLabel(), "a full context means the document may be cut");
 
         assertEquals(14336, c.maxInputTokens());
+    }
+
+    @Test
+    void ollamaModelsThatCanThinkAnswerDirectly() {
+        OllamaClient c = new OllamaClient(base, "gemma4:e2b", 0, 2048, 16384, 42, true);
+        reply = "{\"capabilities\":[\"completion\",\"thinking\"],\"message\":{\"content\":\"[]\"},\"done_reason\":\"stop\"}";
+        assertNull(c.call(req()).infraLabel());
+        assertFalse(sent().get("think").getAsBoolean());
     }
 
     @Test

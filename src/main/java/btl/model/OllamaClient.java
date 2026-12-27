@@ -6,7 +6,9 @@ import btl.core.ModelResponse;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
+import java.time.Duration;
 import java.util.Map;
 
 /**
@@ -28,6 +30,7 @@ public class OllamaClient implements ModelClient {
     private final long seed;
     private final boolean jsonMode;
     private final Gson gson = new Gson();
+    private Boolean thinks;
 
     public OllamaClient(String baseUrl, String model, double temperature, int maxOutputTokens, int numCtx, long seed,
                         boolean jsonMode) {
@@ -45,6 +48,30 @@ public class OllamaClient implements ModelClient {
     @Override public boolean isCloud() { return false; }
     @Override public int maxInputTokens() { return Math.max(0, numCtx - maxOutputTokens); }
 
+    /**
+     * The reply our prompt asks for: a list of answers. Plain "format": "json" lets Ollama return only
+     * one object, so every answer after the first would be lost.
+     */
+    private static final String REPLY_SHAPE = """
+            {"type": "array", "items": {"type": "object",
+              "properties": {"id": {"type": "integer"}, "answer": {"type": "string"}, "quote": {"type": "string"}},
+              "required": ["id", "answer", "quote"]}}""";
+
+    private boolean canThink() {
+        if (thinks == null) {
+            JsonObject ask = new JsonObject();
+            ask.addProperty("model", model);
+            Http.Result r = Http.postJson(baseUrl + "/api/show", Map.of(), gson.toJson(ask), Duration.ofSeconds(10));
+            try {
+                JsonObject o = r.ok() ? gson.fromJson(r.body(), JsonObject.class) : null;
+                thinks = o != null && o.has("capabilities") && o.get("capabilities").toString().contains("\"thinking\"");
+            } catch (RuntimeException e) {
+                thinks = false;
+            }
+        }
+        return thinks;
+    }
+
     @Override
     public ModelResponse call(ModelRequest request) {
         JsonObject body = new JsonObject();
@@ -56,15 +83,17 @@ public class OllamaClient implements ModelClient {
         messages.add(m);
         body.add("messages", messages);
         body.addProperty("stream", false);
-        if (jsonMode) body.addProperty("format", "json");
+        if (jsonMode) body.add("format", JsonParser.parseString(REPLY_SHAPE));
         JsonObject options = new JsonObject();
         options.addProperty("temperature", temperature);
         options.addProperty("seed", seed);
         options.addProperty("num_ctx", numCtx);
         options.addProperty("num_predict", maxOutputTokens);
         body.add("options", options);
+        // Answer directly, like the other models. Ollama rejects this field for models that cannot think.
+        if (canThink()) body.addProperty("think", false);
 
-        Http.Result r = Http.postJson(baseUrl + "/api/chat", Map.of(), gson.toJson(body));
+        Http.Result r = Http.postJson(baseUrl + "/api/chat", Map.of(), gson.toJson(body), Duration.ofMinutes(30));
         if (r.error() != null) {
             return ModelResponse.infra(Label.API_ERROR, "Ollama not reachable at " + baseUrl + " (" + r.error()
                     + "). Is 'ollama serve' running?", r.latencyMs(), true);

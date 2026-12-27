@@ -2,8 +2,8 @@ package btl.site;
 
 import btl.Main;
 import btl.config.Config;
+import btl.desk.DeskRow;
 import btl.desk.FactCheckDesk;
-import btl.gen.DocStore;
 import btl.gen.Renderer;
 import btl.lang.Words;
 import btl.report.Report;
@@ -14,11 +14,12 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.stream.Stream;
 
 /**
@@ -27,8 +28,7 @@ import java.util.stream.Stream;
  */
 public final class SiteBuilder {
 
-    private static final List<String> ASSETS = List.of("style.css", "site.js", "desk.js", "icon.svg", "fonts/masthead.woff2",
-            "fonts/newsreader.woff2", "fonts/newsreader-italic.woff2", "fonts/franklin.woff2",
+    private static final List<String> ASSETS = List.of("style.css", "app.js", "desk.js", "icon.svg", "fonts/franklin.woff2",
             "fonts/tiro-devanagari.woff2", "fonts/LICENSES.txt");
     /** Written into every export. A folder without it is never emptied, whatever it is called. */
     static final String MARKER = ".btl-site";
@@ -36,34 +36,30 @@ public final class SiteBuilder {
     private SiteBuilder() {
     }
 
-    /** @param docs {document id, "en,hi,..."} for every generated document */
-    public static int build(Path out, List<String[]> docs) throws IOException {
+    /** Writes every page and the data the prototype needs. Returns the number of documents included. */
+    public static int build(Path out) throws IOException {
         clear(out);
-        Files.createDirectories(out.resolve("doc"));
+        Files.createDirectories(out.resolve("data"));
         Files.writeString(out.resolve(MARKER), "Made by export-site. This folder is emptied on every export.\n");
         for (String a : ASSETS) copy(a, out.resolve("assets").resolve(a));
 
         SiteData data = SiteData.load();
-        Newspaper paper = new Newspaper(data);
+        SitePages pages = new SitePages(data);
         boolean report = !data.empty() && writeReport(data, out.resolve("reports").resolve("full.html"));
-        write(out.resolve("index.html"), paper.front());
-        write(out.resolve("numbers.html"), paper.numbers(report));
-        write(out.resolve("how.html"), paper.how(markerCheck()));
-        write(out.resolve("try.html"), paper.tryIt());
+        write(out.resolve("index.html"), pages.app());
+        write(out.resolve("results.html"), pages.results(report));
+        write(out.resolve("how.html"), pages.how(markerCheck()));
+        write(out.resolve("404.html"), pages.notFound());
         write(out.resolve("assets").resolve("words.js"), deskWords());
-        write(out.resolve("documents.html"), paper.documents(docs));
-        write(out.resolve("404.html"), paper.notFound());
-        int pages = report ? 7 : 6;
-        DocStore store = new DocStore(Main.DOCS);
-        for (String[] d : docs) {
-            for (String lang : d[1].split(",")) {
-                if (lang.isEmpty()) continue;
-                Renderer.RenderedDoc doc = store.load(d[0], lang);
-                write(out.resolve("doc").resolve(d[0] + "-" + lang + ".html"), paper.document(doc, d[0], marked(doc)));
-                pages++;
-            }
+        Set<String> done = new TreeSet<>();
+        for (DeskRow r : data.desk) {
+            String name = r.docId() + "-" + r.language();
+            Renderer.RenderedDoc doc = r.injected() || done.contains(name) ? null : data.doc(r.docId(), r.language());
+            if (doc == null) continue;
+            write(out.resolve("data").resolve(name + ".json"), pages.documentData(doc, r.docId()));
+            done.add(name);
         }
-        return pages;
+        return done.size();
     }
 
     /** The desk's word lists and reasons, so the browser version can never drift from the Java one. */
@@ -82,25 +78,8 @@ public final class SiteBuilder {
         Files.createDirectories(file.getParent());
         new Report(Config.load(Main.CONFIG), data.rows, Map.of(), false, "snapshot/results.jsonl").writeHtml(file);
         String html = Files.readString(file, StandardCharsets.UTF_8);
-        write(file, html.replaceFirst("(<body[^>]*>)", "$1<p><a href=\"/numbers.html\">Back to the site</a></p>"));
+        write(file, html.replaceFirst("(<body[^>]*>)", "$1<p><a href=\"/results.html\">Back to the site</a></p>"));
         return true;
-    }
-
-    /** The document text with every hidden fact, near-twin and similar fact marked. */
-    static String marked(Renderer.RenderedDoc d) {
-        String text = d.text();
-        List<Renderer.Placed> facts = new ArrayList<>(d.facts());
-        facts.sort(Comparator.comparingInt(Renderer.Placed::charStart));
-        StringBuilder body = new StringBuilder();
-        int pos = 0;
-        for (Renderer.Placed p : facts) {
-            if (p.charStart() < pos || !text.startsWith(p.sentence(), p.charStart())) continue;
-            body.append(Html.paragraphs(text.substring(pos, p.charStart()))).append("<mark class=\"").append(p.role())
-                    .append("\">").append(Html.esc(p.sentence())).append("</mark>");
-            pos = p.charStart() + p.sentence().length();
-        }
-        body.append(Html.paragraphs(text.substring(pos)));
-        return "<p>" + body + "</p>";
     }
 
     /** Fake models with one known fault each, and what the marker made of them. */
@@ -121,7 +100,7 @@ public final class SiteBuilder {
     private static void clear(Path out) throws IOException {
         if (!Files.exists(out)) return;
         boolean ours = Files.exists(out.resolve(MARKER)) || Files.exists(out.resolve("index.html"))
-                && Files.isDirectory(out.resolve("doc"));
+                && Files.isDirectory(out.resolve("doc"));   // made before the marker existed
         try (Stream<Path> inside = Files.list(out)) {
             if (!ours && inside.findAny().isPresent()) {
                 throw new IllegalArgumentException(out + " already has other files in it. Choose an empty folder.");

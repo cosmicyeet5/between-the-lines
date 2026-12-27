@@ -40,7 +40,7 @@ public final class DeskRunner {
 
     static final Gson GSON = new GsonBuilder().disableHtmlEscaping().serializeNulls().create();
     /** Passages sent per held question on the second look. */
-    static final int PASSAGES = 3;
+    public static final int PASSAGES = 3;
 
     private final Grader grader;
     private final Config cfg;

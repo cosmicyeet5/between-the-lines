@@ -80,8 +80,8 @@ final class Pages {
 
         StringBuilder h = new StringBuilder();
         h.append("<header class=\"top\"><div class=\"wrap top-row\"><div class=\"brand\"><h1 class=\"name\">")
-                .append("Between The Lines</h1><span class=\"tagline\">Control desk: run the tests ")
-                .append("on this computer</span></div><div class=\"job\" id=\"job\" role=\"status\">")
+                .append("Between The Lines</h1><span class=\"tagline\">Run the tests on this computer. ")
+                .append("<a href=\"/\">Back to the prototype</a></span></div><div class=\"job\" id=\"job\" role=\"status\">")
                 .append("<span class=\"dot\" aria-hidden=\"true\"></span><span id=\"job-text\">Connecting</span></div>")
                 .append("</div></header><main class=\"wrap\" id=\"top\">");
         if (msg != null && !msg.isBlank()) {
@@ -498,17 +498,14 @@ final class Pages {
     }
 
     static final String CSS = """
-            @font-face{font-family:Masthead;src:url(/assets/masthead.woff2) format("woff2");font-weight:100 900}
-            @font-face{font-family:News;src:url(/assets/newsreader.woff2) format("woff2");font-weight:200 800}
-            @font-face{font-family:Label;src:url(/assets/franklin.woff2) format("woff2");font-weight:100 900}
-            @font-face{font-family:NewsHindi;src:url(/assets/tiro-devanagari.woff2) format("woff2");unicode-range:U+0900-097F}
+            @font-face{font-family:Franklin;src:url(/assets/fonts/franklin.woff2) format("woff2");font-weight:100 900}
             :root{color-scheme:light;
               --ground:#fff;--panel:#fff;--ink:#121212;--muted:#5c5c5c;--line:#d9d9d9;
-              --line-strong:#8c8c8c;--accent:#121212;--accent-ink:#fff;--accent-soft:#f1f1f1;
+              --line-strong:#8c8c8c;--accent:#1f4fbf;--accent-ink:#fff;--accent-soft:#eaf0fd;
               --ok:#17703a;--ok-soft:#e5f2e9;--warn:#8a5a00;--warn-soft:#fbf1dc;--danger:#b5261b;
               --term:#16171a;--term-ink:#e3e3de;
-              --r-sm:0;--r-md:0;--r-lg:0;--serif:News,NewsHindi,Georgia,serif;
-              --font:Label,NewsHindi,"Segoe UI Variable Text","Segoe UI","Noto Sans","Noto Sans Devanagari","Noto Sans Gujarati",
+              --r-sm:4px;--r-md:8px;--r-lg:8px;--serif:var(--font);
+              --font:Franklin,"Segoe UI Variable Text","Segoe UI","Noto Sans","Noto Sans Devanagari","Noto Sans Gujarati",
                 "Nirmala UI",system-ui,-apple-system,sans-serif;
               --mono:"Cascadia Mono",Consolas,"SF Mono",ui-monospace,"Noto Sans Mono",monospace}
             *{box-sizing:border-box}html,body{margin:0}
@@ -526,12 +523,12 @@ final class Pages {
             .hint{color:var(--muted);font-size:.875rem;margin:.75rem 0 0;max-width:62ch}
             .lede{color:var(--muted);margin:0 0 1rem;max-width:62ch}
 
-            /* top bar: the masthead of the public site, smaller */
+            /* top bar */
             h2,.sub-page h1{font-family:var(--serif)}
             .top{border-bottom:4px double var(--ink);padding-block:.75rem}
             .top-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem;flex-wrap:wrap}
             .brand{display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap}
-            .name{margin:0;font:500 2.5rem/1 Masthead,"Old English Text MT",serif;color:var(--ink);text-decoration:none}
+            .name{margin:0;font:750 1.5rem/1.2 var(--font);color:var(--ink);text-decoration:none}
             .tagline{color:var(--muted);font-size:.875rem}
             .job{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;color:var(--muted);
               font-variant-numeric:tabular-nums;min-height:2rem}
@@ -667,7 +664,7 @@ final class Pages {
                   job.classList.toggle('is-running',s.running);job.classList.remove('is-down');
                   jobText.textContent=s.running?('Running '+s.job+' for '+since(s.started))
                     :(s.job?('Last: '+s.job+', '+s.result):'Idle');
-                  if(was===true&&!s.running){setTimeout(function(){location.replace('/#log-panel');location.reload();},700);}
+                  if(was===true&&!s.running){setTimeout(function(){location.replace('/control#log-panel');location.reload();},700);}
                   was=s.running;
                   return fetch('/api/log?from='+off);
                 }).then(function(r){

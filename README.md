@@ -13,10 +13,11 @@ the model) are not model failures: they are counted separately and left out of t
 
 **The fix: a fact-check desk.** Finding failures is half of the job. The desk checks every answer
 before a person sees it, without knowing the right answer: is the quote really in the document, is the
-answer in the quote, and is the quote about the question? Answers that fail go back to the model once,
+answer in that sentence, and is the sentence about the question? Answers that fail go back to the model once,
 with only the passages that matter. If they fail again, the reader is told to check for themselves.
 
-**Live site:** <https://between-the-lines-dusky.vercel.app>. The results there come from
+**Live site:** <https://between-the-lines-dusky.vercel.app>. Pick a document and a question, and see the
+AI's answer, the check, and what a person would be shown. The results there come from
 `snapshot/`. Rebuild them yourself with `run.bat replay` (report) or `run.bat export-site` (site).
 
 **What has been tested:** small open models (Gemma 4 and Qwen 3.5, 4-bit files) running on our own
@@ -127,27 +128,39 @@ Same steps, but use `./run.sh` instead of `run.bat`, `./mvnw` instead of `mvnw.c
 
 ---
 
-## The web UI
-
-Everything above also works from a page in your browser:
+## The prototype on your computer
 
 ```bat
 run.bat ui
 ```
 
-It opens `http://localhost:8731/`. The page lists the eight steps in order with one Run button
-each, and highlights the next one. It shows the live output with a Stop button, whether
-`confirmFreeTier` is on and which API keys are set (never their values), how far each translation
-has got, links to every report and CSV, and every document. Opening a document shows its questions,
-the right answers, what each model said, and where each fact sits in the text.
+This opens `http://localhost:8731/`. It is the same page as the live site, with two extras: you can ask
+an AI live, and there is a **Run the tests** page.
 
-- **Set your keys first**, in the same Command Prompt window, before `run.bat ui`. The page reads
-  them from that window.
+### Ask a live AI (free, nothing leaves your computer)
+
+1. Install [Ollama](https://ollama.com/download) and leave it running.
+2. Run `ollama pull gemma4:e2b` once. It is a download of several GB, and needs about 4 GB of free memory.
+3. Run `run.bat ui`. Under **Use your own document**, paste some text, type a question and press
+   **Ask and check**. You can also pick the live AI for any test document.
+
+The page lists every model Ollama has, and a running `llama-server` too. Gemini appears only if its key
+is set and `confirmFreeTier` is `true`; then the document is sent to Google and counts towards the daily
+budget. With no AI, you can copy the prompt into any AI chat and paste the reply back to check it.
+
+A live answer can differ from a saved one. The tests ask 8 questions in one go; the page asks one.
+
+### Run the tests page (`/control`)
+
+It lists the eight test steps in order with one Run button each, the live output with a Stop button,
+whether `confirmFreeTier` is on, which API keys are set (never their values), and links to every report,
+CSV and document.
+
+- **Set your keys first**, in the same Command Prompt window, before `run.bat ui`.
 - It only listens on your own computer (127.0.0.1). Other machines on your network cannot reach it.
-- One job runs at a time, the same as the command line. Stop pauses a run at its next call, and
-  pressing Run again resumes it without repeating calls.
-- Close the Command Prompt window (or press Ctrl+C in it) to stop the UI.
-- If you already had `target\btl.jar` from before, run `run.bat rebuild` once to get the UI.
+- One job runs at a time. Stop pauses a run at its next call, and Run resumes it without repeating calls.
+- Close the Command Prompt window (or press Ctrl+C in it) to stop.
+- After a `git pull`, run `run.bat rebuild` once.
 
 ## Commands
 
@@ -168,7 +181,7 @@ the right answers, what each model said, and where each fact sits in the text.
 | `report` | Rebuilds `results\report.html` and `results\results.csv` from `results\results.jsonl` | no |
 | `snapshot` | Copies `results\results.jsonl` (+ config) into `snapshot\`, the one results folder kept in git | no |
 | `replay` | Rebuilds the report from `snapshot\` into `results\replay\`. No API calls, no keys | no |
-| `ui` | Opens the web UI at `http://localhost:8731/` (see above). `--port N` picks another port, `--no-browser` only prints the address | only when you press a quota step |
+| `ui` | Opens the prototype at `http://localhost:8731/` (see above). `--port N` picks another port, `--no-browser` only prints the address | only when you ask a live AI or press a quota step |
 
 ---
 
@@ -254,7 +267,8 @@ src/main/java/btl/
   run/                Runner (resume, retries, rate limits, daily budget), result file
   translate/          One-time translator (Gemini) and the checks every translation must pass
   desk/               The fact-check desk: checks, second look, statistics
-  site/               The public newspaper-style site
+  site/               The pages: try it, results, how it works
+  ui/                 The local version: live questions and the test control page
   report/             HTML report (inline SVG) and CSV
 src/main/resources/templates/en/
                       English paragraph templates, fact sentences, frames, prompt
@@ -275,4 +289,4 @@ snapshot/             The only results committed to git; used by `replay`
 5. OpenAI-compatible (Groq), Ollama and Claude clients. **(done)**
 6. Prompt-injection copies at 16K with canary INJ-7731. **(done)**
 7. Resumable full run, report, CSV, snapshot and replay. **(done)**
-8. Local open models, the fact-check desk, and the public site. **(done)**
+8. Local open models, the fact-check desk, the public site, and live questions. **(done)**

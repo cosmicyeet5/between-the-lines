@@ -29,7 +29,7 @@ class SiteBuilderTest {
     @BeforeAll
     static void build() throws Exception {
         site = dir.resolve("site");
-        SiteBuilder.build(site, List.of());
+        SiteBuilder.build(site);
     }
 
     static List<Path> pages() throws Exception {
@@ -57,7 +57,7 @@ class SiteBuilderTest {
 
     @Test
     void pagesAreCompleteAndSayNothingAboutKeys() throws Exception {
-        assertTrue(pages().size() >= 6);
+        assertTrue(pages().size() >= 4);
         for (Path p : pages()) {
             String h = Files.readString(p);
             assertTrue(h.contains("<meta charset=\"utf-8\">"), p.toString());
@@ -66,7 +66,7 @@ class SiteBuilderTest {
             assertFalse(h.contains("_API_KEY") || h.contains("GITHUB_TOKEN"), p.toString());
             assertFalse(h.contains("action=") || h.contains("method="), "nothing posts anywhere: " + p);
             assertFalse(h.contains("NaN") || h.contains(">null<"), p.toString());
-            assertFalse(Pattern.compile("(?:src|href)=\"https?:").matcher(h).find(), "no outside files: " + p);
+            assertFalse(Pattern.compile("src=\"https?:|<link[^>]*href=\"https?:").matcher(h).find(), "no outside files: " + p);
         }
     }
 
@@ -74,7 +74,7 @@ class SiteBuilderTest {
     void neverEmptiesAFolderItDidNotMake() throws Exception {
         Path mine = Files.createDirectories(dir.resolve("homework"));
         Files.writeString(mine.resolve("essay.txt"), "important");
-        assertThrows(IllegalArgumentException.class, () -> SiteBuilder.build(mine, List.of()));
+        assertThrows(IllegalArgumentException.class, () -> SiteBuilder.build(mine));
         assertEquals("important", Files.readString(mine.resolve("essay.txt")));
     }
 

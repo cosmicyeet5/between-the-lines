@@ -27,6 +27,7 @@ class WebUiTest {
     static void start() throws Exception {
         out = System.out;
         err = System.err;
+        StaticSite.build(WebUi.SITE);
         ui = new WebUi();
         ui.jobs.captureOutput();
         base = "http://localhost:" + ui.listen(0);
@@ -52,7 +53,7 @@ class WebUiTest {
 
     @Test
     void startPageShowsStepsAndCarriesTheToken() throws Exception {
-        HttpResponse<String> r = get("/");
+        HttpResponse<String> r = get("/control");
         assertEquals(200, r.statusCode());
         assertTrue(r.body().contains("<meta charset=\"utf-8\">"));
         assertTrue(r.body().contains("Generate documents"));
@@ -64,6 +65,22 @@ class WebUiTest {
         assertEquals(403, post("/run", "action=check-config").statusCode());
         assertEquals(403, post("/run", "action=check-config&token=wrong").statusCode());
         assertEquals(403, post("/stop", "token=").statusCode());
+    }
+
+    @Test
+    void prototypeIsTheStartPageAndCanAskLive() throws Exception {
+        String home = get("/").body();
+        assertTrue(home.contains("data-live=\"" + ui.token + "\""));
+        assertTrue(home.contains("href=\"/control\""));
+        for (String f : new String[]{"/results.html", "/how.html", "/assets/app.js", "/assets/style.css", "/reports/full.html"}) {
+            assertEquals(200, get(f).statusCode(), f);
+        }
+        assertTrue(get("/api/ais").body().startsWith("["));
+        HttpResponse<String> r = post("/api/ask", "token=wrong&text=a&question=b");
+        assertEquals(403, r.statusCode());
+        assertTrue(r.body().contains("Reload this page"));
+        assertTrue(post("/api/ask", "token=" + ui.token + "&text=&question=").body().contains("Add a document"));
+        assertTrue(post("/api/ask", "token=" + ui.token + "&text=a&question=b&ai=nothing").body().contains("not available"));
     }
 
     @Test

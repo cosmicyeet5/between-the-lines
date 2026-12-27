@@ -18,7 +18,6 @@ import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.BindException;
 import java.net.InetAddress;
@@ -35,6 +34,7 @@ import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.Executors;
 import java.util.stream.Stream;
 
 /**
@@ -52,7 +52,12 @@ public final class WebUi {
 
     public static final int DEFAULT_PORT = 8731;
 
+    /** Where the prototype pages are written each time the UI starts. Ignored by git. */
+    static final Path SITE = Path.of("cache", "ui-site");
+    private static final long MAX_BODY = 4_000_000;
+
     final Jobs jobs = new Jobs();
+    final LiveAsk live = new LiveAsk();
     final String token;
     HttpServer server;
 
@@ -71,6 +76,7 @@ public final class WebUi {
             if (args[i].equals("--no-browser")) browser = false;
         }
         WebUi ui = new WebUi();
+        StaticSite.build(SITE);
         ui.jobs.captureOutput();
         int bound = ui.listen(port);
         String url = "http://localhost:" + bound + "/";
@@ -86,6 +92,12 @@ public final class WebUi {
             try {
                 server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), p), 0);
                 server.createContext("/", this::handle);
+                // A few threads, so the page still loads while the AI is reading. LiveAsk itself takes one question at a time.
+                server.setExecutor(Executors.newFixedThreadPool(4, r -> {
+                    Thread t = new Thread(r, "ui");
+                    t.setDaemon(true);
+                    return t;
+                }));
                 server.start();
                 return server.getAddress().getPort();
             } catch (BindException e) {
@@ -125,27 +137,39 @@ public final class WebUi {
             String path = ex.getRequestURI().getPath();
             Map<String, List<String>> q = params(ex.getRequestURI().getRawQuery());
             if (ex.getRequestMethod().equals("POST")) {
-                String body = new String(ex.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
+                byte[] raw = ex.getRequestBody().readNBytes((int) MAX_BODY + 1);
+                if (raw.length > MAX_BODY) {
+                    send(ex, 413, "application/json", "{\"error\":\"This document is too long. Try up to about 100 pages.\"}");
+                    return;
+                }
+                String body = new String(raw, StandardCharsets.UTF_8);
                 Map<String, List<String>> form = params(body);
                 if (!token.equals(first(form, "token"))) {
-                    send(ex, 403, "text/plain", "Bad or missing token. Reload the page.");
+                    if (path.equals("/api/ask")) {
+                        send(ex, 403, "application/json; charset=utf-8", "{\"error\":\"The program was restarted. Reload this page.\"}");
+                    } else {
+                        send(ex, 403, "text/plain", "Bad or missing token. Reload the page.");
+                    }
                     return;
                 }
                 switch (path) {
                     case "/run" -> {
                         String msg = startAction(first(form, "action"), form);
-                        redirect(ex, "/?msg=" + java.net.URLEncoder.encode(msg, StandardCharsets.UTF_8) + "#log-panel");
+                        redirect(ex, "/control?msg=" + java.net.URLEncoder.encode(msg, StandardCharsets.UTF_8) + "#log-panel");
                     }
                     case "/stop" -> {
                         jobs.stop();
-                        redirect(ex, "/#log-panel");
+                        redirect(ex, "/control#log-panel");
                     }
+                    case "/api/ask" -> send(ex, 200, "application/json; charset=utf-8", new Gson().toJson(
+                            live.ask(first(form, "ai"), first(form, "lang"), first(form, "question"), first(form, "text"))));
                     default -> send(ex, 404, "text/plain", "Not found");
                 }
                 return;
             }
             switch (path) {
-                case "/" -> send(ex, 200, "text/html; charset=utf-8", Pages.index(this, first(q, "msg")));
+                case "/control" -> send(ex, 200, "text/html; charset=utf-8", Pages.index(this, first(q, "msg")));
+                case "/api/ais" -> send(ex, 200, "application/json; charset=utf-8", new Gson().toJson(live.available()));
                 case "/doc" -> send(ex, 200, "text/html; charset=utf-8", docPage(first(q, "id"), first(q, "lang")));
                 case "/api/status" -> send(ex, 200, "application/json", new Gson().toJson(jobs.status()));
                 case "/api/log" -> {
@@ -154,13 +178,8 @@ public final class WebUi {
                     ex.getResponseHeaders().add("X-Next-Offset", r[1]);
                     send(ex, 200, "text/plain; charset=utf-8", r[0]);
                 }
-                case "/assets/masthead.woff2", "/assets/newsreader.woff2", "/assets/franklin.woff2",
-                        "/assets/tiro-devanagari.woff2" -> {
-                    try (InputStream in = WebUi.class.getResourceAsStream("/site/fonts/" + path.substring(8))) {
-                        sendBytes(ex, 200, "font/woff2", in.readAllBytes());
-                    }
-                }
                 default -> {
+                    if (sitePage(ex, path)) return;
                     Path f = Pages.FILES.get(path);
                     if (f != null && Files.exists(f)) {
                         String type = f.toString().endsWith(".csv") ? "text/csv; charset=utf-8" : "text/html; charset=utf-8";
@@ -170,7 +189,7 @@ public final class WebUi {
                         sendBytes(ex, 200, type, Files.readAllBytes(f));
                     } else {
                         send(ex, 404, "text/html; charset=utf-8", Pages.page("Not found",
-                                "<p>Nothing here yet. Run the matching step first.</p><p><a href=\"/\">Back</a></p>"));
+                                "<p>Nothing here yet. Run the matching step first.</p><p><a href=\"/control\">Back</a></p>"));
                     }
                 }
             }
@@ -182,6 +201,29 @@ public final class WebUi {
             ex.close();
         }
     }
+
+    /** Serves one file of the prototype site. False if there is no such file. */
+    private boolean sitePage(HttpExchange ex, String path) throws IOException {
+        Path root = SITE.toAbsolutePath().normalize();
+        Path f = root.resolve(path.equals("/") ? "index.html" : path.substring(1)).normalize();
+        if (!f.startsWith(root) || !Files.isRegularFile(f)) return false;
+        String name = f.getFileName().toString();
+        String type = TYPES.get(name.substring(name.lastIndexOf('.') + 1));
+        if (type == null) return false;
+        if (!name.endsWith(".html")) {
+            sendBytes(ex, 200, type, Files.readAllBytes(f));
+            return true;
+        }
+        // The only two differences from the public site: the token that allows a live question, and one more link.
+        String html = Files.readString(f, StandardCharsets.UTF_8).replace("data-live=\"\"", "data-live=\"" + token + "\"")
+                .replace("</nav>", "<a href=\"/control\">Run the tests</a></nav>");
+        send(ex, 200, type, html);
+        return true;
+    }
+
+    private static final Map<String, String> TYPES = Map.of("html", "text/html; charset=utf-8", "css", "text/css; charset=utf-8",
+            "js", "text/javascript; charset=utf-8", "json", "application/json; charset=utf-8", "svg", "image/svg+xml",
+            "woff2", "font/woff2");
 
     // ================================================================ actions
 
@@ -241,16 +283,16 @@ public final class WebUi {
     static String docPage(String id, String lang) throws IOException {
         if (id == null || !id.matches("d\\d{2}k-\\d+-(legal|research)") || lang == null
                 || !Config.KNOWN_LANGUAGES.contains(lang)) {
-            return Pages.page("Document", "<p>Unknown document.</p><p><a href=\"/\">Back</a></p>");
+            return Pages.page("Document", "<p>Unknown document.</p><p><a href=\"/control\">Back</a></p>");
         }
         Path txt = Main.DOCS.resolve(id).resolve(lang + ".txt");
         if (!Files.exists(txt)) {
             return Pages.page("Document", "<p>Not generated yet. Press <b>Generate documents</b> first.</p>"
-                    + "<p><a href=\"/\">Back</a></p>");
+                    + "<p><a href=\"/control\">Back</a></p>");
         }
         Renderer.RenderedDoc d = new DocStore(Main.DOCS).load(id, lang);
         StringBuilder h = new StringBuilder();
-        h.append("<p><a href=\"/#docs\">&larr; All documents</a></p>");
+        h.append("<p><a href=\"/control#docs\">&larr; All documents</a></p>");
         h.append("<h1>").append(Pages.esc(Pages.docTitle(id))).append(" <span class=\"muted\">&middot; ")
                 .append(Pages.esc(Pages.langName(lang))).append("</span></h1><p class=\"muted\"><code>").append(Pages.esc(id))
                 .append("</code></p>");

@@ -5,9 +5,8 @@ import btl.site.SiteBuilder;
 
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.List;
 
-/** The export-site command: writes the public newspaper site as plain files. See btl.site.SiteBuilder. */
+/** The export-site command: writes the public site as plain files. See btl.site.SiteBuilder. */
 public final class StaticSite {
 
     private StaticSite() {
@@ -16,12 +15,12 @@ public final class StaticSite {
     /** Usage: run.bat export-site [folder]   (default: site/) */
     public static void export(String[] args) throws IOException {
         Path out = Path.of(args.length > 1 ? args[1] : "site");
-        List<String[]> docs = WebUi.documents();
-        if (docs.isEmpty()) {
-            Main.generate(new String[]{"generate"});
-            docs = WebUi.documents();
-        }
-        int pages = SiteBuilder.build(out, docs);
-        System.out.println("Wrote " + pages + " pages to " + out.toAbsolutePath());
+        System.out.println("Wrote the site with " + build(out) + " test documents to " + out.toAbsolutePath());
+    }
+
+    /** Builds the site, making the test documents first if this copy of the project has none. */
+    static int build(Path out) throws IOException {
+        if (WebUi.documents().isEmpty()) Main.generate(new String[]{"generate"});
+        return SiteBuilder.build(out);
     }
 }
