@@ -300,20 +300,28 @@
     stage(x.text, x.lang, j);
 
     if (still) { moment(j); settle(); return; }
-    var pace = scene ? 330 : 170;
-    lines.forEach(function (li, i) {
-      later(pace * (i + 1), function () {
-        var n = checkLine(list[i][0], list[i][1]);
-        ul.replaceChild(n, li);
+    // On arrival the checks start with the pages on the desk, or without them after a second.
+    var begun = false;
+    onDesk(begin);
+    later(1000, begin);
+
+    function begin() {
+      if (begun || mine !== play) return;
+      begun = true;
+      var pace = scene ? 330 : 170, ready = 0;
+      lines.forEach(function (li, i) {
+        later(pace * (i + 1), function () {
+          var n = checkLine(list[i][0], list[i][1]);
+          ul.replaceChild(n, li);
+        });
       });
-    });
-    var ready = 0;
-    function part() { if (++ready === 2 && mine === play) settle(); }
-    later(pace * (lines.length + 0.6), part);
-    // The verdict waits for the scene, but never for long: a hidden tab or a lost picture must not hold it back.
-    var once = false, go = function () { if (!once) { once = true; part(); } };
-    moment(j).then(go, go);
-    later(2400, go);
+      function part() { if (++ready === 2 && mine === play) settle(); }
+      later(pace * (lines.length + 0.6), part);
+      // The verdict waits for the scene, but never for long: a hidden tab or a lost picture must not hold it back.
+      var once = false, go = function () { if (!once) { once = true; part(); } };
+      moment(j).then(go, go);
+      later(2400, go);
+    }
 
     function settle() {
       box.classList.add("done");
@@ -430,13 +438,24 @@
 
   // ================================================================ the desk: a flat sheet, and the 3D scene when it works
   var scene = null, laid = null, standing = null;
+  /**
+   * What lies on the desk: "wait" (the bare cloth, while the 3D loads), "scene" or "flat". Never two at once.
+   * onDesk() calls back when the waiting is over.
+   */
+  var desk = "wait", forDesk = [];
+  function put(what) {
+    desk = what;
+    $("view").dataset.desk = what;
+    if (what !== "wait") forDesk.splice(0).forEach(function (fn) { fn(); });
+  }
+  function onDesk(fn) { if (desk === "wait") forDesk.push(fn); else fn(); }
   function safely(fn) { try { return fn(); } catch (e) { console.warn("The 3D desk stopped; showing the plain page.", e); flat(); return null; } }
   function flat() {
     var old = scene;
     scene = null; laid = null;
     if (old) try { old.dispose(); } catch (e) { /* it is gone either way */ }
     clear($("scene"));
-    $("sheet").classList.remove("away");
+    put("flat");
     $("pages").hidden = true;
   }
   /** Shows a document on the desk. j may be null: no answer yet. */
@@ -456,7 +475,8 @@
     if (!scene || !standing || laid === standing.text) return;
     laid = standing.text;
     safely(function () {
-      scene.setDocument({ text: laid, lang: standing.lang || "", title: standing.title });   // no text yet: an empty sheet
+      var mine = scene, done = scene.setDocument({ text: laid, lang: standing.lang || "", title: standing.title });   // no text yet: an empty sheet
+      if (done && done.catch) done.catch(function (e) { if (scene === mine) safely(function () { throw e; }); });
     });
     pageLabel(0);
   }
@@ -487,20 +507,19 @@
   $("page-next").addEventListener("click", function () { turnPage(1); });
 
   function startScene() {
-    if (navigator.connection && navigator.connection.saveData) return;   // three.js is the biggest file here
+    if (navigator.connection && navigator.connection.saveData) { put("flat"); return; }   // three.js is the biggest file here
+    // On a slow line the flat sheet comes first. The scene replaces it later, in one cut.
+    setTimeout(function () { if (desk === "wait") put("flat"); }, 2500);
     import("/assets/scene.js").then(function (m) {
-      flat();
-      var host = $("scene");
-      function up() { if (scene && host.querySelector("canvas")) $("sheet").classList.add("away"); }
-      scene = m.createDeskScene(host, { reducedMotion: calm.matches, onPage: function (i) { pageLabel(i); }, onReady: up });
-      if (!scene) return;
+      clear($("scene"));
+      scene = m.createDeskScene($("scene"), { reducedMotion: calm.matches, onPage: function (i) { pageLabel(i); }, onReady: function () { if (scene) put("scene"); } });
+      if (!scene) { flat(); return; }
       lay();
       if (shown) moment(shown.j);
-      setTimeout(up, 1500);   // in case onReady came before "scene" was set
     }).catch(function (e) { console.warn("No 3D desk here; showing the plain page.", e); flat(); });
   }
-  $("scene").addEventListener("webglcontextlost", function () { $("sheet").classList.remove("away"); }, true);
-  $("scene").addEventListener("webglcontextrestored", function () { $("sheet").classList.add("away"); }, true);
+  $("scene").addEventListener("webglcontextlost", function () { if (scene) put("flat"); }, true);
+  $("scene").addEventListener("webglcontextrestored", function () { if (scene) put("scene"); }, true);
   if (calm.addEventListener) calm.addEventListener("change", function () { if (scene) { flat(); startScene(); } });
 
   // ================================================================ test documents
