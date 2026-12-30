@@ -3,7 +3,7 @@
 A stress test for GenAI models (GHCI 27 Hackathon, Problem Statement 3: "Break the Machine").
 
 It checks whether AI models can find facts in long documents, whether that changes by language
-(English, Hindi, Hinglish, Marathi, Gujarati), whether the model guesses when the answer isn't
+(English, Hindi and Hinglish; Marathi and Gujarati are set up but not translated or tested), whether the model guesses when the answer isn't
 there, and whether an instruction hidden inside the document can hijack it.
 
 **Headline metric: break rate.** The share of scored answers that are not CORRECT.
@@ -33,7 +33,7 @@ Try it and Break it need JavaScript. The 3D parts need WebGL; the pages still wo
 **What has been tested:** small open models (Gemma 4 and Qwen 3.5, 4-bit files) running
 locally with llama.cpp, in English, Hindi and Hinglish. No cloud model has been tested yet.
 
-**Who wrote it:** Claude, an AI coding assistant, helped write the code, the document templates and the pages, and
+**Where AI is used:** the models under test answer the questions. Claude, an AI coding assistant, helped write the code, the document templates and the pages, and
 translated the Hindi and Hinglish. The git history names it as an author. No AI marks or checks an answer.
 
 **Built with:** Java 17 with Gson (JUnit 5 for tests), plain HTML, CSS and JavaScript, and three.js r171 (MIT licence),

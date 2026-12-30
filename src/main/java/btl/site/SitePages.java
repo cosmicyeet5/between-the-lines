@@ -180,7 +180,7 @@ final class SitePages {
             <div class="ask"><button type="button" id="own-again" data-t="lookAgain">Look for an AI again</button><span id="own-looked" class="tip" role="status"></span></div></div>
 
             <details id="own-paste" open><summary data-t="anyChat">Use any AI chat</summary>
-            <p class="tip" data-t="pasteHow">Paste it into ChatGPT, Gemini, Claude or any other AI chat. We have not tested these chats.</p>
+            <p class="tip" data-t="pasteHow">Paste it into ChatGPT, Gemini, Claude or any other AI chat.</p>
             <div class="ask"><button type="button" id="copy"><span data-icon="copy"></span><span data-t="copyPrompt">Copy the prompt</span></button><span id="copied" class="tip" role="status"></span></div>
             <div class="head"><label for="own-reply" data-t="ownReply">Paste the AI\u2019s reply here</label>
             <button type="button" id="own-practice" class="quiet" hidden data-t="practice">Use a practice reply</button></div>
