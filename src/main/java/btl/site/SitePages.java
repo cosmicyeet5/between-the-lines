@@ -190,7 +190,7 @@ final class SitePages {
             <p class="tip" id="own-public" data-t="publicNote">Want to ask an AI from this page? Run this project on your own computer and an AI on it can answer here.</p></div>
             </div>
 
-            <div class="stage"><div class="slip-area"><div id="slip" class="slip"></div>
+            <div class="stage"><div class="slip-area"><div id="slip" class="slip" role="group" tabindex="-1" aria-label="The answer and its check" data-t-label="slipLabel"></div>
             <div class="tools"><button type="button" id="prev" class="quiet"><span data-icon="prev"></span><span data-t="prev">Previous</span></button>
             <span id="where" class="tip"></span>
             <button type="button" id="next" class="quiet"><span data-t="next">Next</span><span data-icon="next"></span></button>
