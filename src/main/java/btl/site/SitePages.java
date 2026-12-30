@@ -211,10 +211,73 @@ final class SitePages {
 
     /** The attack bench: change an answer the way an AI might get it wrong, and see if the checker notices. */
     String breakIt() {
-        return Html.page("Break it", "break", """
-                <div class="wrap"><h1>Try to fool our checker</h1></div>
-                """);
+        List<Map<String, Object>> docs = new ArrayList<>();
+        Map<String, Set<String>> names = new java.util.TreeMap<>();
+        Set<String> seen = new HashSet<>();
+        for (DeskRow r : d.desk) {
+            Renderer.RenderedDoc doc = r.injected() || !seen.add(r.docId() + r.language()) ? null : d.doc(r.docId(), r.language());
+            if (doc == null) continue;
+            Map<String, Object> m = new LinkedHashMap<>();
+            m.put("id", r.docId());
+            m.put("lang", r.language());
+            m.put("name", title(r.docId()));
+            m.put("pages", Html.pages(r.nominalTokens()));
+            docs.add(m);
+            // A right answer with no number in it is a person's name. The "change the name" attack picks from these.
+            for (var q : doc.questions()) {
+                if (q.kind() != QuestionKind.ABSENT && q.answer().chars().noneMatch(Character::isDigit)) {
+                    names.computeIfAbsent(r.language(), l -> new java.util.TreeSet<>()).add(q.answer());
+                }
+            }
+        }
+        docs.sort(java.util.Comparator.comparing((Map<String, Object> m) -> (String) m.get("id")).thenComparing(m -> (String) m.get("lang")));
+        Map<String, Object> boot = new LinkedHashMap<>();
+        boot.put("docs", docs);
+        boot.put("names", names);
+        Map<String, String> langs = new LinkedHashMap<>();
+        for (String l : d.langs) langs.put(l, Html.lang(l));
+        boot.put("langs", langs);
+        return Html.page("Break it", "break", BREAK + "<script type=\"application/json\" id=\"boot\">" + new Gson().toJson(boot)
+                + "</script>");
     }
+
+    private static final String BREAK = """
+            <div class="bench" id="bench"><div class="wrap">
+            <div class="bench-top"><div><h1>Try to fool our checker</h1>
+            <p class="lead">You play the AI that lies. Spoil a right answer and see if the checker notices.</p></div>
+            <div class="picks" id="picks" role="group" aria-label="Which document"></div></div>
+            <noscript><style>.desk,.batch{display:none!important}</style><p class="lead">This page needs JavaScript. The <a href="/results.html">results</a> work without it.</p></noscript>
+
+            <div class="desk" id="desk">
+            <section class="slip" id="slip" aria-label="The AI\u2019s answer slip">
+            <label for="question">Question</label><select id="question"></select>
+            <p class="truth" id="truth"></p>
+            <label for="answer">The AI\u2019s answer</label><textarea id="answer" rows="1" spellcheck="false" autocomplete="off"></textarea>
+            <label for="quote">The sentence it quotes as proof</label><textarea id="quote" rows="2" spellcheck="false" autocomplete="off"></textarea>
+            <div class="slip-row"><button type="button" class="main" id="check">Check it</button>
+            <button type="button" id="undo">Put the right answer back</button></div>
+            <span class="inked" id="inked" aria-hidden="true"></span></section>
+
+            <section class="tools" id="tools" aria-labelledby="h-tools"><h2 id="h-tools">Ways to lie</h2>
+            <p class="hint" id="tools-hint">Press or drag to the slip.</p>
+            <ul id="tool-list"></ul><p class="tool-note" id="tool-note" role="status"></p><div class="pad" id="pad" aria-hidden="true"></div></section>
+
+            <section class="verdict" id="verdict" aria-live="polite" aria-label="What the checker says"></section>
+
+            <section class="sheet" id="sheet" aria-labelledby="h-sheet"><h2 id="h-sheet">The document</h2>
+            <div class="sheet-text" id="sheet-text" tabindex="0" role="region" aria-labelledby="h-sheet"></div></section>
+            </div>
+
+            <div class="score"><p id="score" role="status"></p><button type="button" id="score-reset" hidden>Clear my score</button></div>
+            </div></div>
+
+            <div class="wrap batch"><section aria-labelledby="h-batch"><h2 id="h-batch">Fire every attack at once</h2>
+            <p>This runs every attack on every question in every test document, here in your browser. It gives the same numbers every time.</p>
+            <p class="batch-label">These are attacks we wrote, not mistakes the AIs made, so it is a different number from the <a href="/results.html">results page</a>.</p>
+            <div class="row"><button type="button" class="main" id="fire">Fire all attacks</button><span id="fire-note" role="status"></span></div>
+            <progress id="fire-bar" max="1" value="0" aria-label="Attacks fired" hidden></progress>
+            <div id="fired" hidden></div></section></div>
+            """;
 
     // ================================================================ the results
 

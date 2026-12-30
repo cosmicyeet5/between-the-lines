@@ -29,7 +29,7 @@ import java.util.stream.Stream;
 public final class SiteBuilder {
 
     private static final List<String> ASSETS = List.of("style.css", "app.css", "results.css", "how.css", "break.css",
-            "app.js", "results.js", "results3d.js", "results-worker.js", "how.js", "how3d.js", "break.js", "desk.js", "scene.js",
+            "app.js", "results.js", "results3d.js", "results-worker.js", "how.js", "how3d.js", "break.js", "break3d.js", "desk.js", "scene.js",
             "icon.svg", "vendor/three.module.min.js",
             "vendor/three.core.min.js", "vendor/LICENSES.txt", "fonts/franklin.woff2", "fonts/tiro-devanagari.woff2", "fonts/LICENSES.txt");
     /** Written into every export. A folder without it is never emptied, whatever it is called. */
