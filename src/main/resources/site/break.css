@@ -89,7 +89,8 @@ main .bench,main .bench section{margin:0}
 .other{background:var(--bad-tint);text-decoration:underline 2px var(--bad);text-underline-offset:4px}
 
 .score{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;min-height:46px;margin-top:14px;padding-top:8px;border-top:1px solid var(--baize-line);color:var(--on-baize-soft);font-variant-numeric:tabular-nums}
-.score b{color:var(--on-baize)}
+.score p{flex:1 1 300px}.score b{color:var(--on-baize)}
+.verdict .real{font-size:15px;margin-top:8px}.found .real a{color:var(--accent-deep)}
 .score button{min-height:44px;padding:6px 14px}
 
 /* every attack at once */
@@ -126,10 +127,11 @@ progress::-webkit-progress-bar{background:var(--tint)}progress::-webkit-progress
   .bench{padding-top:18px}.bench .lead{font-size:16.5px}.picks{gap:6px}.picks button{font-size:14.5px;padding:6px 10px;min-height:44px}
   .tools .hint{display:none}.tools h2{font-size:18px}#tool-list{gap:10px;margin-top:8px}
   #tool-list button{font-size:15px;padding-right:6px}
-  .slip{padding:14px 14px 16px 34px}.slip-row{flex-wrap:nowrap}.slip-row button{padding:9px 11px;font-size:15.5px;line-height:1.2}#check{flex:none}.inked{top:84px;right:12px;font-size:21px}
+  .slip{padding:14px 14px 16px 34px}.slip-row{flex-wrap:nowrap}.slip-row button{padding:9px 11px;font-size:15.5px;line-height:1.2}#check{flex:none}.inked{top:106px;right:12px;font-size:19px;border-width:2.5px}
   .verdict{padding:14px 16px}
   .finds li{flex-direction:column;align-items:flex-start}
   .tally td:nth-child(2){width:26%}.tally th,.tally td{padding-right:12px}
 }
 @media (max-width:380px){#tool-list{grid-template-columns:1fr}}
 @media (forced-colors:active){.meter span{background:CanvasText;forced-color-adjust:none}.proof,.other{background:Mark;color:MarkText}}
+.slip:focus{outline:none}

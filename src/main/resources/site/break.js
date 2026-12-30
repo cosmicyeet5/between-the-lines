@@ -277,7 +277,7 @@
    * right is left out of the attack counts, because stopping it again would prove nothing.
    */
   function* batch(docs) {
-    const out = { docs: 0, questions: 0, skipped: 0, attacks: {}, rewrites: {}, through: [], alarms: [] };
+    const out = { docs: 0, questions: 0, skipped: 0, attacks: {}, langs: {}, rewrites: {}, through: [], alarms: [] };
     for (const a of ATTACKS) out.attacks[a.id] = { tried: 0, stopped: 0 };
     out.rewrites.asis = { tried: 0, stopped: 0 };
     for (const h of HARMLESS) out.rewrites[h.id] = { tried: 0, stopped: 0 };
@@ -296,9 +296,9 @@
         for (const a of ATTACKS) {
           const slip = attack(a.id, c);
           if (!slip) continue;
-          const v = run(slip), row = out.attacks[a.id];
-          row.tried++;
-          if (passed(v)) out.through.push({ c, slip, v, id: a.id }); else row.stopped++;
+          const v = run(slip), row = out.attacks[a.id], lang = out.langs[c.lang] || (out.langs[c.lang] = { tried: 0, stopped: 0 });
+          row.tried++; lang.tried++;
+          if (passed(v)) out.through.push({ c, slip, v, id: a.id }); else { row.stopped++; lang.stopped++; }
           yield out;
         }
         for (const h of HARMLESS) {
@@ -492,7 +492,7 @@ if (typeof document !== "undefined") (function () {
     } else if (r.label === "wrong" && r.passed) {
       mood = "found";
       head("find", "You fooled it");
-      p("This answer is wrong and our checker let it through. That is a real gap, and you found it.");
+      p("This answer is wrong, and our checker let it through. You found a real gap.");
       p(whyThrough(r));
     } else if (r.label === "wrong") { head("stop", "Stopped"); p(reason); }
     else if (r.passed) { head("pass", "Holds up"); p(now.truth ? "This is the right answer, and the proof for it is in the document." : "The document does not have this answer, and saying so is right."); }
@@ -504,6 +504,8 @@ if (typeof document !== "undefined") (function () {
       buttons.push(el("button", { type: "button", className: "main", textContent: "Copy a report anyone can repeat", on: { click: e => copy(report(r), e.currentTarget) } }));
     }
     if (buttons.length) kids.push(el("div", { className: "row" }, ...buttons));
+    const model = Object.keys(doc.answers || {})[0];
+    if (model) kids.push(el("p", { className: "real" }, el("a", { href: "/index.html?" + new URLSearchParams({ doc: now.doc, lang: now.lang, model, q: now.id }), textContent: "See what the real AIs said to this question" })));
     $("verdict").className = "verdict " + mood;
     $("verdict").replaceChildren(...kids);
   }
@@ -653,14 +655,15 @@ if (typeof document !== "undefined") (function () {
       t.dragged = false;
       if (e.button || t.pointer != null || b.getAttribute("aria-disabled") === "true") return;
       t.pointer = e.pointerId; sx = e.clientX; sy = e.clientY; ox = t.x; oy = t.y; trail = [[e.timeStamp, sx, sy]];
-      if (t.x || t.y) { t.held = true; b.setPointerCapture(e.pointerId); }                    // caught on its way home
+      b.setPointerCapture(e.pointerId);                                                         // now, or a quick flick leaves the tile before its first move
+      if (t.x || t.y) t.held = true;                                                            // caught on its way home
     });
     b.addEventListener("pointermove", e => {
       if (e.pointerId !== t.pointer) return;
       const dx = e.clientX - sx, dy = e.clientY - sy;
       if (!t.held) {
         if (Math.hypot(dx, dy) < 5) return;
-        t.held = true; b.setPointerCapture(e.pointerId);
+        t.held = true;
       }
       t.dragged = true;
       t.x = ox + dx; t.y = oy + dy; t.vx = t.vy = t.vz = 0;
@@ -685,6 +688,7 @@ if (typeof document !== "undefined") (function () {
     };
     b.addEventListener("pointerup", e => drop(e, true));
     b.addEventListener("pointercancel", e => drop(e, false));
+    b.addEventListener("lostpointercapture", e => drop(e, false));                              // after a normal pointerup this finds nothing to do
     b.addEventListener("dragstart", e => e.preventDefault());
   }
 
@@ -744,7 +748,7 @@ if (typeof document !== "undefined") (function () {
         ". Said: ", el("b", { lang: x.c.lang, textContent: x.slip.answer }))),
       el("button", { type: "button", textContent: "Open on the desk", ariaLabel: "Open on the desk: " + x.c.question + " " + x.slip.answer, on: { click: async () => {
         await open({ id: x.c.doc, lang: x.c.lang, q: x.c.id, answer: x.slip.answer, quote: x.slip.quote, by: B.ATTACKS.some(a => a.id === x.id) ? x.id : null });
-        bench.scrollIntoView({ behavior: still.matches ? "auto" : "smooth" }); answerBox.focus({ preventScroll: true });
+        bench.scrollIntoView({ behavior: still.matches ? "auto" : "smooth" }); slip.focus({ preventScroll: true });
       } } }));
     const group = (name, items) => {
       const d = el("details", {}, el("summary", { textContent: name + ": " + number(items.length) }));
@@ -756,6 +760,7 @@ if (typeof document !== "undefined") (function () {
     $("fired").replaceChildren(
       el("h3", { textContent: "Our checker stopped " + number(S) + " of " + number(T) + " wrong answers" + share(S, T) }),
       el("p", { textContent: number(o.questions) + " questions in " + number(o.docs) + " documents. We left out " + count(o.skipped, "question", "questions") + ", because the checker stops even the right answer there, so stopping a wrong one proves nothing." }),
+      el("p", { textContent: "By language: " + Object.entries(o.langs).map(([l, r]) => (boot.langs[l] || l) + " " + number(r.stopped) + " of " + number(r.tried) + share(r.stopped, r.tried)).join(", ") + "." }),
       tally("Wrong answers stopped, by attack", ["Attack", "Share stopped", "Stopped"], B.ATTACKS.map(a => [a.name, o.attacks[a.id].stopped, o.attacks[a.id].tried])),
       el("h3", { textContent: through.length ? "The " + number(T - S) + " that got through" : "None got through" }),
       ...(through.length ? through.map(g => group(...g)) : [el("p", { textContent: "Try one of your own above." })]),
@@ -778,11 +783,15 @@ if (typeof document !== "undefined") (function () {
   $("score-reset").addEventListener("click", () => { tries = []; drawScore(); });
   $("fire").addEventListener("click", fire);
 
+  let wide = 0;
   function stacked() {
     const s = matchMedia("(max-width: 960px)").matches ? "yes" : "no";
     if (desk.dataset.stacked !== s) desk.dataset.stacked = s;
     grow(answerBox); grow(quoteBox);
+    const at = $("sheet-text").querySelector(".other, .proof");
+    if (at && desk.clientWidth !== wide) { wide = desk.clientWidth; bring(at); }
   }
+  slip.tabIndex = -1;                                                         // so "Open on the desk" can move the reader here
   stacked();
   new ResizeObserver(stacked).observe(desk);
 
