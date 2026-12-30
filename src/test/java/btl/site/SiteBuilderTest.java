@@ -41,7 +41,7 @@ class SiteBuilderTest {
     @Test
     void everyInternalLinkAndAssetExists() throws Exception {
         Set<String> missing = new HashSet<>();
-        Pattern link = Pattern.compile("(?:href|src)=\"(/[^\"#]*)");
+        Pattern link = Pattern.compile("(?:href|src)=\"(/[^\"#?]*)");
         for (Path p : pages()) {
             Matcher m = link.matcher(Files.readString(p));
             while (m.find()) if (!Files.exists(site.resolve(m.group(1).substring(1)))) missing.add(p.getFileName() + " -> " + m.group(1));

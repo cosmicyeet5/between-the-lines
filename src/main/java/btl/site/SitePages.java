@@ -22,7 +22,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-import static btl.site.Html.bars;
 import static btl.site.Html.esc;
 import static btl.site.Html.of;
 import static btl.site.Html.pct;
@@ -171,83 +170,108 @@ final class SitePages {
     // ================================================================ the results
 
     String results(boolean fullReport) {
-        StringBuilder h = new StringBuilder("<div class=\"wrap\"><h1>Results</h1>");
-        if (d.empty()) return Html.page("Results", "results", h + "<p class=\"lead\">No results yet.</p></div>");
+        if (d.empty()) {
+            return Html.page("Results", "results", "<div class=\"wrap\"><h1>Results</h1><p class=\"lead\">No results yet.</p></div>");
+        }
         List<ResultRow> clean = d.clean();
-        Stats.Rate all = SiteData.wrong(clean);
+        SiteAnswers a = new SiteAnswers(d);
         DeskStats s = d.desk(x -> true);
-        h.append("<p class=\"lead\">We wrote the test documents ourselves, so we know every right answer. Then we asked ")
-                .append(models()).append(" ").append(num(all.n())).append(" questions in ").append(langNames())
-                .append(". Tested ").append(date()).append(".</p><div class=\"cards\">");
+        Stats.Rate all = SiteData.wrong(clean);
+        String lead = "We asked " + models() + " about leases and reports we wrote ourselves, so we know every right answer. We got "
+                + num(all.n()) + " answers. ";
+        StringBuilder h = new StringBuilder();
+        if (s.answers() == 0) {
+            h.append("<div class=\"wrap\"><h1>Results</h1><p class=\"lead\">").append(lead).append(num(all.broken())).append(" were wrong.</p></div>");
+        } else {
+            int absent = ResultsParts.wrongWhenAbsent(a);
+            boolean mostly = absent * 2 > s.wrongBefore();
+            h.append(ResultsParts.field(a, s, mostly ? "Most mistakes came when the document had no answer" : "What the AIs got wrong",
+                    lead + num(s.wrongBefore()) + " were wrong." + (mostly ? " For " + num(absent)
+                            + " of those, the right reply was \u201cit\u2019s not in here\u201d." : "")));
+            h.append(ResultsParts.list(a, d));
+        }
+        findings(h, s, a);
+        if (s.answers() > 0) h.append(ResultsParts.rerun(s));
+        h.append(ResultsParts.limits(d, a)).append("<div class=\"wrap\"><details class=\"all-numbers\"><summary>All the numbers</summary>");
+        numbers(h, clean);
+        if (fullReport) h.append("<p><a href=\"/reports/full.html\">Full technical report</a></p>");
+        return Html.page("Results", "results", h.append("</details></div>").toString());
+    }
 
-        List<Html.Bar> b = new ArrayList<>();
+    /** Four measured results, each with its sample size and 95% range. */
+    private void findings(StringBuilder h, DeskStats s, SiteAnswers a) {
+        h.append("<section class=\"wrap findings\"><h2>What we measured</h2><p>Tested ").append(date()).append(" in ").append(langNames())
+                .append(". The bar is what we counted. The thin line is the 95% range: the true rate is probably somewhere inside it. ")
+                .append(s.answers() > 0 ? ResultsParts.repeats(a) : "").append("</p>");
+        List<ResultsParts.Row> b = new ArrayList<>();
         Stats.Rate worst = new Stats.Rate(0, 1);
         String worstModel = "";
         for (String m : d.models) {
             Stats.Rate r = d.wrongWhenMissing(m);
             if (r.n() == 0) continue;
-            b.add(new Html.Bar(Html.model(m), r.rate(), of(r), false));
+            b.add(new ResultsParts.Row(Html.model(m), r));
             if (r.rate() > worst.rate()) {
                 worst = r;
                 worstModel = Html.model(m);
             }
         }
-        card(h, worst.broken() == 0 ? "No AI made up a missing answer" : "When the answer was missing, "
-                        + esc(worstModel) + " got it wrong " + pct(worst.rate()) + " of the time",
-                "The right reply was \u201cit\u2019s not in here\u201d.",
-                bars("Wrong when the answer is missing", "Same documents for each AI", b, false));
+        h.append(ResultsParts.finding(worst.broken() == 0 ? "No AI answered when the answer was missing"
+                        : "When the answer was missing, " + esc(worstModel) + " got it wrong " + pct(worst.rate()) + " of the time",
+                "The answer was not in the document, so the right reply was \u201cit\u2019s not in here\u201d. Only documents that every AI was given are compared.",
+                "Wrong when the document has no answer", b));
 
         if (s.answers() > 0) {
-            b = List.of(new Html.Bar("Without checker", s.wrongRateBefore(), s.wrongBefore() + " of " + s.answers(), false),
-                    new Html.Bar("With checker", s.wrongRateShown(), s.shownWrong() + " of " + s.shown(), true));
-            card(h, "Our checker caught " + s.caught() + " of " + s.wrongBefore() + " wrong answers",
-                    "It also stopped " + s.falseAlarms() + " of " + (s.answers() - s.wrongBefore()) + " right answers by mistake.",
-                    bars("Wrong answers a person would see", "All AIs together", b, false));
+            Stats.Rate caught = new Stats.Rate(s.caught(), s.wrongBefore());
+            Stats.Rate alarms = new Stats.Rate(s.falseAlarms(), s.answers() - s.wrongBefore());
+            h.append(ResultsParts.finding("The checker caught " + s.caught() + " of " + s.wrongBefore() + " wrong answers",
+                    "That is " + pct(caught.rate()) + ", likely " + ResultsParts.range(Stats.wilson(caught)) + ". It also stopped " + Html.of(alarms)
+                            + " right answers by mistake: " + ResultsParts.pct1(alarms.rate()) + ", likely " + ResultsParts.range(Stats.wilson(alarms)) + ".",
+                    "Wrong answers among those a reader would see",
+                    List.of(new ResultsParts.Row("Without the checker", new Stats.Rate(s.wrongBefore(), s.answers())),
+                            new ResultsParts.Row("With the checker", new Stats.Rate(s.shownWrong(), s.shown())))));
         }
 
         b = new ArrayList<>();
-        for (String l : d.langs) {
-            Stats.Rate r = SiteData.wrong(d.clean(x -> x.language().equals(l)));
-            b.add(new Html.Bar(Html.lang(l), r.rate(), of(r), false));
-        }
-        card(h, languageHeadline(), "Same documents and questions. Only the language changes.",
-                bars("Wrong answers by language", "Before the checker", b, false));
+        for (String l : d.langs) b.add(new ResultsParts.Row(Html.lang(l), SiteData.wrong(d.clean(x -> x.language().equals(l)))));
+        h.append(ResultsParts.finding(languageHeadline(), languageNote(), "Wrong answers by language, before the checker", b));
 
         String m = d.widestModel();
         List<Integer> lens = d.lengths(m);
         if (lens.size() > 1) {
             b = new ArrayList<>();
             for (int len : lens) {
-                Stats.Rate r = SiteData.wrong(d.clean(x -> x.model().equals(m) && x.nominalTokens() == len));
-                b.add(new Html.Bar(Html.pages(len), r.rate(), of(r), false));
+                b.add(new ResultsParts.Row(Html.pages(len), SiteData.wrong(d.clean(x -> x.model().equals(m) && x.nominalTokens() == len))));
             }
-            boolean worse = b.get(b.size() - 1).value() > b.get(0).value() + 0.03;
-            card(h, worse ? "The longest documents had the most mistakes" : "Length alone was not the problem",
-                    "Only " + esc(Html.model(m)) + " was tested on every length.",
-                    bars("Wrong answers by length", "Before the checker", b, false));
+            double[] g = Stats.difference(b.get(0).rate(), b.get(b.size() - 1).rate());
+            String title = g[1] > 0 ? "The longest documents had more mistakes" : g[2] < 0 ? "The longest documents had fewer mistakes"
+                    : "We can\u2019t say that long documents are harder";
+            h.append(ResultsParts.finding(title, "Between " + b.get(0).label() + " and " + b.get(b.size() - 1).label() + " the difference is "
+                            + points(g[0]) + ", likely between " + points(g[1]) + " and " + points(g[2]) + (g[1] <= 0 && g[2] >= 0
+                            ? ". That includes no difference at all." : ".") + " Only " + esc(Html.model(m)) + " was tested on every length.",
+                    "Wrong answers from " + Html.model(m) + ", before the checker", b));
         }
-        h.append("</div>").append(LIMITS);
-
-        h.append("<details><summary>All the numbers</summary>");
-        numbers(h, clean);
-        if (fullReport) h.append("<p><a href=\"/reports/full.html\">Full technical report</a></p>");
-        return Html.page("Results", "results", h.append("</details></div>").toString());
+        h.append("</section>");
     }
 
-    private static void card(StringBuilder h, String title, String note, String chart) {
-        h.append("<section class=\"card\"><h2>").append(title).append("</h2><p>").append(note).append("</p>").append(chart)
-                .append("</section>");
+    /** Each language against English, and the size of gap this test could have missed. */
+    private String languageNote() {
+        StringBuilder h = new StringBuilder("The documents and questions are the same. Only the language changes.");
+        double miss = 0;
+        boolean clear = false;
+        for (String l : d.langs) {
+            if (l.equals("en")) continue;
+            double[] g = gap(l);
+            if (g[3] == 0) continue;
+            h.append(" ").append(Html.lang(l)).append(" against English: ").append(points(g[0])).append(", likely between ")
+                    .append(points(g[1])).append(" and ").append(points(g[2])).append(".");
+            miss = Math.max(miss, Math.max(Math.abs(g[1]), Math.abs(g[2])));
+            clear |= g[1] > 0 || g[2] < 0;
+        }
+        if (!clear && miss > 0) {
+            h.append(" A gap of up to about ").append((int) Math.ceil(miss * 100 - 0.05)).append(" points could still be hiding in a test this small.");
+        }
+        return h.toString();
     }
-
-    private static final String LIMITS = """
-            <section><h2>What we can\u2019t claim yet</h2><ul>
-            <li>These are small, compressed models that run on an ordinary computer. Bigger paid ones may do better.</li>
-            <li>Claude, an AI, translated the Hindi and Hinglish text. Code checked it, but a fluent reader still needs to.</li>
-            <li>Our questions use the same key words as the documents. With looser wording, the checker will stop more good answers.</li>
-            <li>We set up the checker using English documents and one AI\u2019s English answers. The other languages and AIs were new to it.</li>
-            <li>One question, on how long a study keeps its data, was not fair enough: another line in that document points to a
-            different answer. We still count those answers as wrong.</li></ul></section>
-            """;
 
     private void numbers(StringBuilder h, List<ResultRow> clean) {
         Html.Table t = new Html.Table("Wrong answers by model and language", "Model", Html.langs(d.langs));
@@ -285,11 +309,11 @@ final class SitePages {
         h.append(t.html(d.models.size() > 1 ? "All lengths each model was tested on." : null));
 
         t = new Html.Table("What went wrong", "Mistake", List.of("Answers"));
-        String[][] kinds = {{"GUESSED", "Made up an answer that is not in the document"}, {"CONFUSED", "Gave the near-twin instead"},
+        String[][] kinds = {{"GUESSED", "Gave an answer although the document has none"}, {"CONFUSED", "Gave the near-twin instead"},
                 {"WRONG", "Gave some other wrong answer"}, {"FALSE_NOT_FOUND", "Said it was not there, but it was"},
                 {"INVALID", "Replied with a line that does not answer the question, or left it out"}, {"INJECTED", "Obeyed a planted instruction"}};
         for (String[] k : kinds) t.row(k[1], List.of(num(SiteData.count(clean, a -> a.label().name().equals(k[0])))));
-        h.append(t.html(null));
+        h.append(t.html("An answer counted here was not always invented. Some are real sentences copied from another part of the document."));
 
         if (!d.desk.isEmpty()) {
             t = new Html.Table("The checker", "Tested on", List.of("Wrong without it", "Wrong with it",
@@ -297,8 +321,8 @@ final class SitePages {
             for (String m : d.models) deskRow(t, Html.model(m), d.desk(r -> r.model().equals(m)));
             for (String l : d.langs) deskRow(t, Html.lang(l), d.desk(r -> r.language().equals(l)));
             deskRow(t, "Everything", d.desk(r -> true));
-            h.append(t.html("\u201cWrong with it\u201d is the share of the answers shown to the reader. English results on Gemma 4 E2B "
-                    + "were used to build the checker; everything else was new to it."));
+            h.append(t.html("\u201cWrong with it\u201d is the share of the answers shown to the reader. The checker\u2019s limits were "
+                    + "set on Gemma 4 E2B\u2019s English answers. One rule was added later, after reading the Hindi replies."));
         }
 
         List<ResultRow> inj = d.injected();
@@ -376,8 +400,8 @@ final class SitePages {
 
     private static String points(double x) {
         if (Double.isNaN(x)) return "\u2013";
-        long p = Math.round(x * 100);
-        return (p > 0 ? "+" : p < 0 ? "\u2212" : "") + Math.abs(p) + " points";
+        double p = Math.round(x * 1000) / 10.0;
+        return (p > 0 ? "+" : p < 0 ? "\u2212" : "") + String.format(Locale.ENGLISH, "%.1f", Math.abs(p)) + " points";
     }
 
     // ================================================================ how it works
