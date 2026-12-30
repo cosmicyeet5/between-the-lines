@@ -62,6 +62,7 @@ public final class DeskWords {
         measure("MASS:T", "tonne tonnes ton tons टन");
         measure("VOLUME:L", "litre litres liter liters लीटर");
         measure("VOLUME:ML", "ml millilitre millilitres milliliter milliliters मिलीलीटर");
+        measure("COUNT:PEOPLE", "people person persons लोग लोगों व्यक्ति व्यक्तियों log logon vyakti vyaktiyon");
         measure("CLOCK:AM", "am");
         measure("CLOCK:PM", "pm");
 

@@ -258,8 +258,8 @@ passes, and so does "three months". None of the 892 saved verdicts (840 first an
 as before. It also means those numbers do not show that the new checks help with real AI mistakes.
 
 - `node src/test/js/desk-attacks.js` runs our own list of tricks and fair rewordings (`src/test/resources/attacks.json`,
-  also run by the Java tests). Tricks stopped: 16 of 79 before, 79 of 79 now. Fair rewordings stopped by mistake:
-  18 of 86 before, 0 now, apart from the two known cases below.
+  also run by the Java tests). Tricks stopped: 16 of 82 before, 82 of 82 now. Fair rewordings stopped by mistake:
+  19 of 93 before, 0 now, apart from the two known cases below.
 - `node src/test/js/desk-mutations.js` breaks one detail in 616 right answers from the three models. Stopped: 983 of 1,589
   before, all 1,589 now. Harmless rewordings of the same answers stopped by mistake: 283 of 1,709 before, 0 now.
 
@@ -269,11 +269,12 @@ We wrote all these tricks ourselves. They show that the rules work on tricks we 
 many real mistakes the desk will catch: on the models' own 48 wrong answers it is still 40.
 
 **What still gets through:** swapped roles (who pays whom), "at most" for "at least", "after" for "within", another noun
-behind the right number ("15 people" for "15%"), two real names mixed up in Hindi, extra false words around a right number, a quote cut just
+behind the right number ("1,017 hospitals" for "1,017 families"), two real names mixed up in Hindi, extra false words around a right number, a quote cut just
 after a "not", and "not mentioned, but it is Rs 50,000" when that figure is elsewhere in the document. When a model says "not there", the desk searches
 only sentences with a number in them, unless the question asks for a person or a yes or no.
 
-**Fair answers it stops:** a plain "No" to a yes or no question is usually held back, as before. New with these checks:
+**Fair answers it stops:** a plain "No" to a yes or no question is usually held back, as before. So is a right
+answer whose quote runs over two sentences but misses the first word or two of the first one. New with these checks:
 "Rs 700 per month" is stopped when the sentence says "the annual statement shows a fee of Rs 700".
 
 ### A question we got wrong
