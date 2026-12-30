@@ -20,7 +20,7 @@
     c0: "Is the quote in the document?", c1: "Does that sentence give this answer?", c2: "Is that sentence about the question?",
     cAnswer: "Did the AI give an answer?", cMissing: "We searched too. Is the answer really missing?", cOther: "Does the proof hold up?",
     notInDoc: "It\u2019s not in the document", noAnswer: "(no answer)", itsProof: "Its proof:", noProof: "It gave no proof.",
-    answered: "{ai} answered", theAi: "The AI", anyAi: "Your AI",
+    answered: "{ai} answered", theAi: "The AI", practiceWho: "Practice reply, written by us",
     r_PASSED: "The quote is real, and it gives this answer.",
     r_PASSED_NOT_FOUND: "We searched the document and found nothing either.",
     r_NO_ANSWER: "The AI gave no answer we can use.",
@@ -49,14 +49,14 @@
     whereQ: "Question {n} of {all}", pageOf: "Page {n} of {all}",
     copied: "Link copied", copyFailed: "Your browser blocked copying.", promptCopied: "Copied. Paste it into any AI chat.",
     loadErr: "Couldn\u2019t load this document.", loadHelp: "Check your connection and try again.", offline: "You\u2019re offline.",
-    offlineHelp: "This document hasn\u2019t been opened yet, so it needs a connection. It will load when you\u2019re back online.", retry: "Try again",
+    offlineHelp: "This document hasn\u2019t been opened yet, so it needs a connection. It will load when you\u2019re back online.", retry: "Try again", opening: "Opening the document\u2026",
     noData: "No saved answers yet.", noDataHelp: "Run the tests first. You can still check your own document.",
     badLink: "That link points to an answer we don\u2019t have, so this is a different one.",
     pickLive: "Pick a question to ask {ai}.",
     reading: "{ai} is reading the document", readingHelp: "A long document can take a few minutes.", cancel: "Stop waiting",
     cancelled: "You stopped waiting.", cancelledHelp: "The AI may still be finishing that question, so the next one can take a little longer to start.",
     lost: "Lost contact with the program.", lostHelp: "Is its window still open?", broke: "The program had a problem.", brokeHelp: "Its window may say more.",
-    ownEmpty: "The answer and the check will show up here.", ownEmptyHelp: "Add a document and a question to start.", ownEmptySheet: "Your document will lie here.",
+    ownEmpty: "The answer and the check will show up here.", ownEmptyHelp: "Add a document and a question to start.", ownEmptySheet: "Your document will appear here.",
     needDoc: "Paste a document first, or use our sample.", needQ: "Type a question first.",
     needReply: "Paste the AI\u2019s reply first.",
     badReply: "Couldn\u2019t find an answer in that reply. Paste all of it, or write two lines: \u201cAnswer: \u2026\u201d and \u201cQuote: \u2026\u201d.",
@@ -70,10 +70,10 @@
   var HI = {
     h1: "क्या AI की बात पर भरोसा कर सकते हैं?",
     lead: "किसी दस्तावेज़ के बारे में AI से पूछिए। हमारा चेकर उसी दस्तावेज़ में सबूत ढूँढता है, और जो जवाब सही साबित नहीं होता उसे रोक देता है।",
-    modeLabel: "कौन सा दस्तावेज़", tabTest: "हमारा दस्तावेज़", tabOwn: "आपका दस्तावेज़",
+    modeLabel: "कौन सा दस्तावेज़", tabTest: "हमारा दस्तावेज़", tabOwn: "अपना दस्तावेज़",
     doc: "दस्तावेज़", lang: "भाषा", model: "AI", pick: "एक सवाल चुनिए", keys: "ऊपर और नीचे वाले तीर के बटन से सवाल बदल सकते हैं।",
     ownDoc: "आपका दस्तावेज़", openFile: ".txt फ़ाइल खोलें", ownDocPh: "लिखा हुआ यहाँ पेस्ट करें", samples: "नमूने के दस्तावेज़",
-    noDoc: "पेस्ट करने को कुछ नहीं है? हमारा नमूना लीजिए:", sampleNote: "यह छोटा किरायानामा हमने खुद बनाया है। इसमें कोई असली व्यक्ति नहीं है।",
+    noDoc: "या हमारा नमूना लें:", sampleNote: "यह छोटा किरायानामा हमने खुद बनाया है। इसमें कोई असली व्यक्ति नहीं है।",
     ownQ: "आपका सवाल", ideas: "ये सवाल पूछ सकते हैं", askCheck: "पूछें और जाँचें",
     noAi: "इस कंप्यूटर पर कोई AI नहीं चल रहा", setup1: "ollama.com से Ollama इंस्टॉल करें।", setup2: "टर्मिनल में यह चलाएँ:", setup3: "यहाँ लौटकर फिर से देखें।", lookAgain: "AI को फिर से ढूँढें",
     anyChat: "कोई भी AI चैट इस्तेमाल करें", pasteHow: "ChatGPT, Gemini, Claude या किसी भी AI चैट के साथ चलता है।", copyPrompt: "प्रॉम्प्ट कॉपी करें",
@@ -85,11 +85,11 @@
     lang_en: "अंग्रेज़ी", lang_hi: "हिंदी", "lang_hi-Latn": "हिंग्लिश", lang_mr: "मराठी", lang_gu: "गुजराती",
     savedGroup: "हमारे टेस्ट के सहेजे हुए जवाब", liveGroup: "अभी पूछें",
     st_pass: "पास", st_stop: "रोका गया", st_fixed: "पहले रोका, फिर पास",
-    holds: "जवाब सही लगा", stopped: "रोका गया", checking: "जाँच रहे हैं", yes: "हाँ", no: "नहीं", na: "जाँचा नहीं",
+    holds: "जाँच में पास", stopped: "रोका गया", checking: "जाँच रहे हैं", yes: "हाँ", no: "नहीं", na: "जाँचा नहीं",
     c0: "क्या यह वाक्य दस्तावेज़ में है?", c1: "क्या उस वाक्य में यही जवाब है?", c2: "क्या वह वाक्य सवाल के बारे में है?",
     cAnswer: "क्या AI ने जवाब दिया?", cMissing: "हमने भी ढूँढा। क्या जवाब सच में नहीं है?", cOther: "क्या सबूत सही है?",
     notInDoc: "यह दस्तावेज़ में नहीं है", noAnswer: "(कोई जवाब नहीं)", itsProof: "उसका सबूत:", noProof: "उसने कोई सबूत नहीं दिया।",
-    answered: "{ai} का जवाब", theAi: "AI", anyAi: "आपके AI",
+    answered: "{ai} का जवाब", theAi: "AI", practiceWho: "अभ्यास वाला जवाब, हमारा लिखा हुआ",
     r_PASSED: "यह वाक्य दस्तावेज़ में है, और इसमें यही जवाब है।",
     r_PASSED_NOT_FOUND: "हमने भी दस्तावेज़ में ढूँढा, कुछ नहीं मिला।",
     r_NO_ANSWER: "AI ने ऐसा जवाब नहीं दिया जो काम आ सके।",
@@ -108,16 +108,16 @@
     said: "AI ने क्या कहा", question: "सवाल", found: "हमारे चेकर को क्या मिला",
     second: "दूसरी कोशिश", secondHow: "हमने AI से फिर पूछा, और दस्तावेज़ के सिर्फ़ सबसे मिलते-जुलते हिस्से दिए।",
     truth: "सही जवाब, हमारी उत्तर-सूची से",
-    tRight: "सही जवाब है: {x}.", tMissing: "दस्तावेज़ में यह कहीं नहीं लिखा है।",
+    tRight: "सही जवाब है: {x}।", tMissing: "दस्तावेज़ में यह कहीं नहीं लिखा है।",
     tAiRight: "AI सही था।", tFixed: "दूसरी कोशिश में जवाब ठीक हो गया।", tMissed: "चेकर यह गलती पकड़ नहीं पाया।",
     tAlarm: "AI सही था, यानी चेकर ने इसे गलती से रोका।", tCaught: "AI गलत था, और चेकर ने उसे रोक दिया।",
-    noteSaved: "{ai} का सहेजा हुआ जवाब, {date}. जाँच अभी आपके ब्राउज़र में हो रही है।", noteLive: "{ai} का अभी का जवाब, {s} सेकंड में।",
+    noteSaved: "{ai} का सहेजा हुआ जवाब, {date}। जाँच अभी आपके ब्राउज़र में हो रही है।", noteLive: "{ai} का अभी का जवाब, {s} सेकंड में।",
     markPass: "सबूत पीले रंग में है।", markStop: "जिस वाक्य की वजह से जवाब रुका, वह लाल रंग में है।",
     showAll: "पूरा दस्तावेज़ दिखाएँ", showPart: "सिर्फ़ यह हिस्सा दिखाएँ", part: "यह रंगे हुए वाक्य के आस-पास का हिस्सा है।", partStart: "यह दस्तावेज़ की शुरुआत है।",
     whereQ: "सवाल {n}, कुल {all}", pageOf: "पन्ना {n}, कुल {all}",
     copied: "लिंक कॉपी हो गया", copyFailed: "आपके ब्राउज़र ने कॉपी नहीं करने दिया।", promptCopied: "कॉपी हो गया। इसे किसी भी AI चैट में पेस्ट करें।",
     loadErr: "यह दस्तावेज़ नहीं खुला।", loadHelp: "अपना इंटरनेट देखकर फिर कोशिश करें।", offline: "इंटरनेट बंद है।",
-    offlineHelp: "यह दस्तावेज़ पहले नहीं खोला गया, इसलिए इंटरनेट चाहिए। इंटरनेट आते ही यह खुल जाएगा।", retry: "फिर कोशिश करें",
+    offlineHelp: "यह दस्तावेज़ पहले नहीं खोला गया, इसलिए इंटरनेट चाहिए। इंटरनेट आते ही यह खुल जाएगा।", retry: "फिर कोशिश करें", opening: "दस्तावेज़ खुल रहा है\u2026",
     noData: "अभी कोई सहेजा हुआ जवाब नहीं है।", noDataHelp: "पहले टेस्ट चलाएँ। आप अपना दस्तावेज़ फिर भी जाँच सकते हैं।",
     badLink: "उस लिंक वाला जवाब हमारे पास नहीं है, इसलिए यह दूसरा जवाब है।",
     pickLive: "{ai} से पूछने के लिए एक सवाल चुनिए।",
@@ -147,8 +147,8 @@
       text: "RENTAL AGREEMENT\n\nThis agreement is between Meera Iyer, the owner, and Arjun Rao, the tenant, for Flat 304 in Lake View Apartments, Pune.\n\nThe agreement runs for 11 months from 1 August 2026.\n\nThe tenant shall pay a monthly rent of Rs 18,500. The rent is due on the 5th of every month.\n\nThe security deposit is Rs 55,000. The owner shall return the deposit within 30 days after the tenant leaves.\n\nEither side may end this agreement by giving a notice period of 2 months in writing.\n\nThe tenant shall pay the electricity bill. The owner shall pay the society maintenance charges.\n\nThe tenant shall keep the flat clean and shall not paint the walls without asking the owner.",
       ideas: [
         ["How long is the notice period?", "1 month", "Either side may end this agreement by giving a notice period of 2 months in writing."],
-        ["Who pays the society maintenance charges?", "The tenant", "The tenant shall pay the electricity bill."],
-        ["How much is the monthly rent?", "Rs 18,500", "The tenant shall pay a monthly rent of Rs 18,500."],
+        ["Who pays for maintenance?", "The tenant", "The tenant shall pay the electricity bill."],
+        ["How much is the rent?", "Rs 18,500", "The tenant shall pay a monthly rent of Rs 18,500."],
         ["How many cars can be parked?", "NOT_FOUND", ""]]
     },
     hi: {
@@ -277,7 +277,7 @@
     timers.forEach(clearTimeout); timers = [];
     box.className = "slip " + (r.ok ? "pass" : "stop") + (still ? " done" : "");
     var said = el("div", "said");
-    add(said, el("p", "who", t("answered", { ai: x.who || t("theAi") })), say("p", "answer", nice(x.answer.answer), isNotFound(x.answer.answer) ? null : x.lang));
+    add(said, say("p", "asked", x.question, x.lang), el("p", "who", x.practice ? t("practiceWho") : t("answered", { ai: x.who || t("theAi") })), say("p", "answer", nice(x.answer.answer), isNotFound(x.answer.answer) ? null : x.lang));
     if (x.answer.quote && x.answer.quote.trim()) add(said, say("p", "quote", "\u201c" + x.answer.quote.trim() + "\u201d", x.lang));
     else if (!isNotFound(x.answer.answer)) add(said, el("p", "quote", t("noProof")));
 
@@ -361,7 +361,7 @@
       if (r.sentence) add(body, el("p", "small", sentenceLabel(r)), add(el("p", "found"), say("mark", r.ok ? "pass" : "stop", r.sentence, x.lang)));
     }
     add(row(t("question")), say("p", "asked", x.question, x.lang));
-    add(row(t("said")), said(x.answer), x.note ? el("p", "small", x.note()) : null);
+    add(row(x.practice ? t("practiceWho") : t("said")), said(x.answer), x.note ? el("p", "small", x.note()) : null);
     checked(row(t("found")), j.first);
     if (j.second) {
       var b = row(t("second"));
@@ -428,7 +428,7 @@
 
   // ================================================================ the desk: a flat sheet, and the 3D scene when it works
   var scene = null, laid = null, standing = null;
-  function safely(fn) { try { return fn(); } catch (e) { flat(); return null; } }
+  function safely(fn) { try { return fn(); } catch (e) { console.warn("The 3D desk stopped; showing the plain page.", e); flat(); return null; } }
   function flat() {
     var old = scene;
     scene = null; laid = null;
@@ -454,7 +454,7 @@
     if (!scene || !standing || laid === standing.text) return;
     laid = standing.text;
     safely(function () {
-      if (!laid) scene.reset(); else scene.setDocument({ text: laid, lang: standing.lang || "", title: standing.title });
+      scene.setDocument({ text: laid, lang: standing.lang || "", title: standing.title });   // no text yet: an empty sheet
     });
     pageLabel(0);
   }
@@ -495,7 +495,7 @@
       lay();
       if (shown) moment(shown.j);
       setTimeout(up, 1500);   // in case onReady came before "scene" was set
-    }).catch(flat);
+    }).catch(function (e) { console.warn("No 3D desk here; showing the plain page.", e); flat(); });
   }
   $("scene").addEventListener("webglcontextlost", function () { $("sheet").classList.remove("away"); }, true);
   $("scene").addEventListener("webglcontextrestored", function () { $("sheet").classList.add("away"); }, true);
@@ -536,6 +536,7 @@
     var box = clear($("questions"));
     box.setAttribute("aria-busy", "true");
     for (var i = 0; i < 8; i++) box.appendChild(el("div", "bone"));
+    message(k("opening"));
   }
   /** Not every AI was tested on every document, so the list follows the document. */
   function models(f) {
@@ -648,7 +649,12 @@
     var s = p.toString();
     return location.pathname + (s ? "?" + s : "");
   }
-  function link() { try { history.replaceState(null, "", address() + location.hash); } catch (e) { /* only the address is out of date */ } }
+  var linking = null;
+  /** A held-down arrow key would hit the browser's limit on address changes, so only the last one is written. */
+  function link() {
+    clearTimeout(linking);
+    linking = setTimeout(function () { try { history.replaceState(null, "", address() + location.hash); } catch (e) { /* only the address is out of date */ } }, 120);
+  }
   $("share").addEventListener("click", function () {
     var p = $("share-text");
     copyText(location.origin + address(), function (ok) {
@@ -908,6 +914,7 @@
     $("tab-test").setAttribute("aria-pressed", String(!own));
     $("tab-own").setAttribute("aria-pressed", String(own));
     $("setup-test").hidden = own; $("setup-own").hidden = !own;
+    document.querySelector(".sub").hidden = own;   // the form needs the room
     tools(); link();
     if (own) ownPaper();
     else if (boot.docs.length) refresh(q == null ? undefined : q, quiet);
@@ -988,7 +995,7 @@
   askable();
   function begin() {
     if (at0.get("mode") === "own") { q = first; mode(true); } else if (boot.docs.length) refresh(first); else { tools(); nothing(); }
-    // The 3D part waits until the page has been painted and is idle.
+    // The 3D part waits until the page has been painted and is idle (in a background tab: until it is looked at).
     var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 200); };
     requestAnimationFrame(function () { idle(startScene, { timeout: 1200 }); });
   }

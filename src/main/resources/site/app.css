@@ -11,7 +11,7 @@ button:disabled{cursor:default}
 @media (pointer:coarse){.desk .pickers select{font-size:16px}}
 
 /* ---------------------------------------------------------------- the desk: questions on the left, the document and the answer on the right */
-.desk{--top:64px;display:grid;grid-template-columns:minmax(400px,33fr) minmax(0,67fr);align-items:start;border-top:1px solid var(--baize-lift)}
+.desk{--top:64px;display:grid;grid-template-columns:minmax(400px,34.5fr) minmax(0,65.5fr);align-items:start;border-top:1px solid var(--baize-lift)}
 .side{padding:24px 0 24px max(24px,calc(50vw - 900px))}
 .desk h1{font-size:33px;line-height:1.06;letter-spacing:-.03em}
 .sub{margin-top:10px;font-size:16.5px;line-height:1.45;color:var(--on-baize-soft);max-width:36em}
@@ -29,10 +29,10 @@ button:disabled{cursor:default}
 .mode [aria-pressed=true],.mode [aria-pressed=true]:active{background:var(--paper);color:var(--ink)}
 .mode button:focus-visible{outline-offset:-4px}.mode [aria-pressed=true]:focus-visible{outline-color:var(--accent)}
 #ui-lang{border-color:#6d9685;flex:none}
-.pickers{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr) minmax(0,1.3fr);gap:8px;margin-top:14px}
+.pickers{display:grid;grid-template-columns:minmax(0,1.78fr) minmax(0,.96fr) minmax(0,1.44fr);gap:8px;margin-top:14px}
 .pickers label,.own-form label{font-size:14.5px;font-weight:550;color:var(--on-baize)}
-.desk select{appearance:none;-webkit-appearance:none;margin-top:4px;min-height:44px;padding:8px 28px 8px 10px;border-color:#6d9685;color:var(--on-baize);font-size:15.5px;font-weight:550;text-overflow:ellipsis;cursor:pointer;
-  background:var(--baize-deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23f2f6ec' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.500 9.500l5.500 5.500 5.500-5.500'/%3E%3C/svg%3E") no-repeat right 6px center;transition:border-color var(--fast)}
+.desk select{appearance:none;-webkit-appearance:none;margin-top:4px;min-height:44px;padding:8px 26px 8px 8px;border-color:#6d9685;color:var(--on-baize);font-size:15.5px;font-weight:550;text-overflow:ellipsis;cursor:pointer;
+  background:var(--baize-deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23f2f6ec' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.500 9.500l5.500 5.500 5.500-5.500'/%3E%3C/svg%3E") no-repeat right 5px center;transition:border-color var(--fast)}
 .desk option,.desk optgroup{background:#fff;color:var(--ink)}
 
 /* the question sheet: ruled paper, with the chosen line under the highlighter */
@@ -74,6 +74,7 @@ mark.stop{background:#f7cdc7;text-decoration:underline;text-decoration-color:var
 .slip{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.15fr) minmax(170px,.75fr);grid-template-rows:minmax(0,1fr) auto;gap:0 26px;height:238px;padding:16px 22px 0;background:var(--paper);color:var(--ink);border-radius:4px;box-shadow:0 1px 2px rgb(5 25 20/.3),0 16px 36px -14px rgb(5 25 20/.6);scroll-margin-top:12px}
 .slip :focus-visible{outline-color:var(--accent)}
 .said{min-width:0}
+.slip .asked{display:none}
 .slip .who{font-size:14.5px;color:var(--soft)}
 .slip .answer,.row-step .answer{color:var(--accent);font-weight:700;font-size:22px;line-height:1.25;letter-spacing:-.01em}
 .slip .answer,.slip .quote{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
@@ -123,14 +124,14 @@ mark.stop{background:#f7cdc7;text-decoration:underline;text-decoration-color:var
 .own-form textarea,.own-form input{display:block;background:var(--paper);color:var(--ink);border-color:var(--paper);font-size:16px}
 .own-form textarea:focus-visible,.own-form input:focus-visible{outline-color:var(--mark);outline-offset:2px}
 .own-form ::placeholder{color:#5b6d64;opacity:1}
-#own-doc{min-height:132px;line-height:1.45}
+#own-doc{min-height:118px;height:118px;line-height:1.45}
 .field>label+input,.field>label+.ask{margin-top:6px}
 .own-form [aria-invalid]{border-color:#ffb3a8;box-shadow:0 0 0 2px #ffb3a8}
 .err{margin-top:7px;color:#ffc4bb;font-size:15px;line-height:1.4;font-weight:550}
 .own-form .tip{margin-top:7px}
 .chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
-.chips .tip{margin:0;flex-basis:100%}
-.chips button{min-height:44px;padding:7px 13px;font-size:15px;line-height:1.25;font-weight:550;text-align:left;background:transparent;color:var(--on-baize);border-color:#6d9685}
+.own-form .chips .tip{margin:0 4px 0 0}
+.chips button{min-height:44px;padding:7px 11px;font-size:14.5px;line-height:1.25;font-weight:500;text-align:left;background:transparent;color:var(--on-baize);border-color:#6d9685}
 .ask{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:10px}
 .ask select{flex:1 1 200px;width:auto;margin:0;min-height:48px}
 .ask button{display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
@@ -138,7 +139,10 @@ mark.stop{background:#f7cdc7;text-decoration:underline;text-decoration-color:var
 .own-form .main{background:var(--mark);border-color:var(--mark);color:var(--ink);min-height:48px;padding:10px 20px}
 .own-form .main:disabled{background:#b9b98a;border-color:#b9b98a}
 .own-form details{border-top:1px solid var(--baize-line);padding-top:2px}
-.own-form summary{color:var(--on-baize);font-size:17px;padding:11px 0}
+.own-form summary{display:flex;align-items:center;justify-content:space-between;list-style:none;color:var(--on-baize);font-size:17px;padding:11px 0}
+.own-form summary::-webkit-details-marker{display:none}
+.own-form summary::after{content:"";width:9px;height:9px;margin:0 6px 4px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform var(--fast) var(--ease)}
+.own-form [open]>summary::after{transform:translateY(4px) rotate(225deg)}
 .own-form details>.tip:first-of-type{margin-top:0}
 .own-form #own-check{margin-top:12px}
 .setup-help{background:var(--baize-deep);border-radius:var(--r);padding:16px 18px}
@@ -175,6 +179,7 @@ mark.stop{background:#f7cdc7;text-decoration:underline;text-decoration-color:var
   .own-form .main:hover:enabled{background:#fff0a0}
 }
 @media (min-width:1500px){.side{padding-top:32px}.desk h1{font-size:38px}.qs button{font-size:16.5px;min-height:48px}.slip-area{padding-right:max(24px,calc(50vw - 900px))}}
+@media (min-width:1181px) and (max-width:1420px){.desk .pickers select{font-size:15px}}
 @media (min-width:900px) and (max-width:1180px){
   .desk{grid-template-columns:minmax(350px,38fr) minmax(0,62fr)}.pickers{grid-template-columns:1fr 1fr}.pickers .wide{grid-column:1/-1}
   .slip{grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:330px}.slip .verdict{grid-column:1/-1;flex-direction:row;align-items:center;gap:16px;padding:6px 0 12px}.verdict .why{margin-top:0}
@@ -191,6 +196,7 @@ mark.stop{background:#f7cdc7;text-decoration:underline;text-decoration-color:var
   .slip-area{padding:0 16px 12px}
   .slip{display:block;height:auto;min-height:230px;padding:14px 16px 0}
   .slip.note{display:flex;min-height:150px;padding:16px}
+  .slip .asked{display:block;font-weight:650;line-height:1.35;padding-bottom:9px;margin-bottom:9px;border-bottom:1px solid var(--ledger-line)}
   .slip .checks{margin-top:10px;border-top:1px solid var(--ledger-line)}
   .verdict{flex-direction:row;align-items:center;gap:14px;padding:14px 0}.verdict .stamp{flex:none}.verdict .why{margin-top:0}
   .slip .end{display:block;margin:0 -16px;padding:11px 16px 13px}
@@ -206,8 +212,10 @@ mark.stop{background:#f7cdc7;text-decoration:underline;text-decoration-color:var
   .top .wrap{padding:4px 16px 0}
   .pickers{grid-template-columns:1fr 1fr}.pickers .wide{grid-column:1/-1}
   .mode{flex:1}.mode button{flex:1;padding:6px 8px;font-size:15px}.bar{gap:8px}
-  .qs i{max-width:92px}
+  .qs i{max-width:100px}
   .tools .tip{min-width:0}
 }
 @media (forced-colors:active){.qs [aria-pressed=true]{outline:3px solid Highlight;outline-offset:-3px}.mode [aria-pressed=true]{text-decoration:underline}}
 @media (prefers-reduced-motion:reduce){.progress{width:100%;opacity:.5}}
+/* Devanagari has marks above and below the line: more room, no tight spacing */
+main:lang(hi) h1,main:lang(hi) h2,.answer:lang(hi),.final:lang(hi),main:lang(hi) .stamp{letter-spacing:0;line-height:1.32}

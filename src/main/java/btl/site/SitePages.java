@@ -147,7 +147,7 @@ final class SitePages {
             <noscript><style>.bar,.pickers,.qsheet,.stage,.below{display:none!important}</style><p class="alert">This page needs JavaScript. The <a href="/results.html">results</a> work without it.</p></noscript>
             <div class="bar"><div class="mode" role="group" aria-label="Which document" data-t-label="modeLabel">
             <button type="button" id="tab-test" aria-pressed="true" data-t="tabTest">Test document</button>
-            <button type="button" id="tab-own" aria-pressed="false" data-t="tabOwn">Your own document</button></div>
+            <button type="button" id="tab-own" aria-pressed="false" data-t="tabOwn">Your document</button></div>
             <button type="button" id="ui-lang" class="quiet"></button></div>
 
             <div id="setup-test">
@@ -166,7 +166,7 @@ final class SitePages {
             <textarea id="own-doc" rows="6" spellcheck="false" aria-describedby="own-where err-doc" data-t-ph="ownDocPh" placeholder="Paste the text here"></textarea>
             <p class="err" id="err-doc" hidden></p>
             <p class="tip" id="own-where"></p>
-            <div class="chips" role="group" aria-label="Sample documents" data-t-label="samples"><span class="tip" data-t="noDoc">Nothing to paste? Use our sample:</span>
+            <div class="chips" role="group" aria-label="Sample documents" data-t-label="samples"><span class="tip" data-t="noDoc">Or try our sample:</span>
             <button type="button" data-sample="en" data-t="lang_en">English</button><button type="button" data-sample="hi" data-t="lang_hi">Hindi</button><button type="button" data-sample="hi-Latn" data-t="lang_hi-Latn">Hinglish</button></div>
             <p class="tip" id="own-sample" hidden data-t="sampleNote">This is a short rental agreement we made up. Nobody in it is real.</p></div>
             <div class="field"><label for="own-q" data-t="ownQ">Your question</label>
