@@ -90,7 +90,7 @@
         onStep: function (at, of, i) {
           $("step-at").textContent = at + " of " + of;
           var a = d.answers[i], q = d.questions[a.doc + "-" + a.lang + "/" + a.q];
-          $("step-say").textContent = at + " of " + of + ". " + (q.english || q.text) + " The AI said: " + said(a.said) + ". " + d.words[a.path];
+          $("step-say").textContent = at + " of " + of + ". " + (q.english || q.text) + " The AI said: " + said(a.said).replace(/[.\s]+$/, "") + ". " + d.words[a.path];
         },
         onClose: function () { $("next").focus({ preventScroll: true }); },
         onLost: function () { $("stage-bar").hidden = true; $("stage-note").hidden = false; }
