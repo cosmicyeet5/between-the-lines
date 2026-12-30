@@ -23,6 +23,29 @@ public final class Stats {
         }
     }
 
+    /**
+     * The 95% Wilson score range of a rate: {low, high}. It stays between 0 and 1 and is still
+     * sensible when nothing went wrong. It treats every answer as separate; questions about the
+     * same document are not quite, so the true range is a little wider.
+     */
+    public static double[] wilson(Rate r) {
+        if (r.n == 0) return new double[]{Double.NaN, Double.NaN};
+        double z = 1.959964, n = r.n, p = r.rate();
+        double mid = (p + z * z / (2 * n)) / (1 + z * z / n);
+        double half = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n);
+        return new double[]{r.broken == 0 ? 0 : Math.max(0, mid - half), r.broken == r.n ? 1 : Math.min(1, mid + half)};
+    }
+
+    /**
+     * The 95% range of rate(b) - rate(a) for two separate groups, from their Wilson ranges
+     * (Newcombe's method): {difference, low, high}.
+     */
+    public static double[] difference(Rate a, Rate b) {
+        double[] x = wilson(a), y = wilson(b);
+        double pa = a.rate(), pb = b.rate(), diff = pb - pa;
+        return new double[]{diff, diff - Math.hypot(pb - y[0], x[1] - pa), diff + Math.hypot(y[1] - pb, pa - x[0])};
+    }
+
     public static boolean scored(GradedAnswer a) {
         return !a.label().isInfrastructure();
     }
