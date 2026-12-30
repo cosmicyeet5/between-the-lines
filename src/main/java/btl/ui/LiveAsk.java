@@ -96,7 +96,8 @@ final class LiveAsk {
             ModelClient client = client(cfg, ai, (int) (prompt.length() / lang.estimatedCharsPerToken()));
             if (client == null) return error("That AI is not available any more. Reload the page.");
             if (client.maxInputTokens() > 0 && prompt.length() / lang.estimatedCharsPerToken() > client.maxInputTokens()) {
-                return error("This document is too long for this AI.");
+                double room = client.maxInputTokens() * lang.estimatedCharsPerToken() - (prompt.length() - text.length());
+                return error("This document is too long for this AI. Try up to about " + pages(room) + " pages.");
             }
 
             ModelResponse r = call(cfg, client, new ModelRequest(prompt, text, List.of(q), lang.code, "live"));
@@ -124,6 +125,12 @@ final class LiveAsk {
     }
 
     // ================================================================ parts
+
+    /** The same page size as MAX_CHARS above, rounded down to 5 because the token count is an estimate. */
+    static int pages(double chars) {
+        int n = (int) (chars / (MAX_CHARS / 80));
+        return Math.max(1, n > 10 ? n / 5 * 5 : n);
+    }
 
     private static ModelClient client(Config cfg, String ai, int estimatedTokens) throws IOException {
         if (ai == null) return null;

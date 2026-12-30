@@ -51,7 +51,7 @@ button:disabled{cursor:default}
 .bone:nth-child(even){background-size:48% 12px}
 @keyframes wait{to{opacity:.45}}
 #keys{margin-top:10px}
-@media (hover:none){#keys{display:none}}
+@media (hover:none),(pointer:coarse),(max-width:899px){#keys{display:none}}
 
 /* the right side stays in view while the left side scrolls */
 .stage{position:sticky;top:0;display:flex;flex-direction:column-reverse;height:clamp(560px,calc(100vh - var(--top)),980px);height:clamp(560px,calc(100svh - var(--top)),980px);min-width:0}
@@ -92,9 +92,10 @@ mark.stop{background:#f7cdc7;text-decoration:underline;text-decoration-color:var
 .verdict{display:flex;flex-direction:column;align-items:flex-start;padding-top:4px}
 .stamp{display:inline-flex;align-items:center;gap:7px;padding:7px 13px 7px 9px;border:3px solid;border-radius:5px;font-size:21px;line-height:1.1;font-weight:800;letter-spacing:-.01em;transform-origin:50% 50%}
 .stamp .icon{width:23px;height:23px;stroke-width:3}
+.slip.unsure .stamp{background:var(--mark)}.slip .before{margin-left:8px}
 .slip.pass .stamp{color:var(--good)}.slip.stop .stamp{color:var(--bad)}
 .slip .why{font-size:15px;line-height:1.35}.verdict .why{margin-top:13px}
-.slip .end{grid-column:1/-1;margin:0 -22px;padding:11px 22px 12px;border-top:1px solid #a9c0b0;font-size:16px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.slip .end{grid-column:1/-1;margin:0 -22px;padding:11px 22px 12px;border-top:1px solid #a9c0b0;font-size:16px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}
 .slip .final{color:var(--accent);font-weight:700}
 .ok{display:inline-flex;align-items:center;gap:4px;margin-left:10px;color:var(--good);font-weight:650;vertical-align:bottom}.ok .icon{width:18px;height:18px;stroke-width:2.500}
 /* the one moment: the stamp comes down when the checks are done */
@@ -161,7 +162,7 @@ mark.stop{background:#f7cdc7;text-decoration:underline;text-decoration-color:var
 .row-step .found{line-height:1.75;margin-top:3px}
 .row-step.final{border-bottom-color:transparent}
 .row-step.final>div{padding:14px 18px;border-radius:var(--r)}
-.final.pass>div{background:var(--good-tint)}.final.stop>div{background:var(--bad-tint)}
+.final.unsure>div{background:#fbf5c4}.final .strong{font-weight:700}.final.pass>div{background:var(--good-tint)}.final.stop>div{background:var(--bad-tint)}
 #page{position:sticky;top:20px}
 .paper-text{position:relative;max-height:min(66vh,640px);overflow:auto;overscroll-behavior:contain;margin-top:12px;padding:28px 28px 28px;font-size:16px;line-height:28px;border:1px solid var(--ledger-line);border-radius:3px;
   background:var(--ledger) repeating-linear-gradient(transparent 0 27px,var(--ledger-line) 27px 28px) 0 28px local;box-shadow:var(--shadow)}

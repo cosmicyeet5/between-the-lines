@@ -35,8 +35,16 @@
     s_PASSED: "The proof in the document:", s_MISSED_SENTENCE: "This sentence looks like it has the answer:",
     s_BETTER_SENTENCE: "This sentence fits better:", s_QUOTE_OFF_TOPIC: "The sentence it quoted:",
     s_REALLY: "The document really says:", s_OTHER: "The sentence we compared it with:",
-    see: "What you see", seeStop: "Stopped. We couldn\u2019t confirm this answer, so please check the document yourself.",
-    again: "We asked again:", againStop: "The second try was stopped too.",
+    see: "What you see", seeStop: "We couldn\u2019t confirm this answer, so please check the document yourself.",
+    again: "We asked again:", againStop: "The second try was stopped too.", againEmpty: "The second reply had no answer we could use.",
+    againNoMatch: "There was no second try, because no part of the document uses the words of the question.", againFailed: "We asked again, but no usable reply came back.",
+    // Your own document and live answers: nobody has an answer key there, so the words claim less.
+    c2open: "Does that sentence use the question\u2019s words?",
+    r_open_QUOTE_OFF_TOPIC: "The quote is real, but it shares few words with the question.", r_open_BETTER_SENTENCE: "Another sentence shares more words with the question.",
+    hint: "Our checker compares words, so try asking with the document\u2019s own words.",
+    unsure: "Can\u2019t tell", unsureEnd: "We can\u2019t tell. Check this yourself. The AI first gave the answer above, then said the document doesn\u2019t have it.",
+    unsureHead: "We can\u2019t tell. Check this yourself.", firstSaid: "It first said:", differ: "These two answers differ, so check the document yourself.", thenSaid: "Then it said the document doesn\u2019t have the answer.",
+    unsureSecond: "We can\u2019t confirm that. The sentence it quoted the first time is really in the document.", markUnsure: "The sentence the AI quoted first is marked in yellow.",
     said: "What the AI said", question: "The question", found: "What our checker found",
     second: "The second try", secondHow: "We asked the AI again, and gave it only the parts of the document that match best.",
     truth: "The truth, from our answer key",
@@ -61,7 +69,7 @@
     needReply: "Paste the AI\u2019s reply first.",
     badReply: "Couldn\u2019t find an answer in that reply. Paste all of it, or write two lines: \u201cAnswer: \u2026\u201d and \u201cQuote: \u2026\u201d.",
     notText: "That isn\u2019t a plain text file. Open it, copy the text and paste it here.",
-    emptyFile: "That file is empty.", readFail: "Couldn\u2019t read that file. Try pasting the text.", tooLong: "This document is too long. Try up to about 80 pages.",
+    emptyFile: "That file is empty.", readFail: "Couldn\u2019t read that file. Try pasting the text.", tooLong: "This document is too long. This page takes up to about 80 pages, and an AI on your computer can read less.",
     whereLocal: "Your text stays in this browser. If you paste our prompt into an AI chat, that chat gets the document too.",
     whereHere: "Your text goes only to the AI on this computer.", whereGoogle: "This AI is run by Google, so your document is sent to Google.",
     lookedNone: "Still nothing. Is Ollama open?", looking: "Looking\u2026"
@@ -79,7 +87,7 @@
     anyChat: "कोई भी AI चैट इस्तेमाल करें", pasteHow: "इसे ChatGPT, Gemini, Claude या किसी और AI चैट में पेस्ट करें।", copyPrompt: "प्रॉम्प्ट कॉपी करें",
     ownReply: "AI का जवाब यहाँ पेस्ट करें", practice: "अभ्यास वाला जवाब लें", practiceNote: "यह जवाब हमने लिखा है, ताकि जाँच समझ में आए। यह किसी AI का नहीं है।", checkReply: "जवाब जाँचें",
     publicNote: "इसी पेज से AI से पूछना चाहते हैं? यह प्रोजेक्ट अपने कंप्यूटर पर चलाइए, फिर उस पर चल रहा AI यहाँ जवाब देगा।",
-    prev: "पिछला", next: "अगला", mistake: "पकड़ी गई एक और गलती", share: "लिंक कॉपी करें",
+    slipLabel: "जवाब और उसकी जाँच", prev: "पिछला", next: "अगला", mistake: "पकड़ी गई एक और गलती", share: "लिंक कॉपी करें",
     pages: "दस्तावेज़ के पन्ने", pagePrev: "पिछला पन्ना", pageNext: "अगला पन्ना", story: "इस जवाब की जाँच, कदम-दर-कदम", docTitle: "दस्तावेज़",
     pagesOne: "{n} पन्ना", pagesMany: "{n} पन्ने", Lease: "किरायानामा", Report: "रिपोर्ट",
     lang_en: "अंग्रेज़ी", lang_hi: "हिंदी", "lang_hi-Latn": "हिंग्लिश", lang_mr: "मराठी", lang_gu: "गुजराती",
@@ -103,8 +111,15 @@
     r_OTHER: "यह जवाब हमारी जाँच में पास नहीं हुआ।",
     s_PASSED: "दस्तावेज़ में सबूत:", s_MISSED_SENTENCE: "इस वाक्य में जवाब हो सकता है:", s_BETTER_SENTENCE: "यह वाक्य ज़्यादा मेल खाता है:",
     s_QUOTE_OFF_TOPIC: "AI ने यह वाक्य बताया था:", s_REALLY: "दस्तावेज़ में असल में यह लिखा है:", s_OTHER: "हमने इस वाक्य से मिलाया:",
-    see: "आपको क्या दिखता है", seeStop: "रोका गया। हम पक्का नहीं कर पाए कि यह जवाब सही है, इसलिए दस्तावेज़ खुद देख लीजिए।",
-    again: "हमने फिर से पूछा:", againStop: "दूसरा जवाब भी रोका गया।",
+    see: "आपको क्या दिखता है", seeStop: "हम पक्का नहीं कर पाए कि यह जवाब सही है, इसलिए दस्तावेज़ खुद देख लीजिए।",
+    again: "हमने फिर से पूछा:", againStop: "दूसरा जवाब भी रोका गया।", againEmpty: "दूसरी बार ऐसा जवाब नहीं मिला जो काम आ सके।",
+    againNoMatch: "दूसरी कोशिश नहीं हुई, क्योंकि दस्तावेज़ के किसी हिस्से में सवाल के शब्द नहीं हैं।", againFailed: "हमने फिर से पूछा, पर काम का जवाब नहीं आया।",
+    c2open: "क्या उस वाक्य में सवाल के शब्द हैं?",
+    r_open_QUOTE_OFF_TOPIC: "वाक्य असली है, पर उसमें सवाल के शब्द कम हैं।", r_open_BETTER_SENTENCE: "दूसरे वाक्य में सवाल के शब्द ज़्यादा हैं।",
+    hint: "हमारा चेकर शब्द मिलाता है, इसलिए दस्तावेज़ के ही शब्दों में पूछकर देखिए।",
+    unsure: "पक्का नहीं", unsureEnd: "हम पक्का नहीं कह सकते। खुद देख लीजिए। AI ने पहले ऊपर वाला जवाब दिया, फिर कहा कि यह दस्तावेज़ में नहीं है।",
+    unsureHead: "हम पक्का नहीं कह सकते। खुद देख लीजिए।", firstSaid: "पहले उसने कहा:", differ: "दोनों जवाब अलग हैं, इसलिए दस्तावेज़ खुद देख लीजिए।", thenSaid: "फिर उसने कहा कि जवाब दस्तावेज़ में नहीं है।",
+    unsureSecond: "हम इसकी पुष्टि नहीं कर सकते। पहली बार बताया गया वाक्य सच में दस्तावेज़ में है।", markUnsure: "AI ने पहले जो वाक्य बताया था, वह पीले रंग में है।",
     said: "AI ने क्या कहा", question: "सवाल", found: "हमारे चेकर को क्या मिला",
     second: "दूसरी कोशिश", secondHow: "हमने AI से फिर पूछा, और दस्तावेज़ के सिर्फ़ सबसे मिलते-जुलते हिस्से दिए।",
     truth: "सही जवाब, हमारी उत्तर-सूची से",
@@ -128,7 +143,7 @@
     needDoc: "पहले दस्तावेज़ पेस्ट करें, या हमारा नमूना लें।", needQ: "पहले सवाल लिखें।", needReply: "पहले AI का जवाब पेस्ट करें।",
     badReply: "इसमें जवाब नहीं मिला। पूरा जवाब पेस्ट करें, या दो लाइनें लिखें: \u201cAnswer: \u2026\u201d और \u201cQuote: \u2026\u201d।",
     notText: "यह सादी टेक्स्ट फ़ाइल नहीं है। उसे खोलकर टेक्स्ट कॉपी करें और यहाँ पेस्ट करें।",
-    emptyFile: "यह फ़ाइल खाली है।", readFail: "यह फ़ाइल नहीं पढ़ी जा सकी। टेक्स्ट पेस्ट करके देखें।", tooLong: "यह दस्तावेज़ बहुत लंबा है। लगभग 80 पन्नों तक ही चलेगा।",
+    emptyFile: "यह फ़ाइल खाली है।", readFail: "यह फ़ाइल नहीं पढ़ी जा सकी। टेक्स्ट पेस्ट करके देखें।", tooLong: "यह दस्तावेज़ बहुत लंबा है। यह पेज लगभग 80 पन्नों तक लेता है, और आपके कंप्यूटर का AI उससे कम पढ़ पाता है।",
     whereLocal: "आपका दस्तावेज़ इसी ब्राउज़र में रहता है। अगर आप प्रॉम्प्ट किसी AI चैट में पेस्ट करते हैं, तो दस्तावेज़ उस चैट को भी मिलेगा।",
     whereHere: "आपका दस्तावेज़ सिर्फ़ इसी कंप्यूटर के AI को जाता है।", whereGoogle: "यह AI Google का है, इसलिए आपका दस्तावेज़ Google को भेजा जाता है।",
     lookedNone: "अभी भी कुछ नहीं मिला। क्या Ollama खुला है?", looking: "ढूँढ रहे हैं\u2026"
@@ -186,7 +201,7 @@
   function has(select, value) { return Array.prototype.some.call(select.options, function (o) { return o.value === value; }); }
   var ICONS = {
     yes: "M5 12.5l4.5 4.5L19 7.5", no: "M6.5 6.5l11 11M17.5 6.5l-11 11", na: "M7 12h10", wait: "M12 4a8 8 0 1 0 8 8",
-    prev: "M14.5 6l-6 6 6 6", next: "M9.5 6l6 6-6 6", file: "M7 3.5h7l4 4V20.5H7zM14 3.5v4h4", copy: "M9 9h10.5v11.500H9zM5 15V4h10.500",
+    unsure: "M8.800 9.300a3.200 3.200 0 1 1 4.800 2.800c-1 .6-1.6 1.200-1.6 2.400M12 18v.01", prev: "M14.5 6l-6 6 6 6", next: "M9.5 6l6 6-6 6", file: "M7 3.5h7l4 4V20.5H7zM14 3.5v4h4", copy: "M9 9h10.5v11.500H9zM5 15V4h10.500",
     link: "M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"
   };
   function icon(name) {
@@ -227,18 +242,47 @@
   }
   function check(text, question, a) {
     var r = deskFor(text).check(question, a.answer, a.quote);
-    return { reason: r.reason, sentence: r.sentence && text.indexOf(r.sentence) >= 0 ? r.sentence : null, ok: /^PASSED/.test(r.reason) };
+    return { reason: r.reason, answer: a.answer, sentence: r.sentence && text.indexOf(r.sentence) >= 0 ? r.sentence : null, ok: /^PASSED/.test(r.reason) };
   }
-  /** What the reader ends up with: the first answer, the second one, or nothing. */
+  /** The first answer was stopped, but its quote is word for word in the document. */
+  var QUOTE_FOUND = ["QUOTE_OFF_TOPIC", "BETTER_SENTENCE", "ANSWER_NOT_IN_QUOTE", "NUMBER_OR_UNIT_DIFFERS"];
+  function realQuote(x, r) { return QUOTE_FOUND.indexOf(r.reason) >= 0 && !!(x.answer.quote || "").trim() && deskFor(x.text).quoteAgrees(x.answer.quote); }
+  function bare(a) { return String(a).toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim(); }
+  /** The same answer, or one of them inside the other ("21 days" and "within 21 days of leaving"). */
+  function sameAnswer(a, b) { a = " " + bare(a) + " "; b = " " + bare(b) + " "; return a.indexOf(b) >= 0 || b.indexOf(a) >= 0; }
+  /**
+   * What the reader ends up with: the first answer, the second one, or nothing.
+   * x.open: a live answer or the reader's own document. The checker compares words, so there it can stop a right answer that
+   * was asked in other words. If the AI then says "not found", neither reply can be trusted: "unsure".
+   * Saved test answers never take that path: the published results count them the way the tests did.
+   */
   function judge(x) {
     var first = check(x.text, x.question, x.answer), second = !first.ok && x.again ? check(x.text, x.question, x.again) : null;
+    var real = !!x.open && !!second && realQuote(x, first);
+    if (real && (second.reason === "PASSED_NOT_FOUND" || second.reason === "MISSED_SENTENCE")) {
+      var q = x.answer.quote.trim();
+      return { first: first, second: second, final: null, kind: "unsure", quoted: x.text.indexOf(q) >= 0 ? q : first.reason === "BETTER_SENTENCE" ? null : first.sentence };
+    }
     return { first: first, second: second, final: first.ok ? x.answer : second && second.ok ? x.again : null,
+      before: real && second.ok && !sameAnswer(x.answer.answer, x.again.answer) ? x.answer : null,
       kind: first.ok ? "pass" : second && second.ok ? "fixed" : "stop" };
+  }
+  /** What to say about the second try when the answer was held back. */
+  function secondTry(x, j) {
+    if (j.second) return t(j.second.reason === "NO_ANSWER" ? "againEmpty" : "againStop");
+    if (x.pasted) return "";
+    if (!deskFor(x.text).matches(x.question).some(function (m) { return m > 0; })) return t("againNoMatch");
+    return x.live ? t("againFailed") : "";
+  }
+  /** One sentence or two for an answer that was not confirmed. */
+  function heldBack(x, j) {
+    var hint = x.open && FAILS_AT[j.first.reason] === 2 ? t("hint") : "";
+    return (j.kind === "unsure" ? [t("unsureEnd"), hint] : j.second ? [secondTry(x, j), t("seeStop"), hint] : [t("seeStop"), secondTry(x, j), hint]).filter(Boolean).join(" ");
   }
   /** An answer that says "it is not there", in any words, needs no quote. */
   function owesProof(r) { return r.reason !== "PASSED_NOT_FOUND" && r.reason !== "MISSED_SENTENCE" && r.reason !== "NO_ANSWER"; }
-  function reason(r) {
-    var own = t("r_" + r.reason);
+  function reason(r, x) {
+    var own = x && x.open && t("r_open_" + r.reason) || t("r_" + r.reason);
     if (own) return own;
     return (ui === "en" && window.BTL_WORDS && window.BTL_WORDS.reasons && window.BTL_WORDS.reasons[r.reason]) || t("r_OTHER");
   }
@@ -247,12 +291,20 @@
     return t("s_" + r.reason) || t("s_OTHER");
   }
   /** [state, text] for each check that was made. */
-  function checks(r) {
+  function checks(r, x) {
     if (r.reason === "NO_ANSWER") return [["no", t("cAnswer")]];
     if (r.reason === "PASSED_NOT_FOUND" || r.reason === "MISSED_SENTENCE") return [[r.ok ? "yes" : "no", t("cMissing")]];
     var bad = r.ok ? 3 : FAILS_AT[r.reason];
     if (bad == null) return [["no", t("cOther")]];
-    return [0, 1, 2].map(function (i) { return [i < bad ? "yes" : i === bad ? "no" : "na", t("c" + i)]; });
+    var states = [0, 1, 2].map(function (i) { return i < bad ? "yes" : i === bad ? "no" : "na"; });
+    if (r.reason === "NUMBER_OR_UNIT_DIFFERS") states[2] = "yes";   // the checker looks at the topic before the numbers
+    if (r.reason === "QUOTE_CHANGED") {
+      // Also after the topic. The answer itself is compared with the sentence as the document has it.
+      var real = r.sentence ? check(x.text, x.question, { answer: r.answer, quote: r.sentence }) : null;
+      states[2] = "yes";
+      if (real) states[1] = real.ok ? "yes" : FAILS_AT[real.reason] === 1 ? "no" : "na";
+    }
+    return states.map(function (s, i) { return [s, t(i === 2 && x.open ? "c2open" : "c" + i)]; });
   }
   function checkLine(state, text) {
     var li = el("li", state);
@@ -275,28 +327,30 @@
   }
 
   function slip(x, j, still) {
-    var mine = ++play, box = clear($("slip")), r = j.first;
+    var held = holdsFocus(), mine = ++play, box = clear($("slip")), r = j.first, unsure = j.kind === "unsure";
     timers.forEach(clearTimeout); timers = [];
-    box.className = "slip " + (r.ok ? "pass" : "stop") + (still ? " done" : "");
+    box.className = "slip " + (r.ok ? "pass" : unsure ? "unsure" : "stop") + (still ? " done" : "");
     var said = el("div", "said");
     add(said, say("p", "asked", x.question, x.lang), el("p", "who", x.practice ? t("practiceWho") : t("answered", { ai: x.who || t("theAi") })), say("p", "answer", nice(x.answer.answer), isNotFound(x.answer.answer) ? null : x.lang));
     if (x.answer.quote && x.answer.quote.trim()) add(said, say("p", "quote", "\u201c" + x.answer.quote.trim() + "\u201d", x.lang));
     else if (owesProof(r)) add(said, el("p", "quote", t("noProof")));
 
-    var list = checks(r), ul = el("ul", "checks"), lines = list.map(function (c) { return checkLine(still ? c[0] : "wait", c[1]); });
+    var list = checks(r, x), ul = el("ul", "checks"), lines = list.map(function (c) { return checkLine(still ? c[0] : "wait", c[1]); });
     if (!still) lines.forEach(function (li) { li.lastChild.textContent = ""; });
     lines.forEach(function (li) { ul.appendChild(li); });
 
-    var stamp = add(el("div", "verdict"), add(el("p", "stamp"), icon(r.ok ? "yes" : "no"), document.createTextNode(t(r.ok ? "holds" : "stopped"))), el("p", "why", reason(r)));
+    var stamp = add(el("div", "verdict"), add(el("p", "stamp"), icon(r.ok ? "yes" : unsure ? "unsure" : "no"), document.createTextNode(t(r.ok ? "holds" : unsure ? "unsure" : "stopped"))), el("p", "why", reason(r, x)));
     var end = el("p", "end");
     add(end, el("b", "", t("see") + ":"), document.createTextNode(" "));
-    if (j.kind === "stop") end.appendChild(document.createTextNode((j.second ? t("againStop") + " " : "") + t("seeStop")));
+    if (!j.final) end.appendChild(el("span", "", heldBack(x, j)));
     else {
       if (j.kind === "fixed") add(end, document.createTextNode(t("again") + " "));
       add(end, say("span", "final", nice(j.final.answer), isNotFound(j.final.answer) ? null : x.lang));
       if (j.kind === "fixed") add(end, add(el("span", "ok"), icon("yes"), document.createTextNode(t("holds"))));
+      if (j.before) add(end, el("span", "before", " " + t("firstSaid") + " "), say("span", "", j.before.answer.replace(/[.\s]+$/, "") + ". ", x.lang), el("span", "", t("differ")));
     }
     add(box, said, ul, stamp, end);
+    if (held) toFocus();
     stage(x.text, x.lang, j);
 
     if (still) { moment(j); settle(); return; }
@@ -317,7 +371,7 @@
 
     function settle() {
       box.classList.add("done");
-      if (!show.quiet) announce(t(r.ok ? "holds" : "stopped") + ". " + reason(r) + (j.kind === "fixed" ? " " + t("again") + " " + nice(j.final.answer) + ". " + t("holds") + "." : j.second ? " " + t("againStop") : ""));
+      if (!show.quiet) announce((unsure ? "" : t(r.ok ? "holds" : "stopped") + ". " + reason(r, x) + " ") + (j.kind === "fixed" ? t("again") + " " + nice(j.final.answer) + ". " + t("holds") + "." + (j.before ? " " + t("firstSaid") + " " + j.before.answer + ". " + t("differ") : "") : j.final ? "" : heldBack(x, j)));
       show.quiet = false;
       if (scene && !calm.matches && j.kind === "fixed" && j.second.sentence) later(900, function () {
         safely(function () { scene.showResult({ sentence: j.second.sentence, state: "pass", stamp: t("holds") }); });
@@ -325,17 +379,22 @@
     }
   }
 
+  /** The slip is rebuilt for every state, so a keyboard user standing on it (or on a button that went away) is put back on it. */
+  function holdsFocus() { return $("slip").contains(document.activeElement); }
+  function toFocus() { $("slip").focus({ preventScroll: true }); }
+
   /** A line of text in place of an answer: empty, loading or an error. key words are looked up again when the language changes. */
   function message(title, help, kind, action) {
     shown = null; play++; timers.forEach(clearTimeout); timers = [];
     message.now = [title, help, kind, action];
-    var box = clear($("slip"));
+    var held = holdsFocus(), box = clear($("slip"));
     box.className = "slip note " + (kind || "");
     var words = el("div");
     function text(m) { return typeof m === "function" ? m() : m; }
     add(box, add(words, el("p", "answer", text(title)), help ? el("p", "why", text(help)) : null));
     if (action) add(box, button("main", text(action[0]), action[1]));
     $("result").hidden = true;
+    if (held) toFocus();
     if (kind === "bad") announce(text(title) + " " + (text(help) || ""));
   }
   function k(key, v) { return function () { return t(key, v); }; }
@@ -358,8 +417,8 @@
     }
     function checked(body, r) {
       var ul = el("ul", "checks");
-      checks(r).forEach(function (c) { ul.appendChild(checkLine(c[0], c[1])); });
-      add(body, ul, el("p", "why", reason(r)));
+      checks(r, x).forEach(function (c) { ul.appendChild(checkLine(c[0], c[1])); });
+      add(body, ul, el("p", "why", reason(r, x)));
       if (r.sentence) add(body, el("p", "small", sentenceLabel(r)), add(el("p", "found"), say("mark", r.ok ? "pass" : "stop", r.sentence, x.lang)));
     }
     add(row(t("question")), say("p", "asked", x.question, x.lang));
@@ -368,11 +427,15 @@
     if (j.second) {
       var b = row(t("second"));
       add(b, el("p", "small", t("secondHow")), said(x.again, j.second));
-      checked(b, j.second);
-    }
-    b = row(t("see"), "final " + (j.final ? "pass" : "stop"));
-    if (j.final) add(b, say("p", "answer", nice(j.final.answer), isNotFound(j.final.answer) ? null : x.lang), el("p", "", reason(j.second || j.first)));
-    else add(b, el("p", "", t("seeStop")));
+      if (j.kind === "unsure" && j.second.ok) add(b, el("p", "why", t("unsureSecond"))); else checked(b, j.second);
+    } else if (!j.final && secondTry(x, j)) add(row(t("second")), el("p", "", secondTry(x, j)));
+    b = row(t("see"), "final " + (j.final ? "pass" : j.kind));
+    if (j.final) add(b, say("p", "answer", nice(j.final.answer), isNotFound(j.final.answer) ? null : x.lang), el("p", "", reason(j.second || j.first, x)));
+    else if (j.kind === "unsure") {
+      add(b, el("p", "strong", t("unsureHead")), el("p", "small", t("firstSaid")), said(x.answer, j.first), el("p", "", t("thenSaid")));
+      if (FAILS_AT[j.first.reason] === 2) add(b, el("p", "", t("hint")));
+    } else add(b, el("p", "", t("stopped") + (ui === "hi" ? "\u0964 " : ". ") + heldBack(x, { kind: "stop", first: j.first, second: j.second })));
+    if (j.before) add(b, el("p", "small", t("firstSaid")), said(j.before, j.first), el("p", "strong", t("differ")));
     if (x.truth != null) {
       b = row(t("truth"));
       var end = "";
@@ -387,6 +450,7 @@
   // ================================================================ the document
   function markOf(j) {
     if (!j) return { sentence: null, ok: true };
+    if (j.kind === "unsure") return { sentence: j.quoted, ok: true, unsure: true };
     return j.second && j.second.sentence ? j.second : j.first;
   }
   /** The paragraphs of a text, with one sentence marked. near: only this many paragraphs on each side of it. */
@@ -416,7 +480,7 @@
     $("page").hidden = !text.trim();
     pane.lang = lang || "";
     var hit = paragraphs(pane, text, m.sentence, m.ok ? "pass" : "stop", part ? 4 : null);
-    $("page-hint").textContent = [hit ? t(m.ok ? "markPass" : "markStop") : "", part ? t(hit ? "part" : "partStart") : ""].filter(Boolean).join(" ");
+    $("page-hint").textContent = [hit ? t(m.unsure ? "markUnsure" : m.ok ? "markPass" : "markStop") : "", part ? t(hit ? "part" : "partStart") : ""].filter(Boolean).join(" ");
     $("full").hidden = !long;
     $("full").textContent = t(whole ? "showPart" : "showAll");
     $("full").setAttribute("aria-expanded", String(whole));
@@ -464,6 +528,7 @@
   function moment(j) {
     if (!scene) return Promise.resolve();
     return Promise.resolve(safely(function () {
+      if (j.kind === "unsure") return scene.showResult({ sentence: j.quoted, state: "none", stamp: t("unsure") });
       return scene.showResult({ sentence: j.first.sentence, state: j.first.ok ? "pass" : "stop", stamp: t(j.first.ok ? "holds" : "stopped") });
     }));
   }
@@ -693,14 +758,19 @@
     "This document is too long. Try up to about 80 pages.": "यह दस्तावेज़ बहुत लंबा है। लगभग 80 पन्नों तक ही चलेगा।",
     "The AI is still working on the last question. Try again in a moment.": "AI अभी पिछले सवाल पर काम कर रहा है। थोड़ी देर में फिर कोशिश करें।",
     "That AI is not available any more. Reload the page.": "वह AI अब नहीं मिल रहा। पेज फिर से खोलें।",
-    "This document is too long for this AI.": "यह दस्तावेज़ इस AI के लिए बहुत लंबा है।",
     "This document is too long for this AI, so it may not have read all of it.": "यह दस्तावेज़ इस AI के लिए बहुत लंबा है, इसलिए हो सकता है उसने पूरा न पढ़ा हो।",
     "This AI has had too many questions. Wait a minute and try again.": "इस AI से बहुत सवाल पूछे जा चुके हैं। एक मिनट रुककर फिर कोशिश करें।",
     "This AI refused to answer.": "इस AI ने जवाब देने से मना कर दिया।",
     "The program was restarted. Reload this page.": "प्रोग्राम फिर से शुरू हुआ है। यह पेज फिर से खोलें।"
   };
+  function serverHindi(s) {
+    var pages = /^This document is too long for this AI\. Try up to about (\d+) pages\.$/.exec(s);
+    return pages ? "यह दस्तावेज़ इस AI के लिए बहुत लंबा है। लगभग " + pages[1] + " पन्नों तक आज़माइए।" : SERVER_HI[s];
+  }
   function ask(x, ai, name) {
+    var moved = document.activeElement === $("own-ask") || holdsFocus();   // that button is about to be switched off
     stopClock();
+    x.open = x.live = true;
     var help = isGoogle(ai) ? "readingCloud" : "readingHelp", mine = ++turn, began = Date.now(), abort = window.AbortController ? new AbortController() : null;
     shown = null; play++; timers.forEach(clearTimeout); timers = [];
     waiting = abort;
@@ -709,14 +779,17 @@
     stage(x.text, x.lang, null); paper(x.text, x.lang, null);
     message.now = null;
     function draw() {
-      var box = clear($("slip")), words = el("div");
+      var held = moved || holdsFocus(), box = clear($("slip")), words = el("div");
+      moved = false;
       box.className = "slip note asking";
       add(box, add(words, el("p", "answer", t("reading", { ai: name })), el("p", "why", t(help))),
         el("p", "clock", ""), button("", t("cancel"), function () {
           turn++; stopClock();
           message(k("cancelled"), k("cancelledHelp"));
           announce(t("cancelled"));
+          if (own) $("own-ask").focus({ preventScroll: true });
         }), el("div", "progress"));
+      if (held) toFocus();
       tick();
     }
     function tick() {
@@ -742,7 +815,7 @@
       if (mine !== turn) return;
       waiting = null; stopClock();
       if (r.broke) return message(k("broke"), k("brokeHelp"), "bad");
-      if (r.error) return message(function () { return ui === "hi" && SERVER_HI[r.error] || r.error; }, null, "bad");
+      if (r.error) return message(function () { return ui === "hi" && serverHindi(r.error) || r.error; }, null, "bad");
       x.answer = { answer: r.answer, quote: r.quote }; x.again = r.again; x.who = r.model;
       x.note = function () { return t("noteLive", { ai: r.model, s: Math.max(1, Math.round(r.ms / 1000)) }); };
       show(x);
@@ -813,6 +886,7 @@
     if (from >= 0 && to > from) {
       try {
         var j = JSON.parse("[" + s.slice(from, to + 1) + "]")[0];
+        if (j && (typeof j.answer === "object" && j.answer || typeof j.quote === "object" && j.quote)) return null;   // not a plain answer
         if (j && j.answer != null) return { answer: String(j.answer), quote: j.quote == null ? "" : String(j.quote) };
       } catch (e) { /* try the plain form */ }
     }
@@ -829,6 +903,8 @@
     ownEmpty();
     stage(text, ownLang(text), null); paper(text, ownLang(text), null);
   }
+  /** After an input error the last verdict goes away: it would look like the verdict on the new input. */
+  function forget() { if (shown) ownPaper(); }
   function ideas() {
     var box = clear($("own-ideas")), s = sample && SAMPLES[sample];
     box.hidden = !s; $("own-sample").hidden = !s;
@@ -901,12 +977,14 @@
   });
   $("own-check").addEventListener("click", function () {
     var x = ownInput(), raw = $("own-reply").value;
-    if (!x) return;
+    if (!x) return forget();
     clearTimeout(typing);
-    if (!raw.trim()) return fail("reply", t("needReply"), $("own-reply"));
+    if (!raw.trim()) { forget(); return fail("reply", t("needReply"), $("own-reply")); }
     var a = readReply(raw);
+    if (!a) forget();
     if (!a) return fail("reply", t("badReply"), $("own-reply"));
     turn++; stopClock();
+    x.open = x.pasted = true;
     x.answer = a; x.practice = !$("practice-note").hidden;
     if (x.practice) x.note = function () { return t("practiceNote"); };
     x.who = null;
@@ -915,7 +993,7 @@
   });
   $("own-ask").addEventListener("click", function () {
     var x = ownInput();
-    if (!x) return;
+    if (!x) return forget();
     clearTimeout(typing);
     ask(x, $("own-model").value, aiName($("own-model").selectedOptions[0].textContent));
     toSlip();

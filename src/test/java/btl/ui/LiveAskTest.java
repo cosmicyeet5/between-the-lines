@@ -104,6 +104,7 @@ class LiveAskTest {
         assertTrue(ask("", DOC).containsKey("error"));
         assertTrue(ask("Why?", " ").containsKey("error"));
         assertTrue(ask("Why?", "a".repeat(LiveAsk.MAX_CHARS + 1)).get("error").toString().contains("too long"));
+        assertEquals("This document is too long for this AI. Try up to about 35 pages.", ask("Why?", "a".repeat(200_000)).get("error"));
         assertTrue(live.ask("ollama:other", "", "Why?", DOC).get("error").toString().contains("not available"));
         assertTrue(live.ask("gemini", "", "Why?", DOC).containsKey("error"), "the free-tier switch is off");
         assertTrue(prompts.isEmpty());
