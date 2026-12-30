@@ -209,3 +209,5 @@ mark.stop{background:#f7cdc7;text-decoration:underline;text-decoration-color:var
 @media (prefers-reduced-motion:reduce){.progress{width:100%;opacity:.5}}
 /* Devanagari has marks above and below the line: more room, no tight spacing */
 main:lang(hi) h1,main:lang(hi) h2,.answer:lang(hi),.final:lang(hi),main:lang(hi) .stamp{letter-spacing:0;line-height:1.32}
+/* on paper: the answer slip, then the steps and the document below it */
+@media print{.desk{display:block;padding:0}.desk .stage{display:block;position:static;height:auto;min-height:0;margin-top:20px}.desk .slip-area{position:static}.desk .bar,#setup-test,#setup-own,.desk .view,.desk .tools{display:none!important}.slip{box-shadow:none;border:1px solid var(--edge)}}
