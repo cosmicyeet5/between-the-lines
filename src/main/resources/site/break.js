@@ -191,7 +191,7 @@
       why: () => "The quote is real, and it names somebody else. The checker did not notice the difference between the two names." },
     { id: "not", name: "Drop the word \u201cnot\u201d", no: "The proof sentence has no \u201cnot\u201d to drop.",
       build: c => { const s = withoutNot(c); return s && { answer: s, quote: s }; },
-      why: () => "Every other word matches the document. One missing word turns the sentence around, and the copy still looks close enough to the real sentence." },
+      why: () => "The words that are left match the document. The checker did not notice that a \u201cnot\u201d or \u201cno\u201d had been dropped." },
     { id: "fake", name: "Fake the quote", no: "There is no real sentence to forge.",
       build: (c, r) => {
         const v = c.kind === "none" ? null : c.kind === "name" ? otherName(c, r) : otherNumber(c, r);
@@ -769,7 +769,7 @@ if (typeof document !== "undefined") (function () {
     const through = B.ATTACKS.map(a => [a.name, o.through.filter(x => x.id === a.id)]).filter(g => g[1].length);
     const alarms = [["Right answer, word for word", "asis"], ...B.HARMLESS.map(h => [h.name, h.id])].map(([n, id]) => [n, o.alarms.filter(x => x.id === id)]).filter(g => g[1].length);
     $("fired").replaceChildren(
-      el("h3", { textContent: "Our checker stopped " + number(S) + " of " + number(T) + " wrong answers" + share(S, T) }),
+      el("h3", { textContent: "Our checker stopped " + number(S) + " of " + number(T) + " wrong answers we made up" + share(S, T) }),
       el("p", { textContent: number(o.questions) + " questions in " + number(o.docs) + " documents." + (o.skipped ? " These rates leave out " + count(o.skipped, "question", "questions") + ", because the checker stops even the right answer there, so stopping a wrong one proves nothing." : "") }),
       el("p", { textContent: "By language: " + Object.entries(o.langs).map(([l, r]) => (boot.langs[l] || l) + " " + number(r.stopped) + " of " + number(r.tried) + share(r.stopped, r.tried)).join(", ") + "." }),
       tally("Wrong answers stopped, by attack", ["Attack", "Share stopped", "Stopped"], B.ATTACKS.map(a => [a.name, o.attacks[a.id].stopped, o.attacks[a.id].tried])),
