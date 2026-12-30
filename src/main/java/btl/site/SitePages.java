@@ -382,44 +382,12 @@ final class SitePages {
 
     // ================================================================ how it works
 
-    String how(String graderRows) {
-        return Html.page("How it works", "how", """
-                <div class="wrap"><h1>How it works</h1>
-                <p class="lead">Only step 2 uses AI. The rest is ordinary code, so the same answer always gets the same verdict.</p>
-                <ol class="flow">
-                <li><h2>You give a document and a question</h2><p>A lease, a report, a policy. English, Hindi or Hinglish.</p></li>
-                <li class="ai"><h2>The AI answers and quotes its proof</h2><p>It must copy the exact sentence its answer came from, or say the
-                answer is not there.</p></li>
-                <li><h2>Our checker tests the proof</h2><ul><li>Is the quote really in the document?</li>
-                <li>Does that sentence give this answer?</li><li>Is that sentence about the question?</li></ul>
-                <p>If the AI says \u201cnot there\u201d, the checker searches the document itself.</p></li>
-                <li><h2>If it fails, the AI gets one more try</h2><p>This time it sees only the parts of the document that best match the question.</p></li>
-                <li><h2>You see the answer, or a warning</h2><p>If the second try fails too, you are told to check for yourself.</p></li>
-                </ol>
-
-                <section><h2>How we tested it</h2>
-                <p>We wrote 20 fake leases and research reports and hid facts in them. For 2 of every 8 questions the answer is
-                missing on purpose. Next to some facts we put a similar one, to try to confuse the AI. The checker never sees the right answers.</p>
-                <p>First we ran the marking code on fake AIs with known faults, to see if it marks correctly. It did:</p>
-                """ + graderRows + """
-                </section>
-
-                <section><h2>Run it with a live AI on your computer</h2>
-                <p>You need Java 17 and <a href="https://ollama.com/download" rel="noopener">Ollama</a>, which is free. Then:</p>
-                <pre tabindex="0"><code>ollama pull gemma4:e2b
-                run.bat ui</code></pre>
-                <p>On a Mac or Linux, use <code>./run.sh ui</code>. This same page opens, and \u201cUse your own document\u201d gets an
-                <b>Ask and check</b> button. Nothing leaves your computer.</p></section>
-
-                <section><h2>Built with</h2><p>Java 17, one small library (Gson), and plain web pages. AIs tested:
-                """ + String.join(", ", d.models.stream().map(m -> esc(Html.model(m))).toList()) + """
-                . Cost: \u20b90.</p></section></div>
-                """);
+    String how(String graderRows) throws IOException {
+        return Html.page("How it works", "how", new HowPage(d).html(graderRows));
     }
 
     String notFound() {
-        return Html.page("Page not found", "", "<div class=\"wrap\"><h1>Page not found</h1>"
-                + "<p class=\"lead\"><a href=\"/index.html\">Go to the start page</a></p></div>");
+        return Html.page("Page not found", "", HowPage.NOT_FOUND);
     }
 
     // ================================================================ words
