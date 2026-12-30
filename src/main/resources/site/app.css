@@ -1,0 +1,29 @@
+/* The prototype page (index.html). Tokens and shared parts are in style.css. */
+/* the steps */
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 40px;align-items:start}
+.grid.one{grid-template-columns:minmax(0,760px)}
+main .step{margin-top:28px}
+.step h2{display:flex;align-items:center;gap:10px}
+.step h2 span{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:16px}
+.qs{display:grid;gap:8px;margin-top:14px}
+.qs button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;font-weight:450;border-color:var(--line);line-height:1.35}
+.qs button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-tint);box-shadow:inset 0 0 0 1px var(--accent)}
+.qs i{font-style:normal;font-size:14px;font-weight:650;flex:none}i.pass{color:var(--good)}i.stop{color:var(--bad)}
+.said{border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:12px 0 8px}
+.answer{font-size:22px;font-weight:650;line-height:1.3}
+.said .small{margin-top:8px}.quote{line-height:1.5}
+.checks{list-style:none;padding:0;margin:12px 0}
+.checks li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
+.checks b{flex:none}.checks .yes b{color:var(--good)}.checks .no b{color:var(--bad)}.checks .na,.checks .na b{color:var(--soft);font-weight:450}
+.step h3{margin-top:22px}
+.verdict{border-radius:8px;padding:16px 18px;margin-top:12px;border:2px solid}
+.verdict.pass{border-color:var(--good);background:var(--good-tint)}.verdict.stop{border-color:var(--bad);background:var(--bad-tint)}
+.verdict .big{font-size:24px;font-weight:700;line-height:1.3}.pass .big{color:var(--good)}.stop .big{color:var(--bad)}
+.truth{margin-top:14px}
+.box{border:1px solid var(--line);background:var(--tint);border-radius:8px;padding:14px 18px;margin-top:28px}
+.box.stop{border-color:var(--bad);background:var(--bad-tint)}
+.paper{position:relative;max-height:440px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin-top:10px;line-height:1.7}
+.paper p+p{margin-top:1em}
+mark{color:inherit;padding:3px 2px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-weight:600}
+mark.pass{background:#c9ebd4}mark.stop{background:#f9d0cc}
+

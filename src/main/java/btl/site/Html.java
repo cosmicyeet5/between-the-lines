@@ -17,7 +17,7 @@ final class Html {
 
     static String page(String title, String current, String main) {
         StringBuilder nav = new StringBuilder();
-        String[][] links = {{"app", "/index.html", "Try it"}, {"results", "/results.html", "Results"}, {"how", "/how.html", "How it works"}};
+        String[][] links = {{"app", "/index.html", "Try it"}, {"break", "/break.html", "Break it"}, {"results", "/results.html", "Results"}, {"how", "/how.html", "How it works"}};
         for (String[] l : links) {
             nav.append("<a href=\"").append(l[1]).append("\"").append(l[0].equals(current) ? " aria-current=\"page\"" : "")
                     .append(">").append(l[2]).append("</a>");
@@ -26,13 +26,26 @@ final class Html {
                 + "content=\"width=device-width, initial-scale=1\"><title>" + esc(title) + "</title>"
                 + "<meta name=\"description\" content=\"Ask an AI about a document, and check its proof before you trust the answer.\">"
                 + "<meta name=\"color-scheme\" content=\"light\"><link rel=\"icon\" href=\"/assets/icon.svg\" type=\"image/svg+xml\">"
-                + "<link rel=\"stylesheet\" href=\"/assets/style.css\"></head><body " + LIVE + ">"
+                + "<link rel=\"stylesheet\" href=\"/assets/style.css\">" + own(current) + "</head><body " + LIVE + ">"
                 + "<a class=\"skip\" href=\"#main\">Skip to the page</a><header class=\"top\"><div class=\"wrap\">"
                 + "<a class=\"name\" href=\"/index.html\">Between The Lines</a><nav aria-label=\"Pages\">" + nav + "</nav></div></header>"
                 + "<main id=\"main\">" + main + "</main><footer><div class=\"wrap\"><p>A student project for the GHCI 27 Hackathon, "
                 + "Problem Statement 3. Every person, lease and study in the test documents is made up.</p></div></footer>"
-                + (current.equals("app") ? "<script src=\"/assets/words.js\" defer></script><script src=\"/assets/desk.js\" defer></script>"
-                + "<script src=\"/assets/app.js\" defer></script>" : "") + "</body></html>\n";
+                + scripts(current) + "</body></html>\n";
+    }
+
+    /** The page's own stylesheet, loaded after the shared one. */
+    private static String own(String current) {
+        return current.isEmpty() ? "" : "<link rel=\"stylesheet\" href=\"/assets/" + current + ".css\">";
+    }
+
+    /** Pages that run the checker need its word lists and code first. */
+    private static String scripts(String current) {
+        if (current.isEmpty()) return "";
+        StringBuilder h = new StringBuilder();
+        List<String> files = current.equals("how") ? List.of(current) : List.of("words", "desk", current);
+        for (String f : files) h.append("<script src=\"/assets/").append(f).append(".js\" defer></script>");
+        return h.toString();
     }
 
     // ================================================================ charts and tables

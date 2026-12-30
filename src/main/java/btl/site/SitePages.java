@@ -159,6 +159,15 @@ final class SitePages {
             </div>
             """;
 
+    // ================================================================ break it
+
+    /** The attack bench: change an answer the way an AI might get it wrong, and see if the checker notices. */
+    String breakIt() {
+        return Html.page("Break it", "break", """
+                <div class="wrap"><h1>Try to fool our checker</h1></div>
+                """);
+    }
+
     // ================================================================ the results
 
     String results(boolean fullReport) {

@@ -1,0 +1,6 @@
+/* How it works. */
+.flow{list-style:none;padding:0;counter-reset:f;max-width:760px;margin-top:28px}
+.flow>li{counter-increment:f;position:relative;padding:0 0 26px 54px;margin:0!important}
+.flow>li::before{content:counter(f);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700}
+.flow>li::after{content:"";position:absolute;left:16px;top:38px;bottom:6px;border-left:2px solid var(--line)}.flow>li:last-child::after{display:none}
+.flow>li.ai::before{background:var(--accent)}.flow p,.flow ul{margin-top:4px}
