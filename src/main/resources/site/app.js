@@ -53,7 +53,7 @@
     noData: "No saved answers yet.", noDataHelp: "Run the tests first. You can still check your own document.",
     badLink: "That link points to an answer we don\u2019t have, so this is a different one.",
     pickLive: "Pick a question to ask {ai}.",
-    reading: "{ai} is reading the document", readingHelp: "A long document can take a few minutes.", cancel: "Stop waiting",
+    reading: "{ai} is reading the document", readingHelp: "The first question can take up to 2 minutes, because the AI has to load first. Later ones are much quicker, unless the document is long.", readingCloud: "This AI runs at Google. A long document takes longer.", queued: "The AI is still busy with the last question. Yours is next.", cancel: "Stop waiting",
     cancelled: "You stopped waiting.", cancelledHelp: "The AI may still be finishing that question, so the next one can take a little longer to start.",
     lost: "Lost contact with the program.", lostHelp: "Is its window still open?", broke: "The program had a problem.", brokeHelp: "Its window may say more.",
     ownEmpty: "The answer and the check will show up here.", ownEmptyHelp: "Add a document and a question to start.", ownEmptySheet: "Your document will appear here.",
@@ -79,7 +79,7 @@
     anyChat: "कोई भी AI चैट इस्तेमाल करें", pasteHow: "ChatGPT, Gemini, Claude या किसी भी AI चैट के साथ चलता है।", copyPrompt: "प्रॉम्प्ट कॉपी करें",
     ownReply: "AI का जवाब यहाँ पेस्ट करें", practice: "अभ्यास वाला जवाब लें", practiceNote: "यह जवाब हमने लिखा है, ताकि जाँच समझ में आए। यह किसी AI का नहीं है।", checkReply: "जवाब जाँचें",
     publicNote: "इसी पेज से AI से पूछना चाहते हैं? यह प्रोजेक्ट अपने कंप्यूटर पर चलाइए, फिर उस पर चल रहा AI यहाँ जवाब देगा।",
-    prev: "पिछला", next: "अगला", mistake: "पकड़ी गई एक और गलती दिखाएँ", share: "लिंक कॉपी करें",
+    prev: "पिछला", next: "अगला", mistake: "पकड़ी गई एक और गलती", share: "लिंक कॉपी करें",
     pages: "दस्तावेज़ के पन्ने", pagePrev: "पिछला पन्ना", pageNext: "अगला पन्ना", story: "यह जवाब, एक-एक कदम", docTitle: "दस्तावेज़",
     pagesOne: "{n} पन्ना", pagesMany: "{n} पन्ने", Lease: "किरायानामा", Report: "रिपोर्ट",
     lang_en: "अंग्रेज़ी", lang_hi: "हिंदी", "lang_hi-Latn": "हिंग्लिश", lang_mr: "मराठी", lang_gu: "गुजराती",
@@ -121,7 +121,7 @@
     noData: "अभी कोई सहेजा हुआ जवाब नहीं है।", noDataHelp: "पहले टेस्ट चलाएँ। आप अपना दस्तावेज़ फिर भी जाँच सकते हैं।",
     badLink: "उस लिंक वाला जवाब हमारे पास नहीं है, इसलिए यह दूसरा जवाब है।",
     pickLive: "{ai} से पूछने के लिए एक सवाल चुनिए।",
-    reading: "{ai} दस्तावेज़ पढ़ रहा है", readingHelp: "लंबे दस्तावेज़ में कुछ मिनट लग सकते हैं।", cancel: "इंतज़ार बंद करें",
+    reading: "{ai} दस्तावेज़ पढ़ रहा है", readingHelp: "पहले सवाल में 2 मिनट तक लग सकते हैं, क्योंकि AI को पहले चालू होना पड़ता है। बाद के सवाल जल्दी होते हैं, अगर दस्तावेज़ लंबा न हो।", readingCloud: "यह AI Google के पास चलता है। लंबे दस्तावेज़ में ज़्यादा समय लगता है।", queued: "AI अभी पिछले सवाल पर काम कर रहा है। इसके बाद आपका सवाल है।", cancel: "इंतज़ार बंद करें",
     cancelled: "आपने इंतज़ार बंद कर दिया।", cancelledHelp: "हो सकता है AI अभी वही सवाल पूरा कर रहा हो, इसलिए अगला सवाल थोड़ी देर से शुरू हो सकता है।",
     lost: "प्रोग्राम से संपर्क टूट गया।", lostHelp: "क्या उसकी विंडो अभी खुली है?", broke: "प्रोग्राम में कोई दिक्कत आई।", brokeHelp: "उसकी विंडो में और जानकारी हो सकती है।",
     ownEmpty: "जवाब और जाँच यहाँ दिखेगी।", ownEmptyHelp: "शुरू करने के लिए दस्तावेज़ और सवाल डालिए।", ownEmptySheet: "आपका दस्तावेज़ यहाँ दिखेगा।",
@@ -235,6 +235,8 @@
     return { first: first, second: second, final: first.ok ? x.answer : second && second.ok ? x.again : null,
       kind: first.ok ? "pass" : second && second.ok ? "fixed" : "stop" };
   }
+  /** An answer that says "it is not there", in any words, needs no quote. */
+  function owesProof(r) { return r.reason !== "PASSED_NOT_FOUND" && r.reason !== "MISSED_SENTENCE" && r.reason !== "NO_ANSWER"; }
   function reason(r) {
     var own = t("r_" + r.reason);
     if (own) return own;
@@ -279,7 +281,7 @@
     var said = el("div", "said");
     add(said, say("p", "asked", x.question, x.lang), el("p", "who", x.practice ? t("practiceWho") : t("answered", { ai: x.who || t("theAi") })), say("p", "answer", nice(x.answer.answer), isNotFound(x.answer.answer) ? null : x.lang));
     if (x.answer.quote && x.answer.quote.trim()) add(said, say("p", "quote", "\u201c" + x.answer.quote.trim() + "\u201d", x.lang));
-    else if (!isNotFound(x.answer.answer)) add(said, el("p", "quote", t("noProof")));
+    else if (owesProof(r)) add(said, el("p", "quote", t("noProof")));
 
     var list = checks(r), ul = el("ul", "checks"), lines = list.map(function (c) { return checkLine(still ? c[0] : "wait", c[1]); });
     if (!still) lines.forEach(function (li) { li.lastChild.textContent = ""; });
@@ -347,11 +349,11 @@
       add(out, add(r, el("h3", "", title), body));
       return body;
     }
-    function said(a) {
+    function said(a, r) {
       var box = el("div");
       add(box, say("p", "answer", nice(a.answer), isNotFound(a.answer) ? null : x.lang));
       if (a.quote && a.quote.trim()) add(box, el("p", "small", t("itsProof")), say("p", "quote", "\u201c" + a.quote.trim() + "\u201d", x.lang));
-      else if (!isNotFound(a.answer)) add(box, el("p", "small", t("noProof")));
+      else if (owesProof(r)) add(box, el("p", "small", t("noProof")));
       return box;
     }
     function checked(body, r) {
@@ -361,11 +363,11 @@
       if (r.sentence) add(body, el("p", "small", sentenceLabel(r)), add(el("p", "found"), say("mark", r.ok ? "pass" : "stop", r.sentence, x.lang)));
     }
     add(row(t("question")), say("p", "asked", x.question, x.lang));
-    add(row(x.practice ? t("practiceWho") : t("said")), said(x.answer), x.note ? el("p", "small", x.note()) : null);
+    add(row(x.practice ? t("practiceWho") : t("said")), said(x.answer, j.first), x.note ? el("p", "small", x.note()) : null);
     checked(row(t("found")), j.first);
     if (j.second) {
       var b = row(t("second"));
-      add(b, el("p", "small", t("secondHow")), said(x.again));
+      add(b, el("p", "small", t("secondHow")), said(x.again, j.second));
       checked(b, j.second);
     }
     b = row(t("see"), "final " + (j.final ? "pass" : "stop"));
@@ -596,7 +598,11 @@
       show({ text: f.text, question: item.text, answer: a, again: a.again, truth: item.truth, right: a.right, lang: lang, who: boot.models[ai],
         note: function () { return t("noteSaved", { ai: boot.models[ai], date: tested() }); } });
     }
-    if (program !== true && narrow.matches) $("slip").scrollIntoView({ block: "start", behavior: calm.matches ? "auto" : "smooth" });
+    if (program !== true) toSlip();
+  }
+  /** On a phone the answer is below the questions: bring it up, once the new content has its size. */
+  function toSlip() {
+    if (narrow.matches) requestAnimationFrame(function () { $("slip").scrollIntoView({ block: "start", behavior: calm.matches ? "auto" : "smooth" }); });
   }
   function tested() {
     var d = new Date(boot.tested);
@@ -681,6 +687,7 @@
     $("own-ask").disabled = false;
   }
   /** The program answers in English. The ones a reader is likely to meet are translated here. */
+  var BUSY = "The AI is still working on the last question. Try again in a moment.";
   var SERVER_HI = {
     "Add a document and a question first.": "पहले दस्तावेज़ और सवाल डालें।",
     "This document is too long. Try up to about 100 pages.": "यह दस्तावेज़ बहुत लंबा है। लगभग 100 पन्नों तक ही चलेगा।",
@@ -694,7 +701,7 @@
   };
   function ask(x, ai, name) {
     stopClock();
-    var mine = ++turn, began = Date.now(), abort = window.AbortController ? new AbortController() : null;
+    var help = isGoogle(ai) ? "readingCloud" : "readingHelp", mine = ++turn, began = Date.now(), abort = window.AbortController ? new AbortController() : null;
     shown = null; play++; timers.forEach(clearTimeout); timers = [];
     waiting = abort;
     $("own-ask").disabled = true;
@@ -704,7 +711,7 @@
     function draw() {
       var box = clear($("slip")), words = el("div");
       box.className = "slip note asking";
-      add(box, add(words, el("p", "answer", t("reading", { ai: name })), el("p", "why", t("readingHelp"))),
+      add(box, add(words, el("p", "answer", t("reading", { ai: name })), el("p", "why", t(help))),
         el("p", "clock", ""), button("", t("cancel"), function () {
           turn++; stopClock();
           message(k("cancelled"), k("cancelledHelp"));
@@ -718,12 +725,20 @@
     }
     ask.draw = draw;
     draw();
-    announce(t("reading", { ai: name }) + ". " + t("readingHelp"));
+    announce(t("reading", { ai: name }) + ". " + t(help));
     timer = setInterval(tick, 1000);
     var body = new URLSearchParams({ token: token, ai: ai, lang: x.send || "", question: x.question, text: x.text });
-    fetch("/api/ask", { method: "POST", body: body, signal: abort ? abort.signal : undefined }).then(function (r) {
-      return r.json().catch(function () { return { broke: true }; });
-    }).then(function (r) {
+    function send() {
+      return fetch("/api/ask", { method: "POST", body: body, signal: abort ? abort.signal : undefined }).then(function (r) {
+        return r.json().catch(function () { return { broke: true }; });
+      }).then(function (r) {
+        // The program answers one question at a time. If it is still on one that the reader gave up on, wait for it.
+        if (r.error !== BUSY || mine !== turn || Date.now() - began > 180000) return r;
+        if (help !== "queued") { help = "queued"; draw(); }
+        return new Promise(function (go) { setTimeout(go, 2000); }).then(function () { return mine === turn ? send() : r; });
+      });
+    }
+    send().then(function (r) {
       if (mine !== turn) return;
       waiting = null; stopClock();
       if (r.broke) return message(k("broke"), k("brokeHelp"), "bad");
@@ -884,7 +899,6 @@
     $("copied").textContent = "";
     if (x) copyText(promptFor(x), function (ok) { $("copied").textContent = t(ok ? "promptCopied" : "copyFailed"); });
   });
-  function toSlip() { if (narrow.matches) $("slip").scrollIntoView({ block: "start", behavior: calm.matches ? "auto" : "smooth" }); }
   $("own-check").addEventListener("click", function () {
     var x = ownInput(), raw = $("own-reply").value;
     if (!x) return;

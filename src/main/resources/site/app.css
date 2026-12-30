@@ -181,6 +181,7 @@ mark.stop{background:#f7cdc7;text-decoration:underline;text-decoration-color:var
 @media (min-width:1500px){.side{padding-top:32px}.desk h1{font-size:38px}.qs button{font-size:16.5px;min-height:48px}.slip-area{padding-right:max(24px,calc(50vw - 900px))}}
 @media (min-width:1181px) and (max-width:1420px){.desk .pickers select{font-size:15px}}
 @media (min-width:900px) and (max-width:1180px){
+  .tools{gap:0;font-size:15px}.tools button{padding-inline:8px;white-space:nowrap;font-size:15px}.tools .tip{min-width:0;white-space:nowrap}
   .desk{grid-template-columns:minmax(350px,38fr) minmax(0,62fr)}.pickers{grid-template-columns:1fr 1fr}.pickers .wide{grid-column:1/-1}
   .slip{grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:330px}.slip .verdict{grid-column:1/-1;flex-direction:row;align-items:center;gap:16px;padding:6px 0 12px}.verdict .why{margin-top:0}
   .slip{grid-template-rows:minmax(0,1fr) auto auto}#mistake span,#share{font-size:14.5px}
