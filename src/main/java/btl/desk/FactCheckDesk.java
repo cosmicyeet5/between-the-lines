@@ -8,8 +8,10 @@ import btl.lang.TextNorm;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
 
@@ -26,6 +28,8 @@ import java.util.regex.Pattern;
  *  3. the quote really is in the document
  *  4. the answer really is in the quoted sentence
  *  5. the quoted sentence is about what was asked, and no other sentence fits clearly better
+ *  6. the details agree: units, currency, period, sign, date, names and "not", in the quote and in the
+ *     answer (see {@link Details}). This only stops a definite conflict, never a detail that is left out
  *
  * "Closely matches" means: the sentence contains most of the question's words, where rare
  * words count for more than common ones. This is plain keyword matching, so a question that
@@ -48,7 +52,9 @@ public final class FactCheckDesk {
         QUOTE_NOT_IN_DOCUMENT("The quote is not in the document"),
         ANSWER_NOT_IN_QUOTE("The answer is not in the sentence it quotes"),
         QUOTE_OFF_TOPIC("The quote is real but about something else"),
-        BETTER_SENTENCE("Another sentence fits the question better");
+        BETTER_SENTENCE("Another sentence fits the question better"),
+        NUMBER_OR_UNIT_DIFFERS("The number or unit is different in the document"),
+        QUOTE_CHANGED("The quote leaves out or changes words that matter");
 
         public final String text;
 
@@ -87,6 +93,10 @@ public final class FactCheckDesk {
     private final List<String> normalised = new ArrayList<>();
     private final List<Set<String>> sentenceWords = new ArrayList<>();
     private final QuoteCheck.Index index;
+    /** Every word of the document in order, and the sentence each one is in. */
+    private final List<String> documentWords = new ArrayList<>();
+    private final List<Integer> sentenceOf = new ArrayList<>();
+    private final Map<Integer, Details.Read> reads = new HashMap<>();
 
     public FactCheckDesk(String documentText) {
         this.index = new QuoteCheck.Index(documentText);
@@ -96,6 +106,10 @@ public final class FactCheckDesk {
             sentences.add(s);
             normalised.add(n);
             sentenceWords.add(normalisedSet(n));
+            for (String w : n.split(" ")) {
+                documentWords.add(w);
+                sentenceOf.add(sentences.size() - 1);
+            }
         }
     }
 
@@ -112,12 +126,16 @@ public final class FactCheckDesk {
         if (a.isEmpty()) return new Verdict(Reason.NO_ANSWER, bestMatch);
         if (Grader.saysNotFound(answer) && !QuoteCheck.isCopied(answer, index)) {
             // Unless the question asks for a person, only a sentence with a number in it could hold the answer.
-            boolean person = normalisedSet(question).stream().anyMatch(WHO::contains);
+            // Neither does a yes or no: "Can the tenant keep pets?"
+            Set<String> words = normalisedSet(question);
+            boolean anySentence = words.stream().anyMatch(WHO::contains)
+                    || !words.isEmpty() && DeskWords.YES_NO.contains(words.iterator().next());
             double missed = 0;
             for (int i = 0; i < match.length; i++) {
-                if (person || HAS_DIGIT.matcher(normalised.get(i)).find()) missed = Math.max(missed, match[i]);
+                if (anySentence || HAS_DIGIT.matcher(normalised.get(i)).find()) missed = Math.max(missed, match[i]);
             }
-            return new Verdict(missed >= MIN_MATCH ? Reason.MISSED_SENTENCE : Reason.PASSED_NOT_FOUND, missed);
+            if (missed >= MIN_MATCH) return new Verdict(Reason.MISSED_SENTENCE, missed);
+            return new Verdict(inventsFigure(question, answer) ? Reason.ANSWER_NOT_IN_QUOTE : Reason.PASSED_NOT_FOUND, missed);
         }
 
         String q = TextNorm.forQuote(quote);
@@ -126,12 +144,42 @@ public final class FactCheckDesk {
         }
         // The document's own sentence is what counts from here on, not the model's copy of it.
         List<Integer> quoted = quotedSentences(q);
+        List<Integer> holding = new ArrayList<>();
+        for (int i : quoted) if (contains(normalised.get(i), a)) holding.add(i);
+        Details.Read said = Details.read(answer);
+        if (holding.isEmpty()) {
+            for (int i : quoted) if (Details.containsReworded(said, answer, read(i), sentences.get(i))) holding.add(i);
+        }
         double quotedMatch = -1;
-        for (int i : quoted) if (contains(normalised.get(i), a)) quotedMatch = Math.max(quotedMatch, match[i]);
+        for (int i : holding) quotedMatch = Math.max(quotedMatch, match[i]);
         if (quotedMatch < 0) return new Verdict(Reason.ANSWER_NOT_IN_QUOTE, 0);
         if (quotedMatch < MIN_MATCH) return new Verdict(Reason.QUOTE_OFF_TOPIC, quotedMatch);
         if (bestMatch - quotedMatch >= CLEARLY_BETTER) return new Verdict(Reason.BETTER_SENTENCE, quotedMatch);
-        return new Verdict(Reason.PASSED, quotedMatch);
+        if (!quoteAgrees(quote)) return new Verdict(Reason.QUOTE_CHANGED, quotedMatch);
+        holding.sort(Comparator.comparingDouble(i -> -match[i]));   // the best fit first
+        Reason reason = null;
+        for (int i : holding) {
+            if (match[i] < MIN_MATCH || bestMatch - match[i] >= CLEARLY_BETTER) continue;
+            Reason r = detailsAgree(question, answer, said, i);
+            if (r == Reason.PASSED) return new Verdict(r, quotedMatch);
+            if (reason == null) reason = r;
+        }
+        return new Verdict(reason, quotedMatch);
+    }
+
+    private Reason detailsAgree(String question, String answer, Details.Read said, int i) {
+        if (!Details.numbersAgree(said, read(i))) return Reason.NUMBER_OR_UNIT_DIFFERS;
+        boolean differs = Details.nameDiffers(answer, sentences.get(i), question)
+                || Details.notDiffers(answer, sentences.get(i));
+        return differs ? Reason.ANSWER_NOT_IN_QUOTE : Reason.PASSED;
+    }
+
+    /** "It is not mentioned, but it is Rs 99,999": a figure that is neither in the document nor in the question. */
+    private boolean inventsFigure(String question, String answer) {
+        List<Details.Read> known = new ArrayList<>();
+        known.add(Details.read(question));
+        for (int i = 0; i < sentences.size(); i++) known.add(read(i));
+        return Details.inventsFigure(Details.read(answer), known);
     }
 
     /** The passages that fit the question best, in document order: each is one sentence with its neighbours. */
@@ -224,6 +272,36 @@ public final class FactCheckDesk {
             }
         }
         return best < 0 ? List.of() : List.of(best);
+    }
+
+    /**
+     * True if the quote keeps the document's numbers, units, names and "not". Small copying slips are fine.
+     * A word-for-word quote can still change a sign that normalising removes, such as ₹ to $.
+     */
+    private boolean quoteAgrees(String quote) {
+        List<String> words = Arrays.asList(TextNorm.forQuote(quote).split(" "));
+        Details.Read said = Details.read(quote);
+        boolean exact = false;
+        for (int from = 0; from + words.size() <= documentWords.size(); from++) {
+            if (!documentWords.subList(from, from + words.size()).equals(words)) continue;
+            exact = true;
+            if (Details.numbersAgree(said, Details.read(passage(from, from + words.size())))) return true;
+        }
+        if (exact) return false;
+        Details.Place p = Details.place(words, documentWords);
+        if (p == null) return true;
+        String passage = passage(p.from(), p.to());
+        return p.sameInside() && p.sameEnds() && Details.numbersAgree(said, Details.read(passage))
+                && !Details.nameDiffers(quote, passage, "");
+    }
+
+    /** The whole sentences that hold these words of the document. */
+    private String passage(int from, int to) {
+        return String.join(" ", sentences.subList(sentenceOf.get(from), sentenceOf.get(to - 1) + 1));
+    }
+
+    private Details.Read read(int sentence) {
+        return reads.computeIfAbsent(sentence, i -> Details.read(sentences.get(i)));
     }
 
     /** Every number in the answer must be in the sentence; with no number, most of its words must be. */
