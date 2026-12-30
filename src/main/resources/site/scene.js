@@ -187,7 +187,7 @@ float getShadow(sampler2D m,vec2 size,float inten,float b,float r,vec4 sc){
   if(n<.5)return 1.;
   float pen=clamp(sum/n*uSoft.y,uSoft.w,uSoft.x*1.15),lit=0.;
   for(int i=0;i<uTaps;i++){vec2 o=disk(i,float(uTaps),a)*pen;lit+=step(z+dot(g,o),unpackRGBAToDepth(textureLod(m,c.xy+o,0.)));}
-  return lit/float(uTaps);
+  return mix(lit/float(uTaps),1.,smoothstep(.02,.22,sum/n)*.5); // high above the desk, light also comes in from the sides
 }
 `;
 /** The reading light: a strip that crosses the desk; everything else dims a little while it is on. */
@@ -383,9 +383,6 @@ export function createDeskScene(host, options = {}) {
   renderer.shadowMap.type = THREE.BasicShadowMap; // our own soft filter reads the plain depth map
   cv.setAttribute("aria-hidden", "true");
   cv.style.cssText = "display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;outline:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none";
-  const edge = "transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%"; // the desk runs on past the canvas
-  cv.style.maskImage = `linear-gradient(to bottom,${edge}),linear-gradient(to right,${edge})`;
-  cv.style.maskComposite = "intersect";
   if (getComputedStyle(host).position === "static") host.style.position = "relative";
   host.appendChild(cv);
 
@@ -417,7 +414,7 @@ export function createDeskScene(host, options = {}) {
 
   // ---- state
   let doc = null, sheets = [], front = -1, spread = 1, dead = false, lost = false, epoch = 0, ready = false;
-  let W = 0, H = 0, dpr = 1, reading = 600, hiW = 1024, ppu = 300;
+  let maskNow = "", W = 0, H = 0, dpr = 1, reading = 600, hiW = 1024, ppu = 300;
   let raf = 0, last = 0, onScreen = true, steps = [], clock = 0, finish = null, end = 0, slow = 0, quality = 1, page = -1;
   let marks = [], stampScale = 1, stampOn = null, pending = Promise.resolve();
   const scan = { on: new Spring(0, 16), dim: new Spring(0, 12), from: 0, to: 0, t0: 0, dur: 0 };
@@ -425,7 +422,7 @@ export function createDeskScene(host, options = {}) {
   const pivot = new Body();
   const orbit = { az: 0, el: 0, vaz: 0, vel: 0, drag: null }, par = { x: new Spring(0, 7), y: new Spring(0, 7) };
   const kept = [], scratch = document.createElement("canvas"), hi = [], stampTex = new THREE.CanvasTexture(document.createElement("canvas"));
-  stampTex.anisotropy = 8;
+  stampTex.anisotropy = 8; drawStamp(stampTex.image, "", "sans-serif"); // the size is fixed from the first upload on
   const inkGeo = new THREE.PlaneGeometry(STAMP_W, STAMP_H, 10, 4).translate(0, 0, THICK / 2 + .0012);
 
   // ---- textures: one scratch canvas, uploaded at once, so 20 pages never hold 20 canvases
@@ -463,7 +460,8 @@ export function createDeskScene(host, options = {}) {
   }
   function stampRest(p, q) {
     const n = sheets.length, x = n === 1 ? .36 : n === 2 ? .62 : (.5 + Math.min(.62, n * .1)) / 2 + .12;
-    p.set(x, 0, 1.06); q.copy(qy.setFromAxisAngle(UP, rad(-13))).multiply(FLAT);
+    p.set(x - .06, 0, -1.03); q.copy(qy.setFromAxisAngle(UP, rad(-9))) // behind the pile, clear of sheets being pulled out
+     .multiply(FLAT);
   }
   /** In front of the camera, turned to face it. cy: which height of the sheet (local) sits at screen height sy (-1..1). */
   function facePose(widthPx, cy, sy, p, q, cx = 0) {
@@ -501,15 +499,25 @@ export function createDeskScene(host, options = {}) {
     camera.position.copy(home.pos); camera.lookAt(target); home.q.copy(camera.quaternion);
     ppu = H / (2 * tan * D);
   }
+  /** How close to come for lines that run from x0 to x1: on a phone the paper's own margins may leave the frame. */
+  function closeUp(x0, x1) {
+    if (W > 560) return { w: reading, cx: 0 };
+    const w = clamp(W * .95 / Math.max(.3, x1 - x0), reading, Math.max(reading, Math.min(W * 1.28, 14.6 * PW / doc.layout.size))), room = Math.max(0, .5 - W * .47 / w);
+    return { w, cx: clamp((x0 + x1) / 2, -room, room) };
+  }
   function measureHost() {
     const r = host.getBoundingClientRect();
     W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
     dpr = Math.min(2, window.devicePixelRatio || 1);
+    // the desk runs on past the canvas: fade its edges, but not where they are the edges of the screen
+    const fade = px => `transparent 0,#000 ${px}px,#000 calc(100% - ${px}px),transparent 100%`, full = r.left < 2 && r.right > document.documentElement.clientWidth - 2;
+    const mask = `linear-gradient(to bottom,${fade(12)})` + (full ? "" : `,linear-gradient(to right,${fade(12)})`);
+    if (mask !== maskNow) { maskNow = mask; cv.style.maskImage = mask; cv.style.maskComposite = "intersect"; }
     if (doc) { // wide enough for comfortable type, never wider than the host
       const rel = doc.layout.size / PW, wide = W > 560;
       reading = clamp(14.6 / rel, W * (wide ? .56 : .93), W * (wide ? .84 : .96));
     }
-    hiW = clamp(Math.ceil(reading * dpr * 1.08 / 64) * 64, 704, 1536);
+    hiW = clamp(Math.ceil(reading * dpr * (W > 560 ? 1.08 : 1.24) / 64) * 64, 704, 1536);
   }
 
   /** Give every sheet its target for the present state. */
@@ -612,11 +620,12 @@ export function createDeskScene(host, options = {}) {
     if (found) {
       const mine = rects.filter(r => r.page === pg), top = (PH / 2 - mine[0].y + mine[0].size) / PW, low = (PH / 2 - mine[mine.length - 1].y - mine[0].size * .4) / PW;
       const scale = W > 560 ? 1.14 : 1.2, hh = STAMP_H * scale / 2 + .035, below = low - hh * 2 > -.78;
-      at = { x: .20, y: below ? low - hh : top + hh, turn: rad(-7), scale };
+      const x0 = Math.min(...mine.map(r => r.x)) / PW - .5, x1 = Math.max(...mine.map(r => r.x + r.w)) / PW - .5, near = closeUp(x0 - .012, x1 + .012);
+      at = { x: Math.min(.20, near.cx + W * .46 / near.w - STAMP_W * scale / 2 - .01), y: below ? low - hh : top + hh, turn: rad(-7), scale };
       const hiY = below ? top : at.y + hh, loY = below ? at.y - hh : low;
-      view = { w: reading, cy: (hiY + loY) / 2, sy: 0, cx: 0 };
+      view = { w: near.w, cy: (hiY + loY) / 2, sy: 0, cx: near.cx };
       // keep the sheet filling the frame when the sentence is close to its top or bottom edge
-      const half = H / reading / 2 * .94, limit = Math.max(0, SH / 2 - half), c = clamp(view.cy, -limit, limit);
+      const half = H / near.w / 2 * .85, limit = Math.max(0, SH / 2 - half), c = clamp(view.cy, -limit, limit);
       view.cy = clamp(c, hiY - half * .8, loY + half * .8);
     } else { view = wholePage(); at = { x: .02, y: .06, turn: rad(-9), scale: W > 560 ? 1.55 : 1.7 }; }
 
@@ -632,15 +641,18 @@ export function createDeskScene(host, options = {}) {
       T += dur * .72;
     }
     if (word) {
-      const mark = ink(s, state, word, at), hit = T + 190, stampAt = { s, at, z: .34, lean: 1 };
-      list.push({ t: T - 60, skip: 1, f: () => { stampOn = stampAt; stampScale = at.scale; stampBody.w = 19; } },
+      const mark = ink(s, state, word, at), hit = T + 190, stampAt = { s, at, z: .34, lean: 1, aside: .75 };
+      // round the right edge of the sheet, over the spot, down, and back the same way
+      list.push({ t: reach + 60, skip: 1, f: () => { stampOn = stampAt; stampBody.w = 13; } },
+        { t: T - 70, skip: 1, f: () => { stampAt.aside = 0; stampScale = at.scale; stampBody.w = 21; } },
         { t: T + 90, skip: 1, f: () => { stampAt.z = 0; stampAt.lean = 0; stampBody.w = 42; } },
         { t: hit, f: now => { // contact: ink on, the sheet gives a little under the hand
           mark.u.uFade.value = 1; mark.wet = 1;
           if (!now) { stampAt.hold = 1; s.body.v.addScaledVector(OUT.clone().applyQuaternion(s.body.q), -.95); s.bend.z = -.016; }
         } },
-        { t: hit + 75, skip: 1, f: () => { stampOn = null; stampRest(vb, qb); stampBody.aim(vb, qb, 9.5); stampBody.v.addScaledVector(OUT.clone().applyQuaternion(s.body.q), 1.6); } });
-      T = hit + 240;
+        { t: hit + 75, skip: 1, f: () => { stampAt.hold = 0; stampAt.aside = .8; stampAt.lean = 1; stampAt.z = .42; stampBody.w = 13; stampBody.v.addScaledVector(OUT.clone().applyQuaternion(s.body.q), 1.5); } },
+        { t: hit + 330, skip: 1, f: () => { stampOn = null; stampRest(vb, qb); stampBody.aim(vb, qb, 9); } });
+      T = hit + 335;
     }
     return play(list, T);
   }
@@ -690,7 +702,7 @@ export function createDeskScene(host, options = {}) {
     if (stampOn) {
       const o = stampOn, b = o.s.body, lean = o.lean;
       qb.copy(b.q).multiply(qa.setFromAxisAngle(OUT, o.at.turn)).multiply(qy.setFromEuler(new THREE.Euler(-.42 * lean, .5 * lean, 0)));
-      vb.set(o.at.x + .16 * lean, o.at.y - .10 * lean, o.z + THICK).applyQuaternion(b.q).add(b.p);
+      vb.set(o.at.x + .16 * lean + o.aside, o.at.y - .10 * lean, o.z + THICK).applyQuaternion(b.q).add(b.p);
       stampBody.aim(vb, qb); busy = true;
       if (o.hold) { stampBody.p.copy(vb); stampBody.q.copy(qb); stampBody.v.copy(b.v); stampBody.r.set(0, 0, 0); }
     }
@@ -757,16 +769,31 @@ export function createDeskScene(host, options = {}) {
     press = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, t: performance.now(), lt: performance.now(), touch: e.pointerType === "touch" };
     orbit.vaz = orbit.vel = 0; orbit.home = false; // a moving desk can be caught
   }
+  const probe = new Vector3(), grip = new Vector3();
+  const across = az => { const was = orbit.az; orbit.az = az; placeCamera(); camera.updateMatrixWorld(); orbit.az = was; return probe.copy(grip).project(camera).x * W / 2; };
+  /** How many pixels the held point moves for one radian of turn, so that it stays under the finger. */
+  function pixelsPerTurn() {
+    if (front >= 0) return sheets[front].view.w * .62;
+    const v = across(orbit.az - .02) - across(orbit.az + .02); placeCamera();
+    return Math.max(ppu * .4, v / .04);
+  }
+  function hold(e) { // the point on the desk under the pointer; the far half of the pile is turned by its near edge
+    const r = cv.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2);
+    camera.updateMatrixWorld(); ray.setFromCamera(ndc, camera);
+    const o = ray.ray.origin, d = ray.ray.direction, t = d.y < -.05 ? -o.y / d.y : 0;
+    grip.copy(o).addScaledVector(d, t); va.copy(home.target).setY(0); vb.copy(grip).sub(va);
+    const f = vc.set(0, 0, 1).applyAxisAngle(UP, orbit.az), depth = vb.dot(f);
+    if (depth < .35) grip.addScaledVector(f, .8 - depth);
+  }
   function onMove(e) {
     if (press && e.pointerId === press.id) {
       const dx = e.clientX - press.lx, dy = e.clientY - press.ly, now = performance.now();
       if (!orbit.drag) {
         if (Math.hypot(e.clientX - press.x, e.clientY - press.y) < (press.touch ? 8 : 4)) return;
-        orbit.drag = press; try { cv.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ }
+        hold(e); orbit.drag = press; try { cv.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ }
         press.lx = e.clientX; press.ly = e.clientY; press.lt = now; setHover(-1); wake(); return;
       }
-      // the near edge of the pile stays under the finger
-      const k = 1 / ((front >= 0 ? sheets[front].view.w * .62 : ppu * .85)), lim = front >= 0 ? .5 : .75;
+      const k = 1 / pixelsPerTurn(), lim = front >= 0 ? .5 : .75;
       const over = Math.abs(orbit.az) > lim && Math.sign(orbit.az) === Math.sign(-dx) ? .3 : 1, da = -dx * k * over;
       const overE = (orbit.el < -.38 && dy > 0) || (orbit.el > .3 && dy < 0) ? .25 : 1, de = press.touch ? 0 : -dy * k * .8 * overE;
       orbit.az += da; orbit.el += de;
@@ -790,7 +817,7 @@ export function createDeskScene(host, options = {}) {
     if (!h) { if (front >= 0) { stopMoment(); toStack(); spread = 0; arrange(); afterJump(); } return; }
     if (h.i !== front) return goToPage(h.i);
     stopMoment(); // the sheet in front: closer where it was tapped, or back to the whole page
-    const v = sheets[front].view, half = H / reading / 2 * .94;
+    const v = sheets[front].view, half = H / reading / 2 * .85;
     sheets[front].view = v.whole ? { w: reading, cy: clamp(h.y, -Math.max(0, SH / 2 - half), Math.max(0, SH / 2 - half)), sy: 0, cx: 0 } : wholePage();
     paintHigh(front); arrange(); afterJump();
   }
@@ -824,11 +851,11 @@ export function createDeskScene(host, options = {}) {
       sheets.push({ i, mesh, ...m, bendTo: new THREE.Vector4(), body: new Body(), hover: new Spring(0, 18), delay: 0, low: null, lowOk: false, hi: false, view: null });
     });
     frameCamera(); arrange(); snapAll(); orbit.az = orbit.el = orbit.vaz = orbit.vel = 0;
-    paintHigh(0); if (sheets[1] && sheets.length < 4) paintLow(sheets[1]);
+    const t1 = performance.now(); paintHigh(0); const t2 = performance.now();
     if (!calm() && visible()) sheets.forEach((s, i) => { // dealt onto the desk from the reader's side
       s.body.p.y += .10; s.body.p.z += .16; s.body.p.x -= .05; s.body.w = 12; s.delay = Math.min(.2, (sheets.length - 1 - i) * .03);
     });
-    setPage(0); render(); wake();
+    setPage(0); render(); d.cost = { paint: t2 - t1, render: performance.now() - t2 }; wake();
   }
   function setDocument({ text = "", lang = "", title = "" } = {}) {
     const id = ++epoch, family = familyOf(), t0 = performance.now();
@@ -838,7 +865,7 @@ export function createDeskScene(host, options = {}) {
       if (dead || id !== epoch) return;
       const t1 = performance.now(), d = { text, lang, title, family, layout: layoutText(text, family, measureCtx) }, t2 = performance.now();
       build(d);
-      api.timing = { fonts: t1 - t0, layout: t2 - t1, build: performance.now() - t2, total: performance.now() - t0 };
+      api.timing = { fonts: t1 - t0, layout: t2 - t1, build: performance.now() - t2, ...d.cost, total: performance.now() - t0 };
       if (!ready) { ready = true; if (options.onReady) options.onReady(); }
     });
   }
@@ -859,8 +886,8 @@ export function createDeskScene(host, options = {}) {
     afterJump();
   }
   function markView(m) {
-    m.mesh.geometry.computeBoundingBox(); const b = m.mesh.geometry.boundingBox, half = H / reading / 2 * .94, l = Math.max(0, SH / 2 - half);
-    return { w: reading, cy: clamp((b.min.y + b.max.y) / 2, -l, l), sy: 0, cx: 0 };
+    m.mesh.geometry.computeBoundingBox(); const b = m.mesh.geometry.boundingBox, near = closeUp(b.min.x - .012, b.max.x + .012), half = H / near.w / 2 * .85, l = Math.max(0, SH / 2 - half);
+    return { w: near.w, cy: clamp((b.min.y + b.max.y) / 2, -l, l), sy: 0, cx: near.cx };
   }
   function reset() { call++; if (dead) return; cancel(); clearMarks(); if (!sheets.length) return; orbit.home = true; spread = 0; toStack(); setPage(0); afterJump(); }
   function resize() {
@@ -897,10 +924,20 @@ export function createDeskScene(host, options = {}) {
     shared.blank = newTexture(); scratch.width = scratch.height = 4; shared.blank.needsUpdate = true;
     const m = paperMaterials(shared), a = new THREE.Mesh(sheetGeo, m.mat), any = { value: new THREE.Vector4() };
     a.customDepthMaterial = m.depth; a.castShadow = a.receiveShadow = true; a.position.y = -9;
-    const b = new THREE.Mesh(inkGeo, multiply(MARK_V, MARK_F, { uBend: any })), c = new THREE.Mesh(inkGeo, multiply(INK_V, INK_F, { uBend: any }));
+    const v = x => ({ value: x }), col = () => v(new THREE.Color(1, 1, 1));
+    const b = new THREE.Mesh(sheetGeo, multiply(MARK_V, MARK_F, { uBend: any, uMark: col(), uEdge: col(), uDraw: v(9), uFade: v(0) }));
+    const c = new THREE.Mesh(inkGeo, multiply(INK_V, INK_F, { uBend: any, uTex: v(stampTex), uInk: col(), uFade: v(0), uWet: v(0), uScale: v(1), uAt: v(new THREE.Vector4(0, 0, 1, 0)) }));
+    b.position.z = c.position.z = .01;
     a.add(b, c); scene.add(a); kept.push(m.mat, m.depth, b.material, c.material);
-    const done = renderer.compileAsync(scene, camera).catch(() => {});
-    return done.then(() => { if (dead || lost) return; a.position.y = .1; a.updateMatrixWorld(); renderer.setSize(8, 8, false); ratio = 0; b.visible = c.visible = false; renderer.render(scene, camera); scene.remove(a); renderer.clear(); });
+    renderer.compile(scene, camera);
+    const until = performance.now() + 2000, done = new Promise(ok => { // our own wait: the library's trips over a scene that is disposed of meanwhile
+      const look = () => dead || lost || performance.now() > until || renderer.info.programs.every(p => p.isReady()) ? ok() : setTimeout(look, 10);
+      look();
+    });
+    return done.then(() => { // one picture nobody sees: drivers finish their work on first use
+      if (dead || lost) return;
+      a.position.y = .3; draw(false); scene.remove(a); renderer.clear();
+    });
   }
   measureHost(); frameCamera(); stampRest(stampBody.tp, stampBody.tq); stampBody.snap(); stamp.g.position.copy(stampBody.p); stamp.g.quaternion.copy(stampBody.q);
   const warmed = warm();
@@ -911,7 +948,7 @@ export function createDeskScene(host, options = {}) {
     pageCount: () => sheets.length,
     currentPage: () => Math.max(0, page),
     /** For tests and hidden tabs: move time on by ms and draw one frame. */
-    step(ms = 16) { if (dead || lost) return false; let busy = false; for (let left = ms; left > 0; left -= 16) busy = advance(Math.min(16, left) / 1000); draw(busy); return busy; },
+    step(ms = 16) { if (dead || lost) return false; let busy = advance(0); for (let left = ms; left > 0; left -= 16) busy = advance(Math.min(16, left) / 1000); draw(busy); return busy; },
     info: () => ({ ...renderer.info.memory, calls: renderer.info.render.calls, quality, running: !!raf, size: doc && doc.layout.size, reading, hiW, W, H, dpr, px: doc && doc.layout.size / PW * reading }),
     timing: null
   };
