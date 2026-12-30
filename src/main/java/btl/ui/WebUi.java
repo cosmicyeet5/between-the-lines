@@ -430,6 +430,7 @@ public final class WebUi {
         ex.getResponseHeaders().add("Content-Type", type);
         ex.getResponseHeaders().add("Cache-Control", "no-store");
         ex.getResponseHeaders().add("X-Content-Type-Options", "nosniff");
+        ex.getResponseHeaders().add("X-Frame-Options", "DENY");   // no other site can put these buttons in a frame
         ex.sendResponseHeaders(status, b.length);
         try (OutputStream o = ex.getResponseBody()) {
             o.write(b);

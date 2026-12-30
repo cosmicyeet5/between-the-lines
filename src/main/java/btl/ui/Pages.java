@@ -269,7 +269,8 @@ final class Pages {
             h.append(kv("Gemini key", key("GEMINI_API_KEY", s.cfg.models.gemini.enabled)));
             h.append(kv("Groq key", key("OPENAI_API_KEY", s.cfg.models.openaiCompat.enabled)));
             h.append(kv("Claude key", key("ANTHROPIC_API_KEY", s.cfg.models.claude.enabled)));
-            h.append(kv("Ollama", s.cfg.models.ollama.enabled ? ok("On") : "<span class=\"muted\">Off in config</span>"));
+            h.append(kv("Ollama in test runs", s.cfg.models.ollama.enabled ? ok("On")
+                    : "<span class=\"muted\">Off in config. Live questions still work.</span>"));
             h.append(kv("Local server", s.cfg.models.local.enabled ? ok("On") : "<span class=\"muted\">Off in config</span>"));
         }
         h.append("</dl>");
