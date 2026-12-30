@@ -231,12 +231,12 @@ a question uses the document's own words; a very different wording is held back 
 
 On 30 December we added checks for details, after finding that "3 years" passed for "3 months" and 5.1% for 1.5%.
 The desk now compares units, currency, percent and percentage points, periods (per month, per year), signs, decimals,
-months, names and "not", in English, Hindi and Hinglish. It stops only a definite conflict, so a bare "3" still passes, and
-so does "three months". None of the saved verdicts changed, so the published numbers are the same as before.
+months, names and "not", in English, Hindi and Hinglish. It is meant to stop only a definite conflict, so a bare "3" still
+passes, and so does "three months". None of the saved verdicts changed, so the published numbers are the same as before.
 
 - `node src/test/js/desk-attacks.js` runs our own list of tricks and fair rewordings (`src/test/resources/attacks.json`,
   also run by the Java tests). Tricks stopped: 16 of 79 before, 79 of 79 now. Fair rewordings stopped by mistake:
-  18 of 82 before, 0 now.
+  18 of 86 before, 0 now, apart from the two known cases below.
 - `node src/test/js/desk-mutations.js` breaks one detail in 616 right answers from the three models. Stopped: 983 of 1,589
   before, all 1,589 now. Harmless rewordings of the same answers stopped by mistake: 283 of 1,709 before, 0 now.
 
@@ -244,9 +244,11 @@ We wrote these tricks ourselves, to fit the rules. They show that the rules work
 catch: on the models' own 48 wrong answers it is still 40.
 
 **What still gets through:** swapped roles (who pays whom), "at most" for "at least", "after" for "within", another noun
-behind the right number, two real names mixed up in Hindi, extra false words around a right number, and a quote cut just
-after a "not". A plain "No" to a yes or no question is usually held back even when it is right. So is
-"Rs 700 per month" when the sentence says "the annual statement shows Rs 700".
+behind the right number, two real names mixed up in Hindi, extra false words around a right number, a quote cut just
+after a "not", and "not mentioned, but it is Rs 50,000" when that figure is elsewhere in the document.
+
+**Fair answers it stops:** a plain "No" to a yes or no question is usually held back, as before. New with these checks:
+"Rs 700 per month" is stopped when the sentence says "the annual statement shows a fee of Rs 700".
 
 ### A question we got wrong
 

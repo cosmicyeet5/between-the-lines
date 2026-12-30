@@ -16,10 +16,11 @@
     return basic(s).replace(/(\d)[,\u066C](?=\d)/g, "$1").replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
   }
   function wordSet(s) { return new Set(plain(s).split(" ").filter(Boolean)); }
+  /** Spaces are listed one by one because \s means more in JavaScript than in Java. */
   function sentences(text) {
     var out = [];
-    String(text).split(/\n\s*\n/).forEach(function (p) {
-      p.replace(/([.?!\u0964])\s+/g, "$1\u0001").split("\u0001").forEach(function (s) { if (s.trim()) out.push(s.trim()); });
+    String(text).split(/\n[ \t\n\v\f\r]*\n/).forEach(function (p) {
+      p.replace(/([.?!\u0964])[ \t\n\v\f\r]+/g, "$1\u0001").split("\u0001").forEach(function (s) { if (s.trim()) out.push(s.trim()); });
     });
     return out;
   }
@@ -71,7 +72,7 @@
   }
 
   function Read(text) {
-    this.tokens = []; this.nums = []; this.rates = new Set(); this.less = false; this.not = false;
+    this.tokens = []; this.nums = []; this.rates = []; this.less = false; this.not = false;
     this.scan(basic(text));
     this.markCodes();
     for (var i = 0; i < this.tokens.length;) {
@@ -84,7 +85,7 @@
     this.findMonths();
     for (i = 0; i < this.tokens.length; i++) {
       var rate = this.rateAt(i, false);
-      if (rate) this.rates.add(rate);
+      if (rate) this.rates.push({ at: i, unit: rate });
       if (this.is(D.less, i)) this.less = true;
       if (this.is(D.not, i) || this.text(i) === "t" && this.text(i - 2).endsWith("n")) this.not = true;
     }
@@ -100,6 +101,10 @@
       var out = this.nums.filter(function (n) { return n.text !== null || n.measure || n.scaled; });
       var sure = out.filter(function (n) { return n.text !== null || n.value !== 1; });
       return sure.length ? sure : out;
+    },
+    ratesOf: function (n) {
+      if (n.rate) return [n.rate];
+      return this.rates.filter(function (r) { return r.at < n.from; }).map(function (r) { return r.unit; });
     },
     scan: function (s) {
       var i = 0;
@@ -328,7 +333,7 @@
     if (a.minus !== b.minus && !(a.minus ? inB : inA).less) return true;
     if (b.denied && !inA.not || a.denied && !inB.not) return true;
     if (isTime(a) || a.month > 0) return false;
-    var rates = a.rate ? [a.rate] : Array.from(inA.rates), others = b.rate ? [b.rate] : Array.from(inB.rates);
+    var rates = inA.ratesOf(a), others = inB.ratesOf(b);
     return rates.length > 0 && others.length > 0 && !rates.some(function (x) { return others.indexOf(x) >= 0; });
   }
   function isIn(n, a, b) {

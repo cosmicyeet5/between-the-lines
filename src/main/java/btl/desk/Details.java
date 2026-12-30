@@ -7,8 +7,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
-import java.util.TreeSet;
+import java.util.TreeMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -65,7 +66,7 @@ final class Details {
     static final class Read {
         final List<Token> tokens = new ArrayList<>();
         final List<Num> nums = new ArrayList<>();
-        final Set<String> rates = new TreeSet<>();
+        final Map<Integer, String> rates = new TreeMap<>();   // token to period, for the whole text
         boolean less;           // "fell", "कमी"
         boolean not;
 
@@ -76,6 +77,19 @@ final class Details {
             List<Num> sure = new ArrayList<>();
             for (Num n : out) if (n.text != null || n.value != 1) sure.add(n);
             return sure.isEmpty() ? out : sure;
+        }
+
+        /**
+         * The period written with a number, or else those named before it: "the monthly rent is Rs 500".
+         * A loose period after it is about something else: "Rs 500, revised every year".
+         */
+        private Set<String> ratesOf(Num n) {
+            if (n.rate != null) return Set.of(n.rate);
+            Set<String> out = new HashSet<>();
+            rates.forEach((token, rate) -> {
+                if (token < n.from) out.add(rate);
+            });
+            return out;
         }
 
         private Token at(int i) {
@@ -116,7 +130,7 @@ final class Details {
         months(r);
         for (int i = 0; i < r.tokens.size(); i++) {
             String rate = rateAt(r, i, false);
-            if (rate != null) r.rates.add(rate);
+            if (rate != null) r.rates.put(i, rate);
             if (r.in(DeskWords.LESS, i)) r.less = true;
             if (r.in(DeskWords.NOT, i) || r.text(i).equals("t") && r.text(i - 2).endsWith("n")) r.not = true;
         }
@@ -515,9 +529,8 @@ final class Details {
         if (a.minus != b.minus && !(a.minus ? inB : inA).less) return true;
         if (b.denied && !inA.not || a.denied && !inB.not) return true;
         if (a.isTime() || a.month > 0) return false;
-        // The period may stand away from the number: "the monthly rent is Rs 500".
-        Set<String> rates = a.rate != null ? Set.of(a.rate) : inA.rates;
-        Set<String> others = b.rate != null ? Set.of(b.rate) : inB.rates;
+        Set<String> rates = inA.ratesOf(a);
+        Set<String> others = inB.ratesOf(b);
         if (rates.isEmpty() || others.isEmpty()) return false;
         for (String x : rates) if (others.contains(x)) return false;
         return true;
