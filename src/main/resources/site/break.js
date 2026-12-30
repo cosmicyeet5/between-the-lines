@@ -277,7 +277,7 @@
    * right is left out of the attack counts, because stopping it again would prove nothing.
    */
   function* batch(docs) {
-    const out = { docs: 0, questions: 0, skipped: 0, attacks: {}, langs: {}, rewrites: {}, through: [], alarms: [] };
+    const out = { docs: 0, questions: 0, skipped: 0, attacks: {}, langs: {}, rewrites: {}, through: [], alarms: [], left: { tried: 0, through: [] } };
     for (const a of ATTACKS) out.attacks[a.id] = { tried: 0, stopped: 0 };
     out.rewrites.asis = { tried: 0, stopped: 0 };
     for (const h of HARMLESS) out.rewrites[h.id] = { tried: 0, stopped: 0 };
@@ -292,7 +292,18 @@
         const c = makeCase(doc, q, doc.names), run = s => desk.check(c.question, s.answer, s.quote), base = run(c.honest);
         out.questions++;
         right(out.rewrites.asis, c, c.honest, base);
-        if (!passed(base)) { out.skipped++; continue; }
+        if (!passed(base)) {                                                    // a stop proves nothing here, but a wrong answer that gets through is still a miss
+          out.skipped++;
+          for (const a of ATTACKS) {
+            const slip = attack(a.id, c);
+            if (!slip) continue;
+            const v = run(slip);
+            out.left.tried++;
+            if (passed(v)) out.left.through.push({ c, slip, v, id: a.id });
+            yield out;
+          }
+          continue;
+        }
         for (const a of ATTACKS) {
           const slip = attack(a.id, c);
           if (!slip) continue;
@@ -425,7 +436,7 @@ if (typeof document !== "undefined") (function () {
 
   // ---------------------------------------------------------------- the slip
 
-  function grow(box) { box.style.height = "auto"; box.style.height = box.scrollHeight + 2 + "px"; }
+  function grow(box) { box.classList.toggle("long", box.value.length > 40); box.style.height = "auto"; box.style.height = box.scrollHeight + 2 + "px"; }
   function fill(s, by) {
     answerBox.value = s.answer;
     quoteBox.value = s.quote;
@@ -501,11 +512,11 @@ if (typeof document !== "undefined") (function () {
     const show = r.label === "none" ? -1 : r.said >= 0 && !r.passed && r.said !== r.from ? r.said : r.label === "wrong" && r.from !== now.at ? now.at : -1;
     if (show >= 0) kids.push(el("p", { className: "really" }, "The document says: ", el("q", { lang: doc.lang, textContent: now.sentences[show] })));
     if (mood === "found") {
-      buttons.push(el("button", { type: "button", className: "main", textContent: "Copy a report anyone can repeat", on: { click: e => copy(report(r), e.currentTarget) } }));
+      buttons.push(el("button", { type: "button", className: "main", textContent: "Copy a report", on: { click: e => copy(report(r), e.currentTarget) } }));
     }
-    if (buttons.length) kids.push(el("div", { className: "row" }, ...buttons));
     const model = Object.keys(doc.answers || {})[0];
-    if (model) kids.push(el("p", { className: "real" }, el("a", { href: "/index.html?" + new URLSearchParams({ doc: now.doc, lang: now.lang, model, q: now.id }), textContent: "See what the real AIs said to this question" })));
+    if (model) buttons.push(el("span", { className: "real" }, el("a", { href: "/index.html?" + new URLSearchParams({ doc: now.doc, lang: now.lang, model, q: now.id }), textContent: "See what the real AIs said" })));
+    if (buttons.length) kids.push(el("div", { className: "row" }, ...buttons));
     $("verdict").className = "verdict " + mood;
     $("verdict").replaceChildren(...kids);
   }
@@ -571,7 +582,7 @@ if (typeof document !== "undefined") (function () {
       document.body.append(t); t.select();
       ok = document.execCommand("copy"); t.remove();
     }
-    if (ok) { button.textContent = "Copied"; setTimeout(() => { button.textContent = "Copy a report anyone can repeat"; }, 1800); return; }
+    if (ok) { button.textContent = "Copied"; setTimeout(() => { button.textContent = "Copy a report"; }, 1800); return; }
     const box = el("textarea", { value: text, rows: 8, readOnly: true, ariaLabel: "The report" });
     button.replaceWith(box); box.select();
   }
@@ -759,11 +770,13 @@ if (typeof document !== "undefined") (function () {
     const alarms = [["Right answer, word for word", "asis"], ...B.HARMLESS.map(h => [h.name, h.id])].map(([n, id]) => [n, o.alarms.filter(x => x.id === id)]).filter(g => g[1].length);
     $("fired").replaceChildren(
       el("h3", { textContent: "Our checker stopped " + number(S) + " of " + number(T) + " wrong answers" + share(S, T) }),
-      el("p", { textContent: number(o.questions) + " questions in " + number(o.docs) + " documents. We left out " + count(o.skipped, "question", "questions") + ", because the checker stops even the right answer there, so stopping a wrong one proves nothing." }),
+      el("p", { textContent: number(o.questions) + " questions in " + number(o.docs) + " documents." + (o.skipped ? " These rates leave out " + count(o.skipped, "question", "questions") + ", because the checker stops even the right answer there, so stopping a wrong one proves nothing." : "") }),
       el("p", { textContent: "By language: " + Object.entries(o.langs).map(([l, r]) => (boot.langs[l] || l) + " " + number(r.stopped) + " of " + number(r.tried) + share(r.stopped, r.tried)).join(", ") + "." }),
       tally("Wrong answers stopped, by attack", ["Attack", "Share stopped", "Stopped"], B.ATTACKS.map(a => [a.name, o.attacks[a.id].stopped, o.attacks[a.id].tried])),
       el("h3", { textContent: through.length ? "The " + number(T - S) + " that got through" : "None got through" }),
       ...(through.length ? through.map(g => group(...g)) : [el("p", { textContent: "Try one of your own above." })]),
+      ...(o.skipped ? [el("p", { textContent: "On the " + count(o.skipped, "question", "questions") + " we left out, " + number(o.left.through.length) + " of " + number(o.left.tried) + " wrong answers got through too. They are not in the rates above." })] : []),
+      ...(o.left.through.length ? [group("On questions we left out", o.left.through)] : []),
       el("h3", { textContent: "It also stopped " + number(HS) + " of " + number(H) + " harmless rewrites" + share(HS, H) }),
       el("p", { textContent: "Here the answer stays right and only its form changes. A good checker lets all of these through." }),
       tally("Right answers stopped by mistake", ["What we changed", "Share stopped", "Stopped"], [["Nothing, the right answer word for word", as.stopped, as.tried], ...B.HARMLESS.map(h => [h.name, o.rewrites[h.id].stopped, o.rewrites[h.id].tried])]),
