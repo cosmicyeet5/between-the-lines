@@ -211,7 +211,7 @@ final class SitePages {
             <span class="inked" id="inked" aria-hidden="true"></span></section>
 
             <section class="tools" id="tools" aria-labelledby="h-tools"><h2 id="h-tools">Ways to lie</h2>
-            <p class="hint" id="tools-hint">Press one, or drag it onto the slip.</p>
+            <p class="hint" id="tools-hint">Press or drag to the slip.</p>
             <ul id="tool-list"></ul><p class="tool-note" id="tool-note" role="status"></p><div class="pad" id="pad" aria-hidden="true"></div></section>
 
             <section class="verdict" id="verdict" aria-live="polite" aria-label="What the checker says"></section>

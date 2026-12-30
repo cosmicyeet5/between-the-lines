@@ -318,7 +318,7 @@ if (typeof document !== "undefined") (function () {
   "use strict";
   const B = window.BTL_ATTACKS, W = window.BTL_WORDS || {}, $ = id => document.getElementById(id);
   const boot = JSON.parse($("boot").textContent), still = matchMedia("(prefers-reduced-motion: reduce)");
-  const START = [["d01k-0-legal", "en", 7], ["d01k-0-legal", "hi", 5], ["d01k-1-research", "hi-Latn", 2]];   // shown as buttons
+  const START = [["d01k-0-legal", "en", 7], ["d01k-0-legal", "hi", 7], ["d01k-1-research", "hi-Latn", 2]];   // shown as buttons
   const answerBox = $("answer"), quoteBox = $("quote"), slip = $("slip"), bench = $("bench"), desk = $("desk");
   let doc, checker, now, slipBy = null, claim = null, verdict = null, scene = null, tiles = [];
 
@@ -498,7 +498,7 @@ if (typeof document !== "undefined") (function () {
     else if (r.passed) { head("pass", "Holds up"); p(now.truth ? "This is the right answer, and the proof for it is in the document." : "The document does not have this answer, and saying so is right."); }
     else if (r.proofOk) { mood = "found"; head("find", "False alarm"); p("This answer is right and the checker stopped it anyway. That is a mistake too. " + reason); }
     else { head("stop", "Stopped for bad proof"); p("The answer is right, but the sentence it quotes does not back it up. " + reason); }
-    const show = r.label === "none" ? -1 : r.said >= 0 && !r.passed ? r.said : r.label === "wrong" ? now.at : -1;
+    const show = r.label === "none" ? -1 : r.said >= 0 && !r.passed && r.said !== r.from ? r.said : r.label === "wrong" && r.from !== now.at ? now.at : -1;
     if (show >= 0) kids.push(el("p", { className: "really" }, "The document says: ", el("q", { lang: doc.lang, textContent: now.sentences[show] })));
     if (mood === "found") {
       buttons.push(el("button", { type: "button", className: "main", textContent: "Copy a report anyone can repeat", on: { click: e => copy(report(r), e.currentTarget) } }));
@@ -638,9 +638,11 @@ if (typeof document !== "undefined") (function () {
     raf = moving ? requestAnimationFrame(step) : 0;
   }
   function place(t, out) {
-    t.el.style.transform = out ? "translate3d(" + t.x + "px," + t.y + "px," + t.z + "px)" : "";
+    const [x, y] = scene && out ? scene.tile(tiles.indexOf(t), t.x, t.y, t.z) : [t.x, t.y];
+    t.el.style.transform = out ? "translate3d(" + x + "px," + y + "px," + t.z + "px)" : "";
     t.el.classList.toggle("loose", out);
-    if (scene) scene.tile(tiles.indexOf(t), t.x, t.y, t.z, out);
+    $("tools").classList.toggle("lifted", tiles.some(q => q.held || q.x || q.y || q.z));
+    if (scene && !out) scene.tile(tiles.indexOf(t), 0, 0, 0);
   }
   const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
 
@@ -777,10 +779,11 @@ if (typeof document !== "undefined") (function () {
   $("fire").addEventListener("click", fire);
 
   function stacked() {
-    const s = getComputedStyle(desk).gridTemplateColumns.split(" ").length < 3 ? "yes" : "no";
+    const s = matchMedia("(max-width: 960px)").matches ? "yes" : "no";
     if (desk.dataset.stacked !== s) desk.dataset.stacked = s;
     grow(answerBox); grow(quoteBox);
   }
+  stacked();
   new ResizeObserver(stacked).observe(desk);
 
   function fromLink() {

@@ -2,11 +2,10 @@
    The page is complete without 3D. When break3d.js runs, .solid is set and the paper, tiles and shadows are drawn behind this text. */
 main{padding:0 0 64px}
 main .bench,main .bench section{margin:0}
-.bench{position:relative;isolation:isolate;overflow:hidden;overflow:clip;background:var(--baize);color:var(--on-baize);padding:26px 0 24px}
+.bench{position:relative;isolation:isolate;overflow:hidden;overflow:clip;background:var(--baize);color:var(--on-baize);padding:22px 0 18px}
 .bench::before{content:"";position:absolute;inset:0;z-index:-2;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .04 0 0 0 0 .14 0 0 0 0 .11 0 0 0 .9 -.28'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E")}
-.bench>.wrap{max-width:1320px}
-.bench canvas{position:absolute;left:0;top:0;pointer-events:none}
-.bench .under{z-index:-1}.bench .over{z-index:5}
+.bench canvas{position:absolute;pointer-events:none}
+.bench .under{z-index:-1;left:0;top:0}.bench .over{z-index:5}
 .bench :focus-visible{outline-color:var(--mark)}
 .slip :focus-visible,.verdict :focus-visible,.sheet :focus-visible{outline-color:var(--accent)}
 
@@ -19,11 +18,12 @@ main .bench,main .bench section{margin:0}
 @media (hover:hover){.picks button:not([aria-pressed=true]):hover,.score button:hover{background:var(--baize-lift)}}
 
 /* the desk */
-.desk{position:relative;display:grid;grid-template-columns:minmax(0,11fr) minmax(0,12fr) minmax(216px,5.6fr);grid-template-rows:auto 1fr;gap:20px 0;margin-top:22px;align-items:start}
+.desk{position:relative;display:grid;grid-template-columns:minmax(0,11fr) minmax(0,12fr) minmax(216px,5.6fr);grid-template-rows:auto 1fr;gap:18px 0;margin-top:18px;align-items:start}
 .sheet{grid-area:1/1/3/2;margin-right:92px!important}
 .slip{grid-area:1/2/2/3}
 .verdict{grid-area:2/2/3/3}
-.tools{grid-area:1/3/3/4;padding-left:44px}
+.tools{grid-area:1/3/3/4;padding-left:40px;position:relative;transform-style:preserve-3d}.tools.lifted{z-index:6}
+#tool-list,#tool-list li{transform-style:preserve-3d}
 .slip,.sheet,.verdict{color:var(--ink)}
 .slip,.sheet{position:relative;border-radius:3px;background:var(--paper);box-shadow:var(--shadow)}
 .solid .slip,.solid .sheet{background:none;box-shadow:none}
@@ -51,9 +51,9 @@ main .bench,main .bench section{margin:0}
 /* the tools */
 .tools h2{font-size:20px}
 .tools .hint{color:var(--on-baize-soft);margin-top:2px}
-#tool-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:9px}
+#tool-list{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
 #tool-list li{margin:0}
-#tool-list button{position:relative;width:100%;min-height:44px;padding:8px 12px 8px 30px;text-align:left;line-height:1.2;font-size:16px;border:0;border-radius:7px;background:var(--accent);color:#fff;
+#tool-list button{position:relative;width:100%;height:100%;min-height:44px;padding:8px 12px 8px 30px;text-align:left;line-height:1.2;font-size:16px;border:0;border-radius:7px;background:var(--accent);color:#fff;
   box-shadow:inset 0 1px 0 rgb(255 255 255/.22),0 3px 0 #162c7c,0 8px 14px -6px rgb(4 20 16/.7);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:background var(--fast)}
 #tool-list button::before{content:"";position:absolute;left:12px;top:50%;width:8px;height:18px;margin-top:-9px;opacity:.6;background:radial-gradient(circle,#fff 1.2px,transparent 1.6px) 0 0/5px 6px}
 #tool-list button[aria-disabled=true]{background:var(--baize-lift);color:var(--on-baize-soft);box-shadow:none;cursor:default}
@@ -61,10 +61,10 @@ main .bench,main .bench section{margin:0}
 #tool-list button.loose{z-index:7;cursor:grabbing;transition:none}
 @media (hover:hover){#tool-list button:not([aria-disabled=true]):hover{background:var(--accent-deep)}}
 .solid #tool-list button,.solid #tool-list button:hover{background:none!important;box-shadow:none}
-.tool-note{min-height:46px;margin-top:10px!important;font-size:15px;line-height:1.45;color:var(--on-baize)}
+.tool-note{margin-top:10px!important;font-size:15px;line-height:1.45;color:var(--on-baize)}
 .linkish{border:0;background:none;color:var(--mark);padding:0;min-height:0;text-decoration:underline;text-underline-offset:3px;font-weight:600}
 @media (hover:hover){.linkish:hover{background:none;color:#fff}}
-.pad{height:96px;display:none}.solid .pad{display:block}
+.pad{height:92px;display:none}.solid .pad{display:block}
 
 /* the verdict */
 .verdict{min-height:128px;padding:14px 22px 16px;border-radius:var(--r);background:var(--ledger);transition:background var(--fast)}
@@ -81,14 +81,14 @@ main .bench,main .bench section{margin:0}
 /* the document */
 .sheet{padding:14px 0 14px 24px}
 .sheet h2{font-size:17px;letter-spacing:-.01em;padding-bottom:10px;margin-right:22px;border-bottom:1px solid var(--ledger-line)}
-.sheet-text{height:clamp(380px,calc(100vh - 372px),620px);overflow:auto;overscroll-behavior:auto;padding:8px 40px 14px 0;font-size:15.5px;line-height:28px;scrollbar-width:thin;scrollbar-color:var(--ledger-line) transparent;
+.sheet-text{height:clamp(372px,calc(100vh - 392px),624px);height:round(down,clamp(380px,calc(100vh - 392px),640px),28px);overflow:auto;overscroll-behavior:auto;padding:8px 40px 14px 0;font-size:15.5px;line-height:28px;scrollbar-width:thin;scrollbar-color:var(--ledger-line) transparent;
   background:repeating-linear-gradient(transparent 0 27px,var(--ledger-line) 27px 28px) 0 8px local}
 .sheet-text p{margin-bottom:28px}
 .sheet-text span{box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:2px;transition:background var(--fast)}
 .proof{background:var(--mark)}
 .other{background:var(--bad-tint);text-decoration:underline 2px var(--bad);text-underline-offset:4px}
 
-.score{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;min-height:46px;margin-top:18px;padding-top:12px;border-top:1px solid var(--baize-line);color:var(--on-baize-soft);font-variant-numeric:tabular-nums}
+.score{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;min-height:46px;margin-top:14px;padding-top:8px;border-top:1px solid var(--baize-line);color:var(--on-baize-soft);font-variant-numeric:tabular-nums}
 .score b{color:var(--on-baize)}
 .score button{min-height:44px;padding:6px 14px}
 
@@ -123,10 +123,10 @@ progress::-webkit-progress-bar{background:var(--tint)}progress::-webkit-progress
   .tool-note{min-height:0}.tool-note:empty{display:none}
 }
 @media (max-width:640px){
-  .bench{padding-top:18px}.bench .lead{font-size:16.5px}.picks button{font-size:15px;padding:8px 12px}
+  .bench{padding-top:18px}.bench .lead{font-size:16.5px}.picks{gap:6px}.picks button{font-size:14.5px;padding:6px 10px;min-height:44px}
   .tools .hint{display:none}.tools h2{font-size:18px}#tool-list{gap:10px;margin-top:8px}
   #tool-list button{font-size:15px;padding-right:6px}
-  .slip{padding:14px 14px 16px 34px}.slip-row button{flex:1 1 auto}.inked{top:84px;right:12px;font-size:21px}
+  .slip{padding:14px 14px 16px 34px}.slip-row{flex-wrap:nowrap}.slip-row button{padding:9px 11px;font-size:15.5px;line-height:1.2}#check{flex:none}.inked{top:84px;right:12px;font-size:21px}
   .verdict{padding:14px 16px}
   .finds li{flex-direction:column;align-items:flex-start}
   .tally td:nth-child(2){width:26%}.tally th,.tally td{padding-right:12px}
