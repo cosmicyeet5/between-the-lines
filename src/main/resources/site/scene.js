@@ -5,7 +5,6 @@ import * as THREE from "./vendor/three.module.min.js";
 
 const { Vector3, Quaternion } = THREE;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
-const smooth = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 const rad = d => d * Math.PI / 180;
 /** Small repeatable "random" number in -1..1, so a sheet always lies the same way. */
 const jitter = (i, k) => { const s = Math.sin(i * 127.1 + k * 311.7 + 11.3) * 43758.5453; return (s - Math.floor(s)) * 2 - 1; };
@@ -183,7 +182,8 @@ float getShadow(sampler2D m,vec2 size,float inten,float b,float r,vec4 sc){
   if(c.x<0.||c.x>1.||c.y<0.||c.y>1.||c.z>1.)return 1.;
   float a=6.2831853*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
   float z=c.z-uSoft.z,sum=0.,n=0.;
-  for(int i=0;i<12;i++){vec2 o=disk(i,12.,a)*uSoft.x;float d=unpackRGBAToDepth(textureLod(m,c.xy+o,0.)),q=z+dot(g,o);if(d<q){sum+=q-d;n+=1.;}}
+  int seek=uTaps>20?16:8;
+  for(int i=0;i<seek;i++){vec2 o=disk(i,float(seek),a)*uSoft.x;float d=unpackRGBAToDepth(textureLod(m,c.xy+o,0.)),q=z+dot(g,o);if(d<q){sum+=q-d;n+=1.;}}
   if(n<.5)return 1.;
   float pen=clamp(sum/n*uSoft.y,uSoft.w,uSoft.x*1.15),lit=0.;
   for(int i=0;i<uTaps;i++){vec2 o=disk(i,float(uTaps),a)*pen;lit+=step(z+dot(g,o),unpackRGBAToDepth(textureLod(m,c.xy+o,0.)));}
@@ -395,7 +395,7 @@ export function createDeskScene(host, options = {}) {
   const key = new THREE.DirectionalLight(0xfffaf0, Math.PI * .80);
   key.position.set(-1.5, 3.25, 1.6); key.target.position.set(0, .35, -.05);
   key.castShadow = true;
-  key.shadow.mapSize.setScalar(coarse ? 1024 : 2048);
+  key.shadow.mapSize.setScalar(coarse ? 1024 : 1536);
   Object.assign(key.shadow.camera, { left: -HALF, right: HALF, top: HALF, bottom: -HALF, near: .4, far: .4 + RANGE });
   scene.add(key, key.target, new THREE.HemisphereLight(0xf6fbff, 0xd6e0d0, Math.PI * .345));
 
@@ -743,7 +743,7 @@ export function createDeskScene(host, options = {}) {
   function draw(moving) {
     const r = dpr * (moving ? quality : 1);
     if (Math.abs(r - ratio) > .01) { ratio = r; renderer.setPixelRatio(r); renderer.setSize(W, H, false); }
-    shared.uniforms.uTaps.value = moving ? (quality < .9 ? 9 : 16) : 32;
+    shared.uniforms.uTaps.value = moving ? (quality < .9 ? 7 : 10) : 32;
     renderer.render(scene, camera);
   }
   function render() { if (dead || lost || !W) return; advance(0); draw(false); }
