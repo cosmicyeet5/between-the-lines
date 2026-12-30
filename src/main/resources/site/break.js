@@ -517,7 +517,7 @@ if (typeof document !== "undefined") (function () {
     if (!r.s.quote.trim()) return "The answer says the document does not have it. The checker searched for the question\u2019s own words and did not find a match.";
     const nums = B.numbers(r.s.answer), where = r.from >= 0 ? now.sentences[r.from] : "";
     return (r.from >= 0 ? "The quote is real" : "The quote is close to a real sentence, but not the same") + (nums.length && nums.every(n => B.numbers(where || r.v.sentence).includes(n))
-      ? ", and every number in your answer is in it. What you changed is something the checker does not compare." : ". What you changed is something the checker does not compare.");
+      ? ", and every number in your answer is in it. The checker did not notice what you changed." : ". The checker did not notice what you changed.");
   }
 
   // ---------------------------------------------------------------- score and links
