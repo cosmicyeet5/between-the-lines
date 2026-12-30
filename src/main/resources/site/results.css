@@ -9,7 +9,7 @@
 .field-text{padding:36px 0 32px}
 .field h1{font-size:clamp(32px,2.9vw,42px)}
 .field .lead{color:var(--on-baize-soft);font-size:17.5px;margin-top:12px;line-height:1.5}
-.switch{border:0;margin:20px 0 0;padding:0;min-width:0;display:grid;grid-template-columns:1fr 1fr;position:relative;isolation:isolate;
+.switch{align-self:start;border:0;margin:20px 0 0;padding:0;min-width:0;display:grid;grid-template-columns:1fr 1fr;position:relative;isolation:isolate;
   background:var(--baize-deep);border-radius:10px}
 .switch legend{padding:0 0 8px;font-weight:600;font-size:15px}
 .switch::before{content:"";position:absolute;z-index:-1;bottom:4px;height:44px;left:4px;width:calc(50% - 4px);border-radius:7px;background:var(--mark);
@@ -39,7 +39,7 @@
 .stage canvas{position:absolute;inset:0;display:block;touch-action:pan-y;cursor:grab}
 .stage-note{position:absolute;inset:0;margin:auto;height:max-content;max-width:26em;text-align:center;padding:24px;color:var(--on-baize-soft)}
 .labels{position:absolute;inset:0;pointer-events:none}
-.labels p{position:absolute;left:0;top:0;white-space:nowrap;line-height:1.3;font-size:14.5px;color:var(--on-baize-soft);font-variant-numeric:tabular-nums}
+.labels p{position:absolute;left:0;top:0;white-space:pre;line-height:1.3;font-size:14.5px;color:var(--on-baize-soft);font-variant-numeric:tabular-nums}
 .labels b{display:block;color:var(--on-baize);font-weight:700;font-size:15px}
 .tip{position:absolute;left:0;top:0;width:310px;pointer-events:none;z-index:2}
 .tip.pinned{pointer-events:auto}
@@ -53,6 +53,8 @@
 .answer-card .did{margin-top:10px;padding-top:10px;border-top:1px solid var(--ledger-line)}
 .answer-card a{display:inline-block;margin-top:8px;font-weight:650}
 .tip:not(.pinned) a{display:none}
+.tip-close{position:absolute;top:4px;right:4px;width:44px;min-height:44px;padding:0;border:0;background:transparent;color:var(--soft);display:grid;place-items:center}
+.tip.pinned .q{padding-right:26px}
 .stage-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;padding:12px 0 0 26px}
 .group-by{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:15px}
 .field select{background:var(--baize-lift);border-color:#7fa797;color:var(--on-baize);font-weight:500;width:auto}
@@ -146,10 +148,11 @@ main .limits li+li{margin-top:0}
 }
 @media (max-width:760px){
   .field{margin-top:-24px}.field-in{padding:0 16px}
-  .field-text{display:block;padding-top:28px}
+  .field-in{display:flex;flex-direction:column}.field-text{display:contents}
+  .field h1{margin-top:28px}.stage-col{order:1;padding-bottom:0}.keys{order:2;padding-bottom:32px}.keys .key{margin-top:26px}
   .stage{flex:none;height:min(118vw,520px);min-height:0;margin:0 -8px}
-  .labels p{font-size:12.5px;line-height:1.25}.labels b{font-size:12.5px}
-  .tip{top:auto;bottom:8px;left:8px;right:8px;width:auto}
+  .labels p{font-size:12.5px;line-height:1.25;letter-spacing:-.01em}.labels b{font-size:12.5px}
+  .tip{top:auto;bottom:8px;left:8px;right:8px;width:auto}.tip.high{top:8px;bottom:auto}
   .group-by{flex:1;justify-content:space-between}.group-by select{flex:1}.stage-bar{padding-top:8px}.stepper{flex:1;justify-content:space-between}
   .filters label{flex:1 1 100%}
   .flag-scroll{max-height:70vh}
@@ -161,7 +164,7 @@ main .limits li+li{margin-top:0}
   .rates .plot{grid-column:1/-1;order:3}.rates .count{order:4;grid-column:1/-1}.rates .count span{display:inline;margin-left:8px}.rates .rate{padding:0}
   .lane{height:36px}.lane .bar{top:10px}.lane .range{top:17px}
   .rates tfoot tr{display:block}.rates tfoot td:not(.plot){display:none}.rates tfoot td{display:block}
-  main .rerun{padding:40px 0}.compare th,.compare td{padding:10px 12px}.compare td.same{width:auto}
+  main .rerun{padding:40px 0}.compare th,.compare td{padding:10px}.compare tr>:first-child,.compare thead th{white-space:normal}.compare td.same,.compare .now{width:auto;min-width:0}
   .deeper dl div{grid-template-columns:minmax(0,1fr)}
   .limits ul{columns:1}
 }

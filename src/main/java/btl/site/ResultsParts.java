@@ -62,7 +62,7 @@ final class ResultsParts {
                 + " right ones by mistake.</p></div></div></div>"
 
                 + "<div class=\"stage-col\"><div class=\"stage\" id=\"stage\"><p class=\"stage-note\" id=\"stage-note\">One block for each answer. "
-                + "The blocks need JavaScript and WebGL. The same answers are in the list below.</p></div>"
+                + "The blocks need JavaScript and WebGL. Every wrong or stopped answer is also in the list below.</p></div>"
                 + "<div class=\"stage-bar\" id=\"stage-bar\" hidden><label class=\"group-by\" for=\"group\">Group by"
                 + "<select id=\"group\"><option value=\"model\">AI and language</option><option value=\"pages\">Document length</option>"
                 + "<option value=\"kind\">Kind of question</option></select></label>"

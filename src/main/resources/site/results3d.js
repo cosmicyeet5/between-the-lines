@@ -113,7 +113,7 @@ export function createField(host, o) {
   // ---------------------------------------------------------------- where the groups go
   function arrange() {
     const narrow = host.clientWidth < 560, rowKeys = [...new Set(groups.map(g => g.row))], byRow = rowKeys[0] !== "" || groups.length === 0;
-    const gapX = narrow ? 2 : 2.4, strip = narrow ? (byRow ? 7 : 4.8) : (byRow ? 8.6 : 4), rows = byRow
+    const gapX = narrow ? 2 : 2.4, strip = narrow ? (byRow ? 9.4 : 9) : (byRow ? (host.clientWidth < 800 ? 10.5 : 8.6) : 4), rows = byRow
       ? rowKeys.map(k => groups.filter(g => g.row === k)) : narrow ? groups.map(g => [g]) : [groups];
     const wide = g => byRow ? (narrow ? 10 : Math.ceil(g.items.length / 10)) : narrow ? 32 : Math.ceil(g.items.length / 28);
     const boxes = [];
@@ -173,7 +173,8 @@ export function createField(host, o) {
       const has = f => b.g.items.reduce((c, i) => c + (f(path[i]) ? 1 : 0), 0), all = b.g.items.length;
       const wrong = has(isWrong), still = has(p => WITH[p] === STAND), held = has(p => WITH[p].f === 1);
       const lead = b.g.sub ? b.g.sub + ": " : "";
-      b.sub.textContent = lead + (mode === "without" ? wrong + " of " + all + " wrong" : still + " wrong" + (held ? ", " + held + " held" : ""));
+      b.sub.textContent = (layout.narrow && b.g.sub ? b.g.sub + "\n" : lead) + (mode === "without" ? wrong + " of " + all + " wrong" : still + " wrong" + (held ? ", " + held + " held" : ""));
+      b.wide = b.label.offsetWidth;
     });
   }
 
@@ -181,7 +182,7 @@ export function createField(host, o) {
   const view = { az: 0, pol: 0.88, toAz: 0, toPol: 0.88 }, v = new THREE.Vector3();
   function home() { return host.clientWidth < 560 ? { az: 0, pol: 0.6 } : { az: -0.1, pol: 0.88 }; }
   function aim() {
-    const w = host.clientWidth, h = host.clientHeight, L = layout, side = L.narrow ? 12 : 26, top = 18, foot = L.narrow ? 50 : 58;
+    const w = host.clientWidth, h = host.clientHeight, L = layout, side = L.narrow ? 12 : 26, top = 18, foot = L.narrow ? 62 : 58;
     const pts = L.boxes.flatMap(b => [b.x - 0.4, b.x + b.w + 0.4].flatMap(x => [[x, 0, b.z - 0.4], [x, TALL, b.z], [x, 0, b.z + b.d + 0.4]]));
     let lo = 10, hi = 400, box;
     camera.aspect = w / h;
@@ -210,8 +211,9 @@ export function createField(host, o) {
   }
   function placeLabels() {
     layout.boxes.forEach(b => {
-      const p = onScreen(b.x - 0.35, 0, b.z + b.d + 0.6);
-      b.label.style.transform = "translate(" + p[0].toFixed(1) + "px," + p[1].toFixed(1) + "px)";
+      const p = onScreen(b.x - 0.35, 0, b.z + b.d + 0.6), q = onScreen(b.x + b.w + 0.35, 0, b.z + b.d + 0.6);
+      const down = Math.max(0, (q[1] - p[1]) * Math.min(1, b.wide / (q[0] - p[0])));   // stay below the edge when the desk is turned
+      b.label.style.transform = "translate(" + p[0].toFixed(1) + "px," + (p[1] + down).toFixed(1) + "px)";
     });
   }
 
@@ -311,6 +313,15 @@ export function createField(host, o) {
     if (i === shownAt && pin === pinned) return;
     shownAt = i; pinned = pin;
     tip.replaceChildren(o.card(i));
+    if (pin) {
+      const x = document.createElement("button");
+      x.type = "button";
+      x.className = "tip-close";
+      x.setAttribute("aria-label", "Close");
+      x.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';   // fixed markup, no data
+      x.addEventListener("click", () => { hide(); o.onClose(); });
+      tip.append(x);
+    }
     tip.hidden = false;
     tip.classList.toggle("pinned", pin);
     ring.visible = true;
@@ -328,8 +339,9 @@ export function createField(host, o) {
     if (shownAt < 0) return;
     const j = shownAt * K, w = host.clientWidth, h = host.clientHeight;
     ring.position.set(cur[j], 0.04, cur[j + 1]);
-    if (w < 560) { tip.style.transform = ""; return; }              // docked to the bottom by the stylesheet
-    const p = onScreen(cur[j], cur[j + 2], cur[j + 1]), tw = tip.offsetWidth, th = tip.offsetHeight;
+    const p = onScreen(cur[j], cur[j + 2], cur[j + 1]);
+    if (w < 560) { tip.style.transform = ""; tip.classList.toggle("high", p[1] > h * 0.45); return; }   // the stylesheet docks it, clear of the block
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
     const x = p[0] + 22 + tw > w - 12 ? p[0] - 22 - tw : p[0] + 22, y = Math.min(Math.max(p[1] - th * 0.4, 12), h - th - 12);
     tip.style.transform = "translate(" + Math.max(12, x).toFixed(1) + "px," + y.toFixed(1) + "px)";
   }
@@ -348,7 +360,7 @@ export function createField(host, o) {
       if (!dragging && Math.hypot(x, y) > 6) { dragging = true; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = "grabbing"; hide(); }
       if (dragging) {
         const b = home();
-        view.toAz = clamp(down.az - x * 0.004, b.az - 0.6, b.az + 0.6);
+        view.toAz = clamp(down.az - x * 0.004, b.az - 0.45, b.az + 0.45);
         if (e.pointerType === "mouse") view.toPol = clamp(down.pol - y * 0.003, 0.35, 1.08);
         wake();
       }
@@ -426,10 +438,13 @@ export function createField(host, o) {
     [blockGeo, frameGeo, ringGeo, planeGeo, blockMat, frameMat, ringMat, lidMat, shadeMat, trayMat, lineMat, blocks, frames, renderer].forEach(x => x.dispose());
     canvas.remove(); labels.remove(); tip.remove();
   }
+  const tally = test => { let c = 0; for (let i = 0; i < n; i++) if (test(i * K)) c++; return c; };
   resize();
   return {
     setMode, setGroups, step, resize, finish, dispose,
     setReducedMotion(x) { still = x; if (x) finish(); },
-    stats: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, labels: layout.boxes.map(b => b.g.name + " | " + b.sub.textContent) })
+    /** What the blocks really look like now, counted from the drawn state, and the labels. For tests. */
+    stats: () => ({ tall: tally(j => cur[j + 2] > 1), held: tally(j => cur[j + 7] > 0.5), yellow: tally(j => cur[j + 6] < 0.3 && cur[j + 5] > 0.5),
+      low: tally(j => cur[j + 2] <= 1 && cur[j + 7] <= 0.5), calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, labels: layout.boxes.map(b => b.g.name + " | " + b.sub.textContent) })
   };
 }

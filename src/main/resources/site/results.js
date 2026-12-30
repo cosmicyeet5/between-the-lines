@@ -92,6 +92,7 @@
           var a = d.answers[i], q = d.questions[a.doc + "-" + a.lang + "/" + a.q];
           $("step-say").textContent = at + " of " + of + ". " + (q.english || q.text) + " The AI said: " + said(a.said) + ". " + d.words[a.path];
         },
+        onClose: function () { $("next").focus({ preventScroll: true }); },
         onLost: function () { $("stage-bar").hidden = true; $("stage-note").hidden = false; }
       });
       window.BTL_FIELD = field;                      // for tests: finish() jumps to the end and draws one frame
