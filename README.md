@@ -50,7 +50,7 @@ which is included in the project. Licences are in `src/main/resources/site/vendo
    from the free tier to a paid tier **silently**: the same key keeps working, but calls are charged.
    In [Google AI Studio](https://aistudio.google.com/), check that your project shows the free tier.
 4. **Free-tier data use.** Google may use free-tier prompts to improve its products. All our data is
-   synthetic, so this is fine, but never paste real documents into this tool.
+   synthetic, so this is fine, but never send Gemini a real document. The page warns you when an AI is run by Google.
 5. **API keys only in environment variables.** Never put a key in `config.jsonc`, in code, or in a
    file in this folder. `.env` files are git-ignored as a safety net, but don't create one.
 6. **GitHub Models is gone.** GitHub retired it on 30 July 2026. The "GPT" slot uses a general
