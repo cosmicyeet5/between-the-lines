@@ -93,12 +93,12 @@ code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.92em}
 }
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
-/* From page to page: the desk stays, the marker slides along the menu, the rest fades quickly. Browsers without this just change page. */
+/* From page to page: the desk stays, the marker slides along the menu, the rest fades quickly. Browsers without this just change page.
+   The switch itself is in the page head (Html.java): the browser looks for it before this file has arrived. */
 @media (prefers-reduced-motion:no-preference){
-  @view-transition{navigation:auto}
   .top{view-transition-name:top}nav a[aria-current]::after{view-transition-name:here}
   ::view-transition-old(root),::view-transition-new(root){animation-duration:140ms;animation-timing-function:ease}
   ::view-transition-old(top),::view-transition-new(top){animation-duration:140ms}
   ::view-transition-group(here){animation-duration:240ms;animation-timing-function:var(--ease)}
 }
-@media print{html{overflow-y:visible}.top,footer,.skip,button{display:none!important}body{background:#fff}.baize{background:none;color:var(--ink)}}
+@media print{html{overflow-y:visible}.top,footer,.skip,button{display:none!important}body{background:#fff}.baize{--baize:#fff;--baize-deep:#fff;--baize-line:#9aaba1;--on-baize:#12211c;--on-baize-soft:#43564d;background:none;color:var(--ink)}.baize select{background-image:none}}

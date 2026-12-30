@@ -32,6 +32,7 @@ final class Html {
                 + "<meta name=\"twitter:card\" content=\"summary\">"
                 + "<meta name=\"theme-color\" content=\"#0f3b30\"><meta name=\"color-scheme\" content=\"light\">"
                 + "<link rel=\"icon\" href=\"/assets/icon.svg\" type=\"image/svg+xml\">"
+                + "<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>"
                 + "<link rel=\"stylesheet\" href=\"/assets/style.css\">" + own(current) + "</head><body " + LIVE + ">"
                 + "<a class=\"skip\" href=\"#main\">Skip to the page</a><header class=\"top\"><div class=\"wrap\">"
                 + "<a class=\"name\" href=\"/index.html\">Between The Lines</a><nav aria-label=\"Pages\">" + nav + "</nav></div></header>"
