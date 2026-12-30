@@ -3,7 +3,7 @@
 // Blocks are full height and sit partly below the desk; standing up is only a move, so their edges never stretch.
 import * as THREE from "/assets/vendor/three.module.min.js";
 
-const TALL = 2.4, LOW = 0.16, SIZE = 0.84, FOV = 26;
+const TALL = 2.4, LOW = 0.16, SIZE = 0.84, FOV = 9;
 const WHITE = new THREE.Color("#fbfdf8"), RED = new THREE.Color("#dd3a2c"), YELLOW = new THREE.Color("#f7e463");
 const TILE = { h: LOW, s: 1, c: WHITE, f: 0 }, STAND = { h: TALL, s: 1, c: RED, f: 0 }, FIXED = { h: LOW, s: 1, c: YELLOW, f: 0 };
 const HELD_WRONG = { h: 0.1, s: 0.52, c: RED, f: 1 }, HELD_RIGHT = { h: 0.1, s: 0.52, c: WHITE, f: 1 };
@@ -33,7 +33,7 @@ export function createField(host, o) {
   function div(cls) { const e = document.createElement("div"); e.className = cls; return e; }
 
   // ---------------------------------------------------------------- the scene
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(FOV, 1, 1, 500);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(FOV, 1, 1, 1000);
   scene.add(new THREE.HemisphereLight(0xf4fbff, 0xc4d6cc, 1.75));
   const sun = new THREE.DirectionalLight(0xfff6e2, 1.55);
   sun.castShadow = true;
@@ -113,9 +113,10 @@ export function createField(host, o) {
   // ---------------------------------------------------------------- where the groups go
   function arrange() {
     const narrow = host.clientWidth < 560, rowKeys = [...new Set(groups.map(g => g.row))], byRow = rowKeys[0] !== "" || groups.length === 0;
-    const gapX = narrow ? 2 : 2.4, strip = narrow ? (byRow ? 9.4 : 9) : (byRow ? (host.clientWidth < 800 ? 10.5 : 8.6) : 4), rows = byRow
+    const gapX = narrow ? 2 : 2.6, strip = narrow ? (byRow ? 9.4 : 9) : (byRow ? 6.6 : 4), rows = byRow
       ? rowKeys.map(k => groups.filter(g => g.row === k)) : narrow ? groups.map(g => [g]) : [groups];
-    const wide = g => byRow ? (narrow ? 10 : Math.ceil(g.items.length / 10)) : narrow ? 32 : Math.ceil(g.items.length / 28);
+    // Groups in rows are all ten wide, so the columns line up; a longer group is only deeper.
+    const wide = g => byRow ? 10 : narrow ? 32 : Math.ceil(g.items.length / 28);
     const boxes = [];
     let z = 0, full = 0, columns = [];
     if (byRow) for (let c = 0; c < Math.max(...rows.map(r => r.length)); c++) columns.push(Math.max(...rows.map(r => r[c] ? wide(r[c]) : 0)));
@@ -179,17 +180,18 @@ export function createField(host, o) {
   }
 
   // ---------------------------------------------------------------- the camera: always fits the whole field
-  const view = { az: 0, pol: 0.88, toAz: 0, toPol: 0.88 }, v = new THREE.Vector3();
-  function home() { return host.clientWidth < 560 ? { az: 0, pol: 0.6 } : { az: -0.1, pol: 0.88 }; }
+  const view = { az: 0, pol: 0.68, toAz: 0, toPol: 0.68 }, v = new THREE.Vector3();
+  function home() { return host.clientWidth < 560 ? { az: 0, pol: 0.6 } : { az: 0, pol: 0.68 }; }
   function aim() {
     const w = host.clientWidth, h = host.clientHeight, L = layout, side = L.narrow ? 12 : 26, top = 18, foot = L.narrow ? 62 : 58;
     const pts = L.boxes.flatMap(b => [b.x - 0.4, b.x + b.w + 0.4].flatMap(x => [[x, 0, b.z - 0.4], [x, TALL, b.z], [x, 0, b.z + b.d + 0.4]]));
-    let lo = 10, hi = 400, box;
+    let lo = 10, hi = 900, box;
     camera.aspect = w / h;
     camera.clearViewOffset();
     const at = dist => {
       camera.position.set(Math.sin(view.az) * Math.sin(view.pol) * dist, Math.cos(view.pol) * dist, Math.cos(view.az) * Math.sin(view.pol) * dist);
       camera.lookAt(0, 0, 0);
+      camera.near = Math.max(1, dist * 0.6);            // far away with a long lens: keep the depth steps fine
       camera.updateMatrixWorld();
       camera.updateProjectionMatrix();
       box = [1e9, -1e9, 1e9, -1e9];

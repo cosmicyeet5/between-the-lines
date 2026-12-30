@@ -1,20 +1,13 @@
 /* The prototype page (index.html). Tokens and shared parts are in style.css. */
-main{padding:0 0 56px}
 main section{margin-top:0}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.icon{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-button,select,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-button,summary{user-select:none;-webkit-user-select:none}
-button:disabled{cursor:default}
+.icon{width:20px;height:20px}
 [data-icon]{display:flex}
-.top .wrap{max-width:none;padding:0 max(24px,calc(50vw - 900px))}   /* the header lines up with the desk below it */
-@media (pointer:coarse){.desk .pickers select{font-size:16px}}
+@media (pointer:coarse){.desk .pickers select{font-size:16px}#keys{display:none}}
 
 /* ---------------------------------------------------------------- the desk: questions on the left, the document and the answer on the right */
-.desk{--top:64px;display:grid;grid-template-columns:minmax(400px,34.5fr) minmax(0,65.5fr);align-items:start;border-top:1px solid var(--baize-lift)}
-.side{padding:24px 0 24px max(24px,calc(50vw - 900px))}
-.desk h1{font-size:33px;line-height:1.06;letter-spacing:-.03em}
-.sub{margin-top:10px;font-size:16.5px;line-height:1.45;color:var(--on-baize-soft);max-width:36em}
+.desk{--top:64px;display:grid;grid-template-columns:minmax(380px,36fr) minmax(0,64fr);gap:0 28px;align-items:start;padding:0 var(--in-r) 0 var(--in-l);overflow-x:clip}
+.side{position:relative;z-index:1;padding:28px 0 24px}
+.sub{margin-top:10px;font-size:16.5px;line-height:1.45;color:var(--on-baize-soft);max-width:36em;text-wrap:balance}
 .tip{font-size:14.5px;line-height:1.4;color:var(--on-baize-soft)}
 .desk code{color:var(--on-baize);background:var(--baize-deep);padding:3px 7px;border-radius:4px}
 .alert{margin-top:16px;background:var(--paper);color:var(--ink);padding:14px 18px;border-radius:var(--r)}
@@ -23,20 +16,18 @@ button:disabled{cursor:default}
 .quiet{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 12px;border-color:transparent;background:transparent;color:var(--on-baize);font-weight:550;font-size:15px}
 .quiet:disabled{color:#86a597}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
-.mode{display:flex;border:1px solid #6d9685;border-radius:var(--r);overflow:hidden}
+.mode{display:flex;border:1px solid var(--baize-edge);border-radius:var(--r);overflow:hidden}
 .mode button{border:0;border-radius:0;min-height:44px;padding:8px 14px;background:transparent;color:var(--on-baize);font-size:15.5px;line-height:1.2}
 .mode button:active{transform:none;background:var(--baize-deep)}
 .mode [aria-pressed=true],.mode [aria-pressed=true]:active{background:var(--paper);color:var(--ink)}
 .mode button:focus-visible{outline-offset:-4px}.mode [aria-pressed=true]:focus-visible{outline-color:var(--accent)}
-#ui-lang{border-color:#6d9685;flex:none}
-.pickers{display:grid;grid-template-columns:minmax(0,1.78fr) minmax(0,.96fr) minmax(0,1.44fr);gap:8px;margin-top:14px}
+#ui-lang{border-color:var(--baize-edge);flex:none}
+.pickers{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.92fr) minmax(0,1.44fr);gap:8px;margin-top:14px}
 .pickers label,.own-form label{font-size:14.5px;font-weight:550;color:var(--on-baize)}
-.desk select{appearance:none;-webkit-appearance:none;margin-top:4px;min-height:44px;padding:8px 26px 8px 8px;border-color:#6d9685;color:var(--on-baize);font-size:15.5px;font-weight:550;text-overflow:ellipsis;cursor:pointer;
-  background:var(--baize-deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23f2f6ec' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.500 9.500l5.500 5.500 5.500-5.500'/%3E%3C/svg%3E") no-repeat right 5px center;transition:border-color var(--fast)}
-.desk option,.desk optgroup{background:#fff;color:var(--ink)}
+.desk select{margin-top:4px;min-height:44px;padding:8px 26px 8px 10px;background-position:right 5px center;font-size:15px}
 
 /* the question sheet: ruled paper, with the chosen line under the highlighter */
-.qsheet{margin-top:14px;background:var(--paper);color:var(--ink);border-radius:4px;box-shadow:var(--shadow);overflow:hidden}
+.qsheet{margin-top:14px;background:var(--paper);color:var(--ink);border-radius:var(--r-paper);box-shadow:var(--shadow);overflow:hidden}
 .qsheet h2{font-size:17px;letter-spacing:-.01em;padding:10px 14px 8px;border-bottom:1px solid #a9c0b0}
 .qs button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:44px;padding:6px 14px;border:0;border-bottom:1px solid var(--ledger-line);border-radius:0;background:transparent;text-align:left;font-weight:450;font-size:15.5px;line-height:1.28}
 .qs button:last-child{border-bottom:0}
@@ -55,14 +46,16 @@ button:disabled{cursor:default}
 
 /* the right side stays in view while the left side scrolls */
 .stage{position:sticky;top:0;display:flex;flex-direction:column-reverse;height:clamp(560px,calc(100vh - var(--top)),980px);height:clamp(560px,calc(100svh - var(--top)),980px);min-width:0}
-.view{position:relative;flex:1;min-height:0;overflow:hidden}
-.scene{position:absolute;inset:0}
+.view{position:relative;flex:1;min-height:0;overflow-y:clip}
+/* One of the two at a time, never both: data-desk is "wait" (the bare cloth), "scene" (3D) or "flat" (no 3D). The cloth is wider than the paper, so sheets and the stamp come in from outside. */
+.scene{position:absolute;inset:0 -84px;opacity:0;visibility:hidden}
+[data-desk=scene] .scene{opacity:1;visibility:visible;transition:opacity 180ms ease-out}
 .sheet{position:absolute;left:50%;top:26px;bottom:-12px;width:min(640px,86%);transform:translateX(-50%) rotate(-.6deg);overflow:hidden;padding:30px 40px;color:var(--ink);font-size:16px;line-height:28px;
-  background:var(--ledger) repeating-linear-gradient(transparent 0 27px,var(--ledger-line) 27px 28px) 0 30px local;border-radius:3px;box-shadow:0 1px 2px rgb(10 42 34/.3),0 18px 40px -14px rgb(5 25 20/.6);transition:opacity 300ms var(--ease)}
-.sheet.away{opacity:0;pointer-events:none}
+  background:var(--ledger) repeating-linear-gradient(transparent 0 27px,var(--ledger-line) 27px 28px) 0 30px local;border-radius:var(--r-paper);box-shadow:var(--shadow-baize);visibility:hidden}
+[data-desk=flat] .sheet{visibility:visible}
 .sheet p+p{margin-top:28px}
 .sheet.empty{color:var(--soft)}
-.pages{position:absolute;right:14px;top:12px;display:flex;align-items:center;background:var(--baize-deep);border-radius:var(--r);font-size:15px;font-variant-numeric:tabular-nums}
+.pages{position:absolute;right:0;top:12px;display:flex;align-items:center;background:var(--baize-deep);border-radius:var(--r);font-size:15px;font-variant-numeric:tabular-nums}
 .pages .quiet{padding:8px 11px}
 
 mark{color:inherit;padding:3px 2px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
@@ -70,8 +63,8 @@ mark.pass{background:var(--mark)}
 mark.stop{background:#f7cdc7;text-decoration:underline;text-decoration-color:var(--bad);text-decoration-thickness:2px;text-underline-offset:4px}
 
 /* ---------------------------------------------------------------- the paper slip: answer, checks, verdict */
-.slip-area{padding:0 24px 10px;position:relative;z-index:1}
-.slip{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.15fr) minmax(170px,.75fr);grid-template-rows:minmax(0,1fr) auto;gap:0 26px;height:238px;padding:16px 22px 0;background:var(--paper);color:var(--ink);border-radius:4px;box-shadow:0 1px 2px rgb(5 25 20/.3),0 16px 36px -14px rgb(5 25 20/.6);scroll-margin-top:12px}
+.slip-area{padding:0 0 10px;position:relative;z-index:1}
+.slip{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.15fr) minmax(170px,.75fr);grid-template-rows:minmax(0,1fr) auto;gap:0 26px;height:238px;padding:16px 22px 0;background:var(--paper);color:var(--ink);border-radius:var(--r-paper);box-shadow:var(--shadow-baize);scroll-margin-top:12px}
 .slip :focus-visible{outline-color:var(--accent)}
 .said{min-width:0}
 .slip .asked{display:none}
@@ -90,7 +83,7 @@ mark.stop{background:#f7cdc7;text-decoration:underline;text-decoration-color:var
 .slip .wait .icon{animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
 .verdict{display:flex;flex-direction:column;align-items:flex-start;padding-top:4px}
-.stamp{display:inline-flex;align-items:center;gap:7px;padding:7px 13px 7px 9px;border:3px solid;border-radius:5px;font-size:21px;line-height:1.1;font-weight:800;letter-spacing:-.01em;transform-origin:50% 50%}
+.stamp{display:inline-flex;align-items:center;gap:7px;padding:7px 13px 7px 9px;font-size:21px}
 .stamp .icon{width:23px;height:23px;stroke-width:3}
 .slip.pass .stamp{color:var(--good)}.slip.stop .stamp{color:var(--bad)}
 .slip .why{font-size:15px;line-height:1.35}.verdict .why{margin-top:13px}
@@ -114,7 +107,7 @@ mark.stop{background:#f7cdc7;text-decoration:underline;text-decoration-color:var
 .tools{display:flex;align-items:center;gap:0 4px;margin:6px -12px 0}
 .tools .tip{min-width:104px;text-align:center;font-variant-numeric:tabular-nums}
 #mistake{margin-left:auto}
-.notice{margin-bottom:10px;padding:9px 14px;border-radius:4px;background:var(--mark);color:var(--ink);font-size:15px}
+.notice{margin-bottom:10px;padding:9px 14px;border-radius:var(--r-paper);background:var(--mark);color:var(--ink);font-size:15px}
 
 /* ---------------------------------------------------------------- your own document */
 .own-form{margin-top:18px}
@@ -131,13 +124,12 @@ mark.stop{background:#f7cdc7;text-decoration:underline;text-decoration-color:var
 .own-form .tip{margin-top:7px}
 .chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
 .own-form .chips .tip{margin:0 4px 0 0}
-.chips button{min-height:44px;padding:7px 11px;font-size:14.5px;line-height:1.25;font-weight:500;text-align:left;background:transparent;color:var(--on-baize);border-color:#6d9685}
+.chips button{min-height:44px;padding:7px 11px;font-size:14.5px;line-height:1.25;font-weight:500;text-align:left;background:transparent;color:var(--on-baize);border-color:var(--baize-edge)}
 .ask{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:10px}
 .ask select{flex:1 1 200px;width:auto;margin:0;min-height:48px}
-.ask button{display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
+.ask button{display:inline-flex;align-items:center;gap:8px}.ask button:not(.main){color:var(--ink)}
 .own-form .ask .tip{margin:0}
-.own-form .main{background:var(--mark);border-color:var(--mark);color:var(--ink);min-height:48px;padding:10px 20px}
-.own-form .main:disabled{background:#b9b98a;border-color:#b9b98a}
+.own-form .main{min-height:48px;padding:10px 20px}
 .own-form details{border-top:1px solid var(--baize-line);padding-top:2px}
 .own-form summary{display:flex;align-items:center;justify-content:space-between;list-style:none;color:var(--on-baize);font-size:17px;padding:11px 0}
 .own-form summary::-webkit-details-marker{display:none}
@@ -149,7 +141,7 @@ mark.stop{background:#f7cdc7;text-decoration:underline;text-decoration-color:var
 .setup-help h2{font-size:18px;letter-spacing:-.01em}.setup-help ol{margin-top:8px;padding-left:20px;line-height:1.7}
 
 /* ---------------------------------------------------------------- the answer as a sequence, and the whole document */
-.below{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 56px;align-items:start;max-width:none;padding:44px max(24px,calc(50vw - 900px)) 0}
+.below{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 56px;align-items:start;padding-top:44px}
 .below #page:first-child,.below #result[hidden]+#page{grid-column:1/-1}
 .row-step{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
 #steps{margin-top:12px;border-top:1px solid #9db3a5}
@@ -163,7 +155,7 @@ mark.stop{background:#f7cdc7;text-decoration:underline;text-decoration-color:var
 .row-step.final>div{padding:14px 18px;border-radius:var(--r)}
 .final.pass>div{background:var(--good-tint)}.final.stop>div{background:var(--bad-tint)}
 #page{position:sticky;top:20px}
-.paper-text{position:relative;max-height:min(66vh,640px);overflow:auto;overscroll-behavior:contain;margin-top:12px;padding:28px 28px 28px;font-size:16px;line-height:28px;border:1px solid var(--ledger-line);border-radius:3px;
+.paper-text{position:relative;max-height:min(66vh,640px);overflow:auto;overscroll-behavior:contain;margin-top:12px;padding:28px 28px 28px;font-size:16px;line-height:28px;border:1px solid var(--ledger-line);border-radius:var(--r-paper);
   background:var(--ledger) repeating-linear-gradient(transparent 0 27px,var(--ledger-line) 27px 28px) 0 28px local;box-shadow:var(--shadow)}
 .paper-text p{white-space:pre-line}.paper-text p+p{margin-top:28px}
 .paper-text:lang(hi),.sheet:lang(hi){font-size:16.5px}
@@ -175,14 +167,13 @@ mark.stop{background:#f7cdc7;text-decoration:underline;text-decoration-color:var
   .quiet:hover:disabled{background:transparent}
   .mode button:hover{background:var(--baize-lift)}.mode [aria-pressed=true]:hover{background:var(--paper)}
   .chips button:hover{background:var(--baize-lift)}
-  .desk select:hover{border-color:var(--on-baize)}
-  .own-form .main:hover:enabled{background:#fff0a0}
 }
-@media (min-width:1500px){.side{padding-top:32px}.desk h1{font-size:38px}.qs button{font-size:16.5px;min-height:48px}.slip-area{padding-right:max(24px,calc(50vw - 900px))}}
-@media (min-width:1181px) and (max-width:1420px){.desk .pickers select{font-size:15px}}
+@media (min-width:1240px){.pages{right:clamp(-100px,calc((1224px - 100vw)/2),-8px)}}   /* beside the paper, as far as the cloth allows */
+@media (min-width:1440px){.scene{inset-inline:-124px}}@media (min-width:1700px){.scene{inset-inline:-240px}}
+@media (min-width:1500px) and (min-height:900px){.qs button{font-size:16px;min-height:48px}}
 @media (min-width:900px) and (max-width:1180px){
   .tools{gap:0;font-size:15px}.tools button{padding-inline:8px;white-space:nowrap;font-size:15px}.tools .tip{min-width:0;white-space:nowrap}
-  .desk{grid-template-columns:minmax(350px,38fr) minmax(0,62fr)}.pickers{grid-template-columns:1fr 1fr}.pickers .wide{grid-column:1/-1}
+  .desk{grid-template-columns:minmax(340px,38fr) minmax(0,62fr);gap:0 20px}.pickers{grid-template-columns:1fr 1fr}.pickers .wide{grid-column:1/-1}
   .slip{grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:330px}.slip .verdict{grid-column:1/-1;flex-direction:row;align-items:center;gap:16px;padding:6px 0 12px}.verdict .why{margin-top:0}
   .slip{grid-template-rows:minmax(0,1fr) auto auto}#mistake span,#share{font-size:14.5px}
 }
@@ -191,10 +182,9 @@ mark.stop{background:#f7cdc7;text-decoration:underline;text-decoration-color:var
 }
 @media (max-width:899px){
   .desk{display:block}
-  .side{padding:20px 16px 18px}
-  .desk h1{font-size:30px}
+  .side{padding:24px 0 18px}
   .stage{position:static;display:block;height:auto}
-  .slip-area{padding:0 16px 12px}
+  .slip-area{padding:0 0 12px}
   .slip{display:block;height:auto;min-height:230px;padding:14px 16px 0}
   .slip.note{display:flex;min-height:150px;padding:16px}
   .slip .asked{display:block;font-weight:650;line-height:1.35;padding-bottom:9px;margin-bottom:9px;border-bottom:1px solid var(--ledger-line)}
@@ -202,15 +192,14 @@ mark.stop{background:#f7cdc7;text-decoration:underline;text-decoration-color:var
   .verdict{flex-direction:row;align-items:center;gap:14px;padding:14px 0}.verdict .stamp{flex:none}.verdict .why{margin-top:0}
   .slip .end{display:block;margin:0 -16px;padding:11px 16px 13px}
   .tools{flex-wrap:wrap;justify-content:space-between}#mistake{margin-left:0}
-  .view{height:340px}
-  .sheet{width:calc(100% - 32px);top:14px;padding:22px 22px;font-size:15.5px}
-  .below{display:block;padding:30px 16px 0}
+  .view{height:340px}.scene{inset:0 calc(-1*var(--gap))}
+  .sheet{width:100%;top:14px;padding:22px 22px;font-size:15.5px}
+  .below{display:block;padding-top:30px}
   #page{position:static;margin-top:34px}
   .row-step{grid-template-columns:minmax(0,1fr);padding:16px 0}
   .paper-text{padding:28px 18px;max-height:70vh}
 }
 @media (max-width:480px){
-  .top .wrap{padding:4px 16px 0}
   .pickers{grid-template-columns:1fr 1fr}.pickers .wide{grid-column:1/-1}
   .mode{flex:1}.mode button{flex:1;padding:6px 8px;font-size:15px}.bar{gap:8px}
   .qs i{max-width:100px}
@@ -220,3 +209,5 @@ mark.stop{background:#f7cdc7;text-decoration:underline;text-decoration-color:var
 @media (prefers-reduced-motion:reduce){.progress{width:100%;opacity:.5}}
 /* Devanagari has marks above and below the line: more room, no tight spacing */
 main:lang(hi) h1,main:lang(hi) h2,.answer:lang(hi),.final:lang(hi),main:lang(hi) .stamp{letter-spacing:0;line-height:1.32}
+/* on paper: the answer slip, then the steps and the document below it */
+@media print{.desk{display:block;padding:0}.desk .stage{display:block;position:static;height:auto;min-height:0;margin-top:20px}.desk .slip-area{position:static}.desk .bar,#setup-test,#setup-own,.desk .view,.desk .tools{display:none!important}.slip{box-shadow:none;border:1px solid var(--edge)}}

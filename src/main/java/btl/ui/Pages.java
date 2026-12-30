@@ -517,7 +517,7 @@ final class Pages {
                     + "</div></div><div class=\"wrap\">" + body.substring(cut) + "</div></main>";
         }
         return "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
-                + "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+                + "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\"><meta name=\"theme-color\" content=\"#0f3b30\">"
                 + "<meta name=\"color-scheme\" content=\"light\"><link rel=\"icon\" href=\"/assets/icon.svg\" type=\"image/svg+xml\">"
                 + "<title>" + esc(title) + "</title><style>" + CSS + "</style></head><body>"
                 + "<a class=\"skip\" href=\"#top\">Skip to content</a>" + b + "</body></html>";
@@ -532,21 +532,22 @@ final class Pages {
               --ink:#12211c;--soft:#4b5d55;--line:#cbd6cc;--edge:#7d9086;
               --accent:#2346c4;--accent-deep:#1a3596;--accent-tint:#e4eafb;
               --mark:#f7e463;--good:#12693a;--good-tint:#dff0e2;--bad:#b8291f;--bad-tint:#fae4e0;
-              --r:6px;--ease:cubic-bezier(.16,1,.3,1);--fast:160ms;
+              --r:6px;--gap:24px;--ease:cubic-bezier(.16,1,.3,1);--fast:160ms;
               --font:Franklin,"Noto Sans Devanagari","Nirmala UI","Kohinoor Devanagari","Noto Sans Gujarati",HindiFallback,"Segoe UI",system-ui,sans-serif;
               --mono:ui-monospace,Consolas,Menlo,monospace}
             *{box-sizing:border-box}html,body{margin:0}
-            html{accent-color:var(--accent);scrollbar-color:var(--baize-line) var(--ledger);-webkit-text-size-adjust:100%;scroll-padding-top:16px}
-            body{font:400 17px/1.5 var(--font);color:var(--ink);background:var(--bg);overflow-wrap:break-word}
+            html{accent-color:var(--accent);caret-color:var(--accent);scrollbar-color:var(--baize-line) var(--ledger);-webkit-text-size-adjust:100%;scroll-padding-top:16px;overflow-y:scroll;-webkit-tap-highlight-color:transparent}
+            button,select,summary,nav a{touch-action:manipulation}
+            body{font:400 17px/1.55 var(--font);color:var(--ink);background:var(--bg);overflow-wrap:break-word}
             ::selection{background:var(--mark);color:var(--ink)}
-            .wrap{max-width:1240px;margin-inline:auto;padding-inline:24px}
+            .wrap{max-width:1240px;margin-inline:auto;padding-inline:max(var(--gap),env(safe-area-inset-left,0px)) max(var(--gap),env(safe-area-inset-right,0px))}
             .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:20;background:#fff;color:var(--ink);padding:8px 12px}
             a{color:var(--accent);text-underline-offset:3px}
             :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
             .top :focus-visible,.lead :focus-visible{outline-color:var(--mark)}
             h1,h2,h3{margin:0;text-wrap:balance}
-            h1{font-size:clamp(34px,4.6vw,56px);line-height:1.03;letter-spacing:-.035em;font-weight:800}
-            h2{font-size:clamp(22px,2.2vw,28px);line-height:1.15;letter-spacing:-.02em;font-weight:750}
+            h1{font-size:clamp(34px,4.4vw,56px);line-height:1.03;letter-spacing:-.035em;font-weight:800}
+            h2{font-size:clamp(22px,2.4vw,30px);line-height:1.15;letter-spacing:-.02em;font-weight:750}
             h3{font-size:18px;line-height:1.3;font-weight:700;letter-spacing:-.005em}
             code{font-family:var(--mono);font-size:.9em}
             .muted{color:var(--soft)}
@@ -554,12 +555,13 @@ final class Pages {
             .lede{color:var(--soft);margin:8px 0 18px;max-width:62ch}
 
             /* header and lead, on baize */
-            .top{background:var(--baize);color:var(--on-baize)}
+            .top{background:var(--baize);color:var(--on-baize);padding-top:env(safe-area-inset-top,0px)}
             .top-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 28px;min-height:64px}
             .name{font-weight:800;font-size:20px;letter-spacing:-.02em;color:inherit;text-decoration:none;padding:12px 0}
             nav{display:flex;flex-wrap:wrap;gap:0 26px}
-            nav a{padding:18px 0 15px;color:var(--on-baize-soft);text-decoration:none;font-weight:550;font-size:16px;border-bottom:3px solid transparent;transition:color var(--fast)}
-            nav a[aria-current]{border-color:var(--mark);color:var(--on-baize)}
+            nav a{position:relative;padding:18px 0;color:var(--on-baize-soft);text-decoration:none;font-weight:550;font-size:16px;transition:color var(--fast)}
+            nav a[aria-current]{color:var(--on-baize)}
+            nav a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--mark)}
             .lead{background:var(--baize);color:var(--on-baize);padding:36px 0 44px}
             .lead-row{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 40px}
             .tagline{margin:12px 0 0;font-size:19px;color:var(--on-baize-soft);max-width:36em}
@@ -610,7 +612,7 @@ final class Pages {
             .btn--quiet{background:transparent;color:var(--accent);border-color:transparent;min-width:0;padding:0 12px}
             .btn--quiet:disabled{border-color:transparent}
             .btn--danger{min-width:0}.btn--danger:not(:disabled){color:var(--bad);border-color:currentColor}
-            @media (hover:hover){a:hover{text-decoration-thickness:2px}nav a:hover{color:var(--on-baize)}.btn:hover:not(:disabled){background:var(--tint)}
+            @media (hover:hover) and (pointer:fine){a:hover{text-decoration-thickness:2px}nav a:hover{color:var(--on-baize)}.btn:hover:not(:disabled){background:var(--tint)}
               .btn--primary:hover:not(:disabled){background:var(--accent-deep)}.btn--quiet:hover:not(:disabled){background:var(--accent-tint)}.btn--danger:hover:not(:disabled){background:var(--bad-tint)}}
             .tools{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:16px}
             .tools-label{color:var(--soft);font-size:15px;margin-inline-end:8px}
@@ -659,10 +661,17 @@ final class Pages {
 
             @media (max-width:960px){.layout{grid-template-columns:minmax(0,1fr)}}
             @media (max-width:640px){
-              body{font-size:16.5px}.wrap{padding-inline:16px}.top-row{padding-top:4px}.name{padding:8px 0 0}
-              nav{gap:0 18px}nav a{padding:12px 0 9px;font-size:15.5px}.lead{padding:24px 0 30px}.tagline{font-size:17.5px}
+              :root{--gap:16px}body{font-size:16.5px}.top-row{padding-top:4px}.name{padding:8px 0 0}
+              nav{gap:0 18px}nav a{padding:12px 0 11px;font-size:15.5px}.lead{padding:24px 0 30px}.tagline{font-size:17.5px}
               .step-body{grid-template-columns:minmax(0,1fr)}.step-body>.btn{grid-column:1;grid-row:auto;margin-top:14px;justify-self:start}
               .step{gap:12px}#log{height:280px}
+            }
+            @media (prefers-reduced-motion:no-preference){
+              @view-transition{navigation:auto}
+              .top{view-transition-name:top}nav a[aria-current]::after{view-transition-name:here}
+              ::view-transition-old(root),::view-transition-new(root){animation-duration:140ms;animation-timing-function:ease}
+              ::view-transition-old(top),::view-transition-new(top){animation-duration:140ms}
+              ::view-transition-group(here){animation-duration:240ms;animation-timing-function:var(--ease)}
             }
             @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition-duration:.01ms!important}}
             """;

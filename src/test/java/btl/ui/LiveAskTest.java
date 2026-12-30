@@ -123,4 +123,15 @@ class LiveAskTest {
         assertEquals(Lang.HI_LATN, LiveAsk.language("hi-Latn", DOC));
         assertEquals(Lang.EN, LiveAsk.language("xx", DOC));
     }
+
+    @Test
+    void shortAndMiddleDocumentsShareOneModelLoad() {
+        int answer = 2048;                                     // maxOutputTokens in config.jsonc
+        assertEquals(8192, LiveAsk.context(0, answer));
+        assertEquals(8192, LiveAsk.context(1000, answer));     // 2 pages
+        assertEquals(8192, LiveAsk.context(4300, answer));     // 6 pages in English
+        assertEquals(16384, LiveAsk.context(6000, answer));    // 6 pages in Hindi: more tokens for the same text
+        assertEquals(32768, LiveAsk.context(16000, answer));   // 20 pages
+        assertEquals(32768, LiveAsk.context(90000, answer));   // never more than this
+    }
 }

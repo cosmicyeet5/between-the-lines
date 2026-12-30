@@ -196,7 +196,7 @@ final class SitePages {
             <button type="button" id="next" class="quiet"><span data-t="next">Next</span><span data-icon="next"></span></button>
             <button type="button" id="mistake" class="quiet"><span data-t="mistake">Another mistake it caught</span></button>
             <button type="button" id="share" class="quiet"><span data-icon="link"></span><span id="share-text" data-t="share">Copy link</span></button></div></div>
-            <div class="view"><div id="scene" class="scene" aria-hidden="true"></div><div id="sheet" class="sheet" aria-hidden="true"></div>
+            <div class="view" id="view"><div id="scene" class="scene" aria-hidden="true"></div><div id="sheet" class="sheet" aria-hidden="true"></div>
             <div id="pages" class="pages" role="group" aria-label="Pages of the document" data-t-label="pages" hidden><button type="button" id="page-prev" class="quiet" aria-label="Previous page" data-t-label="pagePrev"><span data-icon="prev"></span></button>
             <span id="page-now"></span><button type="button" id="page-next" class="quiet" aria-label="Next page" data-t-label="pageNext"><span data-icon="next"></span></button></div></div></div></div>
             <p id="status" class="sr" role="status"></p>

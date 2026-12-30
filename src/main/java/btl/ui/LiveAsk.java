@@ -48,6 +48,7 @@ final class LiveAsk {
 
     /** About 80 pages. Longer than any small model can read. */
     static final int MAX_CHARS = 250_000;
+    private static final int MIN_CONTEXT = 8192;
     private static final int MAX_CONTEXT = 32768;
 
     /** One question at a time: two would only slow each other down on a laptop. */
@@ -130,10 +131,8 @@ final class LiveAsk {
         Config.Output o = cfg.output;
         String name = ai.substring(ai.indexOf(':') + 1);
         if (ai.startsWith("ollama:") && LocalModels.ollama(cfg.models.ollama.baseUrl).contains(name)) {
-            // Only as much memory as this document needs: room for the prompt, a safety margin and the answer.
-            int ctx = 4096;
-            while (ctx < MAX_CONTEXT && ctx < estimatedTokens * 1.4 + o.maxOutputTokens) ctx *= 2;
-            return new OllamaClient(cfg.models.ollama.baseUrl, name, o.temperature, o.maxOutputTokens, ctx, cfg.seed, o.jsonMode);
+            return new OllamaClient(cfg.models.ollama.baseUrl, name, o.temperature, o.maxOutputTokens,
+                    context(estimatedTokens, o.maxOutputTokens), cfg.seed, o.jsonMode);
         }
         if (ai.startsWith("local:") && LocalModels.server(cfg.models.local.baseUrl).contains(name)) {
             int ctx = cfg.models.local.numCtx > 0 ? cfg.models.local.numCtx : MAX_CONTEXT;
@@ -144,6 +143,17 @@ final class LiveAsk {
             return t.isEmpty() ? null : t.get(0).client();
         }
         return null;
+    }
+
+    /**
+     * Only as much memory as this document needs: room for the prompt, a safety margin and the answer.
+     * Ollama loads the model again whenever this number changes, which takes far longer than an answer. So it starts
+     * at a size that also holds a 6-page English document, and questions about short and middle ones share one load.
+     */
+    static int context(int estimatedTokens, int maxOutputTokens) {
+        int ctx = MIN_CONTEXT;
+        while (ctx < MAX_CONTEXT && ctx < estimatedTokens * 1.4 + maxOutputTokens) ctx *= 2;
+        return ctx;
     }
 
     private static ModelResponse call(Config cfg, ModelClient client, ModelRequest request) throws IOException {

@@ -91,6 +91,23 @@ class WebUiTest {
     }
 
     @Test
+    void anUnknownPathShowsTheSitesOwnPageButAMissingReportSaysWhatToRun() throws Exception {
+        for (String path : new String[]{"/nowhere", "/reports/nothing", "/assets/none.css", "/a%3Ab"}) {
+            HttpResponse<String> r = get(path);
+            assertEquals(404, r.statusCode(), path);
+            assertTrue(r.body().contains("There is no page here"), path);
+            assertTrue(r.body().contains("href=\"/control\""), path);
+            assertFalse(r.body().contains("Run the matching step first"), path);
+        }
+        for (java.util.Map.Entry<String, java.nio.file.Path> f : Pages.FILES.entrySet()) {
+            HttpResponse<String> r = get(f.getKey());
+            boolean there = java.nio.file.Files.exists(f.getValue());
+            assertEquals(there ? 200 : 404, r.statusCode(), f.getKey());
+            assertEquals(!there, r.body().contains("Run the matching step first"), f.getKey());
+        }
+    }
+
+    @Test
     void runsAJobAndStreamsItsOutput() throws Exception {
         HttpResponse<String> r = post("/run", "action=check-config&token=" + ui.token);
         assertEquals(303, r.statusCode());
