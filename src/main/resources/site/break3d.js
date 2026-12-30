@@ -159,11 +159,11 @@ export function createBench(at, opts) {
     for (let i = 0; i < NODES; i++) {
       const p = P[i], low = p.z < floor(p) + 0.4;
       v.subVectors(p, O[i]).multiplyScalar(low ? 0.9 : rope.broken ? 0.95 : 0.985);
+      most = Math.max(most, Math.abs(v.x) + Math.abs(v.y));   // read it here: v is used again below
       O[i].copy(p);
       p.add(v);
       p.z -= 0.09;
       if (rope.pull && !rope.broken && rope.slack < 1.004) p.lerp(v.lerpVectors(A, Z, i / (NODES - 1)), 0.045);      // taut
-      most = Math.max(most, Math.abs(v.x) + Math.abs(v.y));
     }
     for (let k = 0; k < 14; k++) {
       P[0].copy(A); P[NODES - 1].copy(Z);
