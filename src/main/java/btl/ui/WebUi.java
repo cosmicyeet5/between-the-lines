@@ -26,6 +26,7 @@ import java.net.URI;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.security.SecureRandom;
 import java.util.ArrayList;
@@ -179,9 +180,13 @@ public final class WebUi {
                     send(ex, 200, "text/plain; charset=utf-8", r[0]);
                 }
                 default -> {
-                    if (sitePage(ex, path)) return;
+                    if (sitePage(ex, path, 200)) return;
                     Path f = Pages.FILES.get(path);
-                    if (f != null && Files.exists(f)) {
+                    if (f == null) {
+                        if (!sitePage(ex, "/404.html", 404)) {
+                            send(ex, 404, "text/html; charset=utf-8", Pages.page("There is no page here", "<p><a href=\"/\">Back to the start page</a></p>"));
+                        }
+                    } else if (Files.exists(f)) {
                         String type = f.toString().endsWith(".csv") ? "text/csv; charset=utf-8" : "text/html; charset=utf-8";
                         if (type.startsWith("text/csv")) {
                             ex.getResponseHeaders().add("Content-Disposition", "attachment; filename=\"" + f.getFileName() + "\"");
@@ -203,21 +208,25 @@ public final class WebUi {
     }
 
     /** Serves one file of the prototype site. False if there is no such file. */
-    private boolean sitePage(HttpExchange ex, String path) throws IOException {
-        Path root = SITE.toAbsolutePath().normalize();
-        Path f = root.resolve(path.equals("/") ? "index.html" : path.substring(1)).normalize();
+    private boolean sitePage(HttpExchange ex, String path, int status) throws IOException {
+        Path root = SITE.toAbsolutePath().normalize(), f;
+        try {
+            f = root.resolve(path.equals("/") ? "index.html" : path.substring(1)).normalize();
+        } catch (InvalidPathException e) {   // for example a colon, which Windows does not allow in a file name
+            return false;
+        }
         if (!f.startsWith(root) || !Files.isRegularFile(f)) return false;
         String name = f.getFileName().toString();
         String type = TYPES.get(name.substring(name.lastIndexOf('.') + 1));
         if (type == null) return false;
         if (!name.endsWith(".html")) {
-            sendBytes(ex, 200, type, Files.readAllBytes(f));
+            sendBytes(ex, status, type, Files.readAllBytes(f));
             return true;
         }
         // The only two differences from the public site: the token that allows a live question, and one more link.
         String html = Files.readString(f, StandardCharsets.UTF_8).replace("data-live=\"\"", "data-live=\"" + token + "\"")
                 .replace("</nav>", "<a href=\"/control\">Run the tests</a></nav>");
-        send(ex, 200, type, html);
+        send(ex, status, type, html);
         return true;
     }
 
