@@ -273,7 +273,7 @@ final class SitePages {
 
             <div class="wrap batch"><section aria-labelledby="h-batch"><h2 id="h-batch">Fire every attack at once</h2>
             <p>This runs every attack on every question in every test document, here in your browser. It gives the same numbers every time.</p>
-            <p class="batch-label">These are attacks we wrote, not mistakes the AIs made, so it is a different number from the <a href="/results.html">results page</a>.</p>
+            <p class="batch-label">These are attacks we wrote, not mistakes the AIs made, so it is a different number from the <a href="/results.html">results page</a>. We also made the checker stricter after seeing some of them get through.</p>
             <div class="row"><button type="button" class="main" id="fire">Fire all attacks</button><span id="fire-note" role="status"></span></div>
             <progress id="fire-bar" max="1" value="0" aria-label="Attacks fired" hidden></progress>
             <div id="fired" hidden></div></section></div>

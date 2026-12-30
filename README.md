@@ -248,6 +248,9 @@ Its two thresholds were set on English documents and Gemma 4 E2B's English answe
 Hinglish and the other models were not used to set them. One rule was added after the first runs, after reading the Hindi replies: a sentence copied from
 the document is never treated as "not found". The desk matches key words, so it works best when
 a question uses the document's own words; a very different wording is held back for a person.
+With a live AI or your own document, the page says "Can't tell" when the first reply was stopped as being about something
+else and the second one disagrees with it. It never shows the second reply as confirmed then. The saved test answers keep the
+rule they were counted with: a second reply that passes the check is shown.
 `node src/test/js/desk-parity.js site snapshot/desk.jsonl` checks that the copy on the website gives the same verdicts
 (run `run.bat export-site` first; these scripts need Node.js).
 
