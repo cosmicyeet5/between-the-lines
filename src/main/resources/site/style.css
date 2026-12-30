@@ -65,9 +65,9 @@ button:disabled{cursor:default;transform:none}button.main:disabled{background:#5
 select,input,textarea{width:100%;border:1px solid var(--edge);border-radius:var(--r);background:#fff;padding:10px 12px;min-height:46px}
 textarea{resize:vertical;line-height:1.5}
 select{appearance:none;-webkit-appearance:none;cursor:pointer;text-overflow:ellipsis;padding-right:34px;transition:border-color var(--fast);
-  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2312211c' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 9.5l5.5 5.5 5.5-5.5'/%3E%3C/svg%3E") no-repeat right 8px center}
+  background:#fff url(chevron.svg) no-repeat right 8px center}
 .baize select{border-color:var(--baize-edge);color:var(--on-baize);font-weight:550;
-  background-color:var(--baize-deep);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23f2f6ec' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 9.5l5.5 5.5 5.5-5.5'/%3E%3C/svg%3E")}
+  background-color:var(--baize-deep);background-image:url(chevron-light.svg)}
 .baize select option,.baize select optgroup{background:#fff;color:var(--ink)}
 @media (hover:hover) and (pointer:fine){select:hover{border-color:var(--ink)}.baize select:hover{border-color:var(--on-baize)}}
 /* the ink of the verdict stamp, wherever it lands */
