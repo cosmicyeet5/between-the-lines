@@ -155,13 +155,12 @@ html{scroll-padding-top:24px}
   .has3d .intro,.has3d .st,.has3d .st:last-child{min-height:0!important}
   .walk .lead,.st>p{color:var(--soft)}.st>p strong{color:var(--ink)}
   .st,.has3d .st{padding:0 0 14pt 52px;break-inside:avoid}
-  .st::before{background:#fff!important;border-color:var(--ink)!important;color:var(--ink)!important}
+  .st::before{top:0!important;background:#fff!important;border-color:var(--ink)!important;color:var(--ink)!important}
   .slip,.three{box-shadow:none;border:1px solid var(--line)}
   .has3d .flow,.flow{margin-top:18pt}
   h1{font-size:30pt}h2,h3{break-after:avoid}
   .body section+section{margin-top:22pt}
-  .dia,table,.facts>div,pre{break-inside:avoid}
+  .dia,tr,.facts>div,pre,li{break-inside:avoid}thead{display:table-header-group}
   .dia svg.dw{display:block!important}.dia svg.dn{display:none!important}
   .slip mark,.dia,.dia *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
-  .body #parts{break-before:page}
 }

@@ -245,7 +245,7 @@ final class HowPage {
         StringBuilder h = new StringBuilder("<section id=\"models\"><h2>AI models</h2>");
         if (d.empty()) return h.append("<p>No model has been tested yet.</p></section>").toString();
         h.append("<p>We tested ").append(number(d.models.size())).append(" small open models. ").append(allLocal()
-                        ? "Every saved reply came from a model running locally, so no cloud AI was called or paid for. " : "")
+                        ? "Every saved reply came from a model running locally. No cloud AI answered a test question. " : "")
                 .append("Models this small can run on an ordinary computer, where a private document can stay.</p>");
         h.append("<div class=\"scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Models tested\"><table class=\"num\"><thead><tr><th scope=\"col\">Model and file</th>"
                 + "<th scope=\"col\">Document lengths</th><th scope=\"col\">Questions answered</th></tr></thead><tbody>");
@@ -263,8 +263,9 @@ final class HowPage {
                 .append("<h3>Where AI is used</h3><ul><li>To answer the question, and to answer again if the first try is stopped.</li>"
                         + "<li>To translate our templates: Claude, an AI, wrote the Hindi and Hinglish text.</li>"
                         + "<li>No AI checks the answers, marks them or chooses which facts to hide.</li></ul>")
-                .append("<h3>Built in, not in these results</h3><p>The program can also call Gemini, Claude, Ollama and any service that copies "
-                        + "OpenAI\u2019s format. We have not tested those, so we make no claim about them.</p></section>");
+                .append("<h3>Built in, not in these results</h3><p>The live version has been run with Gemma 4 E2B in Ollama on one Windows "
+                        + "laptop with a graphics card, but we have not scored those answers. The program can also call Gemini, Claude and any service that copies "
+                        + "OpenAI\u2019s format. We have not tested those.</p></section>");
         return h.toString();
     }
 
@@ -355,7 +356,7 @@ final class HowPage {
                 + "about a person. It can miss other facts.</li>"
                 + "<li><b>Wrong documents.</b> It cannot tell that the document itself is out of date or untrue.</li></ul>"
                 + "<h3>When a person should check</h3><p>Whenever the page shows a warning, and before you sign, pay or decide anything because of an "
-                + "answer. The page shows the sentence behind each answer so that this takes seconds.</p></section>").toString();
+                + "answer. The page shows the sentence behind each answer, so you know where to look.</p></section>").toString();
     }
 
     // ================================================================ scale
@@ -376,7 +377,7 @@ final class HowPage {
                         .append("</th><td>").append(Math.round(ms.get(ms.size() / 2) / 1000.0)).append(" seconds</td><td class=\"live\">\u2013</td></tr>");
             }
             h.append("</tbody></table></div><p class=\"note\">AI: the middle time for ").append(esc(Html.model(m)))
-                    .append(" on the English documents, logged when the answers were saved. "
+                    .append(" on the English documents, logged on the computer that ran the tests. "
                             + "<span id=\"timed\">Checker: timed in your browser when JavaScript is on.</span></p>"
                             + "<button type=\"button\" id=\"time\" hidden>Time it again</button>");
         }

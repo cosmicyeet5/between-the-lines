@@ -643,7 +643,7 @@ final class Pages {
             .sub-page .lead h1+p{margin-top:16px}.sub-page .lead p{margin:10px 0 0;max-width:70ch}
             .sub-page h1 .muted{font-weight:500;letter-spacing:-.02em}
             .sub-page h2{margin:36px 0 12px}
-            .sub-page td{min-width:88px}.sub-page td:nth-child(4){min-width:260px}
+            .sub-page td{min-width:88px}.sub-page td:first-child{min-width:0}.sub-page td:nth-child(4){min-width:260px}
             .doc{background:var(--paper);border:1px solid var(--ledger-line);border-radius:3px;padding:28px clamp(18px,4vw,48px) 36px;max-width:860px;font-size:17px;line-height:1.75;box-shadow:0 1px 2px rgb(10 42 34/.10),0 10px 28px -12px rgb(10 42 34/.28)}
             .doc p{margin:0 0 1em;max-width:70ch}
             mark{color:var(--ink);padding:2px 4px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
