@@ -777,9 +777,10 @@ if (typeof document !== "undefined") (function () {
       ...(through.length ? through.map(g => group(...g)) : [el("p", { textContent: "Try one of your own above." })]),
       ...(o.skipped ? [el("p", { textContent: "On the " + count(o.skipped, "question", "questions") + " we left out, " + number(o.left.through.length) + " of " + number(o.left.tried) + " wrong answers got through too. They are not in the rates above." })] : []),
       ...(o.left.through.length ? [group("On questions we left out", o.left.through)] : []),
-      el("h3", { textContent: "It also stopped " + number(HS) + " of " + number(H) + " harmless rewrites" + share(HS, H) }),
-      el("p", { textContent: "Here the answer stays right and only its form changes. A good checker lets all of these through." }),
-      tally("Right answers stopped by mistake", ["What we changed", "Share stopped", "Stopped"], [["Nothing, the right answer word for word", as.stopped, as.tried], ...B.HARMLESS.map(h => [h.name, o.rewrites[h.id].stopped, o.rewrites[h.id].tried])]),
+      el("h3", { textContent: "It also stopped " + number(as.stopped) + " of " + number(as.tried) + " right answers by mistake" + share(as.stopped, as.tried) }),
+      el("p", { textContent: "Those were word for word as the document has them. Then we took right answers that got through and changed only their form. It stopped "
+        + number(HS) + " of those " + number(H) + " harmless rewrites" + share(HS, H) + ". A good checker lets all of both through." }),
+      tally("Right answers stopped by mistake", ["What we changed", "Share stopped", "Stopped"], [["Nothing: the right answer, word for word", as.stopped, as.tried], ...B.HARMLESS.map(h => [h.name, o.rewrites[h.id].stopped, o.rewrites[h.id].tried])]),
       ...alarms.map(g => group(...g)));
     $("fired").hidden = false;
   }

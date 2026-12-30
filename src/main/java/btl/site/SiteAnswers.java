@@ -25,11 +25,14 @@ final class SiteAnswers {
         RIGHT("right", "The answer was right and the checker let it through."),
         MISSED("missed", "The checker missed this mistake, so the wrong answer was shown."),
         FIXED("fixed", "The checker stopped it. The AI was asked again and got it right."),
-        WRONG_AGAIN("wrongAgain", "The checker stopped it. The AI was asked again, was wrong again, and that answer was shown."),
-        HELD_WRONG("heldWrong", "The checker stopped it, and the second try did not help. The reader is told to check the document."),
+        WRONG_AGAIN("wrongAgain", "The checker stopped it. The AI was asked again, was wrong again, and the checker missed it, so that wrong answer was shown."),
+        HELD_WRONG("heldWrong", "The checker stopped it, and stopped the second try too. The reader is told to check the document."),
         RIGHT_AGAIN("rightAgain", "The checker stopped a right answer by mistake. The second try was right too, and was shown."),
-        TURNED_WRONG("turnedWrong", "The checker stopped a right answer by mistake. The second try was wrong, and was shown."),
-        HELD_RIGHT("heldRight", "The checker stopped a right answer by mistake, and the second try did not help. The reader is told to check the document.");
+        TURNED_WRONG("turnedWrong", "The checker stopped a right answer by mistake. The second try was wrong, and the checker missed it, so that wrong answer was shown."),
+        HELD_RIGHT("heldRight", "The checker stopped a right answer by mistake, and stopped the second try too. The reader is told to check the document.");
+
+        /** Follows the words of an answer whose second reply was unreadable or left the question out. */
+        static final String UNUSABLE = "The AI was asked again, but that reply could not be used. The reader is told to check the document.";
 
         final String code;
         final String words;
@@ -57,9 +60,23 @@ final class SiteAnswers {
             return "/index.html?doc=" + row.docId() + "&lang=" + row.language() + "&model=" + row.model() + "&q=" + item.questionId();
         }
 
+        /** True if the checker held the answer back because the second reply had no answer to check. */
+        boolean unusable() {
+            return item.outcome() == DeskRow.Outcome.HELD && item.secondReason() == null;
+        }
+
+        /** What happened to this answer, in words. */
+        String words() {
+            return !unusable() ? path.words : unusableWords(path);
+        }
+
         String truth() {
             return question == null || item.kind() == QuestionKind.ABSENT ? "" : question.answer();
         }
+    }
+
+    static String unusableWords(Path p) {
+        return (p == Path.HELD_RIGHT ? "The checker stopped a right answer by mistake. " : "The checker stopped it. ") + Path.UNUSABLE;
     }
 
     final List<Answer> all = new ArrayList<>();
@@ -114,6 +131,7 @@ final class SiteAnswers {
         for (String l : d.langs) langs.put(l, Html.lang(l));
         Map<String, String> words = new LinkedHashMap<>();
         for (Path p : Path.values()) words.put(p.code, p.words);
+        for (Path p : List.of(Path.HELD_WRONG, Path.HELD_RIGHT)) words.put(p.code + "Unusable", unusableWords(p));
 
         Map<String, String> docs = new LinkedHashMap<>();
         Map<String, Map<String, Object>> questions = new LinkedHashMap<>();   // "document-language/number"
@@ -142,6 +160,7 @@ final class SiteAnswers {
                 m.put("again", a.item.secondAnswer());
                 m.put("second", a.item.secondReason() == null ? "" : a.item.secondReason().name());
             }
+            if (a.unusable()) m.put("unusable", true);
             answers.add(m);
         }
         Map<String, Object> out = new LinkedHashMap<>();

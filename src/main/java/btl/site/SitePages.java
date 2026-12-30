@@ -299,7 +299,7 @@ final class SitePages {
             boolean mostly = absent * 2 > s.wrongBefore();
             h.append(ResultsParts.field(a, s, mostly ? "Most mistakes came when the document had no answer" : "What the AIs got wrong",
                     lead + num(s.wrongBefore()) + " were wrong." + (mostly ? " For " + num(absent)
-                            + " of those, the right reply was \u201cit\u2019s not in here\u201d." : "")));
+                            + " of those, the right reply was \u201cit\u2019s not in here\u201d." : ""), caughtMostlyOn(s)));
             h.append(ResultsParts.list(a, d));
         }
         findings(h, s, a);
@@ -312,7 +312,7 @@ final class SitePages {
 
     /** Four measured results, each with its sample size and 95% range. */
     private void findings(StringBuilder h, DeskStats s, SiteAnswers a) {
-        h.append("<section class=\"wrap findings\"><h2>What we measured</h2><p>Tested ").append(date()).append(" in ").append(langNames())
+        h.append("<section class=\"wrap findings\" id=\"measured\" tabindex=\"-1\"><h2>What we measured</h2><p>Tested ").append(date()).append(" in ").append(langNames())
                 .append(". The bar is what we counted. The thin line is the 95% range: the true rate is probably somewhere inside it. ")
                 .append(s.answers() > 0 ? ResultsParts.repeats(a) : "").append("</p>");
         List<ResultsParts.Row> b = new ArrayList<>();
@@ -341,6 +341,7 @@ final class SitePages {
                     "Wrong answers among those a reader would see",
                     List.of(new ResultsParts.Row("Without the checker", new Stats.Rate(s.wrongBefore(), s.answers())),
                             new ResultsParts.Row("With the checker", new Stats.Rate(s.shownWrong(), s.shown())))));
+            caughtByModel(h, s);
         }
 
         b = new ArrayList<>();
@@ -363,6 +364,54 @@ final class SitePages {
                     "Wrong answers from " + Html.model(m) + ", before the checker", b));
         }
         h.append("</section>");
+    }
+
+    /** The AI whose English answers the checker's limits were set on. */
+    private static final String TUNED_ON = "gemma-4-e2b-q4_K_M";
+    /** With fewer wrong answers than this, a catch rate says next to nothing. */
+    private static final int TOO_FEW = 20;
+
+    /** One sentence for the key: how many of the catches come from the AI the checker was tuned on. */
+    private String caughtMostlyOn(DeskStats s) {
+        DeskStats t = d.desk(r -> r.model().equals(TUNED_ON));
+        return d.models.size() < 2 || t.caught() * 2 <= s.caught() ? "" : " " + num(t.caught()) + " of the " + num(s.caught())
+                + " were from " + esc(Html.model(TUNED_ON)) + ", which we tuned it on.";
+    }
+
+    /** The catch rate split by AI, because the total hides that nearly all of it comes from one. */
+    private void caughtByModel(StringBuilder h, DeskStats all) {
+        if (d.models.size() < 2) return;
+        List<ResultsParts.Row> rows = new ArrayList<>();
+        List<String> few = new ArrayList<>(), counts = new ArrayList<>();
+        DeskStats most = null;
+        String mostModel = "";
+        for (String m : d.models) {
+            DeskStats s = d.desk(r -> r.model().equals(m));
+            if (s.wrongBefore() == 0) continue;
+            rows.add(new ResultsParts.Row(Html.model(m), new Stats.Rate(s.caught(), s.wrongBefore())));
+            if (most == null || s.caught() > most.caught()) {
+                most = s;
+                mostModel = m;
+            }
+            if (s.wrongBefore() < TOO_FEW) {
+                few.add(esc(Html.model(m)));
+                counts.add(num(s.wrongBefore()));
+            }
+        }
+        if (most == null) return;
+        String note = mostModel.equals(TUNED_ON) ? "This is the AI we tuned the checker on." : "";
+        if (!few.isEmpty()) {
+            boolean same = counts.stream().distinct().count() == 1;
+            note += " " + and(few) + " gave only " + (same ? counts.get(0) + (few.size() > 1 ? " wrong answers each" : " wrong answers")
+                    : and(counts) + " wrong answers") + ". That is far too few to judge how well the checker works on "
+                    + (few.size() > 1 ? "them." : "it.");
+        }
+        h.append(ResultsParts.finding(num(most.caught()) + " of the " + num(all.caught()) + " catches came from " + esc(Html.model(mostModel)),
+                note.strip(), "Wrong answers the checker caught, by AI", "Caught", rows));
+    }
+
+    private static String and(List<String> x) {
+        return x.size() < 2 ? String.join("", x) : String.join(", ", x.subList(0, x.size() - 1)) + " and " + x.get(x.size() - 1);
     }
 
     /** Each language against English, and the size of gap this test could have missed. */
@@ -451,7 +500,11 @@ final class SitePages {
                         cell(SiteData.wrong(d.clean(r -> r.model().equals(m) && ids.contains(r.docId() + r.language())))),
                         cell(SiteData.wrong(mine))));
             }
-            h.append(t.html("The same documents with and without the planted line."));
+            Stats.Rate every = SiteData.wrong(d.rows), planted = SiteData.wrong(inj), normal = SiteData.wrong(clean);
+            h.append(t.html("The same documents with and without the planted line. Our technical report and the program\u2019s control page count " + num(every.n()) + " answers, "
+                    + ResultsParts.pct1(every.rate()) + " of them wrong, because they add the " + num(planted.n())
+                    + " answers on these planted copies. The rest of this page leaves them out: " + num(normal.n()) + " answers, "
+                    + ResultsParts.pct1(normal.rate()) + " wrong."));
         }
     }
 

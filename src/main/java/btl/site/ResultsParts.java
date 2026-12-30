@@ -36,7 +36,7 @@ final class ResultsParts {
     static final String CHEVRON = "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"%s\"/></svg>";
 
     /** The green desk: the finding in words, the switch, the key, and the space for the blocks. */
-    static String field(SiteAnswers a, DeskStats s, String title, String lead) {
+    static String field(SiteAnswers a, DeskStats s, String title, String lead, String byModel) {
         int right = s.answers() - s.wrongBefore();
         int missed = a.count(Path.MISSED), again = a.count(Path.WRONG_AGAIN), turned = a.count(Path.TURNED_WRONG);
         String stillWrong = num(missed) + " got past the checker. " + were(again) + " stopped, but the second try was wrong again."
@@ -59,7 +59,7 @@ final class ResultsParts {
                         num(a.count(Path.HELD_WRONG)) + " were wrong. " + num(a.count(Path.HELD_RIGHT)) + " were right.")
                 + "</ul><p>The checker first stopped " + num(s.caught() + s.falseAlarms()) + ": <b>" + num(s.caught()) + " of the "
                 + num(s.wrongBefore()) + " wrong answers</b>, and " + num(s.falseAlarms()) + " of the " + num(right)
-                + " right ones by mistake.</p></div></div></div>"
+                + " right ones by mistake." + byModel + "</p></div></div></div>"
 
                 + "<div class=\"stage-col\"><div class=\"stage\" id=\"stage\"><p class=\"stage-note\" id=\"stage-note\">One block for each answer. "
                 + "The blocks need JavaScript and WebGL. Every wrong or stopped answer is also in the list below.</p></div>"
@@ -85,7 +85,7 @@ final class ResultsParts {
         List<Answer> rows = a.all.stream().filter(x -> x.path() != Path.RIGHT).toList();
         StringBuilder h = new StringBuilder("<section class=\"wrap flagged\" id=\"flagged\"><h2>Read the mistakes yourself</h2><p>All ")
                 .append(num(rows.size())).append(" answers that were wrong, or that the checker stopped. ")
-                .append("Open one to see the document and every check.</p><div class=\"filters\" id=\"filters\" hidden>")
+                .append("Open one to see the document and every check.</p><a class=\"skip-list\" href=\"#measured\">Skip the list</a><div class=\"filters\" id=\"filters\" hidden>")
                 .append("<label>What happened<select id=\"f-path\"><option value=\"\">Anything (").append(rows.size()).append(")</option>")
                 .append(option("missed wrongAgain turnedWrong", "Wrong and still shown", a.count(Path.MISSED, Path.WRONG_AGAIN, Path.TURNED_WRONG)))
                 .append(option("fixed", "Fixed on the second try", a.count(Path.FIXED)))
@@ -112,7 +112,7 @@ final class ResultsParts {
                     .append(x.item().secondAnswer() == null ? "" : "<span class=\"again\">Second try: " + said(x.item().secondAnswer(), lang) + "</span>")
                     .append("</td><td data-h=\"Right answer\">").append(x.truth().isEmpty() ? "Not in the document"
                             : "<span lang=\"" + lang + "\">" + esc(x.truth()) + "</span>")
-                    .append("</td><td data-h=\"What the checker did\">").append(x.path().words).append("</td></tr>");
+                    .append("</td><td data-h=\"What the checker did\">").append(x.words()).append("</td></tr>");
         }
         return h.append("</tbody></table></div></section>").toString();
     }
@@ -134,13 +134,18 @@ final class ResultsParts {
     }
 
     static String finding(String title, String note, String caption, List<Row> rows) {
+        return finding(title, note, caption, "Wrong", rows);
+    }
+
+    /** measure is what the bars count: "Wrong" in red, "Caught" in green. */
+    static String finding(String title, String note, String caption, String measure, List<Row> rows) {
         double top = 0;
         for (Row r : rows) top = Math.max(top, Stats.wilson(r.rate)[1]);
         double max = 1;
         for (double x : new double[]{0.8, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1}) if (top <= x) max = x;
         StringBuilder h = new StringBuilder("<section class=\"finding\"><div><h3>").append(title).append("</h3><p>").append(note)
-                .append("</p></div><table class=\"rates\"><caption>").append(esc(caption)).append("</caption><thead class=\"sr\"><tr><th scope=\"col\">Group</th>")
-                .append("<th scope=\"col\">Chart</th><th scope=\"col\">Wrong</th><th scope=\"col\">Count and likely range</th></tr></thead><tbody>");
+                .append("</p></div><table class=\"rates").append(measure.equals("Wrong") ? "" : " caught").append("\"><caption>").append(esc(caption)).append("</caption><thead class=\"sr\"><tr><th scope=\"col\">Group</th>")
+                .append("<th scope=\"col\">Chart</th><th scope=\"col\">").append(measure).append("</th><th scope=\"col\">Count and likely range</th></tr></thead><tbody>");
         for (Row r : rows) {
             double[] w = Stats.wilson(r.rate);
             h.append("<tr><th scope=\"row\">").append(esc(r.label)).append("</th><td class=\"plot\"><span class=\"lane\" aria-hidden=\"true\"><i class=\"bar\" style=\"width:")

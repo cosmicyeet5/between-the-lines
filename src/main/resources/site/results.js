@@ -21,6 +21,8 @@
   }
   function said(x) { return /^\W*not[_ ]found\W*$/i.test(x || "") ? "It\u2019s not in the document" : x && x.trim() ? x : "(no answer)"; }
 
+  function what(d, a) { return d.words[a.path + (a.unusable ? "Unusable" : "")]; }
+
   // ---------------------------------------------------------------- the switch and its key (works without the blocks)
   var field = null;
   function mode() { return document.querySelector("input[name=mode]:checked").value; }
@@ -74,7 +76,7 @@
       dl.appendChild(dd);
     });
     box.appendChild(dl);
-    box.appendChild(el("p", "did", d.words[a.path]));
+    box.appendChild(el("p", "did", what(d, a)));
     box.appendChild(el("p", "from", d.models[a.model] + ", " + d.langs[a.lang] + ", " + d.docs[a.doc] + ", " + a.pages));
     var go = el("a", "", "Open this answer");
     go.href = link(a);
@@ -98,7 +100,7 @@
         onStep: function (at, of, i) {
           $("step-at").textContent = at + " of " + of;
           var a = d.answers[i], q = d.questions[a.doc + "-" + a.lang + "/" + a.q];
-          $("step-say").textContent = at + " of " + of + ". " + (q.english || q.text) + " The AI said: " + said(a.said).replace(/[.\s]+$/, "") + ". " + d.words[a.path];
+          $("step-say").textContent = at + " of " + of + ". " + (q.english || q.text) + " The AI said: " + said(a.said).replace(/[.\s]+$/, "") + ". " + what(d, a);
         },
         onClose: function () { $("next").focus({ preventScroll: true }); },
         onLost: function () { $("stage-bar").hidden = true; $("stage-note").hidden = false; }

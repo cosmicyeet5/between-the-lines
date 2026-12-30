@@ -172,3 +172,11 @@ main .limits li+li{margin-top:0}
 @media (max-width:760px){.switch{width:100%}.switch label{padding:0 8px;font-size:15px}}
 @media (max-width:380px){.labels p,.labels b{font-size:12px}}
 @media (min-width:761px){.labels p{background:var(--baize);border-radius:4px;box-shadow:0 0 0 3px var(--baize)}}
+
+/* The switch also works without JavaScript: only the chosen key shows, and the two never overlap. */
+.field:has([value=without]:checked) #key-with,.field:has([value=with]:checked) #key-without{opacity:0;visibility:hidden}
+.skip-list{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.skip-list:focus{position:static;clip-path:none;width:auto;height:auto;display:inline-block;margin-top:10px;padding:8px 0;font-weight:600}
+.flags a{display:inline-block;min-height:24px;padding:2px 0}
+.findings:focus{outline:none}
+.rates.caught .bar{background:var(--good)}
