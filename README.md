@@ -273,7 +273,8 @@ behind the right number ("1,017 hospitals" for "1,017 families"), two real names
 after a "not", and "not mentioned, but it is Rs 50,000" when that figure is elsewhere in the document. When a model says "not there", the desk searches
 only sentences with a number in them, unless the question asks for a person or a yes or no.
 
-**Fair answers it stops:** a plain "No" to a yes or no question is usually held back, as before. New with these checks:
+**Fair answers it stops:** a plain "No" to a yes or no question is usually held back, as before. So is a right
+answer whose quote runs over two sentences but misses the first word or two of the first one. New with these checks:
 "Rs 700 per month" is stopped when the sentence says "the annual statement shows a fee of Rs 700".
 
 ### A question we got wrong
