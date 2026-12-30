@@ -64,7 +64,7 @@ mark.stop{background:#f7cdc7;text-decoration:underline;text-decoration-color:var
 
 /* ---------------------------------------------------------------- the paper slip: answer, checks, verdict */
 .slip-area{padding:0 0 10px;position:relative;z-index:1}
-.slip{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.15fr) minmax(170px,.75fr);grid-template-rows:minmax(0,1fr) auto;gap:0 26px;height:238px;padding:16px 22px 0;background:var(--paper);color:var(--ink);border-radius:var(--r-paper);box-shadow:var(--shadow-baize);scroll-margin-top:12px}
+.slip{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.15fr) minmax(170px,.75fr);grid-template-rows:minmax(min-content,1fr) auto;gap:10px 26px;min-height:238px;padding:16px 22px 0;background:var(--paper);color:var(--ink);border-radius:var(--r-paper);box-shadow:var(--shadow-baize);scroll-margin-top:12px}
 .slip :focus-visible{outline-color:var(--accent)}
 .said{min-width:0}
 .slip .asked{display:none}
@@ -175,8 +175,8 @@ mark.stop{background:#f7cdc7;text-decoration:underline;text-decoration-color:var
 @media (min-width:900px) and (max-width:1180px){
   .tools{gap:0;font-size:15px}.tools button{padding-inline:8px;white-space:nowrap;font-size:15px}.tools .tip{min-width:0;white-space:nowrap}
   .desk{grid-template-columns:minmax(340px,38fr) minmax(0,62fr);gap:0 20px}.pickers{grid-template-columns:1fr 1fr}.pickers .wide{grid-column:1/-1}
-  .slip{grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:330px}.slip .verdict{grid-column:1/-1;flex-direction:row;align-items:center;gap:16px;padding:6px 0 12px}.verdict .why{margin-top:0}
-  .slip{grid-template-rows:minmax(0,1fr) auto auto}#mistake span,#share{font-size:14.5px}
+  .slip{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:330px}.slip .verdict{grid-column:1/-1;flex-direction:row;align-items:center;gap:16px;padding:6px 0 12px}.verdict .why{margin-top:0}
+  .slip{grid-template-rows:minmax(min-content,1fr) auto auto}#mistake span,#share{font-size:14.5px}
 }
 @media (min-width:900px) and (max-height:760px){
   .side{padding-top:16px}.desk h1{font-size:28px}.sub{font-size:15.5px;margin-top:6px}.bar{margin-top:10px}.pickers,.qsheet{margin-top:10px}
