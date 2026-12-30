@@ -132,6 +132,7 @@ html{scroll-padding-top:24px}
 .ways .go:active{transform:scale(.98)}
 @media (hover:hover) and (pointer:fine){.ways .go:hover{background:var(--accent-deep)}}
 
+@media (max-width:480px){#where{white-space:nowrap;font-size:15px}.stepper{gap:8px}.stepper button{min-width:92px;padding-inline:12px;white-space:nowrap}}
 @media (max-width:640px){
   .walk{padding-top:32px}
   .st{padding-left:0;padding-top:52px}.st::before{top:0}.st::after{top:19px;left:50px;right:0;bottom:auto;border-left:0;border-top:2px solid var(--baize-line);display:block!important}

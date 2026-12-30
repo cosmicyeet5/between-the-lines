@@ -2,7 +2,7 @@
 main section{margin-top:0}
 .icon{width:20px;height:20px}
 [data-icon]{display:flex}
-@media (pointer:coarse){.desk .pickers select{font-size:16px}}
+@media (pointer:coarse){.desk .pickers select{font-size:16px}#keys{display:none}}
 
 /* ---------------------------------------------------------------- the desk: questions on the left, the document and the answer on the right */
 .desk{--top:64px;display:grid;grid-template-columns:minmax(380px,36fr) minmax(0,64fr);gap:0 28px;align-items:start;padding:0 var(--in-r) 0 var(--in-l);overflow-x:clip}
