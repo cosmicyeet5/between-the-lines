@@ -356,7 +356,7 @@ final class HowPage {
         }
         return h.append("<h3>Wrong answers that can get through</h3><p>We tried to fool our own checker and fixed what we could. These can still get through:</p>"
                 + "<ul><li><b>The right number with the wrong meaning.</b> \u201cAt most 14\u201d for \u201cat least 14\u201d, \u201cafter 12 days\u201d for \u201cwithin 12 days\u201d, "
-                + "or \u201c15 people\u201d for \u201c15%\u201d.</li>"
+                + "or \u201c1,017 hospitals\u201d for \u201c1,017 families\u201d.</li>"
                 + "<li><b>Swapped roles.</b> It does not notice who pays whom.</li>"
                 + "<li><b>A quote cut short.</b> If the quote starts just after a \u201cnot\u201d or \u201cno\u201d, the checker does not see that the word is missing.</li>"
                 + "<li><b>False words around a right number.</b> \u201cRs 50,000, which the landlord never returns\u201d can pass.</li>"

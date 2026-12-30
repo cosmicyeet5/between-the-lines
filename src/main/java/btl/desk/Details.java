@@ -70,10 +70,13 @@ final class Details {
         boolean less;           // "fell", "कमी"
         boolean not;
 
-        /** Numbers that have to be right. A bare "three" may be plain text, and "ek" is also "a". */
+        /** Numbers that have to be right. A bare "three" or "two people" may be plain text, and "ek" is also "a". */
         List<Num> required() {
             List<Num> out = new ArrayList<>();
-            for (Num n : nums) if (n.text != null || n.measure != null || n.scaled) out.add(n);
+            for (Num n : nums) {
+                boolean unit = n.measure != null && !n.measure.startsWith("COUNT:");
+                if (n.text != null || unit || n.scaled) out.add(n);
+            }
             List<Num> sure = new ArrayList<>();
             for (Num n : out) if (n.text != null || n.value != 1) sure.add(n);
             return sure.isEmpty() ? out : sure;

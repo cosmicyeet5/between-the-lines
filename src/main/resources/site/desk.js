@@ -98,7 +98,7 @@
     isDigits: function (i) { return !!this.tokens[i] && this.tokens[i].type === "n"; },
     is: function (words, i) { var t = this.tokens[i]; return !!t && t.type !== "x" && words.has(t.text); },
     required: function () {
-      var out = this.nums.filter(function (n) { return n.text !== null || n.measure || n.scaled; });
+      var out = this.nums.filter(function (n) { return n.text !== null || n.measure && !n.measure.startsWith("COUNT:") || n.scaled; });
       var sure = out.filter(function (n) { return n.text !== null || n.value !== 1; });
       return sure.length ? sure : out;
     },
