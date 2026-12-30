@@ -321,7 +321,7 @@ export function createWalk(host, data, { calm, onPick, onLost }) {
   const views = PLACES.map(p => ({ x: p.x, y: 0.3, z: p.z + 0.12, w: p.w, h: p.h, pitch: 0.98, turn: p.x < 0 ? -0.1 : 0.1 }));
   const now = Object.assign({ sew: 0, dragX: 0, dragY: 0 }, ALL), want = Object.assign({}, now);
   const isOpen = [0, 0, 0, 0, 0], wantOpen = [0, 0, 0, 0, 0];
-  let step = -1, raf = 0, last = 0, visible = true, dead = false, width = 1, height = 1;
+  let step = -1, raf = 0, last = 0, slow = 0, visible = true, dead = false, width = 1, height = 1;
 
   function pose() {
     open.forEach((f, i) => f(isOpen[i]));
@@ -350,7 +350,12 @@ export function createWalk(host, data, { calm, onPick, onLost }) {
   function frame(t) {
     raf = 0;
     if (dead || !visible) return;
-    const dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016;
+    const dt = last ? Math.min(0.09, (t - last) / 1000) : 0.016;
+    // A weak graphics chip gets a plainer picture instead of a jerky one.
+    if (last && slow >= 0) {
+      slow = t - last > 45 ? slow + 1 : Math.max(0, slow - 0.5);
+      if (slow > 5) { slow = -1; lamp.shadow.radius = 2; lamp.shadow.mapSize.set(1024, 1024); if (lamp.shadow.map) { lamp.shadow.map.dispose(); lamp.shadow.map = null; } resize(); }
+    }
     last = t;
     const busy = move(dt);
     pose();
@@ -409,7 +414,7 @@ export function createWalk(host, data, { calm, onPick, onLost }) {
 
   function resize() {
     width = Math.max(1, host.clientWidth); height = Math.max(1, host.clientHeight);
-    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    renderer.setPixelRatio(Math.min(slow < 0 ? 1 : 2, window.devicePixelRatio || 1));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();

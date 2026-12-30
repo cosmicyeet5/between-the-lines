@@ -42,7 +42,7 @@ html{scroll-padding-top:24px}
 .stepper{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .stepper button{min-width:112px;border-color:transparent;color:var(--ink)}
 .stepper button.main{color:#fff;border-color:transparent}
-.stepper button:disabled{background:transparent;border-color:var(--baize-line);color:var(--on-baize-soft);cursor:default;transform:none}
+.stepper button[aria-disabled=true]{background:transparent;border-color:var(--baize-line);color:var(--on-baize-soft);cursor:default;transform:none}
 #where{font-size:15.5px;font-weight:600;font-variant-numeric:tabular-nums;text-align:center}
 @media (min-width:981px){
   .has3d .walk{padding-bottom:0}
@@ -154,7 +154,7 @@ html{scroll-padding-top:24px}
   .walk,.read{padding:0!important}
   .has3d .intro,.has3d .st,.has3d .st:last-child{min-height:0!important}
   .walk .lead,.st>p{color:var(--soft)}.st>p strong{color:var(--ink)}
-  .st,.has3d .st{padding:0 0 14pt 44px;break-inside:avoid}
+  .st,.has3d .st{padding:0 0 14pt 52px;break-inside:avoid}
   .st::before{background:#fff!important;border-color:var(--ink)!important;color:var(--ink)!important}
   .slip,.three{box-shadow:none;border:1px solid var(--line)}
   .has3d .flow,.flow{margin-top:18pt}

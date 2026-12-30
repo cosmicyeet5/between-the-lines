@@ -15,8 +15,9 @@
     current = i;
     if (i >= 0) steps[i].setAttribute("aria-current", "step");
     $("where").textContent = i < 0 ? "The whole desk" : "Step " + (i + 1) + " of " + steps.length;
-    $("prev").disabled = i < 0;
-    $("next").disabled = i === steps.length - 1;
+    // Not "disabled": that would drop the keyboard focus, and the arrow keys with it.
+    $("prev").setAttribute("aria-disabled", String(i < 0));
+    $("next").setAttribute("aria-disabled", String(i === steps.length - 1));
     $("next").textContent = i < 0 ? "First step" : "Next step";
     if (desk) desk.go(i);
   }
@@ -35,7 +36,7 @@
   function read() {
     if (Date.now() < locked) return;
     if (!wide() && stage.getBoundingClientRect().top > 60) { show(-1); return; }     // the desk has not reached the top yet
-    var line = wide() ? window.innerHeight * 0.5 : stage.getBoundingClientRect().bottom + 90, at = -1;
+    var line = wide() ? window.innerHeight * 0.5 : stage.getBoundingClientRect().bottom + 150, at = -1;
     for (var i = 0; i < steps.length; i++) if (steps[i].getBoundingClientRect().top <= line) at = i;
     show(at);
   }
@@ -65,11 +66,9 @@
         e.preventDefault();
         goTo(to, true);
       });
-      var due = false;
-      function later() { if (!due) { due = true; requestAnimationFrame(function () { due = false; read(); }); } }
-      window.addEventListener("scroll", later, { passive: true });
-      window.addEventListener("resize", later, { passive: true });
-      document.addEventListener("scrollend", function () { locked = 0; later(); });
+      window.addEventListener("scroll", read, { passive: true });
+      window.addEventListener("resize", read, { passive: true });
+      document.addEventListener("scrollend", function () { locked = 0; read(); });
       current = -2; show(-1); read();
     }, function () { /* no 3D: the list is the page */ });
   }
@@ -117,7 +116,9 @@
     } while (took < 120);
     return { ms: took / rounds, checks: checks };
   }
+  var started = false;
   function stopwatch() {
+    started = true;
     var rows = Array.prototype.slice.call(table.querySelectorAll("tr[data-doc]")), total = 0;
     again.disabled = true;
     again.textContent = "Timing";
@@ -146,9 +147,10 @@
     again.addEventListener("click", stopwatch);
     if (!("IntersectionObserver" in window)) { again.hidden = false; return; }
     var once = new IntersectionObserver(function (list) {
-      if (list.some(function (e) { return e.isIntersecting; })) { once.disconnect(); stopwatch(); }
+      if (list.some(function (e) { return e.isIntersecting; })) { once.disconnect(); if (!started) stopwatch(); }
     }, { rootMargin: "200px" });
     once.observe(table);
+    setTimeout(function () { if (!started) stopwatch(); }, 6000);      // so a printed copy has the figures too
   }
 
   // ---------------------------------------------------------------- copy buttons
