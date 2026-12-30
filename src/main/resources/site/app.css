@@ -92,7 +92,7 @@ mark.stop{background:#f7cdc7;text-decoration:underline;text-decoration-color:var
 .slip .final{color:var(--accent);font-weight:700}
 .ok{display:inline-flex;align-items:center;gap:4px;margin-left:10px;color:var(--good);font-weight:650;vertical-align:bottom}.ok .icon{width:18px;height:18px;stroke-width:2.500}
 /* the one moment: the stamp comes down when the checks are done */
-.slip .stamp{visibility:hidden;opacity:0;transform:rotate(-3deg) scale(1.35)}
+.slip .stamp{white-space:nowrap;visibility:hidden;opacity:0;transform:rotate(-3deg) scale(1.35)}
 .slip .verdict .why,.slip .end>*{visibility:hidden;opacity:0}.slip .end{color:transparent}
 .slip.done .stamp{visibility:visible;opacity:1;transform:rotate(-3deg);transition:opacity 90ms linear,transform 240ms var(--ease)}
 .slip.done .verdict .why,.slip.done .end>*{visibility:visible;opacity:1;transition:opacity 220ms 90ms ease-out}.slip.done .end{color:inherit;transition:color 220ms 90ms ease-out}
