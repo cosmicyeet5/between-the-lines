@@ -42,8 +42,8 @@
     c2open: "Does that sentence use the question\u2019s words?",
     r_open_QUOTE_OFF_TOPIC: "The quote is real, but it shares few words with the question.", r_open_BETTER_SENTENCE: "Another sentence shares more words with the question.",
     hint: "Our checker compares words, so try asking with the document\u2019s own words.",
-    unsure: "Can\u2019t tell", unsureEnd: "We can\u2019t tell. Check this yourself. The AI first gave the answer above, then said the document doesn\u2019t have it.",
-    unsureHead: "We can\u2019t tell. Check this yourself.", firstSaid: "It first said:", differ: "These two answers differ, so check the document yourself.", thenSaid: "Then it said the document doesn\u2019t have the answer.",
+    unsure: "Can\u2019t tell", unsureEnd: "We can\u2019t tell. Check this yourself. Our checker stopped the answer above, then the AI said the document doesn\u2019t have it.",
+    unsureHead: "We can\u2019t tell. Check this yourself.", firstSaid: "It first said:", differ: "These two answers differ, so check the document yourself.", thenSaid: "Our checker stopped that. Then the AI said the document doesn\u2019t have the answer.",
     unsureSecond: "We can\u2019t confirm that. The sentence it quoted the first time is really in the document.", markUnsure: "The sentence the AI quoted first is marked in yellow.",
     said: "What the AI said", question: "The question", found: "What our checker found",
     second: "The second try", secondHow: "We asked the AI again, and gave it only the parts of the document that match best.",
@@ -117,8 +117,8 @@
     c2open: "क्या उस वाक्य में सवाल के शब्द हैं?",
     r_open_QUOTE_OFF_TOPIC: "वाक्य असली है, पर उसमें सवाल के शब्द कम हैं।", r_open_BETTER_SENTENCE: "दूसरे वाक्य में सवाल के शब्द ज़्यादा हैं।",
     hint: "हमारा चेकर शब्द मिलाता है, इसलिए दस्तावेज़ के ही शब्दों में पूछकर देखिए।",
-    unsure: "पक्का नहीं", unsureEnd: "हम पक्का नहीं कह सकते। खुद देख लीजिए। AI ने पहले ऊपर वाला जवाब दिया, फिर कहा कि यह दस्तावेज़ में नहीं है।",
-    unsureHead: "हम पक्का नहीं कह सकते। खुद देख लीजिए।", firstSaid: "पहले उसने कहा:", differ: "दोनों जवाब अलग हैं, इसलिए दस्तावेज़ खुद देख लीजिए।", thenSaid: "फिर उसने कहा कि जवाब दस्तावेज़ में नहीं है।",
+    unsure: "पक्का नहीं", unsureEnd: "हम पक्का नहीं कह सकते। खुद देख लीजिए। हमारे चेकर ने ऊपर वाला जवाब रोका, फिर AI ने कहा कि यह दस्तावेज़ में नहीं है।",
+    unsureHead: "हम पक्का नहीं कह सकते। खुद देख लीजिए।", firstSaid: "पहले उसने कहा:", differ: "दोनों जवाब अलग हैं, इसलिए दस्तावेज़ खुद देख लीजिए।", thenSaid: "हमारे चेकर ने उसे रोका। फिर AI ने कहा कि जवाब दस्तावेज़ में नहीं है।",
     unsureSecond: "हम इसकी पुष्टि नहीं कर सकते। पहली बार बताया गया वाक्य सच में दस्तावेज़ में है।", markUnsure: "AI ने पहले जो वाक्य बताया था, वह पीले रंग में है।",
     said: "AI ने क्या कहा", question: "सवाल", found: "हमारे चेकर को क्या मिला",
     second: "दूसरी कोशिश", secondHow: "हमने AI से फिर पूछा, और दस्तावेज़ के सिर्फ़ सबसे मिलते-जुलते हिस्से दिए।",
@@ -247,9 +247,15 @@
   /** The first answer was stopped, but its quote is word for word in the document. */
   var QUOTE_FOUND = ["QUOTE_OFF_TOPIC", "BETTER_SENTENCE", "ANSWER_NOT_IN_QUOTE", "NUMBER_OR_UNIT_DIFFERS"];
   function realQuote(x, r) { return QUOTE_FOUND.indexOf(r.reason) >= 0 && !!(x.answer.quote || "").trim() && deskFor(x.text).quoteAgrees(x.answer.quote); }
-  function bare(a) { return String(a).toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim(); }
+  function bare(a) { return String(a).toLowerCase().replace(/(\p{N}),(?=\p{N})/gu, "$1").replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim(); }
   /** The same answer, or one of them inside the other ("21 days" and "within 21 days of leaving"). */
-  function sameAnswer(a, b) { a = " " + bare(a) + " "; b = " " + bare(b) + " "; return a.indexOf(b) >= 0 || b.indexOf(a) >= 0; }
+  function sameAnswer(a, b) {
+    function figures(s) { return (String(s).replace(/(\p{N}),(?=\p{N})/gu, "$1").match(/\p{N}+(?:[.:]\p{N}+)*/gu) || []).sort().join(" "); }
+    function denies(s) { return /(^| )(no|not|t|never|cannot|without|nahi|nahin|नहीं|बिना)( |$)/.test(bare(s)); }
+    if (figures(a) !== figures(b) || denies(a) !== denies(b)) return false;
+    a = " " + bare(a) + " "; b = " " + bare(b) + " ";
+    return a.indexOf(b) >= 0 || b.indexOf(a) >= 0;
+  }
   /**
    * What the reader ends up with: the first answer, the second one, or nothing.
    * x.open: a live answer or the reader's own document. The checker compares words, so there it can stop a right answer that
