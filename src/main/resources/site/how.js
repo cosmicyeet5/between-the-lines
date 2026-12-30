@@ -35,7 +35,8 @@
   /** The step on the reading line: just above the middle, or just under the desk on a phone. */
   function read() {
     if (Date.now() < locked) return;
-    if (!wide() && stage.getBoundingClientRect().top > 60) { show(-1); return; }     // the desk has not reached the top yet
+    // Before any scrolling, or while the desk on a phone has not reached the top yet: the whole desk.
+    if (wide() ? window.scrollY < 24 : stage.getBoundingClientRect().top > 60) { show(-1); return; }
     var line = wide() ? window.innerHeight * 0.5 : stage.getBoundingClientRect().bottom + 150, at = -1;
     for (var i = 0; i < steps.length; i++) if (steps[i].getBoundingClientRect().top <= line) at = i;
     show(at);

@@ -112,7 +112,7 @@ final class HowPage {
         if (ex != null) {
             h.append("<div class=\"stage\" id=\"stage\" hidden><div class=\"desk3d\" id=\"desk3d\" aria-hidden=\"true\"></div>"
                     + "<div class=\"stepper\" id=\"stepper\" role=\"group\" aria-label=\"Move through the steps\">"
-                    + "<button type=\"button\" id=\"prev\">Back</button><span id=\"where\" role=\"status\">The whole desk</span>"
+                    + "<button type=\"button\" id=\"prev\" aria-disabled=\"true\">Back</button><span id=\"where\" role=\"status\">The whole desk</span>"
                     + "<button type=\"button\" id=\"next\" class=\"main\">Next step</button></div></div>"
                     + "<script type=\"application/json\" id=\"walk\">").append(new Gson().toJson(scene())).append("</script>");
         }
