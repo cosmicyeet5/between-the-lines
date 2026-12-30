@@ -42,7 +42,8 @@
     c2open: "Does that sentence use the question\u2019s words?",
     r_open_QUOTE_OFF_TOPIC: "The quote is real, but it shares few words with the question.", r_open_BETTER_SENTENCE: "Another sentence shares more words with the question.",
     hint: "Our checker compares words, so try asking with the document\u2019s own words.",
-    unsure: "Can\u2019t tell", unsureEnd: "We can\u2019t tell. Check this yourself. Our checker stopped the answer above, then the AI said the document doesn\u2019t have it.",
+    unsure: "Can\u2019t tell", unsureTwo: "We can\u2019t tell. Check this yourself. Our checker stopped the answer above. When we asked again, the AI said: {x}.", thenSaidTwo: "Our checker stopped that. When we asked again, the AI gave a different answer:", unsureEither: "This passed our checks, but it is not what the AI said first. So we can\u2019t confirm either answer.",
+    unsureEnd: "We can\u2019t tell. Check this yourself. Our checker stopped the answer above, then the AI said the document doesn\u2019t have it.",
     unsureHead: "We can\u2019t tell. Check this yourself.", firstSaid: "It first said:", differ: "These two answers differ, so check the document yourself.", thenSaid: "Our checker stopped that. Then the AI said the document doesn\u2019t have the answer.",
     unsureSecond: "We can\u2019t confirm that. The sentence it quoted the first time is really in the document.", markUnsure: "The sentence the AI quoted first is marked in yellow.",
     said: "What the AI said", question: "The question", found: "What our checker found",
@@ -117,7 +118,8 @@
     c2open: "क्या उस वाक्य में सवाल के शब्द हैं?",
     r_open_QUOTE_OFF_TOPIC: "वाक्य असली है, पर उसमें सवाल के शब्द कम हैं।", r_open_BETTER_SENTENCE: "दूसरे वाक्य में सवाल के शब्द ज़्यादा हैं।",
     hint: "हमारा चेकर शब्द मिलाता है, इसलिए दस्तावेज़ के ही शब्दों में पूछकर देखिए।",
-    unsure: "पक्का नहीं", unsureEnd: "हम पक्का नहीं कह सकते। खुद देख लीजिए। हमारे चेकर ने ऊपर वाला जवाब रोका, फिर AI ने कहा कि यह दस्तावेज़ में नहीं है।",
+    unsure: "पक्का नहीं", unsureTwo: "हम पक्का नहीं कह सकते। खुद देख लीजिए। हमारे चेकर ने ऊपर वाला जवाब रोका। दोबारा पूछने पर AI ने कहा: {x}।", thenSaidTwo: "हमारे चेकर ने उसे रोका। दोबारा पूछने पर AI ने अलग जवाब दिया:", unsureEither: "यह जवाब हमारी जाँच में पास हुआ, पर AI ने पहले कुछ और कहा था। इसलिए हम किसी भी जवाब की पुष्टि नहीं कर सकते।",
+    unsureEnd: "हम पक्का नहीं कह सकते। खुद देख लीजिए। हमारे चेकर ने ऊपर वाला जवाब रोका, फिर AI ने कहा कि यह दस्तावेज़ में नहीं है।",
     unsureHead: "हम पक्का नहीं कह सकते। खुद देख लीजिए।", firstSaid: "पहले उसने कहा:", differ: "दोनों जवाब अलग हैं, इसलिए दस्तावेज़ खुद देख लीजिए।", thenSaid: "हमारे चेकर ने उसे रोका। फिर AI ने कहा कि जवाब दस्तावेज़ में नहीं है।",
     unsureSecond: "हम इसकी पुष्टि नहीं कर सकते। पहली बार बताया गया वाक्य सच में दस्तावेज़ में है।", markUnsure: "AI ने पहले जो वाक्य बताया था, वह पीले रंग में है।",
     said: "AI ने क्या कहा", question: "सवाल", found: "हमारे चेकर को क्या मिला",
@@ -259,15 +261,16 @@
   /**
    * What the reader ends up with: the first answer, the second one, or nothing.
    * x.open: a live answer or the reader's own document. The checker compares words, so there it can stop a right answer that
-   * was asked in other words. If the AI then says "not found", neither reply can be trusted: "unsure".
+   * was asked in other words. If the AI then says "not found", or gives another answer (rival), neither reply can be trusted: "unsure".
    * Saved test answers never take that path: the published results count them the way the tests did.
    */
   function judge(x) {
     var first = check(x.text, x.question, x.answer), second = !first.ok && x.again ? check(x.text, x.question, x.again) : null;
     var real = !!x.open && !!second && realQuote(x, first);
-    if (real && (second.reason === "PASSED_NOT_FOUND" || second.reason === "MISSED_SENTENCE")) {
+    var rival = real && second.ok && FAILS_AT[first.reason] === 2 && second.reason !== "PASSED_NOT_FOUND" && !sameAnswer(x.answer.answer, x.again.answer);
+    if (real && (rival || second.reason === "PASSED_NOT_FOUND" || second.reason === "MISSED_SENTENCE")) {
       var q = x.answer.quote.trim();
-      return { first: first, second: second, final: null, kind: "unsure", quoted: x.text.indexOf(q) >= 0 ? q : first.reason === "BETTER_SENTENCE" ? null : first.sentence };
+      return { first: first, second: second, final: null, kind: "unsure", rival: rival, quoted: x.text.indexOf(q) >= 0 ? q : first.reason === "BETTER_SENTENCE" ? null : first.sentence };
     }
     return { first: first, second: second, final: first.ok ? x.answer : second && second.ok ? x.again : null,
       before: real && second.ok && !sameAnswer(x.answer.answer, x.again.answer) ? x.answer : null,
@@ -283,7 +286,7 @@
   /** One sentence or two for an answer that was not confirmed. */
   function heldBack(x, j) {
     var hint = x.open && FAILS_AT[j.first.reason] === 2 ? t("hint") : "";
-    return (j.kind === "unsure" ? [t("unsureEnd"), hint] : j.second ? [secondTry(x, j), t("seeStop"), hint] : [t("seeStop"), secondTry(x, j), hint]).filter(Boolean).join(" ");
+    return (j.kind === "unsure" ? [j.rival ? t("unsureTwo", { x: nice(x.again.answer).replace(/[.\s]+$/, "") }) : t("unsureEnd"), hint] : j.second ? [secondTry(x, j), t("seeStop"), hint] : [t("seeStop"), secondTry(x, j), hint]).filter(Boolean).join(" ");
   }
   /** An answer that says "it is not there", in any words, needs no quote. */
   function owesProof(r) { return r.reason !== "PASSED_NOT_FOUND" && r.reason !== "MISSED_SENTENCE" && r.reason !== "NO_ANSWER"; }
@@ -441,12 +444,12 @@
     if (j.second) {
       var b = row(t("second"));
       add(b, el("p", "small", t("secondHow")), said(x.again, j.second));
-      if (j.kind === "unsure" && j.second.ok) add(b, el("p", "why", t("unsureSecond"))); else checked(b, j.second);
+      if (j.kind === "unsure" && j.second.ok) add(b, el("p", "why", t(j.rival ? "unsureEither" : "unsureSecond"))); else checked(b, j.second);
     } else if (!j.final && secondTry(x, j)) add(row(t("second")), el("p", "", secondTry(x, j)));
     b = row(t("see"), "final " + (j.final ? "pass" : j.kind));
     if (j.final) add(b, say("p", "answer", nice(j.final.answer), isNotFound(j.final.answer) ? null : x.lang), el("p", "", reason(j.second || j.first, x)));
     else if (j.kind === "unsure") {
-      add(b, el("p", "strong", t("unsureHead")), el("p", "small", t("firstSaid")), said(x.answer, j.first), el("p", "", t("thenSaid")));
+      add(b, el("p", "strong", t("unsureHead")), el("p", "small", t("firstSaid")), said(x.answer, j.first), el("p", "", t(j.rival ? "thenSaidTwo" : "thenSaid")), j.rival ? said(x.again, j.second) : null);
       if (FAILS_AT[j.first.reason] === 2) add(b, el("p", "", t("hint")));
     } else add(b, el("p", "", t("stopped") + (ui === "hi" ? "\u0964 " : ". ") + heldBack(x, { kind: "stop", first: j.first, second: j.second })));
     if (j.before) add(b, el("p", "small", t("firstSaid")), said(j.before, j.first), el("p", "strong", t("differ")));
