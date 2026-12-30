@@ -217,21 +217,33 @@ final class ResultsParts {
             h.append("<li><b>Small open models only.</b> They are compressed to run on an ordinary computer. We have not tested a cloud model such as "
                     + "ChatGPT, Gemini or Claude, and bigger models may do better.</li>");
         }
-        h.append("<li><b>No fluent reader has checked the translations.</b> Claude, an AI, wrote the Hindi and Hinglish text. Code checked it, but a person still needs to.</li>");
+        h.append("<li><b>No fluent reader has checked the translations.</b> Claude, an AI, wrote the Hindi and Hinglish documents and the Hindi on this site. Code checked the documents, but a person still needs to read all of it.</li>");
         if (!notRun.isEmpty()) {
             h.append("<li><b>").append(String.join(" and ", notRun)).append(notRun.size() == 1 ? " has" : " have")
                     .append(" not been run.</b> The project has a place for them, but no translations and no results yet.</li>");
         }
         h.append("<li><b>The checker matches key words.</b> Our questions use the same key words as the documents. With looser wording it will stop more good answers.</li>")
-                .append("<li><b>It was tuned on English.</b> We set its limits on English documents and one AI\u2019s English answers. We added one rule later, "
-                        + "after reading the Hindi replies. Nothing else was changed for Hindi, Hinglish or the other AIs.</li>")
-                .append("<li><b>The documents are ours.</b> We wrote the leases and reports, so real ones may be harder. Each AI got its 8 questions about a document in one go, once.</li>");
+                .append("<li><b>It was tuned on English.</b> We set its limits on English documents and one AI\u2019s English answers, and added one rule after reading the Hindi replies.</li>")
+                .append("<li><b>These results don\u2019t test the newest rules.</b> On 30 December 2026 we fooled our own checker, so we added rules for units, decimals, "
+                        + "currency, periods, names and a dropped \u201cnot\u201d. They changed none of the ").append(num(verdicts(d)))
+                .append(" saved verdicts, so our numbers stayed the same. We can\u2019t yet say that the new rules catch real AI mistakes.</li>")
+                .append("<li><b>The documents are made up.</b> Our program built the leases and reports from templates, so real ones may be harder. Each AI got its 8 questions about a document in one go, once.</li>");
         if (unfair > 0) {
             h.append("<li><b>One question was not fair.</b> It asks how long a study keeps its data, and another line in that document points to a different "
                     + "answer. We still count it, and it accounts for ").append(unfair).append(" of the ").append(num(d.desk(r -> true).wrongBefore()))
                     .append(" wrong answers.</li>");
         }
         return h.append("</ul></section>").toString();
+    }
+
+    /** Every verdict that was saved: one for each first answer, and one for each second answer. */
+    private static int verdicts(SiteData d) {
+        int n = 0;
+        for (btl.desk.DeskRow r : d.desk) {
+            if (r.injected()) continue;
+            for (btl.desk.DeskRow.Item i : r.items()) n += (i.firstReason() == null ? 0 : 1) + (i.secondReason() == null ? 0 : 1);
+        }
+        return n;
     }
 
     /** The answers are repeats of far fewer questions. Says how many, so nobody reads them as separate tests. */

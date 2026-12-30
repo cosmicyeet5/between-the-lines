@@ -139,7 +139,7 @@ public final class WebUi {
             if (ex.getRequestMethod().equals("POST")) {
                 byte[] raw = ex.getRequestBody().readNBytes((int) MAX_BODY + 1);
                 if (raw.length > MAX_BODY) {
-                    send(ex, 413, "application/json", "{\"error\":\"This document is too long. Try up to about 100 pages.\"}");
+                    send(ex, 413, "application/json", "{\"error\":\"This document is too long. Try up to about 80 pages.\"}");
                     return;
                 }
                 String body = new String(raw, StandardCharsets.UTF_8);

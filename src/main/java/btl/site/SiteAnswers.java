@@ -26,10 +26,10 @@ final class SiteAnswers {
         MISSED("missed", "The checker missed this mistake, so the wrong answer was shown."),
         FIXED("fixed", "The checker stopped it. The AI was asked again and got it right."),
         WRONG_AGAIN("wrongAgain", "The checker stopped it. The AI was asked again, was wrong again, and that answer was shown."),
-        HELD_WRONG("heldWrong", "The checker stopped it, and stopped the second try too. The reader is told to check the document."),
+        HELD_WRONG("heldWrong", "The checker stopped it, and the second try did not help. The reader is told to check the document."),
         RIGHT_AGAIN("rightAgain", "The checker stopped a right answer by mistake. The second try was right too, and was shown."),
         TURNED_WRONG("turnedWrong", "The checker stopped a right answer by mistake. The second try was wrong, and was shown."),
-        HELD_RIGHT("heldRight", "The checker stopped a right answer by mistake. The reader is told to check the document.");
+        HELD_RIGHT("heldRight", "The checker stopped a right answer by mistake, and the second try did not help. The reader is told to check the document.");
 
         final String code;
         final String words;

@@ -180,7 +180,7 @@ final class SitePages {
             <div class="ask"><button type="button" id="own-again" data-t="lookAgain">Look for an AI again</button><span id="own-looked" class="tip" role="status"></span></div></div>
 
             <details id="own-paste" open><summary data-t="anyChat">Use any AI chat</summary>
-            <p class="tip" data-t="pasteHow">Works with ChatGPT, Gemini, Claude or any other AI chat.</p>
+            <p class="tip" data-t="pasteHow">Paste it into ChatGPT, Gemini, Claude or any other AI chat. We have not tested these chats.</p>
             <div class="ask"><button type="button" id="copy"><span data-icon="copy"></span><span data-t="copyPrompt">Copy the prompt</span></button><span id="copied" class="tip" role="status"></span></div>
             <div class="head"><label for="own-reply" data-t="ownReply">Paste the AI\u2019s reply here</label>
             <button type="button" id="own-practice" class="quiet" hidden data-t="practice">Use a practice reply</button></div>
@@ -289,7 +289,7 @@ final class SitePages {
         SiteAnswers a = new SiteAnswers(d);
         DeskStats s = d.desk(x -> true);
         Stats.Rate all = SiteData.wrong(clean);
-        String lead = "We asked " + models() + " about leases and reports we wrote ourselves, so we know every right answer. We got "
+        String lead = "We asked " + models() + " about leases and reports that our own program made up, so we know every right answer. We got "
                 + num(all.n()) + " answers. ";
         StringBuilder h = new StringBuilder();
         if (s.answers() == 0) {
@@ -429,12 +429,12 @@ final class SitePages {
 
         if (!d.desk.isEmpty()) {
             t = new Html.Table("The checker", "Tested on", List.of("Wrong without it", "Wrong with it",
-                    "Wrong answers caught", "Right answers stopped", "Stopped in the end"));
+                    "Wrong answers caught", "Right answers stopped", "Held back"));
             for (String m : d.models) deskRow(t, Html.model(m), d.desk(r -> r.model().equals(m)));
             for (String l : d.langs) deskRow(t, Html.lang(l), d.desk(r -> r.language().equals(l)));
             deskRow(t, "Everything", d.desk(r -> true));
             h.append(t.html("\u201cWrong with it\u201d is the share of the answers shown to the reader. The checker\u2019s limits were "
-                    + "set on Gemma 4 E2B\u2019s English answers. One rule was added later, after reading the Hindi replies."));
+                    + "set on Gemma 4 E2B\u2019s English answers. One rule was added after reading the Hindi replies. The rules added on 30 December 2026 changed none of these numbers."));
         }
 
         List<ResultRow> inj = d.injected();

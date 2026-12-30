@@ -87,12 +87,13 @@ final class HowPage {
                 ex == null ? "" : slip("The AI\u2019s answer", "<b class=\"ai\">" + esc(ex.item().firstAnswer()) + "</b>", "a")
                         + slip("Its proof", "<mark>" + esc(ex.item().firstQuote()) + "</mark>", "p"));
         step(h, "Our checker tests the proof", ex == null ? "Is the quote in the document? Does that sentence give this answer? "
-                        + "Is that sentence about the question?" : "Three checks, in this order. One failure stops the answer.",
+                        + "Is that sentence about the question?" : "Three questions about the proof. One \u201cno\u201d stops the answer.",
                 ex == null ? "" : "<ul class=\"three\"><li>" + YES + "<span>Is the quote in the document?</span><b>Yes</b></li><li>" + YES
                         + "<span>Does that sentence give this answer?</span><b>Yes</b></li><li>" + NO
                         + "<span>Is that sentence about the question?</span><b>No</b></li></ul><p class=\"why\">It has only "
                         + pct(ex.item().firstMatch()) + " of the question\u2019s key words, with rare words counting for more. We ask for "
-                        + pct(FactCheckDesk.MIN_MATCH) + ". <strong>Stopped.</strong></p>");
+                        + pct(FactCheckDesk.MIN_MATCH) + ". <strong>Stopped.</strong></p><p class=\"why\">Even when the words match, the details must agree too: numbers, units, "
+                        + "currency, dates, names and \u201cnot\u201d.</p>");
         StringBuilder p = new StringBuilder();
         if (ex != null) {
             p.append("<div class=\"slip\"><span class=\"cap\">What the AI reads this time</span>");
@@ -103,7 +104,8 @@ final class HowPage {
                 "It no longer sees the whole document, only the " + (passages.size() > 1 ? number(passages.size()) + " passages" : "passages")
                         + " that best match the question.", p.toString());
         step(h, "You see the answer, or a warning", s.answers() == 0 ? "If the second try fails too, you are told to check for yourself."
-                        : "The second reply goes through the same checks. If it fails too, you get a warning to check for yourself. That happened to "
+                        : "The second reply is checked too." + (ex == null ? "" : " This one says the answer is not there, so the checker searched the document for it.")
+                        + " If the second try fails or can\u2019t be read, the answer is held back and you get a warning to check for yourself. That happened to "
                         + num(s.held()) + " of " + num(s.answers()) + " answers in our tests.",
                 ex == null ? "" : slip("What you see", "<b>The document does not say.</b> <span class=\"holds\">" + YES + "Holds up</span>", "v")
                         + "<p class=\"why\">That is right. " + esc(SitePages.title(ex.row().docId())) + " has no such rule. The first answer had "
@@ -261,7 +263,9 @@ final class HowPage {
                 .append(", a fixed seed and thinking switched off, to keep replies as repeatable as we can.</li><li>Each call held one document and ")
                 .append(perDoc()).append(" questions. The live version asks one question at a time, so its answers can differ.</li></ul>")
                 .append("<h3>Where AI is used</h3><ul><li>To answer the question, and to answer again if the first try is stopped.</li>"
-                        + "<li>To translate our templates: Claude, an AI, wrote the Hindi and Hinglish text.</li>"
+                        + "<li>To translate: Claude, an AI, wrote the Hindi and Hinglish documents and the Hindi on this site.</li>"
+                        + "<li>To build the project: Claude, an AI coding assistant, helped write the code, the document templates and these pages. "
+                        + "The project\u2019s git history names it as an author.</li>"
                         + "<li>No AI checks the answers, marks them or chooses which facts to hide.</li></ul>")
                 .append("<h3>Built in, not in these results</h3><p>The live version has been run with Gemma 4 E2B in Ollama on one Windows "
                         + "laptop with a graphics card, but we have not scored those answers. The program can also call Gemini, Claude and any service that copies "
@@ -318,10 +322,10 @@ final class HowPage {
     private static final String TECH = """
             <section id="tech"><h2>Technology</h2><dl class="facts">
             <div><dt>Program</dt><dd>Java 17. One outside library, Gson, which reads and writes JSON. The local web server and all network calls use what comes with Java.</dd></div>
-            <div><dt>Pages</dt><dd>Plain HTML, CSS and JavaScript, with no framework. Fonts and code are served from the site itself, so a page asks no other website for anything.</dd></div>
-            <div><dt>3D desk</dt><dd>three.js, included with the site. Every page also works without it.</dd></div>
+            <div><dt>Pages</dt><dd>Plain HTML, CSS and JavaScript, with no framework. Fonts and code are served from the site itself, so a page asks no other website for anything. Try it and Break it need JavaScript. Results and this page can be read without it.</dd></div>
+            <div><dt>3D</dt><dd>three.js r171, under the MIT licence, included with the site. If a browser can\u2019t show 3D, every page still works, with flat paper or a plain list in its place.</dd></div>
             <div><dt>Running models</dt><dd>llama.cpp for the tests. The local version also finds models installed in Ollama.</dd></div>
-            <div><dt>Tests</dt><dd>JUnit. They cover the documents, the marker, the checker, the AI clients, this site and the local server.</dd></div>
+            <div><dt>Tests</dt><dd>JUnit tests cover the documents, the marker, the checker, the AI clients, this site and the local server. They include our own list of tricks to fool the checker. Small scripts run by hand check that the Java and browser checkers agree.</dd></div>
             </dl></section>
             """;
 
@@ -329,7 +333,8 @@ final class HowPage {
 
     private String safety() {
         return "<section id=\"safety\"><h2>Privacy and safety</h2>"
-                + "<h3>Your document</h3><ul><li>On this site, your text stays in your browser. The checker runs on the page itself.</li>"
+                + "<h3>Your document</h3><ul><li>On this site, your text stays in your browser, whether you paste it or open a .txt file. The checker runs on the page itself.</li>"
+                + "<li>If you copy our prompt into an AI chat, that chat gets your document too.</li>"
                 + "<li>In the local version, a model on your computer reads the document, and nothing goes over the internet.</li>"
                 + "<li>Gemini can be added to the local version. It is labelled \u201csends the document to Google\u201d, and it is not offered until you have set "
                 + "a key and changed a setting.</li></ul>"
@@ -349,12 +354,24 @@ final class HowPage {
                     .append(" wrong answers through. After the second try, ").append(num(s.shownWrong())).append(" of the ").append(num(s.shown()))
                     .append(" answers shown were wrong. A pass means \u201cwe found the proof\u201d. It does not promise that the answer is right.</p>");
         }
-        return h.append("<ul><li><b>Different words.</b> It matches key words. If your question uses other words than the document, it may stop a good answer.</li>"
-                + "<li><b>Mixed languages.</b> For the same reason, the question and the document must be in the same language.</li>"
+        return h.append("<h3>Wrong answers that can get through</h3><p>We tried to fool our own checker and fixed what we could. These can still get through:</p>"
+                + "<ul><li><b>The right number with the wrong meaning.</b> \u201cAt most 14\u201d for \u201cat least 14\u201d, \u201cafter 12 days\u201d for \u201cwithin 12 days\u201d, "
+                + "or \u201c15 people\u201d for \u201c15%\u201d.</li>"
+                + "<li><b>Swapped roles.</b> It does not notice who pays whom.</li>"
+                + "<li><b>A quote cut short.</b> If the quote starts just after a \u201cnot\u201d or \u201cno\u201d, the checker does not see that the word is missing.</li>"
+                + "<li><b>False words around a right number.</b> \u201cRs 50,000, which the landlord never returns\u201d can pass.</li>"
+                + "<li><b>Mixed-up names.</b> In Hindi, it can miss the first name of one person joined to the surname of another.</li>"
+                + "<li><b>\u201cNot mentioned, but it is Rs 50,000\u201d.</b> This can pass if that figure is somewhere else in the document.</li>"
+                + "<li><b>\u201cNot there\u201d, when it is.</b> The checker then searches for the question\u2019s key words, and only in sentences with a number, unless you asked "
+                + "about a person or asked a yes or no question.</li>"
+                + "<li><b>Wrong documents.</b> It can\u2019t tell that the document itself is out of date or untrue.</li></ul>"
+                + "<h3>Right answers it may stop</h3>"
+                + "<ul><li><b>A plain \u201cNo\u201d.</b> \u201cCan the tenant keep pets?\u201d \u201cNo.\u201d is usually stopped, even when it is right.</li>"
+                + "<li><b>Different words.</b> It matches key words, so a question in other words than the document\u2019s may fail.</li>"
+                + "<li><b>Mixed languages.</b> For the same reason, ask in the language of the document.</li>"
                 + "<li><b>Joined-up answers.</b> It looks for the answer in one sentence. An answer that needs two sentences or a sum may be stopped.</li>"
-                + "<li><b>Facts with no number.</b> When the AI says \u201cnot there\u201d, the checker looks again only in sentences with a number, unless you asked "
-                + "about a person. It can miss other facts.</li>"
-                + "<li><b>Wrong documents.</b> It cannot tell that the document itself is out of date or untrue.</li></ul>"
+                + "<li><b>A period that belongs to something else.</b> If the sentence says \u201cthe annual statement shows a fee of Rs 700\u201d, the answer \u201cRs 700 per month\u201d "
+                + "is stopped.</li></ul>"
                 + "<h3>When a person should check</h3><p>Whenever the page shows a warning, and before you sign, pay or decide anything because of an "
                 + "answer. The page shows the sentence behind each answer, so you know where to look.</p></section>").toString();
     }
@@ -384,7 +401,7 @@ final class HowPage {
         return h.append("<h3>What it would take to grow</h3><dl class=\"facts\">"
                 + "<div><dt>Longer documents</dt><dd>The model\u2019s reading limit is the barrier. The checker can already pick the best passages for the "
                 + "second try, so the next step is to send passages first. We have made ").append(longest()).append(" documents but not tested them.</dd></div>"
-                + "<div><dt>More languages</dt><dd>Each one needs a short list of small words, a translated prompt, and test documents that a fluent reader has "
+                + "<div><dt>More languages</dt><dd>Each one needs short word lists (small words, units, months, \u201cnot\u201d), a translated prompt, and test documents that a fluent reader has "
                 + "checked. Marathi and Gujarati are set up in the program but not translated or tested.</dd></div>"
                 + "<div><dt>Many users</dt><dd>This site is plain files, and the checker runs on each visitor\u2019s own device, so more visitors add no checking "
                 + "work for a server. A live AI for everyone would need a hosted model, a queue, and a clear rule on where documents go. Today the local "
@@ -400,7 +417,7 @@ final class HowPage {
             <section id="who"><h2>Who it is for</h2><p>Anyone who has to act on a long document that someone else wrote: a tenant about to sign a lease,
             a student or health worker reading a study, a family sorting out a policy. It works in English, Hindi
             and Hinglish, and it shows the sentence behind each answer, so they don\u2019t have to take the AI\u2019s word for it.</p>
-            <p>This is our reasoning. We have not yet studied it with real users.</p></section>
+            <p>This is our reasoning. The prototype does not include a user study.</p></section>
             """;
 
     private static final String RUN = """
@@ -411,7 +428,7 @@ final class HowPage {
             <p>Install <a href="https://ollama.com/download" rel="noopener">Ollama</a>, which is free, and leave it running. The model is a download of several GB. Then:</p>
             <pre tabindex="0"><code>ollama pull gemma4:e2b
             run.bat ui</code></pre>
-            <p>This same site opens, and \u201cUse your own document\u201d gets an <b>Ask and check</b> button.</p>
+            <p>This same site opens, and \u201cYour document\u201d on the Try it page gets an <b>Ask and check</b> button. The first question can be slow, because the AI has to load first.</p>
             <p class="note">On a Mac or Linux, use <code>./run.sh</code> in place of <code>run.bat</code>.</p></section>
             """;
 

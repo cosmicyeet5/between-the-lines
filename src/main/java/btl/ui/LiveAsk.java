@@ -46,7 +46,7 @@ final class LiveAsk {
     record Ai(String id, String name) {
     }
 
-    /** About 100 pages. Longer than any small model can read. */
+    /** About 80 pages. Longer than any small model can read. */
     static final int MAX_CHARS = 250_000;
     private static final int MAX_CONTEXT = 32768;
 
@@ -84,7 +84,7 @@ final class LiveAsk {
         if (question == null || question.isBlank() || text == null || text.isBlank()) {
             return error("Add a document and a question first.");
         }
-        if (text.length() > MAX_CHARS) return error("This document is too long. Try up to about 100 pages.");
+        if (text.length() > MAX_CHARS) return error("This document is too long. Try up to about 80 pages.");
         if (!busy.tryLock()) return error("The AI is still working on the last question. Try again in a moment.");
         try {
             Config cfg = settings.load();

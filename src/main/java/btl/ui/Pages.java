@@ -129,8 +129,8 @@ final class Pages {
                 new Step(1, "generate", "Generate documents",
                         "Builds every test document for the translated languages and checks that each one is answerable.",
                         s.docs.isEmpty() ? null : s.docs.size() + " documents", null, null, false, ""),
-                new Step(2, "mock-selftest", "Check the grader",
-                        "Grades six fake models with known mistakes, so you can see the grader catches each one.",
+                new Step(2, "mock-selftest", "Check the marker",
+                        "Marks the answers of six fake models. We know how each one should do, so you can see whether the marker is right.",
                         selftest ? "Done" : null, null, null, false, ""),
                 new Step(3, "demo", "Demo",
                         "A short run on one document. Uses your first model with a key, or the offline mock if none is set.",
@@ -142,14 +142,14 @@ final class Pages {
                         "Ten calls on the Gemini pilot model, English 1K and 4K. Check its report before going further.",
                         pilotDone ? "Report ready" : null, null, cloudBlock, true, ""),
                 new Step(6, "translate", "Translate",
-                        "Translates the templates once with Gemini, in about 36 calls over two days. It resumes where it "
-                                + "stopped. A fluent reader must review the result before step 7.",
+                        "Translates the templates with Gemini, in about 9 calls for each language that is still missing. It resumes "
+                                + "where it stopped. A fluent reader should review the result.",
                         wanted > 0 && translated == wanted ? "All translated" : null,
                         wanted > 0 && translated < wanted ? translated + " of " + wanted + " languages" : null,
                         cloudBlock, true, ""),
                 new Step(7, "full", "Full run",
-                        "Every translated language and length, plus the injection copies: 125 calls per model. It resumes "
-                                + "without repeating a call.",
+                        "Every translated language and length, plus the copies with a planted instruction"
+                                + (s.cfg == null ? "" : ": " + fullCalls(s.cfg, translated + 1) + " calls per model") + ". It resumes without repeating a call.",
                         fullDone ? "Report ready" : null, null,
                         s.freeTier ? null : "Cloud models stay off until \"confirmFreeTier\" is true. Ollama still runs.",
                         true, fullRunOptions(s.cfg)),
@@ -171,7 +171,7 @@ final class Pages {
 
         StringBuilder h = new StringBuilder("<section class=\"panel\" aria-labelledby=\"steps-h\">");
         h.append("<h2 id=\"steps-h\">Steps</h2><p class=\"lede\">Run them in order. Steps 1, 2 and 4 never send ")
-                .append("anything over the internet, and step 3 only does once a key is set. Steps 5 to 7 use free API ")
+                .append("anything over the internet, and step 3 only does once a key is set and the free-tier switch is on. Steps 5 to 7 use free API ")
                 .append("quota and stop on their own at each daily limit.</p>");
         h.append("<ol class=\"steps\">");
         for (Step st : steps) h.append(st.html(ui, st.n() == next));
@@ -216,6 +216,11 @@ final class Pages {
                     .append("</form></li>");
             return h.toString();
         }
+    }
+
+    /** Documents and planted copies in the languages that are ready, as "dry-run" counts them. */
+    private static int fullCalls(Config cfg, int languages) {
+        return languages * cfg.docsPerCell * (cfg.nominalLengths.size() + (cfg.injection.enabled ? cfg.injection.lengths.size() : 0));
     }
 
     static String fullRunOptions(Config cfg) {
@@ -355,11 +360,11 @@ final class Pages {
             h.append("<p class=\"empty\">No results yet. Run step 3 to make the first report.</p>");
         } else {
             h.append("<div class=\"scroll\"><table><thead><tr><th scope=\"col\">Run</th><th scope=\"col\" class=\"n\">")
-                    .append("Calls</th><th scope=\"col\" class=\"n\">Answers graded</th><th scope=\"col\" class=\"n\">")
+                    .append("Calls</th><th scope=\"col\" class=\"n\">Answers marked</th><th scope=\"col\" class=\"n\">")
                     .append("Break rate</th><th scope=\"col\" class=\"n\">Provider problems</th><th scope=\"col\">Files")
                     .append("</th></tr></thead><tbody>").append(rows).append("</tbody></table></div>")
-                    .append("<p class=\"hint\">Break rate is the share of graded answers that were not correct. ")
-                    .append("Provider problems (rate limits, errors) are not graded.</p>");
+                    .append("<p class=\"hint\">Break rate is the share of marked answers that were not correct. ")
+                    .append("Provider problems (rate limits, errors) are not marked.</p>");
         }
         return h.append("</section>").toString();
     }

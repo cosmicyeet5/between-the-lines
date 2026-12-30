@@ -13,15 +13,31 @@ the model) are not model failures: they are counted separately and left out of t
 
 **The fix: a fact-check desk.** Finding failures is half of the job. The desk checks every answer
 before a person sees it, without knowing the right answer: is the quote really in the document, is the
-answer in that sentence, and is the sentence about the question? Answers that fail go back to the model once,
-with only the passages that matter. If they fail again, the reader is told to check for themselves.
+answer in that sentence, and is the sentence about the question? It also compares the details: numbers, units,
+currency, dates, names and "not". Answers that fail go back to the model once, with only the passages that match
+the question best. If that does not help, the answer is held back and the reader is told to check the document.
+The site calls the desk "the checker".
 
-**Live site:** <https://between-the-lines-dusky.vercel.app>. Pick a document and a question, and see the
-AI's answer, the check, and what a person would be shown. The results there come from
-`snapshot/`. Rebuild them yourself with `run.bat replay` (report) or `run.bat export-site` (site).
+**Live site:** <https://between-the-lines-dusky.vercel.app>. The results there come from `snapshot/`. Rebuild them
+yourself with `run.bat replay` (report) or `run.bat export-site` (site).
 
-**What has been tested:** small open models (Gemma 4 and Qwen 3.5, 4-bit files) running on our own
-machine with llama.cpp, in English, Hindi and Hinglish. No cloud model has been tested yet.
+| Page | What you can do there |
+| --- | --- |
+| Try it | Pick a document, a question and a model. See the saved answer, the check, and what a reader would be shown. The page is in English or Hindi. You can also check your own text: paste it or open a .txt file, copy our prompt into any AI chat, and paste the reply back. |
+| Break it | Spoil a right answer (change the number, the unit, the name, drop a "not" and so on) and see if the checker notices. One button fires every attack at every question. |
+| Results | Every answer as a block, with and without the checker, the list of mistakes, and the measured rates. One button runs the checker again on all saved answers in your browser and offers a CSV. |
+| How it works | One real answer followed step by step, then the models, data, privacy, limits and scale. |
+
+Try it and Break it need JavaScript. The 3D parts need WebGL; the pages still work without it.
+
+**What has been tested:** small open models (Gemma 4 and Qwen 3.5, 4-bit files) running
+locally with llama.cpp, in English, Hindi and Hinglish. No cloud model has been tested yet.
+
+**Who wrote it:** Claude, an AI coding assistant, helped write the code, the document templates and the pages, and
+translated the Hindi and Hinglish. The git history names it as an author. No AI marks or checks an answer.
+
+**Built with:** Java 17 with Gson (JUnit 5 for tests), plain HTML, CSS and JavaScript, and three.js r171 (MIT licence),
+which is included in the project. Licences are in `src/main/resources/site/vendor/` and `src/main/resources/site/fonts/`.
 
 ---
 
@@ -141,10 +157,14 @@ an AI live, and there is a **Run the tests** page.
 
 1. Install [Ollama](https://ollama.com/download) and leave it running.
 2. Run `ollama pull gemma4:e2b` once. It is a download of several GB, and needs about 4 GB of free memory.
-3. Run `run.bat ui`. Under **Use your own document**, paste some text, type a question and press
-   **Ask and check**. You can also pick the live AI for any test document.
+3. Run `run.bat ui`. On **Try it**, choose **Your document**, paste some text or open a .txt file, type a question
+   and press **Ask and check**. You can also pick the live AI for any test document.
 
-The page lists every model Ollama has, and a running `llama-server` too. Gemini appears only if its key
+The first question can be slow, sometimes a minute or two, while the model loads. Later ones are quicker, unless the
+document is long. The page takes one question at a time.
+
+The page lists the chat models installed in Ollama (never the ones that run in Ollama's cloud), and a running
+`llama-server` too. Gemini appears only if its key
 is set and `confirmFreeTier` is `true`; then the document is sent to Google and counts towards the daily
 budget. With no AI, you can copy the prompt into any AI chat and paste the reply back to check it.
 
@@ -192,13 +212,14 @@ CSV and document.
 2. **Set `GEMINI_API_KEY`** (and `OPENAI_API_KEY` for Groq if you want the second model).
 3. `run.bat dry-run` shows how many calls are left and how many days the free limits need.
 4. `run.bat pilot` runs the English pilot (10 calls on Flash). Open `results\pilot\report.html`.
-5. `run.bat translate` translates the templates once. Flash allows about 20 calls a day on the free
-   tier and translation needs about 36, so run it again the next day; finished parts are kept in
+5. `run.bat translate` translates the templates once, in about 9 calls for each missing language (Hindi and
+   Hinglish are done). Flash allows about 20 calls a day on the free tier. If it stops, run it again the next day; finished parts are kept in
    `data\translations\<lang>\_batches\`. Every part is checked in code (placeholders, no digits,
    right script, label inside each fact sentence) and every document is then checked by the oracle.
 6. **Human review.** A fluent reader checks `data\translations\hi`, `hi-Latn`, `mr` and `gu`.
    After any edit, run `run.bat generate` to re-check everything.
-7. `run.bat full` runs everything (125 calls per model: 100 documents + 25 injected copies).
+7. `run.bat full` runs every language that is translated: 75 calls per model for the three we have
+   (60 documents + 15 injected copies), or 125 with all five.
    It stops by itself at the daily budget (`dailyCallBudget`); run it again the next day.
    Gemini's daily quota resets at midnight Pacific time (1:30 PM IST).
 8. `run.bat report`, then `run.bat snapshot` and commit `snapshot\`. Anyone can then run
@@ -224,15 +245,17 @@ document takes 30 seconds to 2 minutes.
 ### How the fact-check desk was tuned
 
 Its two thresholds were set on English documents and Gemma 4 E2B's English answers, then frozen. Hindi,
-Hinglish and the other models were not used to set anything. One rule was added later, after reading the Hindi replies: a sentence copied from
+Hinglish and the other models were not used to set them. One rule was added after the first runs, after reading the Hindi replies: a sentence copied from
 the document is never treated as "not found". The desk matches key words, so it works best when
 a question uses the document's own words; a very different wording is held back for a person.
-`node src/test/js/desk-parity.js` checks that the copy on the website gives the same verdicts.
+`node src/test/js/desk-parity.js site snapshot/desk.jsonl` checks that the copy on the website gives the same verdicts
+(run `run.bat export-site` first; these scripts need Node.js).
 
 On 30 December we added checks for details, after finding that "3 years" passed for "3 months" and 5.1% for 1.5%.
 The desk now compares units, currency, percent and percentage points, periods (per month, per year), signs, decimals,
 months, names and "not", in English, Hindi and Hinglish. It is meant to stop only a definite conflict, so a bare "3" still
-passes, and so does "three months". None of the saved verdicts changed, so the published numbers are the same as before.
+passes, and so does "three months". None of the 892 saved verdicts (840 first answers and 52 second answers) changed, so the published numbers are the same
+as before. It also means those numbers do not show that the new checks help with real AI mistakes.
 
 - `node src/test/js/desk-attacks.js` runs our own list of tricks and fair rewordings (`src/test/resources/attacks.json`,
   also run by the Java tests). Tricks stopped: 16 of 79 before, 79 of 79 now. Fair rewordings stopped by mistake:
@@ -240,12 +263,15 @@ passes, and so does "three months". None of the saved verdicts changed, so the p
 - `node src/test/js/desk-mutations.js` breaks one detail in 616 right answers from the three models. Stopped: 983 of 1,589
   before, all 1,589 now. Harmless rewordings of the same answers stopped by mistake: 283 of 1,709 before, 0 now.
 
-We wrote these tricks ourselves, to fit the rules. They show that the rules work, not how many real mistakes the desk will
-catch: on the models' own 48 wrong answers it is still 40.
+The **Break it** page has its own set of attacks and shows its own counts.
+
+We wrote all these tricks ourselves. They show that the rules work on tricks we thought of, and say nothing about how
+many real mistakes the desk will catch: on the models' own 48 wrong answers it is still 40.
 
 **What still gets through:** swapped roles (who pays whom), "at most" for "at least", "after" for "within", another noun
-behind the right number, two real names mixed up in Hindi, extra false words around a right number, a quote cut just
-after a "not", and "not mentioned, but it is Rs 50,000" when that figure is elsewhere in the document.
+behind the right number ("15 people" for "15%"), two real names mixed up in Hindi, extra false words around a right number, a quote cut just
+after a "not", and "not mentioned, but it is Rs 50,000" when that figure is elsewhere in the document. When a model says "not there", the desk searches
+only sentences with a number in them, unless the question asks for a person or a yes or no.
 
 **Fair answers it stops:** a plain "No" to a yes or no question is usually held back, as before. New with these checks:
 "Rs 700 per month" is stopped when the sentence says "the annual statement shows a fee of Rs 700".
@@ -288,17 +314,23 @@ src/main/java/btl/
   check/              Oracle check (keyword search must answer every question)
   run/                Runner (resume, retries, rate limits, daily budget), result file
   translate/          One-time translator (Gemini) and the checks every translation must pass
-  desk/               The fact-check desk: checks, second look, statistics
-  site/               The pages: try it, results, how it works
+  desk/               The fact-check desk: checks, details (units, names, "not"), word lists, second look, statistics
+  site/               The pages: Try it, Break it, Results, How it works, page not found
   ui/                 The local version: live questions and the test control page
   report/             HTML report (inline SVG) and CSV
 src/main/resources/templates/en/
                       English paragraph templates, fact sentences, frames, prompt
+src/main/resources/site/
+                      Styles, scripts, fonts and three.js (vendor/) for the pages. desk.js is the checker in the browser
 src/test/java/btl/    Unit tests (JUnit 5)
+src/test/resources/attacks.json
+                      Our tricks, fair rewordings and known holes, used by the Java and the browser tests
+src/test/js/          Node scripts, run by hand: same verdicts in both checkers, the tricks, broken details
 data/names/           Names, parties and places per script, with spelling variants (for review)
 data/translations/    Machine translations (Hindi and Hinglish by Claude), each marked "needs human review"
 data/docs/            Generated documents + ground-truth manifests
 results/              Live output (git-ignored)
+site/                 The public site, written by export-site (git-ignored)
 snapshot/             The only results committed to git; used by `replay`
 ```
 
@@ -312,3 +344,4 @@ snapshot/             The only results committed to git; used by `replay`
 6. Prompt-injection copies at 16K with canary INJ-7731. **(done)**
 7. Resumable full run, report, CSV, snapshot and replay. **(done)**
 8. Local open models, the fact-check desk, the public site, and live questions. **(done)**
+9. New pages with 3D, Break it, a Hindi interface, and stricter detail checks. **(done; the Hindi needs a fluent reader)**

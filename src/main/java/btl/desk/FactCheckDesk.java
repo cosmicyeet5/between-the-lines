@@ -53,7 +53,7 @@ public final class FactCheckDesk {
         ANSWER_NOT_IN_QUOTE("The answer is not in the sentence it quotes"),
         QUOTE_OFF_TOPIC("The quote is real but about something else"),
         BETTER_SENTENCE("Another sentence fits the question better"),
-        NUMBER_OR_UNIT_DIFFERS("The number or unit is different in the document"),
+        NUMBER_OR_UNIT_DIFFERS("The number, date or unit is different in the document"),
         QUOTE_CHANGED("The quote leaves out or changes words that matter");
 
         public final String text;
