@@ -51,6 +51,7 @@ final class SitePages {
         boot.put("tested", date());
         boot.put("prompt", LanguagePack.english().prompt);
         boot.put("start", start());
+        boot.put("mistakes", mistakes());
         return Html.page("Between The Lines", "app", APP + "<script type=\"application/json\" id=\"boot\">"
                 + new Gson().toJson(boot) + "</script>");   // Gson writes < and > as \\u003c, so this is safe
     }
@@ -87,6 +88,19 @@ final class SitePages {
         m.put("model", ex.get(0).row().model());
         m.put("question", ex.get(0).item().questionId());
         return m;
+    }
+
+    /** Every wrong answer the checker stopped, as {document, language, AI, question}, for "show another mistake". */
+    private List<List<String>> mistakes() {
+        List<List<String>> out = new ArrayList<>();
+        for (DeskRow r : d.desk) {
+            if (r.injected() || d.doc(r.docId(), r.language()) == null) continue;
+            for (DeskRow.Item i : r.items()) {
+                if (i.firstLabel() == Label.CORRECT || i.firstReason().name().startsWith("PASSED")) continue;
+                out.add(List.of(r.docId(), r.language(), r.model(), String.valueOf(i.questionId())));
+            }
+        }
+        return out;
     }
 
     /** One document in one language: its text, the questions with the truth, and every saved answer. */
@@ -127,36 +141,71 @@ final class SitePages {
     }
 
     private static final String APP = """
-            <div class="wrap">
-            <h1>Can you trust what the AI says?</h1>
-            <p class="lead">Ask an AI about a document. Our checker then looks for proof in that document, and stops answers that don\u2019t hold up.</p>
-            <noscript><style>.tabs,.setup,.grid,#page{display:none!important}</style><p class="box">This page needs JavaScript. The <a href="/results.html">results</a> work without it.</p></noscript>
-            <div class="tabs" role="group" aria-label="Which document">
-            <button type="button" id="tab-test" aria-pressed="true">Use a test document</button>
-            <button type="button" id="tab-own" aria-pressed="false">Use your own document</button></div>
+            <div class="desk baize"><div class="side">
+            <h1 data-t="h1">Can you trust what the AI says?</h1>
+            <p class="sub" data-t="lead">Ask an AI about a document. Our checker looks for proof in that document, and stops answers that don\u2019t hold up.</p>
+            <noscript><style>.bar,.pickers,.qsheet,.stage,.below{display:none!important}</style><p class="alert">This page needs JavaScript. The <a href="/results.html">results</a> work without it.</p></noscript>
+            <div class="bar"><div class="mode" role="group" aria-label="Which document" data-t-label="modeLabel">
+            <button type="button" id="tab-test" aria-pressed="true" data-t="tabTest">Test document</button>
+            <button type="button" id="tab-own" aria-pressed="false" data-t="tabOwn">Your own document</button></div>
+            <button type="button" id="ui-lang" class="quiet"></button></div>
 
-            <section id="setup-test" class="setup" aria-label="Test document">
-            <label>Document<select id="doc"></select></label>
-            <label>Language<select id="lang"></select></label>
-            <label>AI<select id="model"></select></label></section>
+            <div id="setup-test">
+            <div class="pickers">
+            <label class="wide"><span data-t="doc">Document</span><select id="doc"></select></label>
+            <label><span data-t="lang">Language</span><select id="lang"></select></label>
+            <label><span data-t="model">AI</span><select id="model"></select></label></div>
+            <div class="qsheet"><h2 id="h-ask" data-t="pick">Pick a question</h2>
+            <div id="questions" class="qs" role="group" aria-labelledby="h-ask"></div></div>
+            <p class="tip" id="keys" data-t="keys">The up and down arrow keys move through the questions.</p></div>
 
-            <section id="setup-own" class="own" aria-label="Your document" hidden>
-            <label for="own-doc">Paste your document</label><textarea id="own-doc" rows="8" spellcheck="false"></textarea>
-            <label for="own-q">Your question</label><input id="own-q" autocomplete="off">
-            <div id="own-live" hidden><label for="own-model">AI</label><select id="own-model"></select>
-            <button type="button" id="own-ask" class="main">Ask and check</button></div>
-            <div id="own-paste"><p class="hint" id="paste-how">Works with ChatGPT, Gemini, Claude or any other AI chat.</p>
-            <div class="row"><button type="button" id="copy">Copy the prompt</button><span id="copied" role="status"></span></div>
-            <label for="own-reply">Paste the AI\u2019s reply here</label><textarea id="own-reply" rows="4" spellcheck="false"></textarea>
-            <button type="button" id="own-check" class="main">Check the reply</button></div></section>
+            <div id="setup-own" class="own-form" hidden>
+            <div class="field"><div class="head"><label for="own-doc" data-t="ownDoc">Your document</label>
+            <button type="button" id="own-open" class="quiet"><span data-icon="file"></span><span data-t="openFile">Open a .txt file</span></button></div>
+            <input type="file" id="own-file" accept=".txt,text/plain" hidden>
+            <textarea id="own-doc" rows="6" spellcheck="false" aria-describedby="own-where err-doc" data-t-ph="ownDocPh" placeholder="Paste the text here"></textarea>
+            <p class="err" id="err-doc" hidden></p>
+            <p class="tip" id="own-where"></p>
+            <div class="chips" role="group" aria-label="Sample documents" data-t-label="samples"><span class="tip" data-t="noDoc">Nothing to paste? Use our sample:</span>
+            <button type="button" data-sample="en" data-t="lang_en">English</button><button type="button" data-sample="hi" data-t="lang_hi">Hindi</button><button type="button" data-sample="hi-Latn" data-t="lang_hi-Latn">Hinglish</button></div>
+            <p class="tip" id="own-sample" hidden data-t="sampleNote">This is a short rental agreement we made up. Nobody in it is real.</p></div>
+            <div class="field"><label for="own-q" data-t="ownQ">Your question</label>
+            <input id="own-q" autocomplete="off" enterkeyhint="done" aria-describedby="err-q">
+            <p class="err" id="err-q" hidden></p>
+            <div class="chips" id="own-ideas" role="group" aria-label="Questions to try" data-t-label="ideas" hidden></div></div>
 
-            <div class="grid"><section id="ask" class="step" aria-labelledby="h-ask"><h2 id="h-ask"><span>1</span>Pick a question</h2>
-            <div id="questions" class="qs" role="group" aria-labelledby="h-ask"></div></section>
-            <div id="result" aria-live="polite"></div></div>
+            <div id="own-live" class="field" hidden><label for="own-model" data-t="model">AI</label>
+            <div class="ask"><select id="own-model"></select><button type="button" id="own-ask" class="main" data-t="askCheck">Ask and check</button></div></div>
+            <div id="own-setup" class="field setup-help" hidden><h2 data-t="noAi">No AI is running on this computer</h2>
+            <ol><li data-t="setup1">Install Ollama from ollama.com.</li><li><span data-t="setup2">In a terminal, run:</span> <code>ollama pull gemma4:e2b</code></li><li data-t="setup3">Come back here and look again.</li></ol>
+            <div class="ask"><button type="button" id="own-again" data-t="lookAgain">Look for an AI again</button><span id="own-looked" class="tip" role="status"></span></div></div>
 
-            <div id="page" class="step"><h2 id="h-page">The document</h2>
-            <p class="hint" id="page-hint"></p><div id="text" class="paper" tabindex="0" role="region" aria-labelledby="h-page"></div></div>
+            <details id="own-paste" open><summary data-t="anyChat">Use any AI chat</summary>
+            <p class="tip" data-t="pasteHow">Works with ChatGPT, Gemini, Claude or any other AI chat.</p>
+            <div class="ask"><button type="button" id="copy"><span data-icon="copy"></span><span data-t="copyPrompt">Copy the prompt</span></button><span id="copied" class="tip" role="status"></span></div>
+            <div class="head"><label for="own-reply" data-t="ownReply">Paste the AI\u2019s reply here</label>
+            <button type="button" id="own-practice" class="quiet" hidden data-t="practice">Use a practice reply</button></div>
+            <textarea id="own-reply" rows="3" spellcheck="false" aria-describedby="err-reply"></textarea>
+            <p class="err" id="err-reply" hidden></p><p class="tip" id="practice-note" hidden data-t="practiceNote">We wrote this reply to show how the check works. It did not come from an AI.</p>
+            <button type="button" id="own-check" class="main" data-t="checkReply">Check the reply</button></details>
+            <p class="tip" id="own-public" data-t="publicNote">Want to ask an AI from this page? Run this project on your own computer and an AI on it can answer here.</p></div>
             </div>
+
+            <div class="stage"><div class="slip-area"><div id="slip" class="slip"></div>
+            <div class="tools"><button type="button" id="prev" class="quiet"><span data-icon="prev"></span><span data-t="prev">Previous</span></button>
+            <span id="where" class="tip"></span>
+            <button type="button" id="next" class="quiet"><span data-t="next">Next</span><span data-icon="next"></span></button>
+            <button type="button" id="mistake" class="quiet"><span data-t="mistake">Show another mistake it caught</span></button>
+            <button type="button" id="share" class="quiet"><span data-icon="link"></span><span id="share-text" data-t="share">Copy link</span></button></div></div>
+            <div class="view"><div id="scene" class="scene" aria-hidden="true"></div><div id="sheet" class="sheet" aria-hidden="true"></div>
+            <div id="pages" class="pages" role="group" aria-label="Pages of the document" data-t-label="pages" hidden><button type="button" id="page-prev" class="quiet" aria-label="Previous page" data-t-label="pagePrev"><span data-icon="prev"></span></button>
+            <span id="page-now"></span><button type="button" id="page-next" class="quiet" aria-label="Next page" data-t-label="pageNext"><span data-icon="next"></span></button></div></div></div></div>
+            <p id="status" class="sr" role="status"></p>
+
+            <div class="wrap below"><section id="result" aria-labelledby="h-story"><h2 id="h-story" data-t="story">This answer, step by step</h2><div id="steps"></div></section>
+            <section id="page" aria-labelledby="h-page"><h2 id="h-page" data-t="docTitle">The document</h2>
+            <p class="hint" id="page-hint"></p><div id="text" class="paper-text" tabindex="0" role="region" aria-labelledby="h-page"></div>
+            <button type="button" id="full" hidden></button></section></div>
             """;
 
     // ================================================================ break it
