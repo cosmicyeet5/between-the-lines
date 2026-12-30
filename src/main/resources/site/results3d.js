@@ -172,8 +172,8 @@ export function createField(host, o) {
     layout.boxes.forEach(b => {
       const has = f => b.g.items.reduce((c, i) => c + (f(path[i]) ? 1 : 0), 0), all = b.g.items.length;
       const wrong = has(isWrong), still = has(p => WITH[p] === STAND), held = has(p => WITH[p].f === 1);
-      const lead = b.g.sub ? b.g.sub + ": " : "";
-      b.sub.textContent = (layout.narrow && b.g.sub ? b.g.sub + "\n" : lead) + (mode === "without" ? wrong + " of " + all + " wrong" : still + " wrong" + (held ? ", " + held + " held" : ""));
+      const lead = b.g.sub ? b.g.sub + (layout.narrow || !b.g.row ? "\n" : ": ") : "";
+      b.sub.textContent = lead + (mode === "without" ? wrong + (layout.narrow && b.g.row ? "/" : " of ") + all + " wrong" : still + " wrong" + (held ? ", " + held + " held" : ""));
       b.wide = b.label.offsetWidth;
     });
   }
@@ -213,7 +213,7 @@ export function createField(host, o) {
     layout.boxes.forEach(b => {
       const p = onScreen(b.x - 0.35, 0, b.z + b.d + 0.6), q = onScreen(b.x + b.w + 0.35, 0, b.z + b.d + 0.6);
       const down = Math.max(0, (q[1] - p[1]) * Math.min(1, b.wide / (q[0] - p[0])));   // stay below the edge when the desk is turned
-      b.label.style.transform = "translate(" + p[0].toFixed(1) + "px," + (p[1] + down).toFixed(1) + "px)";
+      b.label.style.transform = "translate(" + Math.max(4, Math.min(p[0], host.clientWidth - b.wide - 8)).toFixed(1) + "px," + (p[1] + down).toFixed(1) + "px)";
     });
   }
 

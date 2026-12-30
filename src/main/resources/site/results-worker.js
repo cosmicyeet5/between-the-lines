@@ -32,12 +32,17 @@ self.onmessage = async function (e) {
         if (!passed(first)) counts[saved.right ? "falseAlarms" : "caught"]++;
         if (!shown) counts.held++;
         else { counts.shown++; if (!shown.right) counts.shownWrong++; }
-        // Compare with the verdicts we published for this very answer, not only the totals.
-        const same = first.reason === a.first && (second ? second.reason : "") === (passed(first) ? "" : a.second || "");
+        // Compare with what we published for this very answer, not only the totals. The verdict is what a reader
+        // would notice: stopped or not, shown or held. The reason is the finer code behind it.
+        const wasStopped = !passed({ reason: a.first }), wasShown = !wasStopped || passed({ reason: a.second || "" });
+        const same = wasStopped === !passed(first) && wasShown === !!shown;
+        // A published second try counts only if the first was stopped. Two answers still carry one from before a rule was added.
+        const publishedSecond = wasStopped ? a.second || "" : "";
+        const reason = first.reason === a.first && (second ? second.reason : "") === publishedSecond;
         rows.push([a.doc, a.lang, a.model, a.pages, a.q, a.kind, q.text, q.truth || "Not in the document", saved.answer, saved.quote,
           saved.right ? "right" : "wrong", a.first, first.reason, second ? saved.again.answer : "", second ? saved.again.quote : "",
-          second ? (saved.again.right ? "right" : "wrong") : "", a.second || "", second ? second.reason : "",
-          shown ? "shown" : "held back", same ? "same" : "different"]);
+          second ? (saved.again.right ? "right" : "wrong") : "", publishedSecond, second ? second.reason : "",
+          shown ? "shown" : "held back", same ? "same" : "different", reason ? "same" : "different"]);
       }
       self.postMessage({ at: ++at, of: groups.size });
     }

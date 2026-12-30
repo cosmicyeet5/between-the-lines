@@ -25,8 +25,8 @@ public final class Stats {
 
     /**
      * The 95% Wilson score range of a rate: {low, high}. It stays between 0 and 1 and is still
-     * sensible when nothing went wrong. It treats every answer as separate; questions about the
-     * same document are not quite, so the true range is a little wider.
+     * sensible when nothing went wrong. It treats every answer as separate. Ours are not: the same
+     * questions are repeated across languages and models, so the true range is wider.
      */
     public static double[] wilson(Rate r) {
         if (r.n == 0) return new double[]{Double.NaN, Double.NaN};

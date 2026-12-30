@@ -16,7 +16,7 @@
   transition:transform 260ms var(--ease)}
 .switch:has([value=with]:checked)::before{transform:translateX(100%)}
 .switch legend{background:var(--baize);width:100%}
-.switch label{position:relative;cursor:pointer;margin:4px 0;height:44px;display:grid;place-items:center;font-size:15.5px;color:var(--on-baize);transition:color var(--fast)}
+.switch label{position:relative;cursor:pointer;margin:4px 0;padding:0 14px;height:44px;display:grid;place-items:center;font-size:15.5px;color:var(--on-baize);transition:color var(--fast)}
 .switch input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;margin:0;cursor:pointer}
 .switch label:has(:checked){color:var(--ink)}
 .switch label:has(:focus-visible){outline:3px solid var(--mark);outline-offset:3px;border-radius:7px}
@@ -169,3 +169,6 @@ main .limits li+li{margin-top:0}
   .limits ul{columns:1}
 }
 @media (forced-colors:active){.lane .bar,.lane .range,.chip{forced-color-adjust:none}}
+@media (max-width:760px){.switch{width:100%}.switch label{padding:0 8px;font-size:15px}}
+@media (max-width:380px){.labels p,.labels b{font-size:12px}}
+@media (min-width:761px){.labels p{background:var(--baize);border-radius:4px;box-shadow:0 0 0 3px var(--baize)}}

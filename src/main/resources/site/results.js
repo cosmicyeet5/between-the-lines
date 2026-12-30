@@ -82,10 +82,18 @@
     return box;
   }
 
+  // The browser may put the switch, the grouping and the filters back after "Back", so read them all again.
+  var grouped = null, regroup = function () {};
+  window.addEventListener("pageshow", function () {
+    showKey();
+    filter();
+    if (field) { field.setMode(mode()); regroup(); }
+  });
+
   data.then(function (d) {
     return import("/assets/results3d.js").then(function (m) {
       field = m.createField(stage, {
-        answers: d.answers, groups: groupsFor("model", d), mode: mode(), reducedMotion: still.matches,
+        answers: d.answers, groups: groupsFor($("group").value, d), mode: mode(), reducedMotion: still.matches,
         card: function (i) { return card(d, d.answers[i]); }, link: function (i) { return link(d.answers[i]); },
         onStep: function (at, of, i) {
           $("step-at").textContent = at + " of " + of;
@@ -98,7 +106,13 @@
       window.BTL_FIELD = field;                      // for tests: finish() jumps to the end and draws one frame
       $("stage-note").hidden = true;
       $("stage-bar").hidden = false;
-      $("group").addEventListener("change", function () { field.setGroups(groupsFor(this.value, d)); });
+      grouped = $("group").value;
+      regroup = function () {
+        if (grouped === $("group").value) return;
+        grouped = $("group").value;
+        field.setGroups(groupsFor(grouped, d));
+      };
+      $("group").addEventListener("change", regroup);
       $("prev").addEventListener("click", function () { field.step(-1); });
       $("next").addEventListener("click", function () { field.step(1); });
       still.addEventListener("change", function () { field.setReducedMotion(still.matches); });
@@ -166,7 +180,7 @@
   });
 
   function finish(d, m, seconds) {
-    var allSame = true, last = 0, different = 0;
+    var allSame = true, different = 0, reworded = 0;
     document.querySelectorAll(".compare tbody tr").forEach(function (r) {
       var k = r.dataset.key, same = m.counts[k] === d.published[k];
       if (!same) allSame = false;
@@ -174,14 +188,19 @@
       r.querySelector(".now").textContent = m.counts[k].toLocaleString("en");
       r.querySelector(".same").textContent = same ? "Match" : "Different";
     });
-    m.rows.forEach(function (r) { last = r.length - 1; if (r[last] !== "same") different++; });
+    m.rows.forEach(function (r) {
+      var end = r.length - 1;
+      if (r[end - 1] !== "same") different++;
+      else if (r[end] !== "same") reworded++;
+    });
     $("rerun-progress").hidden = true;
     go.disabled = false;
     var time = seconds.toFixed(1) + " seconds";
-    if (allSame && !different) say("Checked in " + time + ". Every count matches, and so does the verdict on each of the " + m.rows.length + " answers.", "good");
+    if (allSame && !different) say("Checked in " + time + ". Every count matches, and so does the verdict on each of the " + m.rows.length + " answers." + (reworded
+      ? " For " + reworded + ", the reason given has changed." : ""), "good");
     else say("Checked in " + time + ". " + different + (different === 1 ? " verdict differs" : " verdicts differ") + " from the published ones. The CSV shows which.", "bad");
     var head = ["document", "language", "ai", "length", "question_number", "kind", "question", "right_answer", "ai_answer", "ai_quote", "saved_mark",
-      "published_verdict", "your_verdict", "second_answer", "second_quote", "second_mark", "published_second_verdict", "your_second_verdict", "outcome", "verdicts"];
+      "published_verdict", "your_verdict", "second_answer", "second_quote", "second_mark", "published_second_verdict", "your_second_verdict", "outcome", "verdict_compared", "reason_compared"];
     var csv = "\uFEFF" + [head].concat(m.rows).map(function (r) {     // the mark at the start lets Excel read Hindi
       return r.map(function (c) { return "\"" + String(c == null ? "" : c).replace(/"/g, "\"\"") + "\""; }).join(",");
     }).join("\r\n") + "\r\n";

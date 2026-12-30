@@ -186,7 +186,7 @@ final class ResultsParts {
             run.bat full --providers local --local-model my-model-name --langs en,hi,hi-Latn --lengths 1000,4000
             run.bat desk --providers local --local-model my-model-name</code></pre>
             <p>Free, on your own computer, with <a href="https://github.com/ggml-org/llama.cpp/releases" rel="noopener">llama.cpp</a> and an open model file.
-            The first line keeps running, so use a second window for the rest. Add <code>,16000</code> to the lengths for the 20-page documents.
+            We used the 4-bit files <code>ai/gemma4</code> (e2b and e4b) and <code>ai/qwen3.5</code> (4b) from Docker Hub. The first line keeps running, so use a second window for the rest. Add <code>,16000</code> to the lengths for the 20-page documents.
             New replies can differ a little from ours.</p></dd></div></dl></section>
             """;
 
@@ -232,6 +232,20 @@ final class ResultsParts {
                     .append(" wrong answers.</li>");
         }
         return h.append("</ul></section>").toString();
+    }
+
+    /** The answers are repeats of far fewer questions. Says how many, so nobody reads them as separate tests. */
+    static String repeats(SiteAnswers a) {
+        java.util.Set<String> docs = new java.util.HashSet<>(), questions = new java.util.HashSet<>(), wrong = new java.util.HashSet<>();
+        for (Answer x : a.all) {
+            String q = x.row().docId() + "/" + x.item().questionId();
+            docs.add(x.row().docId());
+            questions.add(q);
+            if (x.item().firstLabel() != btl.core.Label.CORRECT) wrong.add(q);
+        }
+        return "These " + num(a.all.size()) + " answers come from " + num(questions.size()) + " questions in " + num(docs.size())
+                + " documents, repeated across languages and AIs, and the wrong ones come from " + num(wrong.size())
+                + " of those questions. So the true ranges are wider than the lines show.";
     }
 
     static int wrongWhenAbsent(SiteAnswers a) {

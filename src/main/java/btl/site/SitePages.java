@@ -177,19 +177,20 @@ final class SitePages {
         SiteAnswers a = new SiteAnswers(d);
         DeskStats s = d.desk(x -> true);
         Stats.Rate all = SiteData.wrong(clean);
-        String lead = "We asked " + models() + " " + num(all.n()) + " questions about leases and reports we wrote ourselves, so we know every right answer. ";
+        String lead = "We asked " + models() + " about leases and reports we wrote ourselves, so we know every right answer. We got "
+                + num(all.n()) + " answers. ";
         StringBuilder h = new StringBuilder();
         if (s.answers() == 0) {
-            h.append("<div class=\"wrap\"><h1>Results</h1><p class=\"lead\">").append(lead).append("They got ").append(num(all.broken())).append(" wrong.</p></div>");
+            h.append("<div class=\"wrap\"><h1>Results</h1><p class=\"lead\">").append(lead).append(num(all.broken())).append(" were wrong.</p></div>");
         } else {
             int absent = ResultsParts.wrongWhenAbsent(a);
             boolean mostly = absent * 2 > s.wrongBefore();
             h.append(ResultsParts.field(a, s, mostly ? "Most mistakes came when the document had no answer" : "What the AIs got wrong",
-                    lead + "They got " + num(s.wrongBefore()) + " wrong." + (mostly ? " For " + num(absent)
+                    lead + num(s.wrongBefore()) + " were wrong." + (mostly ? " For " + num(absent)
                             + " of those, the right reply was \u201cit\u2019s not in here\u201d." : "")));
             h.append(ResultsParts.list(a, d));
         }
-        findings(h, s);
+        findings(h, s, a);
         if (s.answers() > 0) h.append(ResultsParts.rerun(s));
         h.append(ResultsParts.limits(d, a)).append("<div class=\"wrap\"><details class=\"all-numbers\"><summary>All the numbers</summary>");
         numbers(h, clean);
@@ -198,10 +199,10 @@ final class SitePages {
     }
 
     /** Four measured results, each with its sample size and 95% range. */
-    private void findings(StringBuilder h, DeskStats s) {
+    private void findings(StringBuilder h, DeskStats s, SiteAnswers a) {
         h.append("<section class=\"wrap findings\"><h2>What we measured</h2><p>Tested ").append(date()).append(" in ").append(langNames())
                 .append(". The bar is what we counted. The thin line is the 95% range: the true rate is probably somewhere inside it. ")
-                .append("Questions about the same document are not fully separate, so the true ranges are a little wider.</p>");
+                .append(s.answers() > 0 ? ResultsParts.repeats(a) : "").append("</p>");
         List<ResultsParts.Row> b = new ArrayList<>();
         Stats.Rate worst = new Stats.Rate(0, 1);
         String worstModel = "";
