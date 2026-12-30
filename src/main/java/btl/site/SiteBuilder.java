@@ -3,6 +3,7 @@ package btl.site;
 import btl.Main;
 import btl.config.Config;
 import btl.desk.DeskRow;
+import btl.desk.DeskWords;
 import btl.desk.FactCheckDesk;
 import btl.gen.Renderer;
 import btl.lang.Words;
@@ -72,6 +73,7 @@ public final class SiteBuilder {
         words.put("small", FactCheckDesk.SMALL_WORDS);
         words.put("who", FactCheckDesk.WHO);
         words.put("notFound", Words.NOT_FOUND);
+        words.put("details", DeskWords.all());
         words.put("reasons", reasons);
         return "window.BTL_WORDS=" + new Gson().toJson(words) + ";\n";
     }
