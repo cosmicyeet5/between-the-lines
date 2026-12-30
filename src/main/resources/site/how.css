@@ -1,6 +1,167 @@
-/* How it works. */
-.flow{list-style:none;padding:0;counter-reset:f;max-width:760px;margin-top:28px}
-.flow>li{counter-increment:f;position:relative;padding:0 0 26px 54px;margin:0!important}
-.flow>li::before{content:counter(f);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700}
-.flow>li::after{content:"";position:absolute;left:16px;top:38px;bottom:6px;border-left:2px solid var(--line)}.flow>li:last-child::after{display:none}
-.flow>li.ai::before{background:var(--accent)}.flow p,.flow ul{margin-top:4px}
+/* How it works, and the page-not-found page. Tokens and shared parts are in style.css. */
+main{padding-top:0}
+main section{margin-top:0}
+html{scroll-padding-top:24px}
+
+/* ---- the desk: five steps on the left, the same five in 3D on the right ---- */
+.walk{padding:56px 0 72px;position:relative}
+.walk .lead{color:var(--on-baize-soft);max-width:30em;margin-top:18px}
+.follow{margin-top:26px;max-width:32em}
+.walk ::selection{background:var(--mark);color:var(--ink)}
+.flow{list-style:none;padding:0;margin:44px 0 0;counter-reset:f;max-width:640px}
+.st{counter-increment:f;position:relative;margin:0!important;padding:0 0 44px 60px}
+.st::before{content:counter(f);position:absolute;left:0;top:-3px;width:38px;height:38px;border-radius:50%;border:2px solid var(--baize-line);
+  background:var(--baize);display:grid;place-items:center;font-weight:750;font-variant-numeric:tabular-nums;transition:background var(--fast),color var(--fast),border-color var(--fast)}
+.st::after{content:"";position:absolute;left:18px;top:42px;bottom:8px;border-left:2px solid var(--baize-line)}
+.st:last-child::after{display:none}.st:last-child{padding-bottom:0}
+.st[aria-current]::before{background:var(--mark);border-color:var(--mark);color:var(--ink)}
+.st h2{font-size:clamp(21px,2vw,26px)}
+.st>p{margin-top:8px;color:var(--on-baize-soft);max-width:34em}
+.st>p strong{color:var(--on-baize)}
+
+/* paper slips: the real words */
+.slip{margin-top:14px;background:var(--paper);color:var(--ink);border-radius:3px;padding:12px 16px 14px;max-width:34em;box-shadow:0 1px 2px rgb(4 22 17/.35),0 12px 22px -14px rgb(4 22 17/.7)}
+.slip .cap{display:block;font-size:14px;color:var(--soft);margin-bottom:2px}
+.slip p{line-height:1.45}
+.slip b.ai{color:var(--accent);font-weight:750;font-size:20px}
+.slip mark,.torn mark{background:var(--mark);color:var(--ink);padding:2px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.passage{font-size:16px}.passage+.passage{border-top:1px solid var(--ledger-line);margin-top:9px;padding-top:9px}
+.three{list-style:none;padding:4px 16px;margin:14px 0 0;background:var(--paper);color:var(--ink);border-radius:3px;max-width:34em;box-shadow:0 1px 2px rgb(4 22 17/.35),0 12px 22px -14px rgb(4 22 17/.7)}
+.three li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:10px 0;margin:0!important}
+.three li+li{border-top:1px solid var(--ledger-line)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.yes{color:var(--good)}.ic.no{color:var(--bad)}
+.holds{display:inline-flex;align-items:center;gap:5px;color:var(--good);font-weight:700;white-space:nowrap}
+.slip-v p{display:flex;flex-wrap:wrap;gap:2px 14px}
+
+.stage{display:none}
+.has3d .stage{display:block}
+.desk3d{position:relative;touch-action:pan-y;cursor:grab}
+.desk3d:active{cursor:grabbing}
+.desk3d canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.stepper button{min-width:112px;border-color:transparent;color:var(--ink)}
+.stepper button.main{color:#fff;border-color:transparent}
+.stepper button:disabled{background:transparent;border-color:var(--baize-line);color:var(--on-baize-soft);cursor:default;transform:none}
+#where{font-size:15.5px;font-weight:600;font-variant-numeric:tabular-nums;text-align:center}
+@media (min-width:981px){
+  .has3d .walk{padding-bottom:0}
+  .has3d .walk>.wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 40px;max-width:none;padding-left:max(24px,calc((100% - 1240px)/2 + 24px));padding-right:0}
+  .desk3d{-webkit-mask:linear-gradient(90deg,transparent,#000 48px),linear-gradient(0deg,transparent,#000 40px);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 48px),linear-gradient(0deg,transparent,#000 40px);mask-composite:intersect}
+  .stepper{margin-right:max(24px,calc((100vw - 1240px)/2 + 24px));margin-left:24px}
+  .has3d .stage{position:sticky;top:0;height:min(calc(100vh - 66px),900px);display:grid;grid-template-rows:minmax(0,1fr) auto;padding:0 0 22px;align-self:start;margin-top:-56px}
+  .has3d .intro{min-height:min(62vh,560px)}
+  .has3d .flow{margin-top:0}
+  .has3d .st{min-height:min(74vh,660px);padding-bottom:72px}
+  .has3d .st:last-child{min-height:min(84vh,800px)}
+}
+@media (max-width:980px){
+  .has3d .walk{padding-bottom:40px}
+  .has3d .tell{display:contents}
+  .has3d .walk>.wrap{display:flex;flex-direction:column}
+  .has3d .intro{order:0}.has3d .stage{order:1;position:sticky;top:0;z-index:2;background:var(--baize);margin:22px -16px 0;padding:0 16px 10px;border-bottom:1px solid var(--baize-line)}
+  .has3d .flow{order:2;margin-top:30px}
+  .desk3d{height:min(40vh,340px);margin:0 -16px}
+  .has3d .st{scroll-margin-top:calc(min(40vh,340px) + 90px);padding-bottom:64px}
+}
+
+/* ---- the reading part ---- */
+.read{padding-top:56px;padding-bottom:24px}
+.toc p{font-weight:700;font-size:15.5px}
+.toc ul{list-style:none;padding:0;margin:8px 0 0}
+.toc li{margin:0!important}
+.toc a{display:block;padding:7px 0;font-size:15.5px;line-height:1.35;color:var(--soft);text-decoration:none}
+.toc a[aria-current]{color:var(--ink);font-weight:650}
+.toc a[aria-current] span,.toc a span{border-bottom:2px solid transparent}
+@media (hover:hover){.toc a:hover{color:var(--ink);text-decoration:underline}}
+@media (min-width:1081px){
+  .read{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 64px}
+  .toc{position:sticky;top:28px;align-self:start}
+  .toc a[aria-current]{background:linear-gradient(var(--mark),var(--mark)) 0 86%/100% 7px no-repeat;width:fit-content}
+}
+@media (max-width:1080px){
+  .toc{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:40px}
+  .toc ul{columns:2;column-gap:20px}.toc a{padding:12px 0;break-inside:avoid;color:var(--accent)}
+}
+.body section+section{margin-top:64px}
+.body h2+p{margin-top:12px}
+.body h3{font-size:19px;letter-spacing:-.01em;font-weight:700;margin-top:30px}
+.body h3+p,.body h3+ul{margin-top:8px}
+.body p,.body ul{max-width:44em}
+.body section>p+ul,.body section>.scroll+ul,.body section>*+.scroll,.body section>*+.facts,.body section>*+pre{margin-top:16px}
+.body section>.scroll+*{margin-top:18px}
+.body .tab{margin:0!important}.body .tab+p{margin-top:16px!important}
+.body li::marker{color:var(--baize-line)}
+.num.prose td{white-space:normal;max-width:44em}.num.prose th{min-width:150px}
+.num td{white-space:normal}.num td:last-child,.num th:last-child{padding-right:0}
+.num code{font-size:13.5px;color:var(--soft);font-weight:400;overflow-wrap:anywhere}
+.facts{margin:0;border-top:1px solid var(--line)}
+.facts>div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 24px;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-weight:650}.facts dd{margin:0;max-width:42em}
+#times td.live{font-weight:700;color:var(--good)}
+#time{margin-top:14px}
+
+/* the diagram, on ledger paper */
+.dia{margin:22px 0 30px}
+.dia svg{display:block;width:100%;height:auto;font-family:var(--font);padding:28px;border:1px solid var(--ledger-line);border-radius:var(--r);background:repeating-linear-gradient(transparent 0 27px,var(--ledger-line) 27px 28px) var(--ledger)}
+.dia svg.dn{display:none;max-width:440px;margin:0 auto;padding:18px 14px}
+.dia figcaption{font-size:15px;color:var(--soft);margin-top:12px;max-width:46em}
+.dia rect{fill:var(--paper);stroke:#7d9086;stroke-width:1.5}
+.dia text{font-size:14.5px;fill:var(--ink)}.dia .t{font-size:17px;font-weight:700}
+.dia .n{fill:var(--soft);font-weight:550;paint-order:stroke;stroke:var(--ledger);stroke-width:7px;stroke-linejoin:round}
+.dia .ai rect{fill:var(--accent);stroke:var(--accent)}.dia .ai text{fill:#fff}
+.dia .ck rect{fill:var(--mark);stroke:#8d7f15}
+.dia .w{fill:none;stroke:#4b5d55;stroke-width:1.75}.dia .head{fill:#4b5d55}
+.dia .key{stroke-dasharray:2 5;stroke-linecap:round;stroke-width:2.25}
+.dia .retry{stroke:var(--accent);stroke-dasharray:7 5}.dia .head.retry{fill:var(--accent);stroke:none}
+@media (max-width:760px){.dia svg{margin-inline:-4px;width:calc(100% + 8px)}.dia svg.dw{display:none}.dia svg.dn{display:block}}
+
+/* commands with a copy button */
+.cmd{position:relative;max-width:46em}.body section>*+.cmd{margin-top:14px}.body section>.cmd+p{margin-top:16px}
+.cmd pre{margin:0;padding-right:104px;max-width:none;background:var(--ledger)}
+.cmd button{position:absolute;right:8px;top:8px;min-height:44px;padding:4px 14px;font-size:15px;min-width:84px}
+.body pre{background:var(--ledger)}
+
+/* page not found */
+.lost{padding:88px 0 104px}
+.lost .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px 72px;align-items:center}
+.lost .lead{color:var(--on-baize-soft)}
+.torn{background:repeating-linear-gradient(transparent 0 31px,var(--ledger-line) 31px 32px) var(--paper);color:var(--ink);padding:33px 28px 60px;line-height:32px;transform:rotate(-3deg);
+  clip-path:polygon(0 0,100% 0,100% 88%,91% 92%,84% 87%,73% 95%,62% 89%,51% 96%,40% 90%,29% 97%,17% 90%,8% 95%,0 90%)}
+.torn p:first-child{color:var(--soft);font-size:15px}.torn p+p{font-size:21px;font-weight:650}
+.ways{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:28px}
+.ways a{color:var(--on-baize);padding:11px 0}
+.ways .go{background:var(--accent);color:#fff;font-weight:600;text-decoration:none;border-radius:var(--r);padding:11px 20px;transition:background var(--fast),transform var(--fast) var(--ease)}
+.ways .go:active{transform:scale(.98)}
+@media (hover:hover){.ways .go:hover{background:var(--accent-deep)}}
+
+@media (max-width:640px){
+  .walk{padding-top:36px}
+  .st{padding-left:0;padding-top:52px}.st::before{top:0}.st::after{top:19px;left:50px;right:0;bottom:auto;border-left:0;border-top:2px solid var(--baize-line);display:block!important}
+  .read{padding-top:36px}.body section+section{margin-top:52px}
+  .facts>div{grid-template-columns:1fr}
+  .num th,.num td{padding-right:14px}.num.prose th{min-width:112px}
+  .lost{padding:48px 0 64px}.lost .wrap{grid-template-columns:1fr}.torn{max-width:280px}
+}
+
+/* On paper: black text on white, no desk, no buttons, sections kept whole. For pasting into slides or handing out. */
+@media print{
+  @page{margin:16mm}
+  html,body{background:#fff}body{font-size:11pt}
+  .top,.toc,.stage,.stepper,.skip,button,footer{display:none!important}
+  .baize,.walk{background:#fff!important;color:var(--ink)}
+  .wrap,.has3d .walk>.wrap,.read{display:block!important;max-width:none;padding:0}
+  .walk,.read{padding:0!important}
+  .has3d .intro,.has3d .st,.has3d .st:last-child{min-height:0!important}
+  .walk .lead,.st>p{color:var(--soft)}.st>p strong{color:var(--ink)}
+  .st,.has3d .st{padding:0 0 14pt 44px;break-inside:avoid}
+  .st::before{background:#fff!important;border-color:var(--ink)!important;color:var(--ink)!important}
+  .slip,.three{box-shadow:none;border:1px solid var(--line)}
+  .has3d .flow,.flow{margin-top:18pt}
+  h1{font-size:30pt}h2,h3{break-after:avoid}
+  .body section+section{margin-top:22pt}
+  .dia,table,.facts>div,pre{break-inside:avoid}
+  .dia svg.dw{display:block!important}.dia svg.dn{display:none!important}
+  .slip mark,.dia,.dia *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .body #parts{break-before:page}
+}
