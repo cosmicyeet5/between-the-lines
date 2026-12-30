@@ -15,6 +15,8 @@ final class Html {
     /** Replaced by "run.bat ui" when it serves the page. On the public site it stays as it is. */
     static final String LIVE = "data-live=\"\"";
 
+    private static final String ABOUT = "Ask an AI about a document, and check its proof before you trust the answer.";
+
     static String page(String title, String current, String main) {
         StringBuilder nav = new StringBuilder();
         String[][] links = {{"app", "/index.html", "Try it"}, {"break", "/break.html", "Break it"}, {"results", "/results.html", "Results"}, {"how", "/how.html", "How it works"}};
@@ -23,9 +25,13 @@ final class Html {
                     .append(">").append(l[2]).append("</a>");
         }
         return "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" "
-                + "content=\"width=device-width, initial-scale=1\"><title>" + esc(title) + "</title>"
-                + "<meta name=\"description\" content=\"Ask an AI about a document, and check its proof before you trust the answer.\">"
-                + "<meta name=\"color-scheme\" content=\"light\"><link rel=\"icon\" href=\"/assets/icon.svg\" type=\"image/svg+xml\">"
+                + "content=\"width=device-width, initial-scale=1, viewport-fit=cover\"><title>" + esc(title) + "</title>"
+                + "<meta name=\"description\" content=\"" + ABOUT + "\">"
+                + "<meta property=\"og:type\" content=\"website\"><meta property=\"og:site_name\" content=\"Between The Lines\">"
+                + "<meta property=\"og:title\" content=\"" + esc(title) + "\"><meta property=\"og:description\" content=\"" + ABOUT + "\">"
+                + "<meta name=\"twitter:card\" content=\"summary\">"
+                + "<meta name=\"theme-color\" content=\"#0f3b30\"><meta name=\"color-scheme\" content=\"light\">"
+                + "<link rel=\"icon\" href=\"/assets/icon.svg\" type=\"image/svg+xml\">"
                 + "<link rel=\"stylesheet\" href=\"/assets/style.css\">" + own(current) + "</head><body " + LIVE + ">"
                 + "<a class=\"skip\" href=\"#main\">Skip to the page</a><header class=\"top\"><div class=\"wrap\">"
                 + "<a class=\"name\" href=\"/index.html\">Between The Lines</a><nav aria-label=\"Pages\">" + nav + "</nav></div></header>"
@@ -48,30 +54,7 @@ final class Html {
         return h.toString();
     }
 
-    // ================================================================ charts and tables
-
-    /** One bar. value is a share from 0 to 1; detail is the count behind it. */
-    record Bar(String label, double value, String detail, boolean good) {
-    }
-
-    /**
-     * A bar chart that is also a real table, so a screen reader reads the same numbers.
-     * All bars in one chart share a scale that starts at zero.
-     */
-    static String bars(String title, String note, List<Bar> bars, boolean tall) {
-        double max = 0.10;
-        for (Bar b : bars) if (!Double.isNaN(b.value)) max = Math.max(max, b.value);
-        StringBuilder h = new StringBuilder("<table class=\"bars").append(tall ? " bars--tall" : "").append("\"><caption><b>")
-                .append(esc(title)).append("</b> ").append(esc(note)).append("</caption><tbody>");
-        for (Bar b : bars) {
-            h.append("<tr").append(b.good ? " class=\"good\"" : "").append("><th scope=\"row\">").append(esc(b.label))
-                    .append("</th><td><span class=\"track\"><span class=\"bar\" style=\"width:")
-                    .append(String.format(Locale.ENGLISH, "%.1f", 100 * (Double.isNaN(b.value) ? 0 : b.value) / max))
-                    .append("%\"></span></span><span class=\"val\">").append(pct(b.value)).append("</span> <span class=\"of\">")
-                    .append(esc(b.detail)).append("</span></td></tr>");
-        }
-        return h.append("</tbody></table>").toString();
-    }
+    // ================================================================ tables
 
     /** A plain table. Cells are ready-made HTML; headings and row names are escaped here. */
     static final class Table {
